@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAyX///eY\u003d",
+        "filename": "default_recovery_ui.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-05-10T20:56:04Z",
+      "side": 1,
+      "message": "Not clear whether that\u0027s related to the change description",
+      "revId": "a8b8e397f2e6c7e9b512010f33e8eb8732263897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAyX///eU\u003d",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-05-10T20:56:04Z",
+      "side": 1,
+      "message": "Standard Android code style is spaces-only (no tabs), 4-space indentation, please a few other details that you should probably take care of.",
+      "revId": "a8b8e397f2e6c7e9b512010f33e8eb8732263897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
