@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA0X///+c\u003d",
+        "filename": "minelf/Retouch.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002268
+      },
+      "writtenOn": "2010-06-17T22:41:07Z",
+      "side": 1,
+      "message": "Are you really comfortable with this?  I would think that if there really was a bug in open() then many, many things would be very broken.",
+      "revId": "7c61abbaf0fa889f0f37dda2f3f37cb51c759922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA0X///+Y\u003d",
+        "filename": "updater/install.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002268
+      },
+      "writtenOn": "2010-06-17T22:41:07Z",
+      "side": 1,
+      "message": "How old is the master version you\u0027re working off of?  extension functions should return Value*; they haven\u0027t returned char* since about February in the froyo branch.",
+      "revId": "7c61abbaf0fa889f0f37dda2f3f37cb51c759922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
