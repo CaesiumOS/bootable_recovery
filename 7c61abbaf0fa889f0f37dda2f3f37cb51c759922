@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAA0n///2o\u003d",
+        "filename": "minelf/Retouch.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-06-23T14:23:28Z",
+      "side": 1,
+      "message": "This\u0027ll need the full apache license block",
+      "revId": "7c61abbaf0fa889f0f37dda2f3f37cb51c759922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA0X///+c\u003d",
         "filename": "minelf/Retouch.c",
         "patchSetId": 7
