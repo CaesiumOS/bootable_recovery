@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA1X///9Q\u003d",
+        "filename": "minelf/Retouch.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-07-15T22:17:21Z",
+      "side": 1,
+      "message": "Please include the full apache 2.0 license/disclaimer",
+      "revId": "70d2db7c7b4b9ebc7d0bc005b8ad105a08560641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
