@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA2X////0\u003d",
+        "filename": "applypatch/applypatch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1003806
+      },
+      "writtenOn": "2010-07-19T23:52:00Z",
+      "side": 1,
+      "message": "I don\u0027t like magic flags, and if we must use them, I would really like the function comment to describe the accepted values and what they do.\n\nCall me narrow-minded, but it seems wrong and magical that LoadFileContents() does this.  Maybe loading the file, computing the SHA1, and performing (un)retouching should all be separate functions?",
+      "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA2n////8\u003d",
+        "filename": "applypatch/applypatch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003806
+      },
+      "writtenOn": "2010-07-19T23:52:00Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t mention retouch_flag at all.\n\nThe comment should probably be removed -- the standard here seems to be to leave function descriptions to the source file.",
+      "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA2n////w\u003d",
+        "filename": "minelf/Retouch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1003806
+      },
+      "writtenOn": "2010-07-19T23:52:00Z",
+      "side": 1,
+      "message": "2010?",
+      "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA2n////s\u003d",
+        "filename": "updater/install.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1003806
+      },
+      "writtenOn": "2010-07-19T23:52:00Z",
+      "side": 1,
+      "message": "Obsolete comment -- not a char* any more -- can you fix?",
+      "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
