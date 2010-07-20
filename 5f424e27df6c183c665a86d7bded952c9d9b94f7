@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA3H////Q\u003d",
+        "filename": "applypatch/applypatch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1004031
+      },
+      "writtenOn": "2010-07-20T16:38:10Z",
+      "side": 1,
+      "message": "I went for this approach because I didn\u0027t want to create more disturbance in the recovery code, and partially because in many cases LoadFileContents users should not care about masking and then can simply pass 0 (RETOUCH_DONT_MASK). We could split up into load-mask-sha1 but that would complicate the code that calls LoadFileContents.\n\nI will add an explanation/comment in next upload, but if you decide you want me to do the split as well, I can do that too.",
+      "parentUuid": "AAAA2X////0\u003d",
+      "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA2n////8\u003d",
         "filename": "applypatch/applypatch.h",
         "patchSetId": 11
@@ -47,6 +65,24 @@
       "writtenOn": "2010-07-19T23:52:00Z",
       "side": 1,
       "message": "2010?",
+      "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA3H////Y\u003d",
+        "filename": "minelf/Retouch.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1004031
+      },
+      "writtenOn": "2010-07-20T16:38:10Z",
+      "side": 1,
+      "message": "Original submission of code was in 12/2009, so I figured we want to be safe there.",
+      "parentUuid": "AAAA2n////w\u003d",
       "revId": "5f424e27df6c183c665a86d7bded952c9d9b94f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
