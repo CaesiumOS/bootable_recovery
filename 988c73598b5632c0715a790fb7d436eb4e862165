@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAEZX///7M\u003d",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-03-28T23:44:18Z",
+      "side": 1,
+      "message": "\"location of the mount point\"",
+      "revId": "988c73598b5632c0715a790fb7d436eb4e862165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
