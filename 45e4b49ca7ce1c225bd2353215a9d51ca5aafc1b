@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAGfH///4w\u003d",
+        "filename": "updater/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003981
+      },
+      "writtenOn": "2012-06-11T21:46:35Z",
+      "side": 1,
+      "message": "But it\u0027s going to rebuild $(inc).list even if nothing is changed. That\u0027s not good.\nThe problem is that value change of a makefile variable does not trigger  a rebuild.\nI\u0027ve got a better idea, I think.",
+      "revId": "45e4b49ca7ce1c225bd2353215a9d51ca5aafc1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
