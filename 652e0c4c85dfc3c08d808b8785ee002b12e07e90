@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAKcX///2U\u003d",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-10-16T19:56:18Z",
+      "side": 1,
+      "message": "hm, looks like this was included twice.. removing this one.",
+      "revId": "652e0c4c85dfc3c08d808b8785ee002b12e07e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAKcX///2Q\u003d",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-10-16T19:56:18Z",
+      "side": 1,
+      "message": "If this uses BUILD_NATIVE_TEST, it will be put in the right directory",
+      "revId": "652e0c4c85dfc3c08d808b8785ee002b12e07e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
