@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "QVjIcyCg",
+        "filename": "applypatch/imgdiff.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002268
+      },
+      "writtenOn": "2013-02-27T00:36:29Z",
+      "side": 1,
+      "message": "I understand wanting to avoid spurious instances of the gzip header in the kernel, but this code skips over finding the one we want -- this means your incremental packages will only efficiently encode changes in the ramdisk, but not the kernel itself (and the kernel is by far the larger of the two).\n\nI think you can fix this by finding the _first_ instance of the gzip header in the kernel part of the image, and assuming that one to be correct.  Locating the ramdisk is easier: once you know where the ramdisk begins in the image, the gzip header should start at byte 0 of the ramdisk -- you don\u0027t have to search at all, just verify that it has the gzip magic bytes as expected.\n\nThis will still leave the possibility that the gzip header spuriously occurs within the _executable header_ section of the kernel zImage, but I don\u0027t think there\u0027s anything we can do about that.  I don\u0027t think this changes much, though, so if it\u0027s not there now it\u0027s probably not a risk.  (And it\u0027s certainly no worse than what it is today.)",
+      "revId": "40bb6860bf899307cbbb6c51c6cae74be3e3f2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
