@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21ba85ee_ec0c7355",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1002268
+      },
+      "writtenOn": "2013-10-08T18:37:34Z",
+      "side": 1,
+      "message": "How about we look at the \"ro.debuggable\" property and see if it\u0027s set to \"1\"?  That\u0027s probably more in keeping with the intention of the properties; it\u0027s set to 1 for userdebug and eng and 0 for user.",
+      "revId": "b317ff40cfe793181af922c3fff537b70e6bf634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
