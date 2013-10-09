@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1c94dea_e6d67e0f",
+        "filename": "verifier_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002268
+      },
+      "writtenOn": "2013-10-09T22:17:09Z",
+      "side": 0,
+      "message": "Shouldn\u0027t there be a test EC key here, and some additions to verifier_test.sh, and some new test files in testdata, etc.?",
+      "revId": "58c60900ac3682fab08f64373bdd1020713b48f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
