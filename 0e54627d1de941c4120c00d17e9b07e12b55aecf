@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414e9957_f7ad7892",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "Handle error conditions?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_98637d18",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "bool intstead of int.",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "215365fe_36ec60eb",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "return false",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "215365fe_b626907d",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "bool instead of int",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414e9957_d77f9417",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "return true / false (here and below)",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_3827f1d8",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "From someone who\u0027s not familiar with this code, do the constants 0xE0 and 0xA0 mean anything? I\u0027m not sure what this is suppose to accomplish...",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_782179c0",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "more undefined constants...",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_7bfc13e8",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "Is the intent here to consume a byte? Maybe prefer skip_bytes(ctx, 1) for additional clarity? It seems odd to ignore the return value here...",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414e9957_d7b154d5",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "bool return value",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "215365fe_96b34cfe",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "can this block be refactored into it\u0027s own function?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "215365fe_d6add49b",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "Do we need to check if signature_start \u003e FOOTER_SIZE?\n\nShould this be a size_t? asn1_context_new takes a size_t for it\u0027s third argument, so this is an int-\u003esize_t conversion.",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_1b806743",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "error handling for malloc returning null?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414e9957_5753a48c",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "shouldn\u0027t we be returning VERIFY_FAILURE here? If I\u0027m reading this right, if *any* of the keys is valid, then we allow the install. Should it be \"all\" the keys, not \"any\"?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_fb4e4341",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "Similarly, shouldn\u0027t we be returning VERIFY_FAILURE here?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6149dd4c_1be147e4",
+        "filename": "verifier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T19:03:10Z",
+      "side": 1,
+      "message": "I would prefer if we avoid unions in code. I\u0027ve seen type confusion bugs pop up before, where one part of the code interprets the value as one type, and another part of the code interprets the union as an alternate type.  If EC encryption is used, I\u0027d prefer that rsa \u003d\u003d NULL.",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
