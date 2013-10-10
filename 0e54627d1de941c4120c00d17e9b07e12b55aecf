@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c139a9b5_5047322a",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414e9957_f7ad7892",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6149dd4c_98637d18",
         "filename": "asn1_decoder.cpp",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "bool intstead of int.",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c139a9b5_505e52ee",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149dd4c_98637d18",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e13ceda4_b1a3faa6",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215365fe_36ec60eb",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "215365fe_b626907d",
         "filename": "asn1_decoder.cpp",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "bool instead of int",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c139a9b5_705b4efd",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215365fe_b626907d",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c139a9b5_90fa7aa2",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414e9957_d77f9417",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6149dd4c_3827f1d8",
         "filename": "asn1_decoder.cpp",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "From someone who\u0027s not familiar with this code, do the constants 0xE0 and 0xA0 mean anything? I\u0027m not sure what this is suppose to accomplish...",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c139a9b5_50f9f2a7",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149dd4c_3827f1d8",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e13ceda4_1193ee57",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149dd4c_782179c0",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6149dd4c_7bfc13e8",
         "filename": "asn1_decoder.cpp",
         "patchSetId": 4
@@ -132,6 +258,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "Is the intent here to consume a byte? Maybe prefer skip_bytes(ctx, 1) for additional clarity? It seems odd to ignore the return value here...",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e13ceda4_3190ea48",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149dd4c_7bfc13e8",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "c139a9b5_b026967d",
+        "filename": "asn1_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414e9957_d7b154d5",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "215365fe_96b34cfe",
         "filename": "verifier.cpp",
         "patchSetId": 4
@@ -166,6 +328,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "can this block be refactored into it\u0027s own function?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c139a9b5_d01b2238",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215365fe_96b34cfe",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "6132bdd4_4d7a2d77",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215365fe_d6add49b",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6149dd4c_1b806743",
         "filename": "verifier.cpp",
         "patchSetId": 4
@@ -200,6 +398,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "error handling for malloc returning null?",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6132bdd4_6d77f18b",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149dd4c_1b806743",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "c139a9b5_90cc3a86",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "No, it\u0027s supposed to be any of the keys. I\u0027ll restructure the code here to make it more obvious. And also this points out a weakness... if you mix RSA and EC keys here, sign with an EC key, and the RSA key happens to be first in the list, it will fail because the signature block is too small to contain an RSA signature. Vice versa, the RSA signature will fail to unpack as a valid ASN.1 structure.",
+      "parentUuid": "414e9957_5753a48c",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6149dd4c_fb4e4341",
         "filename": "verifier.cpp",
         "patchSetId": 4
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "e13ceda4_f19f424a",
+        "filename": "verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "6149dd4c_fb4e4341",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6149dd4c_1be147e4",
         "filename": "verifier.h",
         "patchSetId": 4
@@ -251,6 +503,24 @@
       "writtenOn": "2013-10-10T19:03:10Z",
       "side": 1,
       "message": "I would prefer if we avoid unions in code. I\u0027ve seen type confusion bugs pop up before, where one part of the code interprets the value as one type, and another part of the code interprets the union as an alternate type.  If EC encryption is used, I\u0027d prefer that rsa \u003d\u003d NULL.",
+      "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "414e9957_1a64e1ba",
+        "filename": "verifier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2013-10-10T20:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149dd4c_1be147e4",
       "revId": "0e54627d1de941c4120c00d17e9b07e12b55aecf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
