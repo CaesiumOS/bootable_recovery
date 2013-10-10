@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "215365fe_59103710",
+        "filename": "verifier.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T20:25:11Z",
+      "side": 1,
+      "message": "bool return value.",
+      "revId": "eb2d31a2c2d293fadd0e366d02e61076d3101a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "215365fe_3977f33e",
+        "filename": "verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2013-10-10T20:25:11Z",
+      "side": 1,
+      "message": "Do you need to set \"cert-\u003eec \u003d NULL\" immediately after this line (just like line 173)?",
+      "revId": "eb2d31a2c2d293fadd0e366d02e61076d3101a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
