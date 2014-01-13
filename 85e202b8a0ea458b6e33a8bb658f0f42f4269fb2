@@ -16,6 +16,24 @@
       "revId": "85e202b8a0ea458b6e33a8bb658f0f42f4269fb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdcac190_45820cef",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2014-01-13T17:26:46Z",
+      "side": 1,
+      "message": "I meant to say \"system/core/rootdir/init.rc has the following lines ...\"",
+      "parentUuid": "4d4251dd_28ca6f37",
+      "revId": "85e202b8a0ea458b6e33a8bb658f0f42f4269fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
