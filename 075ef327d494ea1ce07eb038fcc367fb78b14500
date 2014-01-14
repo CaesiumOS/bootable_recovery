@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed294520_fae0c141",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1010099
+      },
+      "writtenOn": "2014-01-14T17:59:11Z",
+      "side": 1,
+      "message": "could specify owner and mode here via options rather than chown/chmod below.",
+      "revId": "075ef327d494ea1ce07eb038fcc367fb78b14500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
