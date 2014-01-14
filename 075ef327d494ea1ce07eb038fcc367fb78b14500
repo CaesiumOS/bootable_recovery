@@ -16,6 +16,24 @@
       "revId": "075ef327d494ea1ce07eb038fcc367fb78b14500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d30bd7d_aa8bd705",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002268
+      },
+      "writtenOn": "2014-01-14T18:06:23Z",
+      "side": 1,
+      "message": "They\u0027d have to be specified numerically, which I think is less clear than using chown with the names.",
+      "parentUuid": "ed294520_fae0c141",
+      "revId": "075ef327d494ea1ce07eb038fcc367fb78b14500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
