@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef4bfd71_5e8a75be",
+        "filename": "minui/graphics_adf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1018087
+      },
+      "writtenOn": "2014-02-11T00:13:34Z",
+      "side": 1,
+      "message": "Throughout this code, you make assumptions that NUM_BUFFERS is 2, will that always be the case?",
+      "revId": "9b01971c806bfb6bec520d3472fde191cef9ef11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
