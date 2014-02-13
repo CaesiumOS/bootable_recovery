@@ -16,6 +16,24 @@
       "revId": "9b01971c806bfb6bec520d3472fde191cef9ef11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afcbc564_97d836be",
+        "filename": "minui/graphics_adf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-02-13T20:56:22Z",
+      "side": 1,
+      "message": "NUM_BUFFERS is an implementation detail that could change without breaking the public API, but other minui internals would need to change too.",
+      "parentUuid": "ef4bfd71_5e8a75be",
+      "revId": "9b01971c806bfb6bec520d3472fde191cef9ef11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
