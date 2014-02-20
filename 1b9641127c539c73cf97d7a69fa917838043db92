@@ -22,6 +22,30 @@
       "revId": "1b9641127c539c73cf97d7a69fa917838043db92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f5e2dff_5b2bb7a8",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003977
+      },
+      "writtenOn": "2014-02-20T22:29:13Z",
+      "side": 1,
+      "message": "\"on fs\" gets called in recovery (it doesn\u0027t in charger mode). I tested it on mako and a device that uses 3.10",
+      "parentUuid": "6fb70d4d_3326129c",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "1b9641127c539c73cf97d7a69fa917838043db92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
