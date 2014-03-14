@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcb1990e_a4d8c8bc",
+        "filename": "minadbd/sockets.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-03-14T20:36:52Z",
+      "side": 1,
+      "message": "avail is a size_t not a ssize_t",
+      "range": {
+        "startLine": 322,
+        "startChar": 71,
+        "endLine": 322,
+        "endChar": 73
+      },
+      "revId": "531086bb60cc7894b6518f75dc83c8ccb83c16b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcb49dfd_250dd4c1",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-03-14T20:36:52Z",
+      "side": 1,
+      "message": "long long instead of long long int",
+      "range": {
+        "startLine": 867,
+        "startChar": 72,
+        "endLine": 867,
+        "endChar": 76
+      },
+      "revId": "531086bb60cc7894b6518f75dc83c8ccb83c16b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
