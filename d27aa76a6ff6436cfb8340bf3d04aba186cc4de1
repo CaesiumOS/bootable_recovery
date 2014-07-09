@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e73894_881b1b65",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2014-07-09T20:25:56Z",
+      "side": 0,
+      "message": "none of this stuff should be removed.",
+      "revId": "d27aa76a6ff6436cfb8340bf3d04aba186cc4de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
