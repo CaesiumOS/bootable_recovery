@@ -379,7 +379,7 @@ static void adb_cleanup(void)
 int adb_main()
 {
     atexit(adb_cleanup);
-#if defined(HAVE_FORKEXEC)
+#if !defined(__MINGW32__)
     // No SIGCHLD. Let the service subproc handle its children.
     signal(SIGPIPE, SIG_IGN);
 #endif
