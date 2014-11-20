@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfec397c_67bfe6d6",
+        "filename": "edify/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2014-11-20T18:21:33Z",
+      "side": 1,
+      "message": "You missed updating this (or you shouldn\u0027t have changed it to yacc_flags).",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "044e347e1533fd8bc255980a54a44e7c9be7f6a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
