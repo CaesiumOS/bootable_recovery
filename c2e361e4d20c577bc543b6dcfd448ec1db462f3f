@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fcc1153_45816ed4",
+        "filename": "minadbd/adb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-11-25T19:56:07Z",
+      "side": 1,
+      "message": "weird place to break a line!",
+      "revId": "c2e361e4d20c577bc543b6dcfd448ec1db462f3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
