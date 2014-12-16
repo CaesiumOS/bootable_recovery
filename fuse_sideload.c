@@ -69,6 +69,10 @@
 #define NO_STATUS         1
 #define NO_STATUS_EXIT    2
 
+// The amount of memory to reserve for the install process.  This is
+// used to determine the maximum size of the block cache.
+#define INSTALL_REQUIRED_MEMORY (100*1024*1024)
+
 struct fuse_data {
     int ffd;   // file descriptor for the fuse socket
 
@@ -83,15 +87,43 @@ struct fuse_data {
     uid_t uid;
     gid_t gid;
 
-    uint32_t curr_block;    // cache the block most recently read from the host
-    uint8_t* block_data;
-
-    uint8_t* extra_block;   // another block of storage for reads that
-                            // span two blocks
+    uint32_t curr_block;    // cache the block most recently used
 
     uint8_t* hashes;        // SHA-256 hash of each block (all zeros
                             // if block hasn't been read yet)
+
+    // Block cache
+    uint32_t block_cache_max_size;   // Max allowed block cache size
+    uint32_t block_cache_size;       // Current block cache size
+    uint8_t** block_cache;           // Block cache data
 };
+
+static uint64_t free_memory() {
+    uint64_t mem = 0;
+    FILE* fp = fopen("/proc/meminfo", "r");
+    if (fp) {
+        char buf[256];
+        char* linebuf = buf;
+        size_t buflen = sizeof(buf);
+        while (getline(&linebuf, &buflen, fp) > 0) {
+            char* key = buf;
+            char* val = strchr(buf, ':');
+            *val = '\0';
+            ++val;
+            if (strcmp(key, "MemFree") == 0) {
+                mem += strtoul(val, NULL, 0) * 1024;
+            }
+            if (strcmp(key, "Buffers") == 0) {
+                mem += strtoul(val, NULL, 0) * 1024;
+            }
+            if (strcmp(key, "Cached") == 0) {
+                mem += strtoul(val, NULL, 0) * 1024;
+            }
+        }
+        fclose(fp);
+    }
+    return mem;
+}
 
 static void fuse_reply(struct fuse_data* fd, __u64 unique, const void *data, size_t len)
 {
@@ -210,16 +242,45 @@ static int handle_release(void* data, struct fuse_data* fd, const struct fuse_in
     return 0;
 }
 
-// Fetch a block from the host into fd->curr_block and fd->block_data.
+// Fetch a block from the host.
 // Returns 0 on successful fetch, negative otherwise.
 static int fetch_block(struct fuse_data* fd, uint32_t block) {
-    if (block == fd->curr_block) {
+    if (block > fd->file_blocks) {
+        return -EINVAL;
+    }
+
+    fd->curr_block = block;
+
+    if (fd->block_cache[block] != NULL) {
         return 0;
     }
 
-    if (block >= fd->file_blocks) {
-        memset(fd->block_data, 0, fd->block_size);
-        fd->curr_block = block;
+    // The requested block is not cached.  Allocate space for it.
+    if (fd->block_cache_size == fd->block_cache_max_size) {
+        // Evict a block from the cache.  Since the file is typically read
+        // sequentially, start looking from the block behind the current
+        // block and proceed backward.
+        int n;
+        for (n = fd->curr_block - 1; n != (int)fd->curr_block; --n) {
+            if (n < 0) {
+                n = fd->file_blocks;
+            }
+            if (fd->block_cache[n]) {
+                // Evict block and re-use the memory.
+                fd->block_cache[block] = fd->block_cache[n];
+                fd->block_cache[n] = NULL;
+                break;
+            }
+        }
+    }
+    else {
+        fd->block_cache[block] = (uint8_t*)malloc(fd->block_size);
+        fd->block_cache_size++;
+    }
+
+    // The requested block is the EOF pad.  Zero and return it.
+    if (block == fd->file_blocks) {
+        memset(fd->block_cache[block], 0, fd->block_size);
         return 0;
     }
 
@@ -229,13 +290,11 @@ static int fetch_block(struct fuse_data* fd, uint32_t block) {
         // expect a shorter response from the host, and pad the rest
         // of the block with zeroes.
         fetch_size = fd->file_size - (block * fd->block_size);
-        memset(fd->block_data + fetch_size, 0, fd->block_size - fetch_size);
+        memset(fd->block_cache[block] + fetch_size, 0, fd->block_size - fetch_size);
     }
 
-    int result = fd->vtab->read_block(fd->cookie, block, fd->block_data, fetch_size);
+    int result = fd->vtab->read_block(fd->cookie, block, fd->block_cache[block], fetch_size);
     if (result < 0) return result;
-
-    fd->curr_block = block;
 
     // Verify the hash of the block we just got from the host.
     //
@@ -247,7 +306,7 @@ static int fetch_block(struct fuse_data* fd, uint32_t block) {
     // - Otherwise, return -EINVAL for the read.
 
     uint8_t hash[SHA256_DIGEST_SIZE];
-    SHA256_hash(fd->block_data, fd->block_size, hash);
+    SHA256_hash(fd->block_cache[block], fd->block_size, hash);
     uint8_t* blockhash = fd->hashes + block * SHA256_DIGEST_SIZE;
     if (memcmp(hash, blockhash, SHA256_DIGEST_SIZE) == 0) {
         return 0;
@@ -256,7 +315,6 @@ static int fetch_block(struct fuse_data* fd, uint32_t block) {
     int i;
     for (i = 0; i < SHA256_DIGEST_SIZE; ++i) {
         if (blockhash[i] != 0) {
-            fd->curr_block = -1;
             return -EIO;
         }
     }
@@ -306,28 +364,25 @@ static int handle_read(void* data, struct fuse_data* fd, const struct fuse_in_he
     //   - the read request goes over into the next block.  Note that
     //     since we mount the filesystem with max_read=block_size, a
     //     read can never span more than two blocks.  In this case we
-    //     copy the block to extra_block and issue a fetch for the
-    //     following block.
+    //     issue a fetch for the following block.
 
     uint32_t block_offset = offset - (block * fd->block_size);
 
     if (size + block_offset <= fd->block_size) {
         // First case: the read fits entirely in the first block.
 
-        vec[1].iov_base = fd->block_data + block_offset;
+        vec[1].iov_base = fd->block_cache[block] + block_offset;
         vec[1].iov_len = size;
         vec_used = 2;
     } else {
         // Second case: the read spills over into the next block.
 
-        memcpy(fd->extra_block, fd->block_data + block_offset,
-               fd->block_size - block_offset);
-        vec[1].iov_base = fd->extra_block;
+        vec[1].iov_base = fd->block_cache[block] + block_offset;
         vec[1].iov_len = fd->block_size - block_offset;
 
         result = fetch_block(fd, block+1);
         if (result != 0) return result;
-        vec[2].iov_base = fd->block_data;
+        vec[2].iov_base = fd->block_cache[block+1];
         vec[2].iov_len = size - vec[1].iov_len;
         vec_used = 3;
     }
@@ -381,18 +436,26 @@ int run_fuse_sideload(struct provider_vtab* vtab, void* cookie,
     fd.uid = getuid();
     fd.gid = getgid();
 
-    fd.curr_block = -1;
-    fd.block_data = (uint8_t*)malloc(block_size);
-    if (fd.block_data == NULL) {
-        fprintf(stderr, "failed to allocate %d bites for block_data\n", block_size);
-        result = -1;
-        goto done;
+    fd.curr_block = 0;
+
+    fd.block_cache_max_size = 2;
+    fd.block_cache_size = 0;
+    fd.block_cache = (uint8_t**)calloc(fd.file_blocks + 1, sizeof(uint8_t*));
+    if (fd.block_cache == NULL) {
+        fprintf(stderr, "failed to allocate %d bites for block cache\n",
+                (fd.file_blocks + 1) * sizeof(uint8_t*));
     }
-    fd.extra_block = (uint8_t*)malloc(block_size);
-    if (fd.extra_block == NULL) {
-        fprintf(stderr, "failed to allocate %d bites for extra_block\n", block_size);
-        result = -1;
-        goto done;
+    uint64_t mem = free_memory();
+    uint64_t avail = mem - (INSTALL_REQUIRED_MEMORY + fd.file_blocks * sizeof(uint8_t*));
+    if (mem > avail) {
+        uint32_t max_size = avail / fd.block_size;
+        if (max_size > fd.file_blocks) {
+            max_size = fd.file_blocks;
+        }
+        if (max_size < 2) {
+            max_size = 2;
+        }
+        fd.block_cache_max_size = max_size;
     }
 
     fd.ffd = open("/dev/fuse", O_RDWR);
@@ -495,9 +558,14 @@ int run_fuse_sideload(struct provider_vtab* vtab, void* cookie,
     }
 
     if (fd.ffd) close(fd.ffd);
+    if (fd.block_cache) {
+        uint32_t n;
+        for (n = 0; n < fd.file_blocks; ++n) {
+            free(fd.block_cache[n]);
+        }
+        free(fd.block_cache);
+    }
     free(fd.hashes);
-    free(fd.block_data);
-    free(fd.extra_block);
 
     return result;
 }
