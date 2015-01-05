@@ -95,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "a12ccc7b_11892eb6",
+        "filename": "fuse_sideload.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1037023
+      },
+      "writtenOn": "2015-01-05T21:49:21Z",
+      "side": 1,
+      "message": "Oh nevermind, I see what you\u0027re saying.",
+      "parentUuid": "a12ccc7b_11a04e2e",
+      "revId": "e42337ed1d1c4935b8568a8ad404321f9dc18a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e1b056c_f6803e25",
         "filename": "fuse_sideload.c",
         "patchSetId": 1
