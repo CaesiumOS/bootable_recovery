@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3a4faa_907c3adf",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-26T19:05:13Z",
+      "side": 1,
+      "message": "asprintf()+free(), like elsewhere in this file.",
+      "range": {
+        "startLine": 239,
+        "startChar": 12,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "82e30ffd2b29b08505a87d63091a65b23e466ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b58c71b_72cd1670",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-26T19:05:13Z",
+      "side": 1,
+      "message": "Use the previously setup length from line 233, and only convert it if needed in this scope.",
+      "range": {
+        "startLine": 240,
+        "startChar": 11,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "82e30ffd2b29b08505a87d63091a65b23e466ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3a4faa_30570654",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-26T19:05:13Z",
+      "side": 1,
+      "message": "Support negative length instead.",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 250,
+        "endChar": 53
+      },
+      "revId": "82e30ffd2b29b08505a87d63091a65b23e466ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b3d539e_513736cd",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-26T19:05:13Z",
+      "side": 1,
+      "message": "Follow surrounding code style. asprintf()+free().\nWhich would avoid the buffer overflow as 10 digits is not long enough for a %lld. log10(2**64) ~ 19",
+      "range": {
+        "startLine": 309,
+        "startChar": 7,
+        "endLine": 309,
+        "endChar": 38
+      },
+      "revId": "82e30ffd2b29b08505a87d63091a65b23e466ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b58c71b_f284a6eb",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1005480
+      },
+      "writtenOn": "2015-01-26T19:05:13Z",
+      "side": 1,
+      "message": "Maybe just support negative sizes.",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 320,
+        "endChar": 32
+      },
+      "revId": "82e30ffd2b29b08505a87d63091a65b23e466ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
