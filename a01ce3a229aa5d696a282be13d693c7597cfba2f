@@ -1,0 +1,9 @@
+Code-Review+2: Elliott Hughes <enh@google.com>
+Code-Review+1: Badhri Jagan Sridharan <badhri@google.com>
+Code-Review+2: Mike Lockwood <lockwood@google.com>
+Verified+1: Dan Albert <danalbert@google.com>
+Submitted-by: Dan Albert <danalbert@google.com>
+Submitted-at: Tue, 27 Jan 2015 00:51:08 +0000
+Reviewed-on: https://android-review.googlesource.com/116295
+Project: platform/bootable/recovery
+Branch: refs/heads/master
