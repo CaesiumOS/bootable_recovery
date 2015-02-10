@@ -1,0 +1,7 @@
+Code-Review+2: Dimitry Ivanov <dimitry@google.com>
+Verified+1: Elliott Hughes <enh@google.com>
+Submitted-by: Elliott Hughes <enh@google.com>
+Submitted-at: Tue, 10 Feb 2015 23:55:44 +0000
+Reviewed-on: https://android-review.googlesource.com/66631
+Project: platform/bootable/recovery
+Branch: refs/heads/master
