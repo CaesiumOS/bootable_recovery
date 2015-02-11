@@ -16,6 +16,24 @@
       "revId": "6b318e37dfa8833d196c0ea6661186fd1e9604a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1147af3f_ecddab98",
+        "filename": "minui/graphics.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1030069
+      },
+      "writtenOn": "2015-02-11T06:20:19Z",
+      "side": 1,
+      "message": "I think they are calculating where in the destination buffer to \"stamp/paste\" the provided glyph (the font input data), based on x (column) and y (row).\n\nThe name of this function is poorly chosen, I think a better name would be gr_textglyph or similar. The function is closer in functionality to gr_texticon, but takes a font as input in stead of icon.",
+      "parentUuid": "76446157_727a1658",
+      "revId": "6b318e37dfa8833d196c0ea6661186fd1e9604a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
