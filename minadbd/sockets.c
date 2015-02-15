@@ -41,8 +41,6 @@ int sendfailmsg(int fd, const char *reason)
     return writex(fd, reason, len);
 }
 
-//extern int online;
-
 static unsigned local_socket_next_id = 1;
 
 static asocket local_socket_list = {
@@ -51,9 +49,8 @@ static asocket local_socket_list = {
 };
 
 /* the the list of currently closing local sockets.
-** these have no peer anymore, but still packets to
-** write to their fd.
-*/
+   these have no peer anymore, but still packets to
+   write to their fd.*/
 static asocket local_socket_closing_list = {
     .next = &local_socket_closing_list,
     .prev = &local_socket_closing_list,
@@ -113,9 +110,8 @@ void close_all_sockets(atransport *t)
 {
     asocket *s;
 
-        /* this is a little gross, but since s->close() *will* modify
-        ** the list out from under you, your options are limited.
-        */
+    /* this is a little gross, but since s->close() *will* modify
+       the list out from under you, your options are limited.*/
     adb_mutex_lock(&socket_list_lock);
 restart:
     for(s = local_socket_list.next; s != &local_socket_list; s = s->next){
@@ -133,17 +129,15 @@ static int local_socket_enqueue(asocket *s, apacket *p)
 
     p->ptr = p->data;
 
-        /* if there is already data queue'd, we will receive
-        ** events when it's time to write.  just add this to
-        ** the tail
-        */
+    /* if there is already data queue'd, we will receive
+       events when it's time to write.  just add this to
+       the tail */
     if(s->pkt_first) {
         goto enqueue;
     }
 
-        /* write as much as we can, until we
-        ** would block or there is an error/eof
-        */
+    /* write as much as we can, until we
+       would block or there is an error/eof */
     while(p->len > 0) {
         int r = adb_write(s->fd, p->ptr, p->len);
         if(r > 0) {
@@ -174,7 +168,7 @@ enqueue:
     }
     s->pkt_last = p;
 
-        /* make sure we are notified when we can drain the queue */
+    /* make sure we are notified when we can drain the queue */
     fdevent_add(&s->fde, FDE_WRITE);
 
     return 1; /* not ready (backlog) */
@@ -182,10 +176,9 @@ enqueue:
 
 static void local_socket_ready(asocket *s)
 {
-        /* far side is ready for data, pay attention to
-           readable events */
+    /* far side is ready for data, pay attention to
+       readable events */
     fdevent_add(&s->fde, FDE_READ);
-//    D("LS(%d): ready()\n", s->id);
 }
 
 static void local_socket_close(asocket *s)
@@ -201,12 +194,11 @@ static void local_socket_destroy(asocket  *s)
     apacket *p, *n;
     D("LS(%d): destroying fde.fd=%d\n", s->id, s->fde.fd);
 
-        /* IMPORTANT: the remove closes the fd
-        ** that belongs to this socket
-        */
+    /* IMPORTANT: the remove closes the fd
+       that belongs to this socket */
     fdevent_remove(&s->fde);
 
-        /* dispose of any unwritten data */
+    /* dispose of any unwritten data */
     for(p = s->pkt_first; p; p = n) {
         D("LS(%d): discarding %d bytes\n", s->id, p->len);
         n = p->next;
@@ -233,9 +225,8 @@ static void local_socket_close_locked(asocket *s)
         s->peer = 0;
     }
 
-        /* If we are already closing, or if there are no
-        ** pending packets, destroy immediately
-        */
+    /* If we are already closing, or if there are no
+       pending packets, destroy immediately */
     if (s->closing || s->pkt_first == NULL) {
         int   id = s->id;
         local_socket_destroy(s);
@@ -243,8 +234,7 @@ static void local_socket_close_locked(asocket *s)
         return;
     }
 
-        /* otherwise, put on the closing list
-        */
+    /* otherwise, put on the closing list */
     D("LS(%d): closing\n", s->id);
     s->closing = 1;
     fdevent_del(&s->fde, FDE_READ);
@@ -260,8 +250,7 @@ static void local_socket_event_func(int fd, unsigned ev, void *_s)
     D("LS(%d): event_func(fd=%d(==%d), ev=%04x)\n", s->id, s->fd, fd, ev);
 
     /* put the FDE_WRITE processing before the FDE_READ
-    ** in order to simplify the code.
-    */
+       in order to simplify the code. */
     if(ev & FDE_WRITE){
         apacket *p;
 
@@ -275,8 +264,7 @@ static void local_socket_event_func(int fd, unsigned ev, void *_s)
                 }
                 if(r < 0) {
                     /* returning here is ok because FDE_READ will
-                    ** be processed in the next iteration loop
-                    */
+                       be processed in the next iteration loop */
                     if(errno == EAGAIN) return;
                     if(errno == EINTR) continue;
                 }
@@ -292,19 +280,17 @@ static void local_socket_event_func(int fd, unsigned ev, void *_s)
             }
         }
 
-            /* if we sent the last packet of a closing socket,
-            ** we can now destroy it.
-            */
+        /* if we sent the last packet of a closing socket,
+           we can now destroy it. */
         if (s->closing) {
             D(" closing because 'closing' is set after write\n");
             s->close(s);
             return;
         }
 
-            /* no more packets queued, so we can ignore
-            ** writable events again and tell our peer
-            ** to resume writing
-            */
+        /* no more packets queued, so we can ignore
+           writable events again and tell our peer
+           to resume writing */
         fdevent_del(&s->fde, FDE_WRITE);
         s->peer->ready(s->peer);
     }
@@ -331,7 +317,7 @@ static void local_socket_event_func(int fd, unsigned ev, void *_s)
                 if(errno == EINTR) continue;
             }
 
-                /* r = 0 or unhandled error */
+            /* r = 0 or unhandled error */
             is_eof = 1;
             break;
         }
@@ -346,22 +332,20 @@ static void local_socket_event_func(int fd, unsigned ev, void *_s)
             D("LS(%d): fd=%d post peer->enqueue(). r=%d\n", s->id, s->fd, r);
 
             if(r < 0) {
-                    /* error return means they closed us as a side-effect
-                    ** and we must return immediately.
-                    **
-                    ** note that if we still have buffered packets, the
-                    ** socket will be placed on the closing socket list.
-                    ** this handler function will be called again
-                    ** to process FDE_WRITE events.
-                    */
+                /* error return means they closed us as a side-effect
+                   and we must return immediately.
+
+                   note that if we still have buffered packets, the
+                   socket will be placed on the closing socket list.
+                   this handler function will be called again
+                   to process FDE_WRITE events.*/
                 return;
             }
 
             if(r > 0) {
-                    /* if the remote cannot accept further events,
-                    ** we disable notification of READs.  They'll
-                    ** be enabled again when we get a call to ready()
-                    */
+                /* if the remote cannot accept further events,
+                   we disable notification of READs.  They'll
+                   be enabled again when we get a call to ready() */
                 fdevent_del(&s->fde, FDE_READ);
             }
         }
@@ -373,11 +357,9 @@ static void local_socket_event_func(int fd, unsigned ev, void *_s)
     }
 
     if(ev & FDE_ERROR){
-            /* this should be caught be the next read or write
-            ** catching it here means we may skip the last few
-            ** bytes of readable data.
-            */
-//        s->close(s);
+        /* this should be caught be the next read or write
+           catching it here means we may skip the last few
+           bytes of readable data.*/
         D("LS(%d): FDE_ERROR (fd=%d)\n", s->id, s->fd);
 
         return;
@@ -395,8 +377,6 @@ asocket *create_local_socket(int fd)
     install_local_socket(s);
 
     fdevent_install(&s->fde, fd, local_socket_event_func, s);
-/*    fdevent_add(&s->fde, FDE_ERROR); */
-    //fprintf(stderr, "Created local socket in create_local_socket \n");
     D("LS(%d): created (fd=%d)\n", s->id, s->fd);
     return s;
 }
@@ -618,7 +598,7 @@ static int smart_socket_enqueue(asocket *s, apacket *p)
         p = s->pkt_first;
     }
 
-        /* don't bother if we can't decode the length */
+    /* don't bother if we can't decode the length */
     if(p->len < 4) return 0;
 
     len = unhex(p->data, 4);
@@ -628,7 +608,7 @@ static int smart_socket_enqueue(asocket *s, apacket *p)
     }
 
     D("SS(%d): len is %d\n", s->id, len );
-        /* can't do anything until we have the full header */
+    /* can't do anything until we have the full header */
     if((len + 4) > p->len) {
         D("SS(%d): waiting for %d more bytes\n", s->id, len+4 - p->len);
         return 0;
@@ -650,23 +630,21 @@ static int smart_socket_enqueue(asocket *s, apacket *p)
     }
 
     if(!(s->transport) || (s->transport->connection_state == CS_OFFLINE)) {
-           /* if there's no remote we fail the connection
-            ** right here and terminate it
-            */
+        /* if there's no remote we fail the connection
+           right here and terminate it */
         sendfailmsg(s->peer->fd, "device offline (x)");
         goto fail;
     }
 
 
-        /* instrument our peer to pass the success or fail
-        ** message back once it connects or closes, then
-        ** detach from it, request the connection, and
-        ** tear down
-        */
+    /* instrument our peer to pass the success or fail
+       message back once it connects or closes, then
+       detach from it, request the connection, and
+       tear down */
     s->peer->ready = local_socket_ready_notify;
     s->peer->close = local_socket_close_notify;
     s->peer->peer = 0;
-        /* give him our transport and upref it */
+    /* give him our transport and upref it */
     s->peer->transport = s->transport;
 
     connect_to_remote(s->peer, (char*) (p->data + 4));
@@ -675,10 +653,9 @@ static int smart_socket_enqueue(asocket *s, apacket *p)
     return 1;
 
 fail:
-        /* we're going to close our peer as a side-effect, so
-        ** return -1 to signal that state to the local socket
-        ** who is enqueueing against us
-        */
+    /* we're going to close our peer as a side-effect, so
+       return -1 to signal that state to the local socket
+       who is enqueueing against us */
     s->close(s);
     return -1;
 }
@@ -718,7 +695,7 @@ asocket *create_smart_socket(void (*action_cb)(asocket *s, const char *act))
 
 void smart_socket_action(asocket *s, const char *act)
 {
-
+    D("smart_socket_action(..) not implemented\n");
 }
 
 void connect_to_smartsocket(asocket *s)

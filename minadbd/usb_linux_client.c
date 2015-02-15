@@ -76,23 +76,6 @@ struct desc_v2 {
     struct func_desc fs_descs, hs_descs;
 } __attribute__((packed));
 
-/*static const struct {
-    struct usb_functionfs_descs_head header;
-    struct {
-        struct usb_interface_descriptor intf;
-        struct usb_endpoint_descriptor_no_audio source;
-        struct usb_endpoint_descriptor_no_audio sink;
-    } __attribute__((packed)) fs_descs, hs_descs;
-} __attribute__((packed)) descriptors = {
-    .header = {
-        .magic = cpu_to_le32(FUNCTIONFS_DESCRIPTORS_MAGIC),
-        .length = cpu_to_le32(sizeof(descriptors)),
-        .fs_count = 3,
-        .hs_count = 3,
-    },
-
-*/
-
 struct func_desc fs_descriptors = {
     .intf = {
         .bLength = sizeof(fs_descriptors.intf),
@@ -401,8 +384,11 @@ static int bulk_write(int bulk_in, const char *buf, size_t length)
     do {
         ret = adb_write(bulk_in, buf + count, length - count);
         if (ret < 0) {
-            if (errno != EINTR)
+            if (errno != EINTR) {
+                D("[ bulk_write failed fd=%d length=%zu count=%zu ]\n",
+                                           bulk_in, length, count);
                 return ret;
+            }
         } else {
             count += ret;
         }
@@ -445,6 +431,7 @@ static int bulk_read(int bulk_out, char *buf, size_t length)
         }
     } while (count < length);
 
+    D("[ bulk_read done fd=%d ]\n", bulk_out);
     return count;
 }
 
