@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "48aeda66_66158e6f",
+        "filename": "minadbd/README.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-02-19T22:20:23Z",
+      "side": 1,
+      "message": "I did. Will fix.",
+      "parentUuid": "28c2861e_6d5b35cc",
+      "revId": "802cc9f729957b5b207541c7fc4dd4ccc1c379aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28c2861e_ed66458a",
         "filename": "minadbd/adb_main.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-02-19T22:19:26Z",
       "side": 1,
       "message": "\"recovery\"?",
+      "revId": "802cc9f729957b5b207541c7fc4dd4ccc1c379aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48aeda66_261f968f",
+        "filename": "minadbd/adb_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-02-19T22:20:23Z",
+      "side": 1,
+      "message": "This is the old value.",
+      "parentUuid": "28c2861e_ed66458a",
       "revId": "802cc9f729957b5b207541c7fc4dd4ccc1c379aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
