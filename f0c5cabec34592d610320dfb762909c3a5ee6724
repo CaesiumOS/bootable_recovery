@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88661211_d8d54d46",
+        "filename": "minadbd/adb_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-19T18:33:11Z",
+      "side": 1,
+      "message": "why not just atexit(usb_cleanup)?",
+      "revId": "f0c5cabec34592d610320dfb762909c3a5ee6724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c86c8af3_9a834d35",
+        "filename": "minadbd/adb_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-19T18:33:11Z",
+      "side": 1,
+      "message": "else...\n\n(i know you\u0027re just moving this code, but it seems like we either shouldn\u0027t bother with the access calls, or we should do something if they fail.)",
+      "revId": "f0c5cabec34592d610320dfb762909c3a5ee6724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_5b0143e9",
+        "filename": "minadbd/adb_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-19T18:33:11Z",
+      "side": 1,
+      "message": "we don\u0027t trust atexit?",
+      "revId": "f0c5cabec34592d610320dfb762909c3a5ee6724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
