@@ -930,6 +930,14 @@ prompt_and_wait(Device* device, int status) {
 
             case Device::APPLY_ADB_SIDELOAD:
                 status = apply_from_adb(ui, &wipe_cache, TEMPORARY_INSTALL_FILE);
+                if (status == INSTALL_SUCCESS && wipe_cache) {
+                    ui->Print("\n-- Wiping cache (at package request)...\n");
+                    if (erase_volume("/cache")) {
+                        ui->Print("Cache wipe failed.\n");
+                    } else {
+                        ui->Print("Cache wipe complete.\n");
+                    }
+                }
                 if (status >= 0) {
                     if (status != INSTALL_SUCCESS) {
                         ui->SetBackground(RecoveryUI::ERROR);
