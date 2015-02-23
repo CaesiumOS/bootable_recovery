@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "885e12fc_9800f5e8",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-02-23T20:47:53Z",
+      "side": 0,
+      "message": "(fwiw. the zip \"extended file attributes\" used here for symlinks are not documented very well and seem open to interpretation. it would be safer not to use them, so i\u0027m happy we\u0027re generating explicit commands)",
+      "parentUuid": "e895cebd_9b28eb2b",
+      "revId": "3e700cff53c0fdd4de2a0f89ef7916f05a131351",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8885328c_e05f82b4",
         "filename": "minzip/Zip.c",
         "patchSetId": 2
