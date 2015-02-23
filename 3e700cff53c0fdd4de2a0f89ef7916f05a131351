@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "c832cad2_2aaf9ff6",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-02-23T20:40:38Z",
+      "side": 0,
+      "message": "it seems to be an obsolete feature to me. (although i don\u0027t know if it ever gets used.)\n\nota scripts also filter out all the symlinks when generating ota files. symlinks are created with explicit commands. so the ota zip files should not contain any symlinks.\n\n(this is based on my understanding that the recovery partition only serves ota zip files.)",
+      "parentUuid": "68639ec4_17475444",
+      "revId": "3e700cff53c0fdd4de2a0f89ef7916f05a131351",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8885328c_e05f82b4",
         "filename": "minzip/Zip.c",
         "patchSetId": 2
