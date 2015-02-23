@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "68639ec4_17475444",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-02-23T19:45:36Z",
+      "side": 0,
+      "message": "Is this a bug or a feature ? Given how long this code has been here, i think we just should not accept symlinks here. Also note that zip doesn\u0027t add symlinks by default (you need zip -y for that). I wonder if \"fixing the bug\" will introduce more issues.\n\ntao, what do you think ?",
+      "parentUuid": "08722291_34a530c6",
+      "revId": "3e700cff53c0fdd4de2a0f89ef7916f05a131351",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8885328c_e05f82b4",
         "filename": "minzip/Zip.c",
         "patchSetId": 2
