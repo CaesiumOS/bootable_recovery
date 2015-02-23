@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8885328c_e05f82b4",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-23T16:36:23Z",
+      "side": 0,
+      "message": "the old code has a special case for symbolic links.\n\ndid you see the first conjunct on L974 and miss the second?",
+      "revId": "3e700cff53c0fdd4de2a0f89ef7916f05a131351",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
