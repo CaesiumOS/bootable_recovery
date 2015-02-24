@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65574942_57d7acc3",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-24T16:31:04Z",
+      "side": 1,
+      "message": "can fileNameLen ever be 0?",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "653e69ec_22991062",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-24T16:31:04Z",
+      "side": 1,
+      "message": "behavior",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65574942_f7cec036",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-24T16:31:04Z",
+      "side": 1,
+      "message": "contents",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
