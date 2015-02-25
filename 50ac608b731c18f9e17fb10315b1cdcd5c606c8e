@@ -16,6 +16,24 @@
       "revId": "50ac608b731c18f9e17fb10315b1cdcd5c606c8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a263f7f0_c918f172",
+        "filename": "minadbd/fuse_adb_provider.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-02-25T21:27:15Z",
+      "side": 1,
+      "message": "Hadn\u0027t seen that in adb. It isn\u0027t exposed/tested yet. I can probably fix that quickly enough though.",
+      "parentUuid": "e22faf8a_6bc0e188",
+      "revId": "50ac608b731c18f9e17fb10315b1cdcd5c606c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
