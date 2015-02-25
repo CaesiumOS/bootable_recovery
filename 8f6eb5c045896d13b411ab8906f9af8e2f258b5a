@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e512590d_9350bc1e",
+        "filename": "minadbd/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-25T06:16:58Z",
+      "side": 1,
+      "message": "(i don\u0027t think this actually does anything useful. i think you\u0027d have to set it to an integer value for it to be meaningful.)",
+      "revId": "8f6eb5c045896d13b411ab8906f9af8e2f258b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
