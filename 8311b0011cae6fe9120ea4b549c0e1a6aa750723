@@ -104,6 +104,24 @@
       "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e56ed9af_d345f45e",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-25T16:15:34Z",
+      "side": 1,
+      "message": "(i\u0027m guessing you switched half way through from \"which contains\" to \"whose contents are\".)",
+      "parentUuid": "e5f7b997_8b2aad9e",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
