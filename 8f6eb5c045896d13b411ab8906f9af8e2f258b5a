@@ -16,6 +16,24 @@
       "revId": "8f6eb5c045896d13b411ab8906f9af8e2f258b5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55419b3_c3295632",
+        "filename": "minadbd/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-02-25T06:18:22Z",
+      "side": 1,
+      "message": "Assuming it was correct, it would only be exposing new functions, right? Not altering any behavior?",
+      "parentUuid": "e512590d_9350bc1e",
+      "revId": "8f6eb5c045896d13b411ab8906f9af8e2f258b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
