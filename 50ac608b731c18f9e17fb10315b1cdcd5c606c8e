@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22faf8a_6bc0e188",
+        "filename": "minadbd/fuse_adb_provider.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-25T20:38:33Z",
+      "side": 1,
+      "message": "write_string for this and L56?",
+      "revId": "50ac608b731c18f9e17fb10315b1cdcd5c606c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
