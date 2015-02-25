@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4578856f_7657b00f",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-02-25T16:17:06Z",
+      "side": 1,
+      "message": "(i meant all the \"bad behaviors\" :-) )",
+      "revId": "a71c0558475ca0fca4f67aee4c4f6da5f1eb969b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
