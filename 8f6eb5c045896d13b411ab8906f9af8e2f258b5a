@@ -52,6 +52,24 @@
       "revId": "8f6eb5c045896d13b411ab8906f9af8e2f258b5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85b7dd4b_9050941e",
+        "filename": "minadbd/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-02-25T06:43:47Z",
+      "side": 1,
+      "message": "I\u0027m trying to upload the cleanup patch but repo is giving me an \"internal unpacker error\"...\n\nI\u0027ll try again tomorrow.",
+      "parentUuid": "85b7dd4b_d0385cfa",
+      "revId": "8f6eb5c045896d13b411ab8906f9af8e2f258b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
