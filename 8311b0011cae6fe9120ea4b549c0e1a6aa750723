@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5db01ac_69f6e5e1",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-02-25T15:15:38Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to have an entry with no name, but yes, this can happen. If that happened, we\u0027d have crashed before we reach this point.\n\nWe should reject archives that have empty file names. I\u0027ll implement that in libziparchive (if it isn\u0027t already there) and we\u0027ll get that for free here when we move to it. (sometime this week, i hope).",
+      "parentUuid": "65574942_57d7acc3",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "653e69ec_22991062",
         "filename": "minzip/Zip.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "652589ee_c77f7e8b",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-02-25T15:15:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653e69ec_22991062",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65574942_f7cec036",
         "filename": "minzip/Zip.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-02-24T16:31:04Z",
       "side": 1,
       "message": "contents",
+      "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5f7b997_8b2aad9e",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-02-25T15:15:38Z",
+      "side": 1,
+      "message": "this is a pretty odd spelling mistake. i wonder what i was thinking about..",
+      "parentUuid": "65574942_f7cec036",
       "revId": "8311b0011cae6fe9120ea4b549c0e1a6aa750723",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
