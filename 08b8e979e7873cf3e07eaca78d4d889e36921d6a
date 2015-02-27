@@ -22,6 +22,30 @@
       "revId": "08b8e979e7873cf3e07eaca78d4d889e36921d6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "425ebbd0_a639c6fc",
+        "filename": "minadbd/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-02-27T01:00:22Z",
+      "side": 1,
+      "message": "Oops. Typo.",
+      "parentUuid": "02fda3e8_bfe81305",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "08b8e979e7873cf3e07eaca78d4d889e36921d6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
