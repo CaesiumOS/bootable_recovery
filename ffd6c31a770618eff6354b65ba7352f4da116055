@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d72350ea_876aa6e7",
+        "filename": "minadbd/fuse_adb_provider.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-06T17:31:21Z",
+      "side": 1,
+      "message": "if you\u0027re making this public, you can change void* to adb_data* below.",
+      "revId": "ffd6c31a770618eff6354b65ba7352f4da116055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
