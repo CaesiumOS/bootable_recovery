@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69cf0d8_d9f246b4",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-22T17:30:36Z",
+      "side": 1,
+      "message": "can we also add a note here saying the new recovery image installed this way will be available only for one time use. it will be replaced by the old version after a reboot into the the normal system.",
+      "revId": "14e9ca6b08ad2b3d5ef6fe7b509f4001e56bb253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
