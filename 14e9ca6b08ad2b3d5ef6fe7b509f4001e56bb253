@@ -16,6 +16,29 @@
       "revId": "14e9ca6b08ad2b3d5ef6fe7b509f4001e56bb253",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a61790fa_b5968022",
+        "filename": "default_device.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2015-03-22T20:10:20Z",
+      "side": 1,
+      "message": "SD Card",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "14e9ca6b08ad2b3d5ef6fe7b509f4001e56bb253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
