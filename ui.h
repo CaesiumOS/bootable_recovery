@@ -66,8 +66,15 @@ class RecoveryUI {
     virtual void Print(const char* fmt, ...) = 0; // __attribute__((format(printf, 1, 2))) = 0;
 
     // --- key handling ---
+    static const int default_timeout = 120;
 
     // Wait for keypress and return it.  May return -1 after timeout.
+    //   timeout - the timeout in seconds.
+    //   wait_for_usb - true to ignore the timeout when usb is connected.
+    virtual int WaitKey(const int timeout, const bool wait_for_usb);
+
+    // Wait for keypress with default timeout (120 seconds) and
+    // wait_for_usb being true.
     virtual int WaitKey();
 
     virtual bool IsKeyPressed(int key);

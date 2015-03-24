@@ -37,8 +37,6 @@
 #include "screen_ui.h"
 #include "ui.h"
 
-#define UI_WAIT_KEY_TIMEOUT_SEC    120
-
 // There's only (at most) one of these objects, and global callbacks
 // (for pthread_create, and the input event system) need to find it,
 // so use a global variable.
@@ -214,24 +212,29 @@ void* RecoveryUI::input_thread(void *cookie)
 
 int RecoveryUI::WaitKey()
 {
+  return WaitKey(default_timeout, true);
+}
+
+int RecoveryUI::WaitKey(const int timeout, const bool wait_for_usb)
+{
     pthread_mutex_lock(&key_queue_mutex);
 
-    // Time out after UI_WAIT_KEY_TIMEOUT_SEC, unless a USB cable is
-    // plugged in.
+    // Time out after timeout seconds, unless a USB cable is plugged in and
+    // wait_for_usb is true.
     do {
         struct timeval now;
         struct timespec timeout;
         gettimeofday(&now, NULL);
         timeout.tv_sec = now.tv_sec;
         timeout.tv_nsec = now.tv_usec * 1000;
-        timeout.tv_sec += UI_WAIT_KEY_TIMEOUT_SEC;
+        timeout.tv_sec += sec;
 
         int rc = 0;
         while (key_queue_len == 0 && rc != ETIMEDOUT) {
             rc = pthread_cond_timedwait(&key_queue_cond, &key_queue_mutex,
                                         &timeout);
         }
-    } while (usb_connected() && key_queue_len == 0);
+    } while (wait_for_usb && usb_connected() && key_queue_len == 0);
 
     int key = -1;
     if (key_queue_len > 0) {
