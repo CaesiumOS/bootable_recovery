@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3f6a249_c31fcae1",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-24T18:29:00Z",
+      "side": 1,
+      "message": "this \u0027return\u0027 made it easier to do the opposite of what i said --- move the \"apply\" code out and keep the \"finish up\" code in.",
+      "revId": "4ec58a4ee5d025deeb83ce8322aa8a65b16d8a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
