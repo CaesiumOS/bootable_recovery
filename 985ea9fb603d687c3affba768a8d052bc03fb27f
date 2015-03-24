@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "666d98b3_e8ebd773",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-24T15:35:32Z",
+      "side": 1,
+      "message": "this is missing in the copy \u0026 paste above.\n\ni\u0027ll fix that (and your bug) by removing the duplication between the two cases. otherwise LGTM.",
+      "revId": "985ea9fb603d687c3affba768a8d052bc03fb27f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
