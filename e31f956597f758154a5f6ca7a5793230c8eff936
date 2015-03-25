@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2362b2ee_b7e98aaf",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-25T22:04:09Z",
+      "side": 0,
+      "message": "status gets assigned to one of the enum values in install.h, but never to negative values.",
+      "range": {
+        "startLine": 919,
+        "startChar": 20,
+        "endLine": 919,
+        "endChar": 36
+      },
+      "revId": "e31f956597f758154a5f6ca7a5793230c8eff936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
