@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2362b2ee_b72bcafd",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-25T22:14:35Z",
+      "side": 1,
+      "message": "damn, this conflicts with my change in progress :-(",
+      "revId": "84d64459531914cfcb5c034ce5a743c039a0b17d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c352b622_db64374c",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-25T22:14:35Z",
+      "side": 1,
+      "message": "doesn\u0027t that seem like a mistake? shouldn\u0027t we force text mode on if you\u0027re sideloading?",
+      "revId": "84d64459531914cfcb5c034ce5a743c039a0b17d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
