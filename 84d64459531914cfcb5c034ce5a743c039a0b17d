@@ -33,6 +33,24 @@
       "revId": "84d64459531914cfcb5c034ce5a743c039a0b17d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c352b622_2d730e98",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-25T22:37:07Z",
+      "side": 1,
+      "message": "yeah, i was thinking to always turn on the text display by default. but then it requires additional changes to determine if ui-\u003eIsTextVisible() is turned on by user or by the codes here when it\u0027s getting to L1156.\n\nIdeally I want it to reboot automatically after the sideload unless user enters some key. I\u0027ll change the code to add some sort of timeout. If user doesn\u0027t press any key, it just reboots.",
+      "parentUuid": "c352b622_db64374c",
+      "revId": "84d64459531914cfcb5c034ce5a743c039a0b17d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
