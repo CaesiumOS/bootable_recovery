@@ -34,6 +34,24 @@
       "revId": "a2065e8e043fe96f3e2c1a748155fcb063343f4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2362b2ee_eb6157b9",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-25T23:39:40Z",
+      "side": 1,
+      "message": "sgtm. i\u0027ll rebase after you submit the bool change, and factor this one out too.",
+      "parentUuid": "2362b2ee_7a7e57e0",
+      "revId": "a2065e8e043fe96f3e2c1a748155fcb063343f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
