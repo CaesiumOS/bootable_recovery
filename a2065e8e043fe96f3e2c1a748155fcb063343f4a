@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2362b2ee_1aa75b88",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-25T22:30:02Z",
+      "side": 1,
+      "message": "if we don\u0027t care about the \"(at package request)\", this can be trivially switched over to the new function.\n\ni like your int -\u003e bool change, but i\u0027m not sure whether it should be in either of our changes, or just a separate change that we both rebase on top of.",
+      "revId": "a2065e8e043fe96f3e2c1a748155fcb063343f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
