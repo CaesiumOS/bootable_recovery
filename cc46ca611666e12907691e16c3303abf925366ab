@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3922212_00a028e4",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-26T18:35:23Z",
+      "side": 1,
+      "message": "how does the caller know whether it succeeded? if you want to use this for tests, don\u0027t we need to know that?",
+      "revId": "cc46ca611666e12907691e16c3303abf925366ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "639caa2a_84cf6c2d",
+        "filename": "ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-26T18:35:23Z",
+      "side": 1,
+      "message": "kDefaultTimeout?\n\ncomment what this is for?",
+      "revId": "cc46ca611666e12907691e16c3303abf925366ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3922212_004ee8c5",
+        "filename": "ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-26T18:35:23Z",
+      "side": 1,
+      "message": "that seems like a weird interface. why not just have timeout \u003d\u003d -1 \u003d\u003e infinite?",
+      "revId": "cc46ca611666e12907691e16c3303abf925366ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
