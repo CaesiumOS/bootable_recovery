@@ -86,6 +86,24 @@
       "revId": "cc46ca611666e12907691e16c3303abf925366ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83a19e60_90f7a4a4",
+        "filename": "ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-03-26T19:29:28Z",
+      "side": 1,
+      "message": "hmm. i\u0027m just a bit worried because this class gets subclassed by vendors. (and because that\u0027s the weirdest API i\u0027ve seen in a while.)\n\nwe could distinguish between turned on by user and turned on by code. we already distinguish between \"is on\" and \"has been on\". (even though i\u0027ve yet to learn how you\u0027d get into the second situation.)",
+      "parentUuid": "a3922212_e3818697",
+      "revId": "cc46ca611666e12907691e16c3303abf925366ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
