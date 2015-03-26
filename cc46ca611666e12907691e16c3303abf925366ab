@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3922212_c31b2a9c",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-26T19:12:38Z",
+      "side": 1,
+      "message": "we / test scripts can check the recovery log after it reboots. Because in case of failures, there is a chance that it\u0027s still bootable. Even if it bricked the device, tester can still manually boot into the recovery mode and view the logs there.",
+      "parentUuid": "a3922212_00a028e4",
+      "revId": "cc46ca611666e12907691e16c3303abf925366ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639caa2a_84cf6c2d",
         "filename": "ui.h",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2015-03-26T18:35:23Z",
       "side": 1,
       "message": "that seems like a weird interface. why not just have timeout \u003d\u003d -1 \u003d\u003e infinite?",
+      "revId": "cc46ca611666e12907691e16c3303abf925366ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3922212_e3818697",
+        "filename": "ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-26T19:12:38Z",
+      "side": 1,
+      "message": "because usb status may change? it has to be given a timeout but may decide to ignore that depending on the usb status.",
+      "parentUuid": "a3922212_004ee8c5",
       "revId": "cc46ca611666e12907691e16c3303abf925366ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
