@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43308612_53633b16",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-30T21:20:31Z",
+      "side": 1,
+      "message": "see next comment.",
+      "parentUuid": "43308612_d72e1e8a",
+      "revId": "11cadc1ad11dfddfea43e057f7e13e48b334c68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_d7e42baa",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "03dccefb_66734f97",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-30T21:20:31Z",
+      "side": 1,
+      "message": "this needs to be replaced by calling wipe_data() instead. But it also requires to change the return type of wipe_data() to indicate the result. I\u0027ll submit a separate CL to fix that.",
+      "parentUuid": "03dccefb_d7e42baa",
+      "revId": "11cadc1ad11dfddfea43e057f7e13e48b334c68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43308612_37ee6ab6",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2015-03-30T17:15:45Z",
       "side": 1,
       "message": "i really think \"-a sideload\" is wrong. that implies \"-a\" is an option to reboot, which it\u0027s not.",
+      "revId": "11cadc1ad11dfddfea43e057f7e13e48b334c68b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a7ea8_6f2a2af9",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-03-30T21:20:31Z",
+      "side": 1,
+      "message": "agreed. changed as a separate command for \"sideload_auto_reboot\".",
+      "parentUuid": "43308612_37ee6ab6",
       "revId": "11cadc1ad11dfddfea43e057f7e13e48b334c68b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
