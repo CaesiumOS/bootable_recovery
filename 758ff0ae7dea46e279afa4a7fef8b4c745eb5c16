@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "0303eebf_78aa217e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-08T05:09:32Z",
+      "side": 1,
+      "message": "yeah. these two sound better. changed to \"modified_flash\". (technically it might be \"tried_to_modify_flash\".)",
+      "parentUuid": "c375563f_6e65ef44",
+      "revId": "758ff0ae7dea46e279afa4a7fef8b4c745eb5c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e305fac3_97c42443",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-08T05:09:32Z",
+      "side": 1,
+      "message": "we are actually keeping (max+1) entries. last_log.(max+1) won\u0027t be visible from the menu though.",
+      "range": {
+        "startLine": 346,
+        "startChar": 17,
+        "endLine": 346,
+        "endChar": 22
+      },
+      "revId": "758ff0ae7dea46e279afa4a7fef8b4c745eb5c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c375563f_ae82f74a",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -30,6 +71,24 @@
       "writtenOn": "2015-04-08T01:34:46Z",
       "side": 1,
       "message": "rather than comment this requirement, just move the check into rotate_last_logs itself?",
+      "revId": "758ff0ae7dea46e279afa4a7fef8b4c745eb5c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c31c7621_b6ab2886",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-08T05:09:32Z",
+      "side": 1,
+      "message": "moved into rotate_last_logs(). does it feel better to leave rotate_last_log() as a separate func or to inline it here?",
+      "parentUuid": "c375563f_ae82f74a",
       "revId": "758ff0ae7dea46e279afa4a7fef8b4c745eb5c16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
