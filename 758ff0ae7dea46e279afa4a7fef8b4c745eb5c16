@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c375563f_6e65ef44",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-08T01:34:46Z",
+      "side": 1,
+      "message": "maybe \"modified_flash\" or \"did_modify_flash\"? (\"has_actions\" kind of sounds like \"found update.zip\" to me.)",
+      "revId": "758ff0ae7dea46e279afa4a7fef8b4c745eb5c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c375563f_ae82f74a",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-08T01:34:46Z",
+      "side": 1,
+      "message": "rather than comment this requirement, just move the check into rotate_last_logs itself?",
+      "revId": "758ff0ae7dea46e279afa4a7fef8b4c745eb5c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
