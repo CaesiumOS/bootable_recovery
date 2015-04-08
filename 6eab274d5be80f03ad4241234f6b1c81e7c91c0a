@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "237f124e_9b89c3bd",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-08T22:29:24Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "83c43ed3_47b150c1",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "6eab274d5be80f03ad4241234f6b1c81e7c91c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83c43ed3_a7c9242c",
         "filename": "screen_ui.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-04-08T20:42:20Z",
       "side": 1,
       "message": "No memory free functions for this? I\u0027m guessing that this object isn\u0027t usually deleted, so it\u0027s not really an issue, but it feels like it should be present in case this code is used somewhere else. Although, if it leaks other memory, maybe it doesn\u0027t matter.",
+      "range": {
+        "startLine": 346,
+        "startChar": 14,
+        "endLine": 346,
+        "endChar": 21
+      },
+      "revId": "6eab274d5be80f03ad4241234f6b1c81e7c91c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "237f124e_1ba4d32a",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-08T22:29:24Z",
+      "side": 1,
+      "message": "yeah, we don\u0027t currently have a destructor and this object is the display so my assumption is we\u0027ll never fix that.",
+      "parentUuid": "83c43ed3_a7c9242c",
       "range": {
         "startLine": 346,
         "startChar": 14,
