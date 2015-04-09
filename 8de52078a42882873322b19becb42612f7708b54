@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83c43ed3_8e723c0e",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-09T03:22:40Z",
+      "side": 1,
+      "message": "this could obviously be factored out to share with the code above, but i want to rewrite ShowFile to fix the wrapping problem (which remains present in this patch) and that will involve moving away from this line-by-line implementation anyway.",
+      "revId": "8de52078a42882873322b19becb42612f7708b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
