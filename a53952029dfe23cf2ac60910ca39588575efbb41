@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e32fba6e_3609c6dd",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T23:29:26Z",
+      "side": 1,
+      "message": "getline(3) instead of a fixed-size buffer?\n\nor fread/fwrite if you\u0027re just trying to efficiently move blocks and don\u0027t care about lines.",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e32fba6e_562f1a34",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T23:29:26Z",
+      "side": 1,
+      "message": "alternatively, you could just have matching pairs of last_log.4 and last_kmsg.4 and not have to do any appending?",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e32fba6e_1682029c",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T23:29:26Z",
+      "side": 1,
+      "message": "\"last_\", 5 ?",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
