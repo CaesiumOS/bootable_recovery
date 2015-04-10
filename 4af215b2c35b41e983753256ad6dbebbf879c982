@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e32fba6e_90a43a30",
+        "filename": "device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T22:18:28Z",
+      "side": 1,
+      "message": "ps1 was missing a comma here, which was still syntactically fine, just not what i intended. (as you can see, i\u0027m trying to fit on the narrowest screens possible.)",
+      "revId": "4af215b2c35b41e983753256ad6dbebbf879c982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c326369c_f5a48285",
+        "filename": "device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T22:18:28Z",
+      "side": 1,
+      "message": "this two-stage translation tricked me. ps1 worked for N9 but not NP: the code in UI would translate the long press to KEY_ENTER but then the code in here would translate it back into kHighlightDown, so you couldn\u0027t actually select anything.",
+      "revId": "4af215b2c35b41e983753256ad6dbebbf879c982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
