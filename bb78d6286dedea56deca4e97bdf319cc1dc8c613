@@ -52,6 +52,24 @@
       "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e356daec_ced45676",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T05:43:59Z",
+      "side": 1,
+      "message": "yeah, it\u0027s confusing because the code above this _is_ using printf.",
+      "parentUuid": "83999efb_1fba0721",
+      "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
