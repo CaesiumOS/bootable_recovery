@@ -50,6 +50,24 @@
       "revId": "4af215b2c35b41e983753256ad6dbebbf879c982",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3214287_8ecfbfdd",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T22:28:52Z",
+      "side": 1,
+      "message": "correct. i\u0027ve filed a bug to see if we can get the fugu kernel fixed. but as long as we don\u0027t have a device that claims to have all three (but doesn\u0027t), we should be fine.\n\nccross points out that we\u0027re the first people who actually care whether the kernel reports the truth here, so there might be lots of misconfigured OEM devices, but we\u0027re not actually making things _worse_ for them. it just means they can\u0027t delete their copy \u0026 paste code without fixing their kernel configuration.\n\nlong term we might end up with a BoardConfig.mk option to explicitly choose the UI or something like that. but i\u0027d like to see if auto-configuration works before we assume the worst :-)",
+      "parentUuid": "a3214287_4e8ce7cb",
+      "revId": "4af215b2c35b41e983753256ad6dbebbf879c982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
