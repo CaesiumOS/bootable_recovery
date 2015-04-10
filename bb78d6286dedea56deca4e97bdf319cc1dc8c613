@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4365e6c2_da56e562",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-10T04:47:23Z",
+      "side": 1,
+      "message": "but this way, we have to find out the build version from the log? and with the change to the log rotation condition, we are not able to view the current log unless it tries to make any modification to the flash.",
+      "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
