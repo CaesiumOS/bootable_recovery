@@ -33,6 +33,23 @@
       "revId": "4af215b2c35b41e983753256ad6dbebbf879c982",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3214287_4e8ce7cb",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-10T22:23:39Z",
+      "side": 1,
+      "message": "just to confirm the results from ev_iterate_keys, for fugu, we will have:\nhas_power_key \u003d false\nhas_up_key \u003d true\nhas_down_key \u003d true\n\nis that right?\n\nand from this line, it implies that we should always have has_up_key \u003d\u003d has_down_key for the current devices, right?",
+      "revId": "4af215b2c35b41e983753256ad6dbebbf879c982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
