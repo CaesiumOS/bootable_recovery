@@ -16,6 +16,24 @@
       "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "636d8ab3_b530531e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T05:28:22Z",
+      "side": 1,
+      "message": "no, it\u0027s visible in yellow at the bottom of the screen instead of red at the top of the screen. but it\u0027s now _also_ in the log.\n\n(it\u0027s actually already in the log file because all properties are in the log file, and this is just another property.)",
+      "parentUuid": "4365e6c2_da56e562",
+      "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
