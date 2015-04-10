@@ -19,12 +19,6 @@
 
 #include <sys/types.h>
 
-#include <stdbool.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 //
 // Graphics.
 //
@@ -125,9 +119,5 @@ int res_create_localized_alpha_surface(const char* name, const char* locale,
 // Free a surface allocated by any of the res_create_*_surface()
 // functions.
 void res_free_surface(gr_surface surface);
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif
