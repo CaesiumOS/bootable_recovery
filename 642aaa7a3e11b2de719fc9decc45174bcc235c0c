@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3214287_05fc92b2",
+        "filename": "ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-04-10T20:10:07Z",
+      "side": 1,
+      "message": "std::lock_guard? Or for something this simple even std::atomic.\n\nNot necessarily for this commit, but just possible future cleanup.",
+      "revId": "642aaa7a3e11b2de719fc9decc45174bcc235c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
