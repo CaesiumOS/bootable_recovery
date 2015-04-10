@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "234d525a_68351588",
+        "filename": "device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-10T17:20:01Z",
+      "side": 1,
+      "message": "(it would be bad if we didn\u0027t keep binary compatibility, but i don\u0027t think we want source compatibility... let\u0027s try to shake out custom recovery UIs and see if there\u0027s anything actually useful in them.)",
+      "revId": "ec28340cf3af1029a00db1c83d78d14e8798e245",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
