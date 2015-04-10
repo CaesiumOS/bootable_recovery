@@ -34,6 +34,24 @@
       "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83999efb_1fba0721",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-10T05:34:53Z",
+      "side": 1,
+      "message": "oh yes, i misread ui-\u003ePrint() as printf().",
+      "parentUuid": "636d8ab3_b530531e",
+      "revId": "bb78d6286dedea56deca4e97bdf319cc1dc8c613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
