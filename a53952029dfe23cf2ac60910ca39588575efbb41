@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "c326369c_435599da",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-11T00:43:15Z",
+      "side": 1,
+      "message": "we can change the UI if that would be more convenient.",
+      "parentUuid": "c326369c_b0177500",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e32fba6e_1682029c",
         "filename": "recovery.cpp",
         "patchSetId": 1
