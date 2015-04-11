@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "c326369c_86a79fb3",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-11T01:11:52Z",
+      "side": 1,
+      "message": "i don\u0027t have a strong preference. two-column ui would be cool to show them both. we can change it to separate files when we have that (and some tool that can help align the two logs).",
+      "parentUuid": "c326369c_435599da",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e32fba6e_1682029c",
         "filename": "recovery.cpp",
         "patchSetId": 1
