@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e32fba6e_21c422be",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-11T00:38:54Z",
+      "side": 1,
+      "message": "Done. Changed to fread/fwrite.",
+      "parentUuid": "e32fba6e_3609c6dd",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e32fba6e_562f1a34",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c326369c_b0177500",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-11T00:38:54Z",
+      "side": 1,
+      "message": "yes. my concern is that we will have too many entries from \"viewing recovery logs\". it takes almost half of the screen on HH, and could be even worse on sprout.",
+      "parentUuid": "e32fba6e_562f1a34",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e32fba6e_1682029c",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-04-10T23:29:26Z",
       "side": 1,
       "message": "\"last_\", 5 ?",
+      "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3214287_7fb14fc1",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-11T00:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32fba6e_1682029c",
       "revId": "a53952029dfe23cf2ac60910ca39588575efbb41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
