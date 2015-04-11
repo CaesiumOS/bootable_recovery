@@ -16,6 +16,24 @@
       "revId": "95fc63e87b7cd04cce65f78954b56b5cbc5d6c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90056600_fc04a919",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-11T03:39:31Z",
+      "side": 1,
+      "message": "yeah, it\u0027s how the log text scrolls up from the bottom of the screen. here we don\u0027t want that; if your final page only has a few lines, you want them at the top rather than the bottom of the screen.",
+      "parentUuid": "90056600_5cf6fda6",
+      "revId": "95fc63e87b7cd04cce65f78954b56b5cbc5d6c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

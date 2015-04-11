@@ -22,6 +22,30 @@
       "revId": "f19007a5252d62020c3ac8796908d9ee4653830d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7000f2ef_9e86b9e4",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-11T03:39:31Z",
+      "side": 0,
+      "message": "i think it was a bug. note that ty and y are measured in pixels.\n\n(i think there are still problems with this code, but i\u0027ll worry about that some other time.)",
+      "parentUuid": "7000f2ef_3e90c54a",
+      "range": {
+        "startLine": 252,
+        "startChar": 18,
+        "endLine": 252,
+        "endChar": 21
+      },
+      "revId": "f19007a5252d62020c3ac8796908d9ee4653830d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
