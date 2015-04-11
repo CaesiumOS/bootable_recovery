@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90056600_5cf6fda6",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-11T03:09:29Z",
+      "side": 1,
+      "message": "i don\u0027t quite understand the purpose of text_top and text_row. it seems from other places text_top stays one row below text_row?",
+      "revId": "95fc63e87b7cd04cce65f78954b56b5cbc5d6c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
