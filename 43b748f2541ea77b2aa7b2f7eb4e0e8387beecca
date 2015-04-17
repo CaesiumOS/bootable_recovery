@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d080bec6_7ac3b88a",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-17T16:34:06Z",
+      "side": 1,
+      "message": "#include \u003cstdbool.h\u003e\n\nbool*",
+      "revId": "43b748f2541ea77b2aa7b2f7eb4e0e8387beecca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
