@@ -809,7 +809,7 @@ static int GenerateTarget(FileContents* source_file,
                           const uint8_t target_sha1[SHA_DIGEST_SIZE],
                           size_t target_size,
                           const Value* bonus_data) {
-    int retry = 1;
+    int retry = 3;
     SHA_CTX ctx;
     int output;
     MemorySinkInfo msi;
@@ -831,75 +831,83 @@ static int GenerateTarget(FileContents* source_file,
     }
 
     do {
-        // Is there enough room in the target filesystem to hold the patched
-        // file?
+        // Make copy of the source file if not done yet.
+        if (!made_copy) {
+            // Is there enough room in the target filesystem to hold the patched
+            // file?
 
-        if (strncmp(target_filename, "MTD:", 4) == 0 ||
-            strncmp(target_filename, "EMMC:", 5) == 0) {
-            // If the target is a partition, we're actually going to
-            // write the output to /tmp and then copy it to the
-            // partition.  statfs() always returns 0 blocks free for
-            // /tmp, so instead we'll just assume that /tmp has enough
-            // space to hold the file.
+            if (strncmp(target_filename, "MTD:", 4) == 0 ||
+                strncmp(target_filename, "EMMC:", 5) == 0) {
+                // If the target is a partition, we're actually going to
+                // write the output to /tmp and then copy it to the
+                // partition.  statfs() always returns 0 blocks free for
+                // /tmp, so instead we'll just assume that /tmp has enough
+                // space to hold the file.
 
-            // We still write the original source to cache, in case
-            // the partition write is interrupted.
-            if (MakeFreeSpaceOnCache(source_file->size) < 0) {
-                printf("not enough free space on /cache\n");
-                return 1;
-            }
-            if (SaveFileContents(CACHE_TEMP_SOURCE, source_file) < 0) {
-                printf("failed to back up source file\n");
-                return 1;
-            }
-            made_copy = 1;
-            retry = 0;
-        } else {
-            int enough_space = 0;
-            if (retry > 0) {
-                size_t free_space = FreeSpaceForFile(target_fs);
-                enough_space =
-                    (free_space > (256 << 10)) &&          // 256k (two-block) minimum
-                    (free_space > (target_size * 3 / 2));  // 50% margin of error
-                if (!enough_space) {
-                    printf("target %ld bytes; free space %ld bytes; retry %d; enough %d\n",
-                           (long)target_size, (long)free_space, retry, enough_space);
-                }
-            }
-
-            if (!enough_space) {
-                retry = 0;
-            }
-
-            if (!enough_space && source_patch_value != NULL) {
-                // Using the original source, but not enough free space.  First
-                // copy the source file to cache, then delete it from the original
-                // location.
-
-                if (strncmp(source_filename, "MTD:", 4) == 0 ||
-                    strncmp(source_filename, "EMMC:", 5) == 0) {
-                    // It's impossible to free space on the target filesystem by
-                    // deleting the source if the source is a partition.  If
-                    // we're ever in a state where we need to do this, fail.
-                    printf("not enough free space for target but source "
-                           "is partition\n");
-                    return 1;
-                }
-
+                // We still write the original source to cache, in case
+                // the partition write is interrupted.
                 if (MakeFreeSpaceOnCache(source_file->size) < 0) {
                     printf("not enough free space on /cache\n");
                     return 1;
                 }
-
                 if (SaveFileContents(CACHE_TEMP_SOURCE, source_file) < 0) {
                     printf("failed to back up source file\n");
                     return 1;
                 }
                 made_copy = 1;
-                unlink(source_filename);
+                retry = 0;
+            } else {
+                int enough_space = 0;
+                if (retry > 0) {
+                    size_t free_space = FreeSpaceForFile(target_fs);
+                    enough_space =
+                        (free_space > (256 << 10)) &&          // 256k (two-block) minimum
+                        (free_space > (target_size * 3 / 2));  // 50% margin of error
+                    if (!enough_space) {
+                        printf("target %ld bytes; free space %ld bytes; retry %d; enough %d\n",
+                               (long)target_size, (long)free_space, retry, enough_space);
+                    }
+                }
 
-                size_t free_space = FreeSpaceForFile(target_fs);
-                printf("(now %ld bytes free for target) ", (long)free_space);
+                if (!enough_space && source_patch_value != NULL) {
+                    // Using the original source, but not enough free space.  First
+                    // copy the source file to cache, then delete it from the original
+                    // location.
+
+                    if (strncmp(source_filename, "MTD:", 4) == 0 ||
+                        strncmp(source_filename, "EMMC:", 5) == 0) {
+                        // It's impossible to free space on the target filesystem by
+                        // deleting the source if the source is a partition.  If
+                        // we're ever in a state where we need to do this, fail.
+                        printf("not enough free space for target but source "
+                               "is partition\n");
+                        return 1;
+                    }
+
+                    if (MakeFreeSpaceOnCache(source_file->size) < 0) {
+                        printf("not enough free space on /cache\n");
+                        return 1;
+                    }
+
+                    if (SaveFileContents(CACHE_TEMP_SOURCE, source_file) < 0) {
+                        printf("failed to back up source file; retry: %d\n", retry);
+                        // Bug: 18092038, 20157922
+                        // There have been several failure cases due to EIO when
+                        // backing up the source file. It's unclear what the root
+                        // cause actually is (bad eMMC or driver issue?). Adding
+                        // a temporary workaround here to give it another try when
+                        // hitting failures.
+                        sleep(3);
+                        continue;
+                    }
+                    made_copy = 1;
+                    if (unlink(source_filename) == -1) {
+                        printf("failed to remove source file: %s", strerror(errno));
+                    }
+
+                    size_t free_space = FreeSpaceForFile(target_fs);
+                    printf("(now %ld bytes free for target) ", (long)free_space);
+                }
             }
         }
 
@@ -983,19 +991,27 @@ static int GenerateTarget(FileContents* source_file,
         }
 
         if (result != 0) {
+            // Delete the half-way patched file to free the space and it can
+            // start over again.
+            if (outname != NULL) {
+                if (unlink(outname) == -1) {
+                    printf("failed to remove file \"%s\": %s\n", outname, strerror(errno));
+                }
+            }
             if (retry == 0) {
                 printf("applying patch failed\n");
-                return result != 0;
+                return 1;
             } else {
                 printf("applying patch failed; retrying\n");
-            }
-            if (outname != NULL) {
-                unlink(outname);
+                // Sometimes unknown issues like EIO may occur when writing back
+                // the patched file. Give it a short break before retrying.
+                sleep(3);
             }
         } else {
             // succeeded; no need to retry
             break;
         }
+
     } while (retry-- > 0);
 
     const uint8_t* current_target_sha1 = SHA_final(&ctx);

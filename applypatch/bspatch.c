@@ -106,6 +106,7 @@ int ApplyBSDiffPatch(const unsigned char* old_data, ssize_t old_size,
     ssize_t new_size;
     if (ApplyBSDiffPatchMem(old_data, old_size, patch, patch_offset,
                             &new_data, &new_size) != 0) {
+        printf("failed to patch in memory\n");
         return -1;
     }
 
