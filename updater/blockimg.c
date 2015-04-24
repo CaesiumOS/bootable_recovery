@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <zlib.h>
 #include <ctype.h>
 #include <errno.h>
 #include <dirent.h>
@@ -51,6 +52,8 @@
 #define STASH_DIRECTORY_BASE "/cache/recovery"
 #define STASH_DIRECTORY_MODE 0700
 #define STASH_FILE_MODE 0600
+#define STASH_COMPRESSION_LEVEL 6
+#define STASH_BUFSIZE (256 * BLOCKSIZE)
 
 char* PrintSha1(const uint8_t* digest);
 
@@ -214,15 +217,17 @@ static bool check_lseek(int fd, off64_t offset, int whence) {
 
 static void allocate(size_t size, uint8_t** buffer, size_t* buffer_alloc) {
     // if the buffer's big enough, reuse it.
-    if (size <= *buffer_alloc) return;
+    if (size <= *buffer_alloc) {
+        return;
+    }
 
-    free(*buffer);
+    *buffer = (uint8_t*) realloc(*buffer, size);
 
-    *buffer = (uint8_t*) malloc(size);
     if (*buffer == NULL) {
         fprintf(stderr, "failed to allocate %zu bytes\n", size);
         exit(1);
     }
+
     *buffer_alloc = size;
 }
 
@@ -620,7 +625,12 @@ static int LoadStash(const char* base, const char* id, int verify, int* blocks, 
     int fd = -1;
     int rc = -1;
     int res;
+    int nread = 0;
+    int size = 0;
+    size_t zbuf_alloc = 0;
     struct stat st;
+    uint8_t *zbuf = NULL;
+    z_stream zs;
 
     if (!base || !id || !buffer || !buffer_alloc) {
         goto lsout;
@@ -647,28 +657,85 @@ static int LoadStash(const char* base, const char* id, int verify, int* blocks, 
 
     fprintf(stderr, " loading %s\n", fn);
 
-    if ((st.st_size % BLOCKSIZE) != 0) {
-        fprintf(stderr, "%s size %zd not multiple of block size %d", fn, st.st_size, BLOCKSIZE);
-        goto lsout;
-    }
-
     fd = TEMP_FAILURE_RETRY(open(fn, O_RDONLY));
 
     if (fd == -1) {
-        fprintf(stderr, "open \"%s\" failed: %s\n", fn, strerror(errno));
+        fprintf(stderr, "failed to open \"%s\": %s\n", fn, strerror(errno));
         goto lsout;
     }
 
-    allocate(st.st_size, buffer, buffer_alloc);
+    allocate(STASH_BUFSIZE, &zbuf, &zbuf_alloc);
 
-    if (read_all(fd, *buffer, st.st_size) == -1) {
+    zs.zalloc = Z_NULL;
+    zs.zfree = Z_NULL;
+    zs.opaque = Z_NULL;
+    zs.avail_in = 0;
+    zs.next_in = Z_NULL;
+
+    res = inflateInit(&zs);
+
+    if (res != Z_OK) {
+        fprintf(stderr, "failed to decompress \"%s\": inflateInit = %d\n", fn, res);
         goto lsout;
     }
 
-    *blocks = st.st_size / BLOCKSIZE;
+    do {
+        res = TEMP_FAILURE_RETRY(read(fd, zbuf, STASH_BUFSIZE));
+
+        if (res == -1) {
+            fprintf(stderr, "failed to read from \"%s\": %s\n", fn, strerror(errno));
+            inflateEnd(&zs);
+            goto lsout;
+        } else if (res == 0) {
+            break;
+        }
+
+        nread += res;
+
+        zs.avail_in = res;
+        zs.next_in = zbuf;
+
+        do {
+            allocate(size + STASH_BUFSIZE, buffer, buffer_alloc);
+
+            zs.avail_out = STASH_BUFSIZE;
+            zs.next_out = &(*buffer)[size];
+
+            res = inflate(&zs, Z_NO_FLUSH);
+
+            if (res != Z_OK && res != Z_STREAM_END) {
+                fprintf(stderr, "failed to decompress \"%s\": inflate = %d\n", fn, res);
+                inflateEnd(&zs);
+                goto lsout;
+            }
+
+            size += STASH_BUFSIZE - zs.avail_out;
+        } while (res != Z_STREAM_END && zs.avail_out == 0);
+    } while (res != Z_STREAM_END);
+
+    res = inflateEnd(&zs);
+
+    if (res != Z_OK) {
+        fprintf(stderr, "failed to decompress \"%s\": inflateEnd = %d\n", fn, res);
+        goto lsout;
+    }
+
+    if (nread != st.st_size) {
+        fprintf(stderr, "failed to read \"%s\": read %d bytes (size %d)\n",
+            fn, nread, (int)st.st_size);
+        goto lsout;
+    }
+
+    if ((size % BLOCKSIZE) != 0) {
+        fprintf(stderr, "%s size %d not multiple of block size %d", fn, size, BLOCKSIZE);
+        goto lsout;
+    }
+
+    *blocks = size / BLOCKSIZE;
 
     if (verify && VerifyBlocks(id, *buffer, *blocks, 1) != 0) {
-        fprintf(stderr, "unexpected contents in %s\n", fn);
+        fprintf(stderr, "deleting \"%s\": unexpected contents (%d blocks)\n",
+            fn, *blocks);
         DeleteFile(fn, NULL);
         goto lsout;
     }
@@ -680,6 +747,10 @@ lsout:
         TEMP_FAILURE_RETRY(close(fd));
     }
 
+    if (zbuf) {
+        free(zbuf);
+    }
+
     if (fn) {
         free(fn);
     }
@@ -688,20 +759,20 @@ lsout:
 }
 
 static int WriteStash(const char* base, const char* id, int blocks, uint8_t* buffer,
-        int checkspace, int *exists) {
-    char *fn = NULL;
+        int *exists) {
     char *cn = NULL;
+    char *fn = NULL;
+    int csize = 0;
     int fd = -1;
+    int nbytes = 0;
     int rc = -1;
     int res;
+    size_t zbuf_alloc = 0;
     struct stat st;
+    uint8_t *zbuf = NULL;
+    z_stream zs;
 
     if (base == NULL || buffer == NULL) {
-        goto wsout;
-    }
-
-    if (checkspace && CacheSizeCheck(blocks * BLOCKSIZE) != 0) {
-        fprintf(stderr, "not enough space to write stash\n");
         goto wsout;
     }
 
@@ -737,7 +808,55 @@ static int WriteStash(const char* base, const char* id, int blocks, uint8_t* buf
         goto wsout;
     }
 
-    if (write_all(fd, buffer, blocks * BLOCKSIZE) == -1) {
+    zs.zalloc = Z_NULL;
+    zs.zfree = Z_NULL;
+    zs.opaque = Z_NULL;
+
+    res = deflateInit(&zs, STASH_COMPRESSION_LEVEL);
+
+    if (res != Z_OK) {
+        fprintf(stderr, "failed to compress \"%s\": deflateInit = %d\n", fn, res);
+        goto wsout;
+    }
+
+    allocate(STASH_BUFSIZE, &zbuf, &zbuf_alloc);
+
+    zs.avail_in = blocks * BLOCKSIZE;
+    zs.next_in = buffer;
+
+    do {
+        zs.avail_out = STASH_BUFSIZE;
+        zs.next_out = zbuf;
+
+        res = deflate(&zs, Z_FINISH);
+
+        if (res == Z_STREAM_ERROR) {
+            fprintf(stderr, "failed to compress \"%s\": deflate = %d\n", fn, res);
+            deflateEnd(&zs);
+            goto wsout;
+        }
+
+        nbytes = STASH_BUFSIZE - zs.avail_out;
+
+        if (write_all(fd, zbuf, nbytes) == -1) {
+            deflateEnd(&zs);
+            goto wsout;
+        }
+
+        csize += nbytes;
+    } while (zs.avail_out == 0);
+
+    if (zs.avail_in != 0 || res != Z_STREAM_END) {
+        fprintf(stderr, "failed to compress \"%s\": deflate = %d (avail_in = %d)\n",
+            fn, res, zs.avail_in);
+        deflateEnd(&zs);
+        goto wsout;
+    }
+
+    res = deflateEnd(&zs);
+
+    if (res != Z_OK) {
+        fprintf(stderr, "failed to compress \"%s\": deflateEnd = %d\n", fn, res);
         goto wsout;
     }
 
@@ -751,11 +870,18 @@ static int WriteStash(const char* base, const char* id, int blocks, uint8_t* buf
         goto wsout;
     }
 
+    fprintf(stderr, "compressed \"%s\" from %d to %d bytes (ratio %.02f)\n", cn,
+        blocks * BLOCKSIZE, csize, (float)csize / (blocks * BLOCKSIZE));
+
     rc = 0;
 
 wsout:
     if (fd != -1) {
         close(fd);
+    }
+
+    if (zbuf) {
+        free(zbuf);
     }
 
     if (fn) {
@@ -891,7 +1017,7 @@ static int SaveStash(const char* base, char** wordsave, uint8_t** buffer, size_t
     }
 
     fprintf(stderr, "stashing %d blocks to %s\n", blocks, id);
-    return WriteStash(base, id, blocks, *buffer, 0, NULL);
+    return WriteStash(base, id, blocks, *buffer, NULL);
 }
 
 static int FreeStash(const char* base, const char* id) {
@@ -1123,7 +1249,7 @@ static int LoadSrcTgtVersion3(CommandParameters* params, RangeSet** tgt, int* sr
             fprintf(stderr, "stashing %d overlapping blocks to %s\n", *src_blocks,
                 srchash);
 
-            if (WriteStash(params->stashbase, srchash, *src_blocks, params->buffer, 1,
+            if (WriteStash(params->stashbase, srchash, *src_blocks, params->buffer,
                     &stash_exists) != 0) {
                 fprintf(stderr, "failed to stash overlapping source blocks\n");
                 goto v3out;
