@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f222e5_f500b089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-25T03:40:20Z",
+      "side": 1,
+      "message": "this does seem oddly inconsistent. tbao?",
+      "revId": "9cbb98a98e6278bf5c0d7efaae340773d1fbfcd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
