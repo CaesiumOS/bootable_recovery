@@ -87,6 +87,24 @@
       "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0027e8c_2f4ca9cd",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-27T16:32:47Z",
+      "side": 1,
+      "message": "(a quick grep suggests a lot of the lseek calls in bootable/recovery don\u0027t actually check for success. no TEMP_FAILURE_RETRYs either.)",
+      "parentUuid": "90e3a61e_ef533dc1",
+      "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
