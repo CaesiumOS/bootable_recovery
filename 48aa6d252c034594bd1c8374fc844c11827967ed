@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0027e8c_cf463513",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-27T15:43:03Z",
+      "side": 1,
+      "message": "it\u0027s at least logged. have we seen this happen?",
+      "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f00b02a7_6ac737c5",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-27T15:43:03Z",
+      "side": 1,
+      "message": "will any callers care that you\u0027ve changed the file offset?",
+      "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
