@@ -16,6 +16,23 @@
       "revId": "9cbb98a98e6278bf5c0d7efaae340773d1fbfcd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e3a61e_0f5fa9c1",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-04-27T16:25:56Z",
+      "side": 1,
+      "message": "man open also says : \"To guarantee synchronous I/O, O_SYNC must be used in addition to O_DIRECT\", but we\u0027re not using O_DIRECT here anyway. Does O_SYNC imply O_DIRECT ?",
+      "revId": "9cbb98a98e6278bf5c0d7efaae340773d1fbfcd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
