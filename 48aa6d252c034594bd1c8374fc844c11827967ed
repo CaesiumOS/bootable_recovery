@@ -105,6 +105,24 @@
       "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "500f6eb1_ad85495f",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-04-27T16:40:37Z",
+      "side": 1,
+      "message": "Quite possible, but all the calls in blockimg.c do check for success. In my experience, error handling in the recovery code has not been very popular in the past.\n\nAnyway, check_lseek is functionally equivalent to TEMP_FAILURE_RETRY. In v3 I changed it to have a return value, before that it used to fail quietly.",
+      "parentUuid": "d0027e8c_2f4ca9cd",
+      "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
