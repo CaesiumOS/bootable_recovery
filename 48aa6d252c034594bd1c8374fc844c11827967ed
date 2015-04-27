@@ -51,6 +51,24 @@
       "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0027e8c_8ff83df9",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-27T16:15:43Z",
+      "side": 1,
+      "message": "reading or writing _does_ assume it knows where the file offset is: reads and writes take place at the file offset, and this code now (rarely) moves it.",
+      "parentUuid": "30375a6d_44e5604b",
+      "revId": "48aa6d252c034594bd1c8374fc844c11827967ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
