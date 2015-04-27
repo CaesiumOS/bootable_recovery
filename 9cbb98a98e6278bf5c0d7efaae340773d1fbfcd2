@@ -33,6 +33,24 @@
       "revId": "9cbb98a98e6278bf5c0d7efaae340773d1fbfcd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f00b02a7_8a85cb56",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-27T16:28:50Z",
+      "side": 1,
+      "message": "no, that text is meant to tell you that O_DIRECT doesn\u0027t imply O_SYNC, not that you need to provide O_DIRECT if you want to use O_SYNC.",
+      "parentUuid": "90e3a61e_0f5fa9c1",
+      "revId": "9cbb98a98e6278bf5c0d7efaae340773d1fbfcd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
