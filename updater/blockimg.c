@@ -1404,6 +1404,7 @@ pcdout:
 static int PerformCommandErase(CommandParameters* params) {
     char* range = NULL;
     int i;
+    int j;
     int rc = -1;
     RangeSet* tgt = NULL;
     struct stat st;
@@ -1440,6 +1441,9 @@ static int PerformCommandErase(CommandParameters* params) {
     if (params->canwrite) {
         fprintf(stderr, " erasing %d blocks\n", tgt->size);
 
+        allocate(BLOCKSIZE, &params->buffer, &params->bufsize);
+        memset(params->buffer, 0, BLOCKSIZE);
+
         for (i = 0; i < tgt->count; ++i) {
             // offset in bytes
             blocks[0] = tgt->pos[i * 2] * (uint64_t) BLOCKSIZE;
@@ -1448,7 +1452,17 @@ static int PerformCommandErase(CommandParameters* params) {
 
             if (ioctl(params->fd, BLKDISCARD, &blocks) == -1) {
                 fprintf(stderr, "BLKDISCARD ioctl failed: %s\n", strerror(errno));
-                // Continue anyway, nothing we can do
+
+                // Overwrite the blocks we failed to erase with zero instead
+                if (!check_lseek(params->fd, blocks[0], SEEK_SET)) {
+                    goto pceout;
+                }
+
+                for (j = tgt->pos[i * 2]; j < tgt->pos[i * 2 + 1]; ++j) {
+                    if (write_all(params->fd, params->buffer, BLOCKSIZE) == -1) {
+                        goto pceout;
+                    }
+                }
             }
         }
     }
