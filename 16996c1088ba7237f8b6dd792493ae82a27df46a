@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d99e70_aba9935e",
+        "filename": "minadbd/services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-28T16:15:06Z",
+      "side": 1,
+      "message": "\"!\u003d\"?",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "16996c1088ba7237f8b6dd792493ae82a27df46a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
