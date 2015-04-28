@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d42a38_f3942d40",
+        "filename": "minadbd/services.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-04-28T17:48:26Z",
+      "side": 1,
+      "message": "Did you really mean to make this an int? Looks like all the functions below it handle uint64_t.",
+      "revId": "ba45ddf37cf4543143af6b2e27fc1214f3dbe892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0f222e5_24471e11",
+        "filename": "minadbd/services.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2015-04-28T17:48:26Z",
+      "side": 1,
+      "message": "And this for uint32_t.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "ba45ddf37cf4543143af6b2e27fc1214f3dbe892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
