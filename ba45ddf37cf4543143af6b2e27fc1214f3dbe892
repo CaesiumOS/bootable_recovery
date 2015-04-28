@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0d99e70_f1754c80",
+        "filename": "minadbd/services.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-28T17:52:12Z",
+      "side": 1,
+      "message": "yes, because that\u0027s what\u0027s actually being sent on the other side.\n\nif we actually care, we need to change both sides. i just wanted to make sure they match.",
+      "parentUuid": "b0d42a38_f3942d40",
+      "revId": "ba45ddf37cf4543143af6b2e27fc1214f3dbe892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0f222e5_24471e11",
         "filename": "minadbd/services.cpp",
         "patchSetId": 2
