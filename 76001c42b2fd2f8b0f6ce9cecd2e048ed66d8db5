@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f222e5_799140ca",
+        "filename": "applypatch/applypatch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-29T18:21:18Z",
+      "side": 1,
+      "message": "\"\u003d\u003d -1\"?",
+      "range": {
+        "startLine": 632,
+        "startChar": 18,
+        "endLine": 632,
+        "endChar": 22
+      },
+      "revId": "76001c42b2fd2f8b0f6ce9cecd2e048ed66d8db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1065f695_77a61a8d",
+        "filename": "minzip/SysUtil.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-29T18:21:18Z",
+      "side": 1,
+      "message": "looks like this file has a long history (back to 03/03/2009), it might have been designed that way to compute the start from CUR. but from the single call site in the current version, i don\u0027t think we need three lseek\u0027s anymore.",
+      "revId": "76001c42b2fd2f8b0f6ce9cecd2e048ed66d8db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d99e70_9972a00a",
+        "filename": "mtdutils/mtdutils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-04-29T18:21:18Z",
+      "side": 1,
+      "message": "not sure about the indentation here. shall we start 8 spaces from \"if\" or   just align with the \"TEMP_\"?",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "76001c42b2fd2f8b0f6ce9cecd2e048ed66d8db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
