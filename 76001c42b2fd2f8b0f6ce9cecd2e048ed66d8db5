@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70f8f2fa_046c5704",
+        "filename": "applypatch/applypatch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-30T00:45:33Z",
+      "side": 1,
+      "message": "this seemed odd to me, too, but i was a coward. i\u0027m pretty sure it\u0027s harmless, though, and ccross just pointed out that in the 0 case the error message would be a lie anyway.",
+      "parentUuid": "f0f222e5_799140ca",
+      "range": {
+        "startLine": 632,
+        "startChar": 18,
+        "endLine": 632,
+        "endChar": 22
+      },
+      "revId": "76001c42b2fd2f8b0f6ce9cecd2e048ed66d8db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1065f695_77a61a8d",
         "filename": "minzip/SysUtil.c",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "70f8f2fa_a47be3b8",
+        "filename": "minzip/SysUtil.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-30T00:45:33Z",
+      "side": 1,
+      "message": "yeah, i\u0027ll rewrite this in a later patch.",
+      "parentUuid": "1065f695_77a61a8d",
+      "revId": "76001c42b2fd2f8b0f6ce9cecd2e048ed66d8db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0d99e70_9972a00a",
         "filename": "mtdutils/mtdutils.c",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2015-04-29T18:21:18Z",
       "side": 1,
       "message": "not sure about the indentation here. shall we start 8 spaces from \"if\" or   just align with the \"TEMP_\"?",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "76001c42b2fd2f8b0f6ce9cecd2e048ed66d8db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f8f2fa_64a39bad",
+        "filename": "mtdutils/mtdutils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-04-30T00:45:33Z",
+      "side": 1,
+      "message": "i thought the rule was that if it\u0027s a continuation line it\u0027s double-indented. (the problem with the alternative is that then it\u0027s in the same column as the printf on the line below.)",
+      "parentUuid": "d0d99e70_9972a00a",
       "range": {
         "startLine": 301,
         "startChar": 12,
