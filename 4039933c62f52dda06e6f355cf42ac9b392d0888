@@ -1,0 +1,8 @@
+Code-Review+2: Dan Albert <danalbert@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Verified+1: Elliott Hughes <enh@google.com>
+Submitted-by: Elliott Hughes <enh@google.com>
+Submitted-at: Sat, 02 May 2015 00:34:42 +0000
+Reviewed-on: https://android-review.googlesource.com/149141
+Project: platform/bootable/recovery
+Branch: refs/heads/master
