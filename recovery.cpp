@@ -1085,7 +1085,14 @@ main(int argc, char **argv) {
         }
     } else if (!just_exit) {
         status = INSTALL_NONE;  // No command specified
-        ui->SetBackground(RecoveryUI::NO_COMMAND);
+
+        // If this is an eng or userdebug build, automatically turn on the
+        // text display if no command is specified.
+        if (is_ro_debuggable()) {
+            ui->ShowText(true);
+        } else {
+            ui->SetBackground(RecoveryUI::NO_COMMAND);
+        }
     }
 
     if (!sideload_auto_reboot && (status == INSTALL_ERROR || status == INSTALL_CORRUPT)) {
