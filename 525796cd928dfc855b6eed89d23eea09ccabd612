@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b0218a87_85b8820c",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-05T00:01:29Z",
+      "side": 1,
+      "message": "the return value of NULL doesn\u0027t look right. it means even in the presence of read/write failures it will still reboot into recovery mode and show NO COMMAND to users. don\u0027t have a fix in mind though.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7042b231_5439dd50",
         "filename": "uncrypt/uncrypt.c",
         "patchSetId": 1
@@ -19,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "105fb6fa_ce761c06",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-05T00:01:29Z",
+      "side": 1,
+      "message": "fn is supposed to be the actual file to be uncrypted, like \"/data/data/com.x.y.z/update.zip\". The blocks for this file will be written to CACHE_BLOCK_MAP. We are basically replacing the actual filename with CACHE_BLOCK_MAP in this step.",
+      "parentUuid": "7042b231_5439dd50",
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7042b231_7436d961",
         "filename": "uncrypt/uncrypt.c",
         "patchSetId": 1
@@ -30,6 +71,24 @@
       "writtenOn": "2015-05-04T20:13:12Z",
       "side": 1,
       "message": "no error checking on this fsync?",
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0218a87_c5143a7a",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-05T00:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7042b231_7436d961",
       "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
