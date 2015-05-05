@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "102df676_af6c7a89",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-05T00:05:04Z",
+      "side": 0,
+      "message": "not sure why we need this since it\u0027s a read.",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 14
+      },
+      "revId": "f8f8832179003ad0a4e9359ef16e2f49d9f38345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
