@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d026fe9b_c0fee2e5",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T00:41:15Z",
+      "side": 1,
+      "message": "except doesn\u0027t this failure mean \"i couldn\u0027t read the command file\"? for which \"no command\" doesn\u0027t seem like a bad error.",
+      "parentUuid": "b0218a87_85b8820c",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7042b231_5439dd50",
         "filename": "uncrypt/uncrypt.c",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "fn is supposed to be the actual file to be uncrypted, like \"/data/data/com.x.y.z/update.zip\". The blocks for this file will be written to CACHE_BLOCK_MAP. We are basically replacing the actual filename with CACHE_BLOCK_MAP in this step.",
       "parentUuid": "7042b231_5439dd50",
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0218a87_4594cabb",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T00:41:15Z",
+      "side": 1,
+      "message": "but only replacing them in the copy of the string that gets written to fo? we\u0027re returning the original string?\n\n(i guess \u0027parse\u0027 is just misleading. we\u0027re copying to the \u0027tmp\u0027 file and rewriting one particular entry but returning the original of what we just overwrote.)",
+      "parentUuid": "105fb6fa_ce761c06",
       "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
