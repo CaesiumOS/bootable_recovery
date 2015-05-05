@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0218a87_68fb5b41",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T02:15:56Z",
+      "side": 1,
+      "message": "i\u0027m pretty sure if you can\u0027t query the log size, you\u0027re not going to be able to read it either :-)",
+      "revId": "49ea36337e33f070781a56c61aa16f3130dddaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "102df676_a56c9989",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T02:15:56Z",
+      "side": 1,
+      "message": "or std::string or std::vector.",
+      "revId": "49ea36337e33f070781a56c61aa16f3130dddaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0218a87_881a5726",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T02:15:56Z",
+      "side": 1,
+      "message": "android::base::WriteStringToFile?",
+      "revId": "49ea36337e33f070781a56c61aa16f3130dddaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0218a87_280c03ef",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T02:15:56Z",
+      "side": 1,
+      "message": "oh. otherwise i was going to suggest android::base::ReadFileToString.",
+      "revId": "49ea36337e33f070781a56c61aa16f3130dddaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0218a87_a8463311",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T02:15:56Z",
+      "side": 1,
+      "message": "do you want it like this, or do you want to interleave them so the kernel log is next to the corresponding regular log?",
+      "revId": "49ea36337e33f070781a56c61aa16f3130dddaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "102df676_0553a5c0",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T02:15:56Z",
+      "side": 1,
+      "message": "size_t?",
+      "revId": "49ea36337e33f070781a56c61aa16f3130dddaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
