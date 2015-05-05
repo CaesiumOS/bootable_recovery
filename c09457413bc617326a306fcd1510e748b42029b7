@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0218a87_a5c3beda",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-05T00:41:58Z",
+      "side": 1,
+      "message": "i was going to complain about the fd leak, but it looks like this code already leaked on all the error exits...",
+      "revId": "c09457413bc617326a306fcd1510e748b42029b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
