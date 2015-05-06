@@ -16,6 +16,24 @@
       "revId": "c09457413bc617326a306fcd1510e748b42029b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd24a5a6_bfc17ba0",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-06T00:17:32Z",
+      "side": 1,
+      "message": "i add some close/fclose for fsync\u0027s. but there needs to be a second pass to go through all the error exits.",
+      "parentUuid": "b0218a87_a5c3beda",
+      "revId": "c09457413bc617326a306fcd1510e748b42029b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
