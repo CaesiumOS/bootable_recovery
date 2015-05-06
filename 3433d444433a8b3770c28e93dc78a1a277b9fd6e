@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd24a5a6_0a438b22",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-06T00:48:29Z",
+      "side": 1,
+      "message": "the /data partition",
+      "revId": "3433d444433a8b3770c28e93dc78a1a277b9fd6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d19f971_cd524d39",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-06T00:48:29Z",
+      "side": 1,
+      "message": "s/when/if/ :-)",
+      "revId": "3433d444433a8b3770c28e93dc78a1a277b9fd6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
