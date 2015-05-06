@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cd24a5a6_7f5f6377",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-06T00:17:32Z",
+      "side": 1,
+      "message": "yeah, it makes perfect sense for this case. but the one below (L171) may not. basically i\u0027m trying to capture the error from uncrypt so that it won\u0027t reboot into recovery with incomplete/incorrect command files and/or packages. i\u0027ll put that in my later CLs.",
+      "parentUuid": "d026fe9b_c0fee2e5",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7042b231_5439dd50",
         "filename": "uncrypt/uncrypt.c",
         "patchSetId": 1
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "but only replacing them in the copy of the string that gets written to fo? we\u0027re returning the original string?\n\n(i guess \u0027parse\u0027 is just misleading. we\u0027re copying to the \u0027tmp\u0027 file and rewriting one particular entry but returning the original of what we just overwrote.)",
       "parentUuid": "105fb6fa_ce761c06",
+      "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1e2d58_e8397b51",
+        "filename": "uncrypt/uncrypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-06T00:17:32Z",
+      "side": 1,
+      "message": "yes, the function name looks misleading. i\u0027m changing it to find_update_package() in new ps.",
+      "parentUuid": "b0218a87_4594cabb",
       "revId": "525796cd928dfc855b6eed89d23eea09ccabd612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
