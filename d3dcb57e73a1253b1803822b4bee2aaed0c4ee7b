@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d92d967_d13c8492",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-05-15T17:25:21Z",
+      "side": 1,
+      "message": "It wouldn\u0027t save us from most of the error checks below. If we switch RangeSet to use a vector, a lot more refactoring would be needed.",
+      "parentUuid": "cd8d8546_d1b71036",
+      "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eda6c9c2_75f00e92",
         "filename": "updater/blockimg.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-05-15T16:36:22Z",
       "side": 1,
       "message": "a) might be \"out-\u003esize \u003c INT_MIN + out-\u003epos[i]\" to detect underflow?\nb) looks like we should always assert (out-\u003esize \u003e\u003d 0) instead of checking for underflow?",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad885137_3364f047",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-05-15T17:25:21Z",
+      "side": 1,
+      "message": "a) Yes, that\u0027s equivalent.\n\nb) No, because we first subtract from out-\u003esize and then add the next value to it, which means after the first subtraction it will always be negative, and nothing guarantees it won\u0027t be again later. Also, I believe signed underflow/overflow is undefined in C.",
+      "parentUuid": "eda6c9c2_75f00e92",
       "range": {
         "startLine": 131,
         "startChar": 16,
