@@ -16,6 +16,29 @@
       "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda6c9c2_75f00e92",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-15T16:36:22Z",
+      "side": 1,
+      "message": "a) might be \"out-\u003esize \u003c INT_MIN + out-\u003epos[i]\" to detect underflow?\nb) looks like we should always assert (out-\u003esize \u003e\u003d 0) instead of checking for underflow?",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
