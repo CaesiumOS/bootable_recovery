@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eda6c9c2_108a70b2",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-15T17:27:26Z",
+      "side": 1,
+      "message": "i know, but this is already an unreadable C horror, and it\u0027s just getting worse.",
+      "parentUuid": "6d92d967_d13c8492",
+      "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eda6c9c2_75f00e92",
         "filename": "updater/blockimg.c",
         "patchSetId": 1
