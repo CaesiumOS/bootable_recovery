@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8d8546_d1b71036",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-15T16:20:12Z",
+      "side": 1,
+      "message": "can\u0027t we switch to C++ and use android::base::Split and std::vector and so on?",
+      "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
