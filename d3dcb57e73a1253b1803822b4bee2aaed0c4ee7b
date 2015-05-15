@@ -99,6 +99,30 @@
       "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8d8546_e629ad3d",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-05-15T17:32:08Z",
+      "side": 1,
+      "message": "b) No. By the time it gets to this line, it hasn\u0027t done the subtraction yet.",
+      "parentUuid": "ad885137_3364f047",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "d3dcb57e73a1253b1803822b4bee2aaed0c4ee7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
