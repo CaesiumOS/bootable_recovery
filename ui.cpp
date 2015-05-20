@@ -335,3 +335,6 @@ void RecoveryUI::SetEnableReboot(bool enabled) {
     enable_reboot = enabled;
     pthread_mutex_unlock(&key_queue_mutex);
 }
+
+void RecoveryUI::PrintOnScreenOnly(const char* fmt, ...) {
+}

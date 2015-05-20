@@ -64,6 +64,7 @@ class RecoveryUI {
     // Write a message to the on-screen log (shown if the user has
     // toggled on the text display).
     virtual void Print(const char* fmt, ...) __printflike(2, 3) = 0;
+    virtual void PrintOnScreenOnly(const char* fmt, ...) __printflike(2, 3);
 
     virtual void ShowFile(const char* filename) = 0;
 
