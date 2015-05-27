@@ -16,6 +16,24 @@
       "revId": "752386319c0d9fb7e4e429a0644086b318d3b4b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd3d85a0_3537ef90",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T22:09:02Z",
+      "side": 1,
+      "message": "i see minadb/Android.mk does this too, so don\u0027t worry about it. just another thing to clean up another day...",
+      "parentUuid": "cd3d85a0_55571be2",
+      "revId": "752386319c0d9fb7e4e429a0644086b318d3b4b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
