@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d5f9dfa_fe77f2c9",
+        "filename": "ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2015-05-27T12:29:09Z",
+      "side": 1,
+      "message": "please add after this line:\n\nwhile(1) { pause(); }\n\nto ensure we never return.",
+      "revId": "832c4df29e58669b400c0bfc92eec6cc56b39122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
