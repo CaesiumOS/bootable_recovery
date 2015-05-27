@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d5f9dfa_11b81709",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T15:19:22Z",
+      "side": 1,
+      "message": "we were talking about removing this anyway. tbao?\n\n(i\u0027m also still concerned about the two other places the recovery code reboots. i prefer the while (true) pause(); style to the sleep(5);.)\n\n(it looks like vold/cryptfs.c also uses sleep.)",
+      "revId": "074c1c2312746aba29e1ffdf133685c8213c7378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
