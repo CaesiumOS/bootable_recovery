@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed56c9ec_4f314d98",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T20:05:23Z",
+      "side": 1,
+      "message": "make this take a va_list, add a \"bool copy_to_stdout\", and move the fputs back in here, to reduce the duplication?",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_d03cfc75",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T20:05:23Z",
+      "side": 1,
+      "message": "i\u0027d been meaning to fix this fixed-length buffer. use android::base::StringAppendV instead?",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd3d85a0_02a63a36",
+        "filename": "ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T20:05:23Z",
+      "side": 1,
+      "message": "\u003d 0?",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed56c9ec_0f14a5c5",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T20:05:23Z",
+      "side": 1,
+      "message": "?",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
