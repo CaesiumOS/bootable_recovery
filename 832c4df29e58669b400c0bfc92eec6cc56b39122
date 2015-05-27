@@ -16,6 +16,24 @@
       "revId": "832c4df29e58669b400c0bfc92eec6cc56b39122",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8889a6_88efb6fd",
+        "filename": "ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1069983
+      },
+      "writtenOn": "2015-05-27T13:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5f9dfa_fe77f2c9",
+      "revId": "832c4df29e58669b400c0bfc92eec6cc56b39122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
