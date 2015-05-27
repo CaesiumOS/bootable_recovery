@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd3d85a0_55571be2",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T22:07:10Z",
+      "side": 1,
+      "message": "system/core/adb is on the include path?! maybe change that to system/core and then at least say \u003cadb/adb.h\u003e? (what do we need from there? i\u0027m a bit worried because danalbert\u0027s been cleaning up in there and breaking that header apart.)",
+      "revId": "752386319c0d9fb7e4e429a0644086b318d3b4b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
