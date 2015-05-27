@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d9499c1_73c6d6ca",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T18:18:04Z",
+      "side": 0,
+      "message": "shouldn\u0027t this be a hard failure? doesn\u0027t it mean the script we\u0027re running is wrong?",
+      "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad73f192_3b9effad",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-05-27T18:18:04Z",
+      "side": 0,
+      "message": "shouldn\u0027t this just be a failure? if the ioctl failed for some reason, why do i think i can write these blocks? why not just error out?",
+      "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
