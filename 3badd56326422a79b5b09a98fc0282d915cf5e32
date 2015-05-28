@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d42d931_2e66c79c",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-05-28T08:09:57Z",
+      "side": 0,
+      "message": "I agree, it should. This is the behavior from previous versions, so I assumed it was used for something.",
+      "parentUuid": "6d9499c1_73c6d6ca",
+      "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad73f192_3b9effad",
         "filename": "updater/blockimg.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-27T18:18:04Z",
       "side": 0,
       "message": "shouldn\u0027t this just be a failure? if the ioctl failed for some reason, why do i think i can write these blocks? why not just error out?",
+      "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d42d931_aeab97fe",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-05-28T08:09:57Z",
+      "side": 0,
+      "message": "Whether a write will succeed when BLKDISCARD didn\u0027t depends on the firmware implementation, and whether we want to try this depends on our level of paranoia.\n\nSince in the related corruption cases the ioctl actually reported success despite failing to discard some blocks, I\u0027m fine with changing this to failure.\n\nIt might be a good idea to verify the results of the erase command though, although I\u0027m not sure if it\u0027s worth the increased update time.",
+      "parentUuid": "ad73f192_3b9effad",
       "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
