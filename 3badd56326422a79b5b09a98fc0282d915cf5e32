@@ -105,6 +105,24 @@
       "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad3851b1_360b7ed9",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-05-28T16:12:19Z",
+      "side": 0,
+      "message": "I don\u0027t have numbers, but BLKDISCARD doesn\u0027t have to write to the blocks, only mark them unused, so it might be faster. More importantly, it allows the device to use these blocks for wear leveling, which makes it preferable to zeroing, as long as it works.\n\nSo far this has been flaky on only two older devices, so I doubt it\u0027s a widespread problem. If BLKDISCARD quietly fails, there\u0027s no guarantee a write wouldn\u0027t do the same. I would just keep an eye on related dm-verity error reports and make changes if there\u0027s a larger trend.",
+      "parentUuid": "ad3851b1_f6bc96cc",
+      "revId": "3badd56326422a79b5b09a98fc0282d915cf5e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
