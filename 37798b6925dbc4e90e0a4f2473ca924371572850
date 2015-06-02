@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59d23ce8_283754ed",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-06-02T21:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed56c9ec_4f314d98",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_d03cfc75",
         "filename": "screen_ui.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-27T20:05:23Z",
       "side": 1,
       "message": "i\u0027d been meaning to fix this fixed-length buffer. use android::base::StringAppendV instead?",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39d588cf_7f53d240",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-06-02T21:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d54fde2_d03cfc75",
       "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "59d23ce8_c8ca483d",
+        "filename": "ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-06-02T21:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3d85a0_02a63a36",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed56c9ec_0f14a5c5",
         "filename": "updater/install.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-05-27T20:05:23Z",
       "side": 1,
       "message": "?",
+      "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39d588cf_9f6eb6a9",
+        "filename": "updater/install.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-06-02T21:27:37Z",
+      "side": 1,
+      "message": "I\u0027m adding a comment here in new PS.\n\n// The recovery will only print the contents to screen for pipe command\n// ui_print. We need to dump the contents to stderr (which has been\n// redirected to the log file) directly.",
+      "parentUuid": "ed56c9ec_0f14a5c5",
       "revId": "37798b6925dbc4e90e0a4f2473ca924371572850",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
