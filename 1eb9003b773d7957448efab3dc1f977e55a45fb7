@@ -16,6 +16,24 @@
       "revId": "1eb9003b773d7957448efab3dc1f977e55a45fb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "395ca863_7f1f271c",
+        "filename": "updater/install.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-06-03T17:06:33Z",
+      "side": 1,
+      "message": "i thought about that. but it seems most of the time buffer should be carrying a \"\\n\" suffix already.",
+      "parentUuid": "59595c72_009faa68",
+      "revId": "1eb9003b773d7957448efab3dc1f977e55a45fb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
