@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59595c72_009faa68",
+        "filename": "updater/install.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-06-03T17:04:11Z",
+      "side": 1,
+      "message": "%s\\n?",
+      "revId": "1eb9003b773d7957448efab3dc1f977e55a45fb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
