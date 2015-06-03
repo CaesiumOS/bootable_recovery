@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59d23ce8_49641715",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-06-03T00:43:59Z",
+      "side": 1,
+      "message": "remove? (i\u0027m surprised clang doesn\u0027t complain about this?)",
+      "revId": "ff44fee88a4baf936d73df4e5da278007dd74f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
