@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9d9cc70_f1254ce4",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-06-09T20:58:04Z",
+      "side": 1,
+      "message": "Sure, added. They are in the commit message, of course.",
+      "parentUuid": "d9d9cc70_31de3452",
+      "revId": "00a2082b18fa98fb3e0e87019d39092be00a3c51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "796b8031_c4958a11",
         "filename": "updater/blockimg.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-09T20:51:46Z",
       "side": 1,
       "message": "fprintf error?",
+      "revId": "00a2082b18fa98fb3e0e87019d39092be00a3c51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9d9cc70_71715cd5",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-06-09T20:58:04Z",
+      "side": 1,
+      "message": "PerformCommandZero will print an error if the write fails and if this function returns an error, the caller will log the command that failed. Isn\u0027t this sufficient?",
+      "parentUuid": "796b8031_c4958a11",
       "revId": "00a2082b18fa98fb3e0e87019d39092be00a3c51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
