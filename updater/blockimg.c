@@ -1283,8 +1283,7 @@ static int PerformCommandZero(CommandParameters* params) {
     }
 
     if (params->cmdname[0] == 'z') {
-        // Update only for the zero command, as the erase command will call
-        // this if DEBUG_ERASE is defined.
+        // Update only for the zero command, as the erase command will call this
         params->written += tgt->size;
     }
 
@@ -1470,8 +1469,9 @@ static int PerformCommandErase(CommandParameters* params) {
     struct stat st;
     uint64_t blocks[2];
 
-    if (DEBUG_ERASE) {
-        return PerformCommandZero(params);
+    // Always zero the blocks first to work around possibly flaky BLKDISCARD
+    if (PerformCommandZero(params) != 0) {
+        goto pceout;
     }
 
     if (!params) {
