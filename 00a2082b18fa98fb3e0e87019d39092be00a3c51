@@ -69,6 +69,24 @@
       "revId": "00a2082b18fa98fb3e0e87019d39092be00a3c51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "796b8031_0fec1b04",
+        "filename": "updater/blockimg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-06-09T21:20:58Z",
+      "side": 1,
+      "message": "i was just looking at all the other failures below, but, yeah, PerformCommandZero has probably already done enough.",
+      "parentUuid": "d9d9cc70_71715cd5",
+      "revId": "00a2082b18fa98fb3e0e87019d39092be00a3c51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
