@@ -26,6 +26,7 @@ LOCAL_MODULE := libfusesideload
 LOCAL_STATIC_LIBRARIES := libcutils libc libmincrypt
 include $(BUILD_STATIC_LIBRARY)
 
+ifeq (,$(strip $(SANITIZE_TARGET)))
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := \
@@ -94,6 +95,7 @@ else
 endif
 
 include $(BUILD_EXECUTABLE)
+endif # SANITIZE_TARGET
 
 # All the APIs for testing
 include $(CLEAR_VARS)
@@ -104,6 +106,7 @@ LOCAL_SRC_FILES := \
     asn1_decoder.cpp
 include $(BUILD_STATIC_LIBRARY)
 
+ifeq (,$(strip $(SANITIZE_TARGET)))
 include $(CLEAR_VARS)
 LOCAL_CLANG := true
 LOCAL_MODULE := verifier_test
@@ -122,6 +125,7 @@ LOCAL_STATIC_LIBRARIES := \
     libcutils \
     libc
 include $(BUILD_EXECUTABLE)
+endif # SANITIZE_TARGET
 
 
 include $(LOCAL_PATH)/minui/Android.mk \
