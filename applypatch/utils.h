@@ -17,8 +17,6 @@
 #ifndef _BUILD_TOOLS_APPLYPATCH_UTILS_H
 #define _BUILD_TOOLS_APPLYPATCH_UTILS_H
 
-#include <stdio.h>
-
 // Read and write little-endian values of various sizes.
 
 void Write4(int value, FILE* f);
