@@ -16,6 +16,24 @@
       "revId": "2490dbc9325ad522ec5ee031f5493d2e975f3a49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_62a2b6fe",
+        "filename": "applypatch/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-07-13T23:01:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "78753eb8_bcce45a0",
+      "revId": "2490dbc9325ad522ec5ee031f5493d2e975f3a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
