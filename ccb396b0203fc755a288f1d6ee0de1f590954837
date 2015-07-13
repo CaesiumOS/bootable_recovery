@@ -16,6 +16,24 @@
       "revId": "ccb396b0203fc755a288f1d6ee0de1f590954837",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_eb9c2d71",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-07-13T23:34:02Z",
+      "side": 1,
+      "message": "ugh, i missed that. will change those headers.",
+      "parentUuid": "58987a8f_451d7c92",
+      "revId": "ccb396b0203fc755a288f1d6ee0de1f590954837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
