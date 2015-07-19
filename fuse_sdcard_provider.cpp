@@ -100,7 +100,7 @@ static void* run_sdcard_fuse(void* cookie) {
 #define SDCARD_INSTALL_TIMEOUT 10
 
 void* start_sdcard_fuse(const char* path) {
-    struct token* t = malloc(sizeof(struct token));
+    struct token* t = reinterpret_cast<struct token*>(malloc(sizeof(struct token)));
 
     t->path = path;
     pthread_create(&(t->th), NULL, run_sdcard_fuse, t);
