@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "584a3a43_92a19cb7",
+        "filename": "fuse_sdcard_provider.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-07-20T18:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180362c0_7e68499a",
+      "revId": "ff5be010f114b5f68c2ce937d00d52764ac07924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8eed634_63f27612",
         "filename": "fuse_sdcard_provider.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-20T15:04:02Z",
       "side": 1,
       "message": "and \"delete t\" here.",
+      "revId": "ff5be010f114b5f68c2ce937d00d52764ac07924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8568eec_2ff7a9cb",
+        "filename": "fuse_sdcard_provider.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-07-20T18:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8eed634_63f27612",
       "revId": "ff5be010f114b5f68c2ce937d00d52764ac07924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
