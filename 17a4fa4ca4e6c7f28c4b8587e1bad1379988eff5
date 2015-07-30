@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a40cc41_99135f8e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-07-30T18:34:49Z",
+      "side": 1,
+      "message": "This return could be problematic. It will terminate the recovery service and may get stuck there, since it will restart the service and is likely to fail again. Might be better to fall through to show the failure icon or recovery menu.\n\nAnd just curious to know did you actually hit into a malloc failure case here? I know there are multiple malloc\u0027s without properly checking the return value (and they\u0027re on our TODO list), but this one looks less likely to happen.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 16,
+        "endLine": 1026,
+        "endChar": 36
+      },
+      "revId": "17a4fa4ca4e6c7f28c4b8587e1bad1379988eff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
