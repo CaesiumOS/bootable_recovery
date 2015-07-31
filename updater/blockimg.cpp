@@ -686,6 +686,7 @@ static int WriteStash(const char* base, const char* id, int blocks, uint8_t* buf
     char *cn = NULL;
     int fd = -1;
     int rc = -1;
+    int dfd = -1;
     int res;
     struct stat st;
 
@@ -744,11 +745,33 @@ static int WriteStash(const char* base, const char* id, int blocks, uint8_t* buf
         goto wsout;
     }
 
+    const char* dirname;
+    DIR* dirp;
+    dirname = GetStashFileName(base, NULL, NULL);
+    if ((dirp = opendir(dirname)) == NULL) {
+        fprintf(stderr, "opendir \"%s\" failed: %s\n", dirname, strerror(errno));
+        goto wsout;
+    }
+
+    if ((dfd = dirfd(dirp)) == -1) {
+        fprintf(stderr, "dirfd \"%s\" failed: %s\n", dirname, strerror(errno));
+        goto wsout;
+    }
+
+    if (fsync(dfd) == -1) {
+        fprintf(stderr, "fsync \"%s\" failed: %s\n", dirname, strerror(errno));
+        goto wsout;
+    }
+
     rc = 0;
 
 wsout:
     if (fd != -1) {
         close(fd);
+    }
+
+    if (dfd != -1) {
+        close(dfd);
     }
 
     if (fn) {
