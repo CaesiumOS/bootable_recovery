@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea523422_7bd8a39f",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-08-01T00:42:46Z",
+      "side": 1,
+      "message": "where\u0027s your closedir?\n\ncan std::string/std::unqiue_ptr get rid of the free()s?\n\ntime for a unique_fd so you can clean up some of these gotos?\n\n(then you can use std::unique_ptr to call closedir.)",
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa33dcf3_a1238457",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-08-01T00:42:46Z",
+      "side": 1,
+      "message": "(dirfd can\u0027t fail if opendir succeeded.)",
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
