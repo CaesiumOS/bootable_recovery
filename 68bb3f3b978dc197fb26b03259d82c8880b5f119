@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4d7fda4c_8af5ef46",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-03T09:03:48Z",
+      "side": 1,
+      "message": "You can also just use dirname(cn) to make this simpler (man 3 dirname). If you use GetStashFileName, you need to free the returned string.",
+      "range": {
+        "startLine": 750,
+        "startChar": 14,
+        "endLine": 750,
+        "endChar": 30
+      },
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea523422_7bd8a39f",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2015-08-01T00:42:46Z",
       "side": 1,
       "message": "where\u0027s your closedir?\n\ncan std::string/std::unqiue_ptr get rid of the free()s?\n\ntime for a unique_fd so you can clean up some of these gotos?\n\n(then you can use std::unique_ptr to call closedir.)",
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a2724f5_6a0ad75d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-03T09:03:48Z",
+      "side": 1,
+      "message": "Why not open(..., O_RDONLY | O_DIRECTORY) and fsync the returned file handle? No need for opendir + dirfd.",
+      "parentUuid": "ea523422_7bd8a39f",
       "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
