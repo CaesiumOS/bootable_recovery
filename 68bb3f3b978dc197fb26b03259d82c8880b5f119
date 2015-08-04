@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa14bc88_4b7c36e0",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-04T04:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7fda4c_8af5ef46",
+      "range": {
+        "startLine": 750,
+        "startChar": 14,
+        "endLine": 750,
+        "endChar": 30
+      },
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea523422_7bd8a39f",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
@@ -54,6 +78,42 @@
       "side": 1,
       "message": "Why not open(..., O_RDONLY | O_DIRECTORY) and fsync the returned file handle? No need for opendir + dirfd.",
       "parentUuid": "ea523422_7bd8a39f",
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadf9421_12927c2a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-04T04:42:31Z",
+      "side": 1,
+      "message": "i was wrongly thinking it should use close() instead of closedir() after using dirfd().\n\nwill make a separate CL to clean up free()s. (seems we can make this one into M, so I\u0027m keeping the change simple.)",
+      "parentUuid": "ea523422_7bd8a39f",
+      "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadf9421_326cd8ad",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-04T04:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2724f5_6a0ad75d",
       "revId": "68bb3f3b978dc197fb26b03259d82c8880b5f119",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
