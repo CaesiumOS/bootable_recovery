@@ -16,6 +16,24 @@
       "revId": "1c3f440cc2d3591f4ef29f9931195fa8f73e648d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aafec90_58a89d5f",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1069983
+      },
+      "writtenOn": "2015-08-05T09:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea1a34b3_86be2a1a",
+      "revId": "1c3f440cc2d3591f4ef29f9931195fa8f73e648d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
