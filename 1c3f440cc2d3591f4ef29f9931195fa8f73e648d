@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1a34b3_86be2a1a",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2015-08-05T08:11:35Z",
+      "side": 1,
+      "message": "\\n",
+      "revId": "1c3f440cc2d3591f4ef29f9931195fa8f73e648d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
