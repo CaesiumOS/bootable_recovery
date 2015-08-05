@@ -867,7 +867,7 @@ csout:
 }
 
 static int SaveStash(const char* base, char** wordsave, uint8_t** buffer, size_t* buffer_alloc,
-                      int fd, int usehash, int* isunresumable) {
+                     int fd, int usehash, int* isunresumable) {
     char *id = NULL;
     int blocks = 0;
 
@@ -879,6 +879,7 @@ static int SaveStash(const char* base, char** wordsave, uint8_t** buffer, size_t
 
     if (id == NULL) {
         fprintf(stderr, "missing id field in stash command\n");
+        *isunresumable = 1;
         return -1;
     }
 
@@ -890,6 +891,7 @@ static int SaveStash(const char* base, char** wordsave, uint8_t** buffer, size_t
     }
 
     if (LoadSrcTgtVersion1(wordsave, NULL, &blocks, buffer, buffer_alloc, fd) == -1) {
+        *isunresumable = 1;
         return -1;
     }
 
