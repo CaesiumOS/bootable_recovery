@@ -16,6 +16,24 @@
       "revId": "e6aa3326c1dbebac95eebc320d2c419f0ae9f9b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47141b33_d94c539a",
+        "filename": "print_sha1.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-06T23:23:31Z",
+      "side": 1,
+      "message": "just checked system/core/libmincrypt, and found it\u0027s still in C. so it won\u0027t provide us the same convenience of returning a std::string.",
+      "parentUuid": "0abea8e2_8bf5ddfa",
+      "revId": "e6aa3326c1dbebac95eebc320d2c419f0ae9f9b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
