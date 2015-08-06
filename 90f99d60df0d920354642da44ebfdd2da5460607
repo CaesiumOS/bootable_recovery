@@ -16,6 +16,24 @@
       "revId": "90f99d60df0d920354642da44ebfdd2da5460607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a09e4dc_1d1b1701",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-06T16:33:06Z",
+      "side": 1,
+      "message": "i agree that setting the isunreasumable may be not useful, but i don\u0027t think it can still resume when we return -1 to PerformCommandStash(), which in turn gets to \"cmd-\u003ef(\u0026params) \u003d\u003d -1\" in PerformBlockImageUpdate() to abort the install. because an explicit stash command has failed a) the stash doesn\u0027t contain expected contents in L886; b) the source doesn\u0027t either.\n\nmaybe there is a chance that all the commands relating to this stash has been finished in last run so we are still fine?\n\n(just to confirm my understanding here.)",
+      "parentUuid": "4ae980f9_f1da0860",
+      "revId": "90f99d60df0d920354642da44ebfdd2da5460607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
