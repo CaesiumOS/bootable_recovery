@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ae980f9_f1da0860",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-06T07:54:38Z",
+      "side": 1,
+      "message": "It might still be possible to resume the update later even if loading some of the blocks fails this time.",
+      "revId": "90f99d60df0d920354642da44ebfdd2da5460607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
