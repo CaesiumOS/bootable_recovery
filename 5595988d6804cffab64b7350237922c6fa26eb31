@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea1cf420_598807a7",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-06T17:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cafd70c1_45ec6a00",
+      "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea307480_d6da8460",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ea1cf420_990e1fc0",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-06T17:27:49Z",
+      "side": 1,
+      "message": "Right. Let me just change PrintSha1() to also return std::string. And since there\u0027s a mostly identical copy in applypatch/applypatch.cpp, I\u0027ll factor it out.",
+      "parentUuid": "ea307480_d6da8460",
+      "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aafcbcc5_64c64a91",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-06T08:16:19Z",
       "side": 1,
       "message": "Later the whole strtok mess should probably be rewritten to use std::string instead.",
+      "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a09e4dc_c0a372b6",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-08-06T17:27:49Z",
+      "side": 1,
+      "message": "yeah. i have two follow-up CLs: one for strtok and the other for unique_fd to handle the open()/close() pairs.",
+      "parentUuid": "aafcbcc5_64c64a91",
       "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
