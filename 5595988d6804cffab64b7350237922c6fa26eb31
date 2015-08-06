@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafd70c1_45ec6a00",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-06T08:16:19Z",
+      "side": 1,
+      "message": "Why not std::string\u0026 base instead?",
+      "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea307480_d6da8460",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-06T08:16:19Z",
+      "side": 1,
+      "message": "free(sha1)?",
+      "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aafcbcc5_64c64a91",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-06T08:16:19Z",
+      "side": 1,
+      "message": "Later the whole strtok mess should probably be rewritten to use std::string instead.",
+      "revId": "5595988d6804cffab64b7350237922c6fa26eb31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
