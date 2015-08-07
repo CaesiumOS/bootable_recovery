@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87a3737f_233b0af6",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-08-07T22:46:57Z",
+      "side": 1,
+      "message": "(although i would have been tempted to add a safe_fclose; i worry that this pattern will eventually lead to mistakes where we pass nullptr to fclose. you could add safe_fclose to your new header file and have a typedef ... unique_file.)",
+      "revId": "1ed1b0664f6c3e3ee3c526d81aa627ffe121ec39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
