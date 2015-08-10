@@ -34,6 +34,24 @@
       "revId": "90f99d60df0d920354642da44ebfdd2da5460607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "271727da_b807b924",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-08-10T08:28:27Z",
+      "side": 1,
+      "message": "Just because the stash command fails now, it doesn\u0027t mean we cannot resume later, after a reboot. LoadSrcTgtVersion1 can fail because of a temporary error, but the necessary blocks may still be on the partition and we may be able to read them next time.\n\nThe isunresumable flag should only be set when we have verified that data required for resuming the operation is no longer available. Otherwise, setting it will delete any data we have already stashed and guarantees that we cannot resume.",
+      "parentUuid": "6a09e4dc_1d1b1701",
+      "revId": "90f99d60df0d920354642da44ebfdd2da5460607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
