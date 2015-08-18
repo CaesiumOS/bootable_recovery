@@ -51,7 +51,7 @@
 // erase to mean fill the region with zeroes.
 #define DEBUG_ERASE  0
 
-#define STASH_DIRECTORY_BASE "/cache/recovery"
+#define STASH_DIRECTORY_BASE "/cache/recovery/stash"
 #define STASH_DIRECTORY_MODE 0700
 #define STASH_FILE_MODE 0600
 
@@ -708,6 +708,22 @@ static int CreateStash(State* state, int maxblocks, const char* blockdev,
         return -1;
     }
 
+    // Ensure STASH_DIRECTORY_BASE exists.
+    std::string dir_base(STASH_DIRECTORY_BASE);
+    struct stat st;
+    int res = stat(dir_base.c_str(), &st);
+    if (res == -1 && errno != ENOENT) {
+        ErrorAbort(state, "stat \"%s\" failed: %s\n", dir_base.c_str(), strerror(errno));
+        return -1;
+    } else if (res != 0) {
+        res = mkdir(dir_base.c_str(), STASH_DIRECTORY_MODE);
+
+        if (res != 0) {
+            ErrorAbort(state, "mkdir \"%s\" failed: %s\n", dir_base.c_str(), strerror(errno));
+            return -1;
+        }
+    }
+
     // Stash directory should be different for each partition to avoid conflicts
     // when updating multiple partitions at the same time, so we use the hash of
     // the block device name as the base directory
@@ -718,8 +734,7 @@ static int CreateStash(State* state, int maxblocks, const char* blockdev,
     base = print_sha1(digest);
 
     std::string dirname = GetStashFileName(base, "", "");
-    struct stat st;
-    int res = stat(dirname.c_str(), &st);
+    res = stat(dirname.c_str(), &st);
 
     if (res == -1 && errno != ENOENT) {
         ErrorAbort(state, "stat \"%s\" failed: %s\n", dirname.c_str(), strerror(errno));
