@@ -58,7 +58,7 @@
 typedef struct {
     int count;
     int size;
-    int pos[0];
+    size_t pos[0];
 } RangeSet;
 
 #define RANGESET_MAX_POINTS \
