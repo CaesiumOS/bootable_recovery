@@ -1217,7 +1217,7 @@ static int PerformCommandNew(CommandParameters* params) {
         rss.fd = params->fd;
         rss.tgt = tgt;
         rss.p_block = 0;
-        rss.p_remain = (tgt->pos[1] - tgt->pos[0]) * BLOCKSIZE;
+        rss.p_remain = (size_t)(tgt->pos[1] - tgt->pos[0]) * BLOCKSIZE;
 
         if (!check_lseek(params->fd, (off64_t) tgt->pos[0] * BLOCKSIZE, SEEK_SET)) {
             goto pcnout;
@@ -1313,7 +1313,7 @@ static int PerformCommandDiff(CommandParameters* params) {
             rss.fd = params->fd;
             rss.tgt = tgt;
             rss.p_block = 0;
-            rss.p_remain = (tgt->pos[1] - tgt->pos[0]) * BLOCKSIZE;
+            rss.p_remain = (size_t)(tgt->pos[1] - tgt->pos[0]) * BLOCKSIZE;
 
             if (!check_lseek(params->fd, (off64_t) tgt->pos[0] * BLOCKSIZE, SEEK_SET)) {
                 goto pcdout;
