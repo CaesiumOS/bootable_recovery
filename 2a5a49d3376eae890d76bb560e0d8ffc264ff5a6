@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e430ad80_8aa7fb3f",
+        "filename": "edify/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-08-20T23:12:45Z",
+      "side": 1,
+      "message": "i assume this is from the generated parser source?",
+      "revId": "2a5a49d3376eae890d76bb560e0d8ffc264ff5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
