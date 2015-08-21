@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e430ad80_a0e453cc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-08-21T22:35:09Z",
+      "side": 1,
+      "message": "may as well check for non-numbers (or numbers too large to fit in a long) too while we\u0027re here.\n\n  errno \u003d 0;\n  val \u003d ...\n  if (errno !\u003d 0 || val \u003c 0 ...",
+      "revId": "2d647fc12b1ef59316f4bc0878bd6cb006a7a7fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
