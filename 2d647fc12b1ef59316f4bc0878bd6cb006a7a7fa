@@ -34,6 +34,24 @@
       "revId": "2d647fc12b1ef59316f4bc0878bd6cb006a7a7fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4700952_c74ba200",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-08-21T23:03:58Z",
+      "side": 1,
+      "message": "sgtm. i assumed you were coming back someday to deal with the strtoks anyway :-)",
+      "parentUuid": "e430ad80_8006f7d7",
+      "revId": "2d647fc12b1ef59316f4bc0878bd6cb006a7a7fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
