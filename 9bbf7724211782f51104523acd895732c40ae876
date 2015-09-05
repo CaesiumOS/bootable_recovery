@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64159e82_449a63ae",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-09-05T16:54:08Z",
+      "side": 1,
+      "message": "unique_ptr",
+      "revId": "9bbf7724211782f51104523acd895732c40ae876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_58a92e5d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-09-05T16:54:08Z",
+      "side": 1,
+      "message": "see unique_file.",
+      "revId": "9bbf7724211782f51104523acd895732c40ae876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
