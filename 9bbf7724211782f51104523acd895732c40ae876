@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4deb6f4_9598e4f7",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2015-09-07T12:06:27Z",
+      "side": 1,
+      "message": "If I use unique_ptr\u003c\u003e I have to transfer the object ownership to the caller function and change the function prototype.  Plus it will also conflicts with the situation where MakePatch returns tgt-\u003edata.",
+      "parentUuid": "64159e82_449a63ae",
+      "revId": "9bbf7724211782f51104523acd895732c40ae876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e486eed4_58a92e5d",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
