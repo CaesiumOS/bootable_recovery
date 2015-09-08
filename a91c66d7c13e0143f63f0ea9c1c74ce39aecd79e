@@ -1,0 +1,8 @@
+Code-Review+1: Jeremy Compostella <jeremy.compostella@intel.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Verified+1: Tao Bao <tbao@google.com>
+Submitted-by: Tao Bao <tbao@google.com>
+Submitted-at: Tue, 08 Sep 2015 17:40:29 +0000
+Reviewed-on: https://android-review.googlesource.com/169143
+Project: platform/bootable/recovery
+Branch: refs/heads/master
