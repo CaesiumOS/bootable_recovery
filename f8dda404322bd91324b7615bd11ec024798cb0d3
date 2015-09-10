@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4bdd6e7_e04d9339",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-09-10T16:17:19Z",
+      "side": 1,
+      "message": "or just buffer +\u003d ?",
+      "revId": "f8dda404322bd91324b7615bd11ec024798cb0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ef2afe_5b5b0b20",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-09-10T16:17:19Z",
+      "side": 1,
+      "message": "likewise.",
+      "revId": "f8dda404322bd91324b7615bd11ec024798cb0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
