@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44517aa7_3c7cf1f4",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2015-09-10T08:14:18Z",
+      "side": 1,
+      "message": "Do we have exceptions enabled? Does this print out a useful error message if memory allocation fails?",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 17
+      },
+      "revId": "612336ddc1108c3adf43f309a326111cf01b4bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
