@@ -22,6 +22,30 @@
       "revId": "612336ddc1108c3adf43f309a326111cf01b4bcd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0465c2c3_a69bcbd9",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-09-16T19:12:09Z",
+      "side": 1,
+      "message": "Not really. The updater just exits with a SIGABRT. I\u0027ll get follow-up CLs to make it more informative.",
+      "parentUuid": "44517aa7_3c7cf1f4",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 17
+      },
+      "revId": "612336ddc1108c3adf43f309a326111cf01b4bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
