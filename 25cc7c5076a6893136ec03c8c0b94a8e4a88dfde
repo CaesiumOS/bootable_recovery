@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9692fe6_5ac851e1",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-09-17T17:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8478d270_5ccad52e",
+      "revId": "25cc7c5076a6893136ec03c8c0b94a8e4a88dfde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e467cecb_dfb89301",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-12T00:59:58Z",
       "side": 1,
       "message": "it\u0027s fine to just call free on nullptr.",
+      "revId": "25cc7c5076a6893136ec03c8c0b94a8e4a88dfde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8980ebc5_592ce761",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-09-17T17:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e467cecb_dfb89301",
       "revId": "25cc7c5076a6893136ec03c8c0b94a8e4a88dfde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
