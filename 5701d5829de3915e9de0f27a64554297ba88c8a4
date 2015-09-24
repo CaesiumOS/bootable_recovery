@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee86cdd4_47696230",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-09-24T21:22:47Z",
+      "side": 1,
+      "message": "replace all this with ReadFileToString?",
+      "revId": "5701d5829de3915e9de0f27a64554297ba88c8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
