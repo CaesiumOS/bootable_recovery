@@ -16,6 +16,24 @@
       "revId": "5701d5829de3915e9de0f27a64554297ba88c8a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4d7d85_11d2afe6",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-09-25T18:28:02Z",
+      "side": 1,
+      "message": "SGTM. Will clean up in follow-ups.",
+      "parentUuid": "ee86cdd4_47696230",
+      "revId": "5701d5829de3915e9de0f27a64554297ba88c8a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
