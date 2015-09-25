@@ -50,6 +50,7 @@ static void sideload_host_service(int sfd, void* data) {
         printf("bad sideload-host arguments: %s\n", args);
         exit(1);
     }
+    free(data);
 
     printf("sideload-host file size %d block size %d\n", file_size, block_size);
 
@@ -94,7 +95,7 @@ int service_to_fd(const char* name, const atransport* transport) {
         // sideload-host).
         exit(3);
     } else if (!strncmp(name, "sideload-host:", 14)) {
-        ret = create_service_thread(sideload_host_service, (void*)(name + 14));
+        ret = create_service_thread(sideload_host_service, (void*)strdup(name + 14));
     }
     if (ret >= 0) {
         close_on_exec(ret);
