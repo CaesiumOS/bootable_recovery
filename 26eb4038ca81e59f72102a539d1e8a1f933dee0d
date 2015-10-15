@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9550e3b_c052d4f9",
+        "filename": "updater/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-10-15T23:28:57Z",
+      "side": 1,
+      "message": "not needed because we have one below in L48?",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "26eb4038ca81e59f72102a539d1e8a1f933dee0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
