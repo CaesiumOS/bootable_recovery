@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b956eeeb_38b52d1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-10-21T23:57:03Z",
+      "side": 1,
+      "message": "accommodate\n\nbe more specific about these changes? (and what we mean by \"upcoming release\"?)",
+      "revId": "5d748f9339a0b8a827447cae98904bb8f501751f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
