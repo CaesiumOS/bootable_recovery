@@ -45,6 +45,7 @@ static int displayed_buffer;
 
 static fb_var_screeninfo vi;
 static int fb_fd = -1;
+static __u32 smem_len = 0;
 
 static minui_backend my_backend = {
     .init = fbdev_init,
@@ -154,10 +155,18 @@ static GRSurface* fbdev_init(minui_backend* backend) {
         // memcpy from the buffer we allocated to the framebuffer.
 
         gr_draw = (GRSurface*) malloc(sizeof(GRSurface));
+        if (!gr_draw) {
+            perror("failed to allocate gr_draw\n");
+            munmap(bits, fi.smem_len);
+            close(fd);
+            return NULL;
+        }
         memcpy(gr_draw, gr_framebuffer, sizeof(GRSurface));
         gr_draw->data = (unsigned char*) malloc(gr_draw->height * gr_draw->row_bytes);
         if (!gr_draw->data) {
             perror("failed to allocate in-memory surface");
+            munmap(bits, fi.smem_len);
+            close(fd);
             return NULL;
         }
     }
@@ -170,6 +179,8 @@ static GRSurface* fbdev_init(minui_backend* backend) {
 
     fbdev_blank(backend, true);
     fbdev_blank(backend, false);
+
+    smem_len = fi.smem_len;
 
     return gr_draw;
 }
@@ -204,6 +215,9 @@ static GRSurface* fbdev_flip(minui_backend* backend __unused) {
 static void fbdev_exit(minui_backend* backend __unused) {
     close(fb_fd);
     fb_fd = -1;
+
+    if (smem_len)
+        munmap(gr_framebuffer[0].data, smem_len);
 
     if (!double_buffered && gr_draw) {
         free(gr_draw->data);
