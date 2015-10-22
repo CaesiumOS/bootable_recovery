@@ -16,6 +16,24 @@
       "revId": "5d748f9339a0b8a827447cae98904bb8f501751f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59725292_bd276382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-10-22T00:08:11Z",
+      "side": 1,
+      "message": "not sure about the proper wording. \"next release\", \"N release\", or \"post-M release\"?",
+      "parentUuid": "b956eeeb_38b52d1d",
+      "revId": "5d748f9339a0b8a827447cae98904bb8f501751f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
