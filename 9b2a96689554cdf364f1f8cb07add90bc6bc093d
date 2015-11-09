@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b81a3f_5013cc41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-11-09T20:02:55Z",
+      "side": 1,
+      "message": "Hi Tom, can you be more specific about the bug you are trying to solve?\n\nlocale and rtl_locale default to nullptr and false respectively. why do we need to clear them again when calling ScreenRecoveryUI::SetLocale(nullptr)? it feels like you want to clear them up after they\u0027re initially set, but i don\u0027t see when that would happen.",
+      "revId": "9b2a96689554cdf364f1f8cb07add90bc6bc093d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
