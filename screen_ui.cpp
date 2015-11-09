@@ -425,8 +425,9 @@ void ScreenRecoveryUI::Init() {
 }
 
 void ScreenRecoveryUI::SetLocale(const char* new_locale) {
+    this->locale = new_locale;
+    rtl_locale = false;
     if (new_locale) {
-        this->locale = new_locale;
         char* lang = strdup(locale);
         for (char* p = lang; *p; ++p) {
             if (*p == '_') {
@@ -445,8 +446,6 @@ void ScreenRecoveryUI::SetLocale(const char* new_locale) {
             rtl_locale = true;
         }
         free(lang);
-    } else {
-        new_locale = nullptr;
     }
 }
 
