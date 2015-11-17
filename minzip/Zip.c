@@ -3,7 +3,6 @@
  *
  * Simple Zip file support.
  */
-#include "safe_iop.h"
 #include "zlib.h"
 
 #include <errno.h>
@@ -350,8 +349,10 @@ static bool parseZipArchive(ZipArchive* pArchive)
 
         // Perform pArchive->addr + localHdrOffset, ensuring that it won't
         // overflow. This is needed because localHdrOffset is untrusted.
-        if (!safe_add((uintptr_t *)&localHdr, (uintptr_t)pArchive->addr,
-            (uintptr_t)localHdrOffset)) {
+        if (!__builtin_uaddl_overflow(
+                (unsigned long)pArchive->addr,
+                (unsigned long)localHdrOffset,
+                (unsigned long *)&localHdr)) {
             LOGW("Integer overflow adding in parseZipArchive\n");
             goto bail;
         }
@@ -366,7 +367,9 @@ static bool parseZipArchive(ZipArchive* pArchive)
         }
         pEntry->offset = localHdrOffset + LOCHDR
             + get2LE(localHdr + LOCNAM) + get2LE(localHdr + LOCEXT);
-        if (!safe_add(NULL, pEntry->offset, pEntry->compLen)) {
+
+        long dummy_long;
+        if (!__builtin_saddl_overflow(pEntry->offset, pEntry->compLen, &dummy_long)) {
             LOGW("Integer overflow adding in parseZipArchive\n");
             goto bail;
         }
