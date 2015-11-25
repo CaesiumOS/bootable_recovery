@@ -15,8 +15,9 @@
  */
 
 #include <fs_mgr.h>
-#include "bootloader.h"
 #include "common.h"
+#include "bootloader.h"
+#include "bootloader_base.h"
 #include "mtdutils/mtdutils.h"
 #include "roots.h"
 
@@ -26,12 +27,18 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-static int get_bootloader_message_mtd(struct bootloader_message *out, const Volume* v);
-static int set_bootloader_message_mtd(const struct bootloader_message *in, const Volume* v);
-static int get_bootloader_message_block(struct bootloader_message *out, const Volume* v);
-static int set_bootloader_message_block(const struct bootloader_message *in, const Volume* v);
+static int get_bootloader_message_mtd(bootloader_message* out, const Volume* v);
+static int set_bootloader_message_mtd(const bootloader_message* in, const Volume* v);
+static int get_bootloader_message_block(bootloader_message* out, const Volume* v);
+static int set_bootloader_message_block(const bootloader_message* in, const Volume* v);
 
-int get_bootloader_message(struct bootloader_message *out) {
+class DefaultBootloader : public Bootloader {
+  public:
+    int get_bootloader_message(bootloader_message* out);
+    int set_bootloader_message(const bootloader_message* in);
+};
+
+int DefaultBootloader::get_bootloader_message(bootloader_message* out) {
     Volume* v = volume_for_path("/misc");
     if (v == NULL) {
       LOGE("Cannot load volume /misc!\n");
@@ -46,7 +53,7 @@ int get_bootloader_message(struct bootloader_message *out) {
     return -1;
 }
 
-int set_bootloader_message(const struct bootloader_message *in) {
+int DefaultBootloader::set_bootloader_message(const bootloader_message* in) {
     Volume* v = volume_for_path("/misc");
     if (v == NULL) {
       LOGE("Cannot load volume /misc!\n");
@@ -68,7 +75,7 @@ int set_bootloader_message(const struct bootloader_message *in) {
 static const int MISC_PAGES = 3;         // number of pages to save
 static const int MISC_COMMAND_PAGE = 1;  // bootloader command is this page
 
-static int get_bootloader_message_mtd(struct bootloader_message *out,
+static int get_bootloader_message_mtd(bootloader_message* out,
                                       const Volume* v) {
     size_t write_size;
     mtd_scan_partitions();
@@ -94,7 +101,7 @@ static int get_bootloader_message_mtd(struct bootloader_message *out,
     memcpy(out, &data[write_size * MISC_COMMAND_PAGE], sizeof(*out));
     return 0;
 }
-static int set_bootloader_message_mtd(const struct bootloader_message *in,
+static int set_bootloader_message_mtd(const bootloader_message* in,
                                       const Volume* v) {
     size_t write_size;
     mtd_scan_partitions();
@@ -160,7 +167,7 @@ static void wait_for_device(const char* fn) {
     }
 }
 
-static int get_bootloader_message_block(struct bootloader_message *out,
+static int get_bootloader_message_block(bootloader_message* out,
                                         const Volume* v) {
     wait_for_device(v->blk_device);
     FILE* f = fopen(v->blk_device, "rb");
@@ -168,7 +175,7 @@ static int get_bootloader_message_block(struct bootloader_message *out,
         LOGE("Can't open %s\n(%s)\n", v->blk_device, strerror(errno));
         return -1;
     }
-    struct bootloader_message temp;
+    bootloader_message temp;
     int count = fread(&temp, sizeof(temp), 1, f);
     if (count != 1) {
         LOGE("Failed reading %s\n(%s)\n", v->blk_device, strerror(errno));
@@ -182,7 +189,7 @@ static int get_bootloader_message_block(struct bootloader_message *out,
     return 0;
 }
 
-static int set_bootloader_message_block(const struct bootloader_message *in,
+static int set_bootloader_message_block(const bootloader_message* in,
                                         const Volume* v) {
     wait_for_device(v->blk_device);
     FILE* f = fopen(v->blk_device, "wb");
@@ -200,4 +207,8 @@ static int set_bootloader_message_block(const struct bootloader_message *in,
         return -1;
     }
     return 0;
+}
+
+Bootloader* make_bootloader() {
+  return new DefaultBootloader();
 }

@@ -28,8 +28,7 @@
  * It is also updated by the bootloader when firmware update
  * is complete (to boot into recovery for any final cleanup)
  *
- * The status field is written by the bootloader after the
- * completion of an "update-radio" or "update-hboot" command.
+ * The status field is obsolete and no longer in use.
  *
  * The recovery field is only written by linux and used
  * for the system to send a message to recovery or the
@@ -46,7 +45,12 @@
  * other partitions with the slotselect flag set in fstab. A/B
  * implementations are free to use all 32 bytes and may store private
  * data past the first NUL-byte in this field.
+ *
+ * Vendor can define a custom version of bootloader_message (e.g. to store
+ * extra info in the reserved field) by providing device-specific
+ * {set,get,clear}_bootloader_message functions.
  */
+
 struct bootloader_message {
     char command[32];
     char status[32];
@@ -62,10 +66,4 @@ struct bootloader_message {
     char reserved[192];
 };
 
-/* Read and write the bootloader command from the "misc" partition.
- * These return zero on success.
- */
-int get_bootloader_message(struct bootloader_message *out);
-int set_bootloader_message(const struct bootloader_message *in);
-
-#endif
+#endif  // _RECOVERY_BOOTLOADER_H

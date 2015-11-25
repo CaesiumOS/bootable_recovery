@@ -41,6 +41,7 @@
 
 #include "adb_install.h"
 #include "bootloader.h"
+#include "bootloader_base.h"
 #include "common.h"
 #include "device.h"
 #include "fuse_sdcard_provider.h"
@@ -270,10 +271,10 @@ static void redirect_stdio(const char* filename) {
 //   - the bootloader control block (one per line, after "recovery")
 //   - the contents of COMMAND_FILE (one per line)
 static void
-get_args(int *argc, char ***argv) {
-    struct bootloader_message boot;
+get_args(int *argc, char ***argv, Bootloader* bootloader) {
+    bootloader_message boot;
     memset(&boot, 0, sizeof(boot));
-    get_bootloader_message(&boot);  // this may fail, leaving a zeroed structure
+    bootloader->get_bootloader_message(&boot);  // this may fail, leaving a zeroed structure
     stage = strndup(boot.stage, sizeof(boot.stage));
 
     if (boot.command[0] != 0 && boot.command[0] != 255) {
@@ -335,16 +336,7 @@ get_args(int *argc, char ***argv) {
         strlcat(boot.recovery, (*argv)[i], sizeof(boot.recovery));
         strlcat(boot.recovery, "\n", sizeof(boot.recovery));
     }
-    set_bootloader_message(&boot);
-}
-
-static void
-set_sdcard_update_bootloader_message() {
-    struct bootloader_message boot;
-    memset(&boot, 0, sizeof(boot));
-    strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
-    strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
-    set_bootloader_message(&boot);
+    bootloader->set_bootloader_message(&boot);
 }
 
 // Read from kernel log into buffer and write out to file.
@@ -453,7 +445,7 @@ static void copy_logs() {
 // record any intent we were asked to communicate back to the system.
 // this function is idempotent: call it as many times as you like.
 static void
-finish_recovery(const char *send_intent) {
+finish_recovery(const char *send_intent, Bootloader* bootloader) {
     // By this point, we're ready to return to the main system...
     if (send_intent != NULL) {
         FILE *fp = fopen_path(INTENT_FILE, "w");
@@ -480,9 +472,7 @@ finish_recovery(const char *send_intent) {
     copy_logs();
 
     // Reset to normal system boot so recovery won't cycle indefinitely.
-    struct bootloader_message boot;
-    memset(&boot, 0, sizeof(boot));
-    set_bootloader_message(&boot);
+    bootloader->clear_bootloader_message();
 
     // Remove the command file, so recovery won't repeat indefinitely.
     if (ensure_path_mounted(COMMAND_FILE) != 0 ||
@@ -833,7 +823,7 @@ static void choose_recovery_file(Device* device) {
     }
 }
 
-static int apply_from_sdcard(Device* device, bool* wipe_cache) {
+static int apply_from_sdcard(Device* device, bool* wipe_cache, Bootloader* bootloader) {
     modified_flash = true;
 
     if (ensure_path_mounted(SDCARD_ROOT) != 0) {
@@ -849,7 +839,7 @@ static int apply_from_sdcard(Device* device, bool* wipe_cache) {
     }
 
     ui->Print("\n-- Install %s ...\n", path);
-    set_sdcard_update_bootloader_message();
+    bootloader->set_sdcard_update_bootloader_message();
     void* token = start_sdcard_fuse(path);
 
     int status = install_package(FUSE_SIDELOAD_HOST_PATHNAME, wipe_cache,
@@ -864,9 +854,9 @@ static int apply_from_sdcard(Device* device, bool* wipe_cache) {
 // means to take the default, which is to reboot or shutdown depending
 // on if the --shutdown_after flag was passed to recovery.
 static Device::BuiltinAction
-prompt_and_wait(Device* device, int status) {
+prompt_and_wait(Device* device, int status, Bootloader* bootloader) {
     for (;;) {
-        finish_recovery(NULL);
+        finish_recovery(NULL, bootloader);
         switch (status) {
             case INSTALL_SUCCESS:
             case INSTALL_NONE:
@@ -914,7 +904,7 @@ prompt_and_wait(Device* device, int status) {
                     if (adb) {
                         status = apply_from_adb(ui, &should_wipe_cache, TEMPORARY_INSTALL_FILE);
                     } else {
-                        status = apply_from_sdcard(device, &should_wipe_cache);
+                        status = apply_from_sdcard(device, &should_wipe_cache, bootloader);
                     }
 
                     if (status == INSTALL_SUCCESS && should_wipe_cache) {
@@ -1028,7 +1018,8 @@ main(int argc, char **argv) {
     printf("Starting recovery (pid %d) on %s", getpid(), ctime(&start));
 
     load_volume_table();
-    get_args(&argc, &argv);
+    Bootloader* bootloader = make_bootloader();
+    get_args(&argc, &argv, bootloader);
 
     const char *send_intent = NULL;
     const char *update_package = NULL;
@@ -1197,14 +1188,14 @@ main(int argc, char **argv) {
 
     Device::BuiltinAction after = shutdown_after ? Device::SHUTDOWN : Device::REBOOT;
     if ((status != INSTALL_SUCCESS && !sideload_auto_reboot) || ui->IsTextVisible()) {
-        Device::BuiltinAction temp = prompt_and_wait(device, status);
+        Device::BuiltinAction temp = prompt_and_wait(device, status, bootloader);
         if (temp != Device::NO_ACTION) {
             after = temp;
         }
     }
 
     // Save logs and clean up before rebooting or shutting down.
-    finish_recovery(send_intent);
+    finish_recovery(send_intent, bootloader);
 
     switch (after) {
         case Device::SHUTDOWN:

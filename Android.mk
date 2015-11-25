@@ -31,7 +31,6 @@ include $(CLEAR_VARS)
 LOCAL_SRC_FILES := \
     adb_install.cpp \
     asn1_decoder.cpp \
-    bootloader.cpp \
     device.cpp \
     fuse_sdcard_provider.cpp \
     install.cpp \
@@ -94,6 +93,12 @@ ifeq ($(TARGET_RECOVERY_UI_LIB),)
   LOCAL_SRC_FILES += default_device.cpp
 else
   LOCAL_STATIC_LIBRARIES += $(TARGET_RECOVERY_UI_LIB)
+endif
+
+ifeq ($(TARGET_RECOVERY_BOOTLOADER_LIB),)
+  LOCAL_SRC_FILES += default_bootloader.cpp
+else
+  LOCAL_STATIC_LIBRARIES += $(TARGET_RECOVERY_BOOTLOADER_LIB)
 endif
 
 include $(BUILD_EXECUTABLE)
