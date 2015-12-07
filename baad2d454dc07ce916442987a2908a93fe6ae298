@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0b808d7_d92d93d4",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-12-07T17:11:05Z",
+      "side": 1,
+      "message": "since you\u0027ll have to touch all the lines referring to these anyway, do you want to use the more readable \"can_write\" et cetera?",
+      "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0b50cdb_7a48f9b1",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-12-07T17:11:05Z",
+      "side": 1,
+      "message": "maybe a method rather than exposing tokens and cpos directly, and repeating this (and the \"do we have enough\" check everywhere)?\n\n(although i guess the \"do we have enough\" check still needs to be a separate method to be able to do things like this where you check for everything you\u0027ll need before beginning.)",
+      "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0b50cdb_ba49b1b5",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-12-07T17:11:05Z",
+      "side": 1,
+      "message": "if you declare this __noreturn__ you shouldn\u0027t need the bogus return.",
+      "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

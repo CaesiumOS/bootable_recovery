@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e03ce1_be4999b5",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-12-07T17:11:05Z",
+      "side": 0,
+      "message": "ah, i thought this was new. okay, no point making this a bigger patch than it needs to be.",
+      "revId": "06ca938ce22681455bf75f0b6282b776814df30e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
