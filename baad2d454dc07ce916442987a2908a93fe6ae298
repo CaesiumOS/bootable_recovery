@@ -86,6 +86,24 @@
       "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0af948e_a1bb44fe",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-12-08T01:51:12Z",
+      "side": 1,
+      "message": "yeah.",
+      "parentUuid": "c0b808d7_e290dc6d",
+      "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
