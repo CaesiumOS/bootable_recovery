@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e0b50cdb_a09c1edc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-12-08T00:11:43Z",
+      "side": 1,
+      "message": "yeah. i was also thinking about providing a next_token() but with an error message. like Commandparameters::next_token(const char* error_msg);\n\nAnd inside the function, we can dump the message and die.",
+      "parentUuid": "e0b50cdb_7a48f9b1",
+      "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0b50cdb_ba49b1b5",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-12-07T17:11:05Z",
       "side": 1,
       "message": "if you declare this __noreturn__ you shouldn\u0027t need the bogus return.",
+      "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b808d7_e290dc6d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-12-08T00:11:43Z",
+      "side": 1,
+      "message": "something like Fatal(\"\") that never returns?",
+      "parentUuid": "e0b50cdb_ba49b1b5",
       "revId": "baad2d454dc07ce916442987a2908a93fe6ae298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
