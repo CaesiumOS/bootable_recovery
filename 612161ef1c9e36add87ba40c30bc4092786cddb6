@@ -1,0 +1,7 @@
+Code-Review+2: Daniel Rosenberg <drosen@google.com>
+Verified+1: Tao Bao <tbao@google.com>
+Submitted-by: Tao Bao <tbao@google.com>
+Submitted-at: Fri, 11 Dec 2015 04:53:50 +0000
+Reviewed-on: https://android-review.googlesource.com/186256
+Project: platform/bootable/recovery
+Branch: refs/heads/master
