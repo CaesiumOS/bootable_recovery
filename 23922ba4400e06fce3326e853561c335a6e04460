@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85d9c240_1939bbaa",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2015-12-15T01:03:59Z",
+      "side": 1,
+      "message": "i think you still want to call close in this case, no?",
+      "revId": "23922ba4400e06fce3326e853561c335a6e04460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
