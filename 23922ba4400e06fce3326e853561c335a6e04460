@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "05e5d2f2_af37a18a",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-12-15T01:15:35Z",
+      "side": 1,
+      "message": "ps2 also wraps this open() with a TEMP_FAILURE_RETRY",
+      "range": {
+        "startLine": 558,
+        "startChar": 21,
+        "endLine": 558,
+        "endChar": 25
+      },
+      "revId": "23922ba4400e06fce3326e853561c335a6e04460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85d9c240_1939bbaa",
         "filename": "updater/install.cpp",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2015-12-15T01:03:59Z",
       "side": 1,
       "message": "i think you still want to call close in this case, no?",
+      "revId": "23922ba4400e06fce3326e853561c335a6e04460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65e04ee1_a7cd08e2",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2015-12-15T01:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d9c240_1939bbaa",
       "revId": "23922ba4400e06fce3326e853561c335a6e04460",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
