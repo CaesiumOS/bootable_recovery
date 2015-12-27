@@ -16,6 +16,24 @@
       "revId": "106f98d8a7cc73d21b42b05f721d9fa8cc4eb05c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa53f353_181d65f8",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1069238
+      },
+      "writtenOn": "2015-12-27T16:14:52Z",
+      "side": 1,
+      "message": "I assumed this was still a problem in master (found it in 6.0) but those checks look new so it could be catching it now. I guess someone ran into it when switching from malloc -\u003e vectors since I think this would hit a segmentation fault now.",
+      "parentUuid": "ca2ae7be_fd404fe9",
+      "revId": "106f98d8a7cc73d21b42b05f721d9fa8cc4eb05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
