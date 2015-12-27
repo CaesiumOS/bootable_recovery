@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca2ae7be_fd404fe9",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2015-12-27T16:12:50Z",
+      "side": 1,
+      "message": "shouldn\u0027t this line be catching the case where pieces.size() \u003d\u003d 2, which would lead to pairs\u003d\u003d0?",
+      "revId": "106f98d8a7cc73d21b42b05f721d9fa8cc4eb05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
