@@ -127,6 +127,9 @@ static int LoadPartitionContents(const char* filename, FileContents* file) {
     const char* partition = pieces[1].c_str();
 
     size_t pairs = (pieces.size() - 2) / 2;    // # of (size, sha1) pairs in filename
+    if (!pairs) {
+        return 0;
+    }
     std::vector<size_t> index(pairs);
     std::vector<size_t> size(pairs);
     std::vector<std::string> sha1sum(pairs);
