@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a8b57a3_4601284c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-09T00:00:27Z",
+      "side": 1,
+      "message": "(cherry-picked from xyz)\n\nIt can be generated automatically if you add \u0027-x \u003ccommit sha1\u003e\u0027 to the cherry-pick command. Or just manually add that.",
+      "revId": "d3fa34a9b1d5a801927a6ceaed82a5d5b1709cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
