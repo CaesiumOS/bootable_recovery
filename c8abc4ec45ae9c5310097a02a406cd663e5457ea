@@ -1,0 +1,7 @@
+Code-Review+2: Elliott Hughes <enh@google.com>
+Verified+1: Ying Wang <wangying@android.com>
+Submitted-by: Ying Wang <wangying@android.com>
+Submitted-at: Tue, 12 Jan 2016 17:35:37 +0000
+Reviewed-on: https://android-review.googlesource.com/195831
+Project: platform/bootable/recovery
+Branch: refs/heads/master
