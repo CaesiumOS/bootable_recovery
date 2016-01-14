@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27673e34_b486f5cc",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-01-14T16:17:15Z",
+      "side": 1,
+      "message": "is order really significant here? why?",
+      "revId": "a6aa2a03e48afca38f7e700c1e8649d0f8a2b99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4768b202_e8540edb",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-01-14T16:17:15Z",
+      "side": 1,
+      "message": "this seems insecure. there\u0027s a reason we only do this later in the file...",
+      "revId": "a6aa2a03e48afca38f7e700c1e8649d0f8a2b99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
