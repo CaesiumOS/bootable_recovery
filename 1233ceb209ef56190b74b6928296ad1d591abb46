@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07623a24_92214ddf",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-01-14T02:17:38Z",
+      "side": 1,
+      "message": "-1 isn\u0027t a valid exit status. make start_sdcard_fuse bool and have status ? EXIT_SUCCESS : EXIT_FALIURE here?",
+      "revId": "1233ceb209ef56190b74b6928296ad1d591abb46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
