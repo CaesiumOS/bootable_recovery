@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "676db610_0a8b3d8f",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1091079
+      },
+      "writtenOn": "2016-01-15T06:54:31Z",
+      "side": 1,
+      "message": "It is because if we write \u0027aliases\u0027 before \u0027functions\u0027, the driver will set \u0027is_ffs\u0027 flag[1], then enable ffs function unconditionally[2]. So there is no chance to enable the legacy f_adb function.\n\n[1] https://android.googlesource.com/kernel/common/+/android-3.14/drivers/usb/gadget/android.c#1117\n[2] https://android.googlesource.com/kernel/common/+/android-3.14/drivers/usb/gadget/android.c#1125",
+      "parentUuid": "27673e34_b486f5cc",
+      "revId": "a6aa2a03e48afca38f7e700c1e8649d0f8a2b99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4768b202_e8540edb",
         "filename": "etc/init.rc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-01-14T16:17:15Z",
       "side": 1,
       "message": "this seems insecure. there\u0027s a reason we only do this later in the file...",
+      "revId": "a6aa2a03e48afca38f7e700c1e8649d0f8a2b99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "274e5eac_d40d7215",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1091079
+      },
+      "writtenOn": "2016-01-15T06:54:31Z",
+      "side": 1,
+      "message": "Yes, I find that. \nThis line should be removed.",
+      "parentUuid": "4768b202_e8540edb",
       "revId": "a6aa2a03e48afca38f7e700c1e8649d0f8a2b99e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
