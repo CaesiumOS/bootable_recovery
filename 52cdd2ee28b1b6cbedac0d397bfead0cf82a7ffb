@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54f78247_230f8e10",
+        "filename": "bootloader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-21T22:52:33Z",
+      "side": 1,
+      "message": "changed to use unique_fd\n\nwe\u0027ll miss a chance to explicitly check the close() return value, but it looks harmless as long as the data has been fsync\u0027d correctly.",
+      "parentUuid": "d487f2cf_a7b38e4f",
+      "revId": "52cdd2ee28b1b6cbedac0d397bfead0cf82a7ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d487f2cf_c7b01245",
         "filename": "bootloader.cpp",
         "patchSetId": 2
