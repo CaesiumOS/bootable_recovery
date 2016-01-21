@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "940e5a27_9d3b6370",
+        "filename": "bootloader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-21T22:14:32Z",
+      "side": 1,
+      "message": "these are the major bits in this change",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 5
+      },
+      "revId": "52cdd2ee28b1b6cbedac0d397bfead0cf82a7ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
