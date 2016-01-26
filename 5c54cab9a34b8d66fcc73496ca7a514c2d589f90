@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94b2daf4_cb085546",
+        "filename": "applypatch/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-26T17:59:26Z",
+      "side": 1,
+      "message": "these two are not needed. LOCAL_STATIC_LIBRARIES will offer them for free\n\n(yes, the original line at 23 has the same issue which is yet to be fixed...)",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "5c54cab9a34b8d66fcc73496ca7a514c2d589f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
