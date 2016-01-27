@@ -2,6 +2,138 @@
   "comments": [
     {
       "key": {
+        "uuid": "74c9e678_609cbb92",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "feels like not a convention to name constants all in uppercases in c++",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14beeac6_dc581cdc",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "shouldn\u0027t be needed for uncrypt (no UI)",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c3ee5c_b45535d4",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "if it goes to ptr, need to check for null ptr",
+      "range": {
+        "startLine": 185,
+        "startChar": 71,
+        "endLine": 185,
+        "endChar": 83
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14beeac6_1c5374bc",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94b2daf4_ec4fef41",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "yeah, it\u0027s a historical reason. we can keep it for now, and drop all O_SYNCs some day in one CL.",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 11
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14beeac6_dce3bc31",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "recently learned a fancy way for this: append a  \" \u003d {}\" to L404.",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 38
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4b8d2d6_8e9e6747",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -18,6 +150,76 @@
         "startChar": 54,
         "endLine": 510,
         "endChar": 84
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74c9e678_53c5db65",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "let\u0027s keep it and allow framework to check the result from setup_bcb",
+      "parentUuid": "d4b8d2d6_8e9e6747",
+      "range": {
+        "startLine": 510,
+        "startChar": 54,
+        "endLine": 510,
+        "endChar": 84
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94b2daf4_8c9cb3e1",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "same as android::base::Split()?",
+      "range": {
+        "startLine": 522,
+        "startChar": 36,
+        "endLine": 522,
+        "endChar": 62
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f49a3677_2c472f5a",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T02:01:31Z",
+      "side": 1,
+      "message": "shall we just write the entire string in command_file into boot.recovery directly?",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 5
       },
       "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
