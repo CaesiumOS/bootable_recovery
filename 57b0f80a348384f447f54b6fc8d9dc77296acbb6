@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b8d2d6_8e9e6747",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T01:07:14Z",
+      "side": 1,
+      "message": "We can remove write to status_file if the set_bcb status is not needed by framework.",
+      "range": {
+        "startLine": 510,
+        "startChar": 54,
+        "endLine": 510,
+        "endChar": 84
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
