@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "941ada01_7a86f5d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T23:07:29Z",
+      "side": 1,
+      "message": "clear",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "cdd946105afe4bbc127b9b07674197a4daa64939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c3ee5c_c9d4d741",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T23:07:29Z",
+      "side": 1,
+      "message": "content needs to be prepended with \"recovery\\n\"\n\ncommand file will only contain the args without \"recovery\\n\"",
+      "range": {
+        "startLine": 509,
+        "startChar": 27,
+        "endLine": 509,
+        "endChar": 34
+      },
+      "revId": "cdd946105afe4bbc127b9b07674197a4daa64939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c3ee5c_69aca3c9",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T23:07:29Z",
+      "side": 1,
+      "message": "let\u0027s remove this",
+      "range": {
+        "startLine": 542,
+        "startChar": 12,
+        "endLine": 542,
+        "endChar": 24
+      },
+      "revId": "cdd946105afe4bbc127b9b07674197a4daa64939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f49a3677_5ceee271",
+        "filename": "uncrypt/uncrypt.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T23:07:29Z",
+      "side": 1,
+      "message": "\"setup-bcb\" sounds better",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "cdd946105afe4bbc127b9b07674197a4daa64939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4b5d6da_d7a9d39c",
+        "filename": "uncrypt/uncrypt.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-01-27T23:07:29Z",
+      "side": 1,
+      "message": "clear-bcb",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "cdd946105afe4bbc127b9b07674197a4daa64939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
