@@ -7,3 +7,8 @@ service pre-recovery /system/bin/uncrypt --reboot
     class main
     disabled
     oneshot
+
+service boot-recovery /system/bin/uncrypt --setup_bcb
+    class main
+    disabled
+    oneshot
