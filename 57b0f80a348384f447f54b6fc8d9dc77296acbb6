@@ -25,6 +25,54 @@
     },
     {
       "key": {
+        "uuid": "d4b8d2d6_4eb1af1b",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "yes, but I don\u0027t want to mix global const variables with local variables.",
+      "parentUuid": "74c9e678_609cbb92",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c4e260_0a3c0767",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "yes, but I don\u0027t want to mix global variables with local variables.",
+      "parentUuid": "74c9e678_609cbb92",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14beeac6_dc581cdc",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -36,6 +84,30 @@
       "writtenOn": "2016-01-27T02:01:31Z",
       "side": 1,
       "message": "shouldn\u0027t be needed for uncrypt (no UI)",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4b5d6da_2fd1d9f1",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "right. previously I wanted to reuse recovery/bootloader.cpp. Just forget to remove this.",
+      "parentUuid": "14beeac6_dc581cdc",
       "range": {
         "startLine": 81,
         "startChar": 5,
@@ -71,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "94b2daf4_20580b7f",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "check added. I prefer using ptr for output parameter as it is easier to distinguish output parameters.",
+      "parentUuid": "34c3ee5c_b45535d4",
+      "range": {
+        "startLine": 185,
+        "startChar": 71,
+        "endLine": 185,
+        "endChar": 83
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14beeac6_1c5374bc",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -82,6 +178,24 @@
       "writtenOn": "2016-01-27T02:01:31Z",
       "side": 1,
       "message": "static?",
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74c9e678_f33ee760",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "if static, compiler complains as non static function declaration appears in bootloader.h. change the function name might be less confusing.",
+      "parentUuid": "14beeac6_1c5374bc",
       "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -111,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "34c3ee5c_af8402ca",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "For status_file, it might always need O_SYNC, as it should tell framework its intermediate data.",
+      "parentUuid": "94b2daf4_ec4fef41",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 11
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14beeac6_dce3bc31",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -122,6 +260,30 @@
       "writtenOn": "2016-01-27T02:01:31Z",
       "side": 1,
       "message": "recently learned a fancy way for this: append a  \" \u003d {}\" to L404.",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 38
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c4e260_ca584fdc",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "it\u0027s better.",
+      "parentUuid": "14beeac6_dce3bc31",
       "range": {
         "startLine": 405,
         "startChar": 4,
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "74c9e678_934773fd",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "a little difference. if content is \"a\\n\\nb\", it returns \u003c\"a\", \"b\"\u003e. but recovery seems don\u0027t care.",
+      "parentUuid": "94b2daf4_8c9cb3e1",
+      "range": {
+        "startLine": 522,
+        "startChar": 36,
+        "endLine": 522,
+        "endChar": 62
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f49a3677_2c472f5a",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -215,6 +401,30 @@
       "writtenOn": "2016-01-27T02:01:31Z",
       "side": 1,
       "message": "shall we just write the entire string in command_file into boot.recovery directly?",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 5
+      },
+      "revId": "57b0f80a348384f447f54b6fc8d9dc77296acbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94b2daf4_e034531b",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-01-27T04:00:42Z",
+      "side": 1,
+      "message": "I copied the function from recovery.cpp. yes, we don\u0027t need to verify args here.",
+      "parentUuid": "f49a3677_2c472f5a",
       "range": {
         "startLine": 526,
         "startChar": 0,
