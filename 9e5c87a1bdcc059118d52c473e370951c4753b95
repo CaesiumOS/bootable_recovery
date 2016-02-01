@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "548b02a3_fcce40b2",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-01T20:17:42Z",
+      "side": 1,
+      "message": "shall we drop the hacky way of pushing two dummy -1s in L205 and 206?",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "749006cb_486a10f3",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-01T20:17:42Z",
+      "side": 1,
+      "message": "the existing",
+      "range": {
+        "startLine": 177,
+        "startChar": 32,
+        "endLine": 177,
+        "endChar": 37
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f465d6c4_a4690b3c",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-01T20:17:42Z",
+      "side": 1,
+      "message": "shall we put close() the same way for mapfd and wfd? i.e. either to have them both, or none",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 15
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f465d6c4_e4c943ad",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-01T20:17:42Z",
+      "side": 1,
+      "message": "should go below L333, in case fsync(wfd) fails.",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 5
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d468d2a0_f6165998",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-01T20:17:42Z",
+      "side": 1,
+      "message": "let\u0027s also force a sync on the directory to ensure the renaming finishes and gets flushed\n\nhttps://cs.corp.google.com/#android/bootable/recovery/updater/blockimg.cpp\u0026l\u003d638",
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
