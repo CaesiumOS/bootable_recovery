@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "349a0eef_8800944b",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-01T22:44:42Z",
+      "side": 1,
+      "message": "I think we can. from sysMapBlockFile(), it can\u0027t endure two -1s. So I think no one relies on that.",
+      "parentUuid": "548b02a3_fcce40b2",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "749006cb_486a10f3",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-02-01T20:17:42Z",
       "side": 1,
       "message": "the existing",
+      "range": {
+        "startLine": 177,
+        "startChar": 32,
+        "endLine": 177,
+        "endChar": 37
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5422228b_9a61b9ba",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-01T22:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749006cb_486a10f3",
       "range": {
         "startLine": 177,
         "startChar": 32,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "548b02a3_ffa0f2c3",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-01T22:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f465d6c4_a4690b3c",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 15
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f465d6c4_e4c943ad",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "349a0eef_48df6c2b",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-01T22:44:42Z",
+      "side": 1,
+      "message": "yes, we have to make sure the package has been uncrypted when block map is generated.",
+      "parentUuid": "f465d6c4_e4c943ad",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 5
+      },
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d468d2a0_f6165998",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 1
@@ -105,6 +201,24 @@
       "writtenOn": "2016-02-01T20:17:42Z",
       "side": 1,
       "message": "let\u0027s also force a sync on the directory to ensure the renaming finishes and gets flushed\n\nhttps://cs.corp.google.com/#android/bootable/recovery/updater/blockimg.cpp\u0026l\u003d638",
+      "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d468d2a0_5151cf5c",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-01T22:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d468d2a0_f6165998",
       "revId": "9e5c87a1bdcc059118d52c473e370951c4753b95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
