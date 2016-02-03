@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b121b0e4_fc5691ac",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-03T17:37:54Z",
+      "side": 1,
+      "message": "(i don\u0027t think you actually need the trailing \\n --- that\u0027s just historical cruft from before froyo even.)",
+      "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f7dc9a_0557c6aa",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-03T17:37:54Z",
+      "side": 1,
+      "message": "memset here but {} above? pick one?",
+      "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9124acf4_b309e348",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-03T17:37:54Z",
+      "side": 1,
+      "message": "do you guys prefer _ to - in long arguments?",
+      "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
