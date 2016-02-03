@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "711bb8b8_005a1a78",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-03T18:43:37Z",
+      "side": 1,
+      "message": "I see. liblog has taken care of this.",
+      "parentUuid": "b121b0e4_fc5691ac",
+      "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f7dc9a_0557c6aa",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-03T17:37:54Z",
       "side": 1,
       "message": "memset here but {} above? pick one?",
+      "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3115c084_d8691d3a",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-03T18:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f7dc9a_0557c6aa",
       "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -65,6 +101,24 @@
       "side": 1,
       "message": "not really.\n\nyabinc, please feel free to switch to clear-bcb and etc.",
       "parentUuid": "9124acf4_b309e348",
+      "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31fce07c_666212bc",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-03T18:43:37Z",
+      "side": 1,
+      "message": "so it\u0027s a convention to use - in arguments, because old shells may display _ as space.",
+      "parentUuid": "b121b0e4_3c1b0904",
       "revId": "f326eeb3c0111c9a9bc9724b528bc51bdbc5bb61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
