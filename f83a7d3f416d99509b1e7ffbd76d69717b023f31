@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1be2490_0f4629ac",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-03T01:54:56Z",
+      "side": 1,
+      "message": "might have been clearer to return bool and take a std::vector to fill? (and leave the contents of that unspecified if you return false.)",
+      "revId": "f83a7d3f416d99509b1e7ffbd76d69717b023f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
