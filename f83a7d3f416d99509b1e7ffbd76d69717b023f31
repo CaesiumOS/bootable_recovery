@@ -16,6 +16,24 @@
       "revId": "f83a7d3f416d99509b1e7ffbd76d69717b023f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f7dc9a_5a7ec9f4",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-03T05:56:54Z",
+      "side": 1,
+      "message": "done. and cleaned up the load_keys() function by replacing \"goto exit\" with \"return false\".",
+      "parentUuid": "d1be2490_0f4629ac",
+      "revId": "f83a7d3f416d99509b1e7ffbd76d69717b023f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
