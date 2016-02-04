@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31c3005d_3e8e661d",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T21:24:11Z",
+      "side": 1,
+      "message": "return nullptr may change the logic? I haven\u0027t seen a example using package_extract_file(package_path). I think it depends on how package_extract_file(packet_path) is used. If it is used as a single statement, which might be run by SequenceFn(), return nullptr means stop executing further statements, while return v means continue anyway.",
+      "parentUuid": "31fce07c_c98796cc",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 25
+      },
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_830d7188",
         "filename": "updater/install.cpp",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-02-04T02:52:34Z",
       "side": 1,
       "message": "i don\u0027t know how comes the \"args[0]-\u003esize \u003c 0\" case in the original code. but feels like we need to FreeValue(args[0]) as well?",
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3115c084_0ef08cf3",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T21:24:11Z",
+      "side": 1,
+      "message": "\u003e i don\u0027t know how comes the \"args[0]-\u003esize \u003c 0\" case in the original\n \u003e code. but feels like we need to FreeValue(args[0]) as well?\n\nYes, done. Value-\u003esize can be -1 like setting by L615.",
+      "parentUuid": "711bb8b8_830d7188",
       "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
