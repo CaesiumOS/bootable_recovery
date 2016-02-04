@@ -33,6 +33,24 @@
       "revId": "912604d199f1b741f7f28a4f07944af15196393c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d15c6466_1ff70bf4",
+        "filename": "applypatch/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-02-04T06:41:09Z",
+      "side": 1,
+      "message": "Sure, that would be great since update_engine is already using BoringSSL so I don\u0027t need to introduce extra dependency for including imgpatch. I could do the switch if you want, do you have a bug for this?",
+      "parentUuid": "f127a8f2_befb7129",
+      "revId": "912604d199f1b741f7f28a4f07944af15196393c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
