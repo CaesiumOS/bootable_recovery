@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71c9f878_d6d47940",
+        "filename": "updater/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f127a8f2_146d3946",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "revId": "44a7b454108bafe293ce68888027536585c4750f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_e189bd50",
         "filename": "updater/install.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-02-04T22:08:53Z",
       "side": 1,
       "message": "i guess you meant to have one more space here",
+      "range": {
+        "startLine": 1199,
+        "startChar": 55,
+        "endLine": 1199,
+        "endChar": 59
+      },
+      "revId": "44a7b454108bafe293ce68888027536585c4750f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711bb8b8_fc0206e9",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711bb8b8_e189bd50",
       "range": {
         "startLine": 1199,
         "startChar": 55,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5116b490_1851ece4",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5116b490_1dbb9ef9",
+      "range": {
+        "startLine": 1201,
+        "startChar": 4,
+        "endLine": 1201,
+        "endChar": 6
+      },
+      "revId": "44a7b454108bafe293ce68888027536585c4750f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_e1725d26",
         "filename": "updater/install.cpp",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2016-02-04T22:08:53Z",
       "side": 1,
       "message": "indentation",
+      "range": {
+        "startLine": 1356,
+        "startChar": 4,
+        "endLine": 1356,
+        "endChar": 6
+      },
+      "revId": "44a7b454108bafe293ce68888027536585c4750f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31fce07c_023b3370",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711bb8b8_e1725d26",
       "range": {
         "startLine": 1356,
         "startChar": 4,
