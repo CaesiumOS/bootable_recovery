@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3115c084_f9933b7b",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T02:10:15Z",
+      "side": 1,
+      "message": "this will make it retry one more time (benign though) if found unknown patch format.\n\ni was thinking about hoisting L924-L936 and L968-985 out of the do loop the other day. we can do the header comparisons outside the loop and store the result in some bool like use_bsdiff.",
+      "range": {
+        "startLine": 985,
+        "startChar": 12,
+        "endLine": 985,
+        "endChar": 18
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5116b490_e788b10a",
         "filename": "applypatch/applypatch.cpp",
         "patchSetId": 2
@@ -189,6 +212,52 @@
         "startChar": 4,
         "endLine": 96,
         "endChar": 24
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f127a8f2_9f85c77e",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T02:10:15Z",
+      "side": 1,
+      "message": "there\u0027s a FreeValue() deleter for Value",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f7dc9a_0d1fe839",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T02:10:15Z",
+      "side": 1,
+      "message": "decltype(\u0026free) looks clearer",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 41
       },
       "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
