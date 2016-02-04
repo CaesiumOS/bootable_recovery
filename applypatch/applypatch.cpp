@@ -25,6 +25,9 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include <memory>
+#include <string>
+
 #include <android-base/strings.h>
 
 #include "mincrypt/sha.h"
@@ -67,25 +70,29 @@ int LoadFileContents(const char* filename, FileContents* file) {
     }
 
     file->size = file->st.st_size;
-    file->data = reinterpret_cast<unsigned char*>(malloc(file->size));
+    file->data = nullptr;
+
+    std::unique_ptr<unsigned char, void(*)(void*)> data(
+            reinterpret_cast<unsigned char*>(malloc(file->size)), free);
+    if (data == nullptr) {
+        printf("failed to allocate memory: %s\n", strerror(errno));
+        return -1;
+    }
 
     FILE* f = fopen(filename, "rb");
     if (f == NULL) {
         printf("failed to open \"%s\": %s\n", filename, strerror(errno));
-        free(file->data);
-        file->data = NULL;
         return -1;
     }
 
-    size_t bytes_read = fread(file->data, 1, file->size, f);
+    size_t bytes_read = fread(data.get(), 1, file->size, f);
     if (bytes_read != static_cast<size_t>(file->size)) {
         printf("short read of \"%s\" (%zu bytes of %zd)\n", filename, bytes_read, file->size);
-        free(file->data);
-        file->data = NULL;
+        fclose(f);
         return -1;
     }
     fclose(f);
-
+    file->data = data.release();
     SHA_hash(file->data, file->size, file->sha1);
     return 0;
 }
@@ -594,11 +601,17 @@ ssize_t FileSink(const unsigned char* data, ssize_t len, void* token) {
     return done;
 }
 
-typedef struct {
+struct MemorySinkInfo {
     unsigned char* buffer;
     ssize_t size;
     ssize_t pos;
-} MemorySinkInfo;
+
+    MemorySinkInfo() {
+        buffer = nullptr;
+        size = 0;
+        pos = 0;
+    }
+};
 
 ssize_t MemorySink(const unsigned char* data, ssize_t len, void* token) {
     MemorySinkInfo* msi = reinterpret_cast<MemorySinkInfo*>(token);
@@ -820,7 +833,7 @@ static int GenerateTarget(FileContents* source_file,
     int output;
     MemorySinkInfo msi;
     FileContents* source_to_use;
-    char* outname;
+    std::string outname;
     int made_copy = 0;
 
     // assume that target_filename (eg "/system/app/Foo.apk") is located
@@ -925,7 +938,7 @@ static int GenerateTarget(FileContents* source_file,
         SinkFn sink = NULL;
         void* token = NULL;
         output = -1;
-        outname = NULL;
+        outname.clear();
         if (strncmp(target_filename, "MTD:", 4) == 0 ||
             strncmp(target_filename, "EMMC:", 5) == 0) {
             // We store the decoded output in memory.
@@ -940,14 +953,12 @@ static int GenerateTarget(FileContents* source_file,
             token = &msi;
         } else {
             // We write the decoded output to "<tgt-file>.patch".
-            outname = reinterpret_cast<char*>(malloc(strlen(target_filename) + 10));
-            strcpy(outname, target_filename);
-            strcat(outname, ".patch");
-
-            output = open(outname, O_WRONLY | O_CREAT | O_TRUNC | O_SYNC, S_IRUSR | S_IWUSR);
+            outname = std::string(target_filename) + ".patch";
+            output = open(outname.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_SYNC,
+                          S_IRUSR | S_IWUSR);
             if (output < 0) {
                 printf("failed to open output file %s: %s\n",
-                       outname, strerror(errno));
+                       outname.c_str(), strerror(errno));
                 return 1;
             }
             sink = FileSink;
@@ -971,16 +982,16 @@ static int GenerateTarget(FileContents* source_file,
                                      patch, sink, token, &ctx, bonus_data);
         } else {
             printf("Unknown patch file format\n");
-            return 1;
+            result = 1;
         }
 
         if (output >= 0) {
             if (fsync(output) != 0) {
-                printf("failed to fsync file \"%s\" (%s)\n", outname, strerror(errno));
+                printf("failed to fsync file \"%s\" (%s)\n", outname.c_str(), strerror(errno));
                 result = 1;
             }
             if (close(output) != 0) {
-                printf("failed to close file \"%s\" (%s)\n", outname, strerror(errno));
+                printf("failed to close file \"%s\" (%s)\n", outname.c_str(), strerror(errno));
                 result = 1;
             }
         }
@@ -992,8 +1003,8 @@ static int GenerateTarget(FileContents* source_file,
             } else {
                 printf("applying patch failed; retrying\n");
             }
-            if (outname != NULL) {
-                unlink(outname);
+            if (!outname.empty()) {
+                unlink(outname.c_str());
             }
         } else {
             // succeeded; no need to retry
@@ -1019,17 +1030,17 @@ static int GenerateTarget(FileContents* source_file,
     } else {
         // Give the .patch file the same owner, group, and mode of the
         // original source file.
-        if (chmod(outname, source_to_use->st.st_mode) != 0) {
-            printf("chmod of \"%s\" failed: %s\n", outname, strerror(errno));
+        if (chmod(outname.c_str(), source_to_use->st.st_mode) != 0) {
+            printf("chmod of \"%s\" failed: %s\n", outname.c_str(), strerror(errno));
             return 1;
         }
-        if (chown(outname, source_to_use->st.st_uid, source_to_use->st.st_gid) != 0) {
-            printf("chown of \"%s\" failed: %s\n", outname, strerror(errno));
+        if (chown(outname.c_str(), source_to_use->st.st_uid, source_to_use->st.st_gid) != 0) {
+            printf("chown of \"%s\" failed: %s\n", outname.c_str(), strerror(errno));
             return 1;
         }
 
         // Finally, rename the .patch file to replace the target file.
-        if (rename(outname, target_filename) != 0) {
+        if (rename(outname.c_str(), target_filename) != 0) {
             printf("rename of .patch to \"%s\" failed: %s\n", target_filename, strerror(errno));
             return 1;
         }
