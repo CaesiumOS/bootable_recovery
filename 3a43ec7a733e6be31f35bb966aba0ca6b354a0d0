@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31fce07c_c98796cc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T02:52:34Z",
+      "side": 1,
+      "message": "\"FreeValue(v); v \u003d nullptr;\"?",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 25
+      },
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711bb8b8_830d7188",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T02:52:34Z",
+      "side": 1,
+      "message": "i don\u0027t know how comes the \"args[0]-\u003esize \u003c 0\" case in the original code. but feels like we need to FreeValue(args[0]) as well?",
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
