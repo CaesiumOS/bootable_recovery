@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71c9f878_93c05357",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c3005d_4941b192",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3115c084_f9933b7b",
         "filename": "applypatch/applypatch.cpp",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2016-02-04T02:10:15Z",
       "side": 1,
       "message": "this will make it retry one more time (benign though) if found unknown patch format.\n\ni was thinking about hoisting L924-L936 and L968-985 out of the do loop the other day. we can do the header comparisons outside the loop and store the result in some bool like use_bsdiff.",
+      "range": {
+        "startLine": 985,
+        "startChar": 12,
+        "endLine": 985,
+        "endChar": 18
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711bb8b8_86961fc0",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done. seem better.",
+      "parentUuid": "3115c084_f9933b7b",
       "range": {
         "startLine": 985,
         "startChar": 12,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "11f7dc9a_4341c192",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "5116b490_e788b10a",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f7dc9a_0d1d2850",
         "filename": "applypatch/applypatch.cpp",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2016-02-04T01:58:39Z",
       "side": 1,
       "message": "took me a while to convince myself that msi.buffer is only !\u003d nullptr *if* output \u003d\u003d -1. seems like msi.buffer a std::unique_ptr would be a huge improvement?\n\n(s/output \u003c 0/output_fd \u003d\u003d -1/ for clarity too?)",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711bb8b8_26e3eb59",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "change output \u003c 0 to target_is_partition.\nchange MemorySinkInfo to std::string.",
+      "parentUuid": "11f7dc9a_0d1d2850",
       "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "31fce07c_4c7f34f3",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b121b0e4_afda1a37",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5116b490_8771fde6",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
@@ -104,6 +200,30 @@
       "writtenOn": "2016-02-04T01:58:39Z",
       "side": 1,
       "message": "StringPrintf or +?",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71c9f878_737e578e",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5116b490_8771fde6",
       "range": {
         "startLine": 51,
         "startChar": 5,
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "3115c084_ee67f0f4",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c3005d_e9599d84",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31fce07c_3684b533",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
@@ -150,6 +294,24 @@
       "writtenOn": "2016-02-04T01:58:39Z",
       "side": 1,
       "message": "why do you need to do this?",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f7dc9a_038fb9e2",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "changed to using set\u003cstring\u003e and deleting opened filenames directly.",
+      "parentUuid": "31fce07c_3684b533",
       "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -173,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "31fce07c_879d754d",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "use set\u003cstring\u003e to simplify the implementation. and we don\u0027t need to worry about deleting the same file twice.",
+      "parentUuid": "31c3005d_691f4d9d",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_3084c533",
         "filename": "applypatch/main.cpp",
         "patchSetId": 2
@@ -184,6 +364,30 @@
       "writtenOn": "2016-02-04T01:58:39Z",
       "side": 1,
       "message": "maybe in a separate patch switch FileContents over to using a std::string? seems like some of the other problems go away then, with less code?",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c3005d_9b486c0e",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "sounds good.",
+      "parentUuid": "711bb8b8_3084c533",
       "range": {
         "startLine": 79,
         "startChar": 16,
@@ -219,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "f127a8f2_f4618512",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "maybe I protected the static function ParsePatchArgs too much.",
+      "parentUuid": "f127a8f2_3f8c9bb3",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f127a8f2_9f85c77e",
         "filename": "applypatch/main.cpp",
         "patchSetId": 2
@@ -242,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "5116b490_bdd1aa27",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f127a8f2_9f85c77e",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f7dc9a_0d1fe839",
         "filename": "applypatch/main.cpp",
         "patchSetId": 2
@@ -253,6 +505,30 @@
       "writtenOn": "2016-02-04T02:10:15Z",
       "side": 1,
       "message": "decltype(\u0026free) looks clearer",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c3005d_3b1bd803",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T20:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f7dc9a_0d1fe839",
       "range": {
         "startLine": 107,
         "startChar": 26,
