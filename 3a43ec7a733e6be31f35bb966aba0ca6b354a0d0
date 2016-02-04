@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b121b0e4_0807dc34",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:03:28Z",
+      "side": 1,
+      "message": "I saw most cases in updater-script is package_extract_file(package_path, destination_path). So change the logic in L579 might be more useful. However, I think using assert() to check return values in updater-script might be more convenient.",
+      "parentUuid": "5116b490_d8063469",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 25
+      },
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_830d7188",
         "filename": "updater/install.cpp",
         "patchSetId": 1
