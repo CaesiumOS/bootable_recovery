@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c3005d_4941b192",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "can we rename this output_fd?",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5116b490_e788b10a",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "this would fail to free msi.buffer too. should MemorySinkInfo own the pointer?",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f7dc9a_0d1d2850",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "took me a while to convince myself that msi.buffer is only !\u003d nullptr *if* output \u003d\u003d -1. seems like msi.buffer a std::unique_ptr would be a huge improvement?\n\n(s/output \u003c 0/output_fd \u003d\u003d -1/ for clarity too?)",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b121b0e4_afda1a37",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "std::unique_ptr this too while you\u0027re here?",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5116b490_8771fde6",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "StringPrintf or +?",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c3005d_e9599d84",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "StringPrintf or +?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31fce07c_3684b533",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "why do you need to do this?",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31c3005d_691f4d9d",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "why not just have two std::vectors? don\u0027t mutate the input and just fill the output vector with the filenames you want to remove?",
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711bb8b8_3084c533",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "maybe in a separate patch switch FileContents over to using a std::string? seems like some of the other problems go away then, with less code?",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f127a8f2_3f8c9bb3",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-04T01:58:39Z",
+      "side": 1,
+      "message": "do we actually need to do this, or can we just rely on the caller\u0027s vectors going out of scope?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "b09194b83f2d99c2b3b2112ecc9c2d06f3b07394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
