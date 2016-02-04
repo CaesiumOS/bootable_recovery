@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d19b848b_81d25a82",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T02:10:15Z",
+      "side": 1,
+      "message": "duplicate of L58",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "12aa92c644d9ba2fe5b1d46b89e73009e7bd5eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_50dea193",
         "filename": "applypatch/applypatch.cpp",
         "patchSetId": 1
