@@ -16,6 +16,24 @@
       "revId": "c48cb5e5972bbeb1cacbe37b80a3e9f8003b54b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5116b490_42c6d375",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T18:25:14Z",
+      "side": 1,
+      "message": "sg. i\u0027ll take care of that later",
+      "parentUuid": "b121b0e4_b2d1dd27",
+      "revId": "c48cb5e5972bbeb1cacbe37b80a3e9f8003b54b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
