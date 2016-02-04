@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f127a8f2_a7923d18",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2016-02-04T22:37:14Z",
+      "side": 1,
+      "message": "reinterpret_cast\u003cT*\u003e here and in many other places of this directory are overkill and potentially more dangerous.\nstatic_cast should be enough to convert void* to T*.",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "efdf534c91e7b55e570997de2cd93a6472e4705d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
