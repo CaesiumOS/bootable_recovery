@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11f7dc9a_1944464e",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:42:31Z",
+      "side": 1,
+      "message": "yes, I can change this file first to not introduce more.",
+      "parentUuid": "f127a8f2_a7923d18",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "efdf534c91e7b55e570997de2cd93a6472e4705d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31fce07c_02d973a2",
         "filename": "applypatch/imgpatch.cpp",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2016-02-04T22:40:29Z",
       "side": 1,
       "message": "shouldn\u0027t we check this returns Z_OK?",
+      "revId": "efdf534c91e7b55e570997de2cd93a6472e4705d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5116b490_d34f37bb",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-04T23:42:31Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "31fce07c_02d973a2",
       "revId": "efdf534c91e7b55e570997de2cd93a6472e4705d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
