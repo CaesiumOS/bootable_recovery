@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5116b490_d8063469",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-04T22:08:53Z",
+      "side": 1,
+      "message": "yes, it will be part of updater-script and be called from there (SequenceFn()).\n\n(i\u0027d prefer to change the logic here to make it stop on failure.)",
+      "parentUuid": "31c3005d_3e8e661d",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 25
+      },
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_830d7188",
         "filename": "updater/install.cpp",
         "patchSetId": 1
