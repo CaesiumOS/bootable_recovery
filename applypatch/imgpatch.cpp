@@ -129,7 +129,6 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size,
             size_t src_len = Read8(deflate_header+8);
             size_t patch_offset = Read8(deflate_header+16);
             size_t expanded_len = Read8(deflate_header+24);
-            size_t target_len = Read8(deflate_header+32);
             int level = Read4(deflate_header+40);
             int method = Read4(deflate_header+44);
             int windowBits = Read4(deflate_header+48);
@@ -224,7 +223,7 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size,
             strm.opaque = Z_NULL;
             strm.avail_in = uncompressed_target_size;
             strm.next_in = uncompressed_target_data;
-            ret = deflateInit2(&strm, level, method, windowBits, memLevel, strategy);
+            deflateInit2(&strm, level, method, windowBits, memLevel, strategy);
             do {
                 strm.avail_out = temp_size;
                 strm.next_out = temp_data;
