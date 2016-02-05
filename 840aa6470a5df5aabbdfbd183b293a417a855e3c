@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1e38448_21beaee9",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-05T19:45:44Z",
+      "side": 1,
+      "message": "/recovery/testdata/",
+      "range": {
+        "startLine": 45,
+        "startChar": 36,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "840aa6470a5df5aabbdfbd183b293a417a855e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
