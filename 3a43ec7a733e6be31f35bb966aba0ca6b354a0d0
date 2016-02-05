@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "91a74cbf_b530c88e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-05T01:56:11Z",
+      "side": 1,
+      "message": "(single parameter version has actually become the majority with the move to block-based OTA (https://cs.corp.google.com/#android/build/tools/releasetools/common.py\u0026l\u003d1313 for example) it\u0027s called as an inline parameter, which cannot be asserted. as edify doesn\u0027t support var assignment ithings. but we don\u0027t need to really worry much about this line, since either way the script will abort.)",
+      "parentUuid": "b121b0e4_0807dc34",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 25
+      },
+      "revId": "3a43ec7a733e6be31f35bb966aba0ca6b354a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711bb8b8_830d7188",
         "filename": "updater/install.cpp",
         "patchSetId": 1
