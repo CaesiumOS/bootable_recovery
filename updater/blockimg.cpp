@@ -1500,6 +1500,10 @@ pbiudone:
     if (params.isunresumable || (!params.canwrite && params.createdstash)) {
         DeleteStash(params.stashbase);
     }
+    // If I/O error occurs, request the recovery process to retry the update.
+    if (errno == EIO && rc != 0) {
+        fprintf(cmd_pipe, "retry_update\n");
+    }
 
     return StringValue(rc == 0 ? strdup("t") : strdup(""));
 }
