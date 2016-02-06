@@ -1461,12 +1461,20 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
 
         if (cmd->f != nullptr && cmd->f(params) == -1) {
             fprintf(stderr, "failed to execute command [%s]\n", line_str.c_str());
+
+            // If I/O error occurs, request the recovery process to retry the update.
+            if (errno == EIO) {
+                fprintf(cmd_pipe, "retry_update\n");
+            }
             goto pbiudone;
         }
 
         if (params.canwrite) {
             if (fsync(params.fd) == -1) {
                 fprintf(stderr, "fsync failed: %s\n", strerror(errno));
+                if (errno == EIO) {
+                    fprintf(cmd_pipe, "retry_update\n");
+                }
                 goto pbiudone;
             }
             fprintf(cmd_pipe, "set_progress %.4f\n", (double) params.written / total_blocks);
@@ -1492,6 +1500,9 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
 pbiudone:
     if (fsync(params.fd) == -1) {
         fprintf(stderr, "fsync failed: %s\n", strerror(errno));
+        if (errno == EIO) {
+            fprintf(cmd_pipe, "retry_update\n");
+        }
     }
     // params.fd will be automatically closed because of the fd_holder above.
 
