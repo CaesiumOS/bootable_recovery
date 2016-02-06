@@ -578,6 +578,11 @@ Value* PackageExtractFileFn(const char* name, State* state,
       done2:
         free(zip_path);
         free(dest_path);
+
+        if (retry_update) {
+            fprintf((reinterpret_cast<UpdaterInfo*>(state->cookie))->cmd_pipe,
+                    "retry_update\n");
+        }
         return StringValue(strdup(success ? "t" : ""));
     } else {
         // The one-argument version returns the contents of the file
@@ -1054,6 +1059,11 @@ Value* FileGetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
     free(filename);
     free(key);
     free(buffer);
+
+    if (retry_update) {
+        fprintf((reinterpret_cast<UpdaterInfo*>(state->cookie))->cmd_pipe,
+                "retry_update\n");
+    }
     return StringValue(result);
 }
 
@@ -1146,6 +1156,11 @@ Value* WriteRawImageFn(const char* name, State* state, int argc, Expr* argv[]) {
 done:
     if (result != partition) FreeValue(partition_value);
     FreeValue(contents);
+
+    if (retry_update) {
+        fprintf((reinterpret_cast<UpdaterInfo*>(state->cookie))->cmd_pipe,
+                "retry_update\n");
+    }
     return StringValue(result);
 }
 
@@ -1231,6 +1246,10 @@ Value* ApplyPatchFn(const char* name, State* state, int argc, Expr* argv[]) {
                             target_sha1, target_size,
                             patchcount, patch_sha_str.data(), patch_ptrs.data(), NULL);
 
+    if (retry_update) {
+        fprintf((reinterpret_cast<UpdaterInfo*>(state->cookie))->cmd_pipe,
+                "retry_update\n");
+    }
     return StringValue(strdup(result == 0 ? "t" : ""));
 }
 
@@ -1258,6 +1277,10 @@ Value* ApplyPatchCheckFn(const char* name, State* state,
     }
     free(sha1s);
 
+    if (retry_update) {
+        fprintf((reinterpret_cast<UpdaterInfo*>(state->cookie))->cmd_pipe,
+                "retry_update\n");
+    }
     return StringValue(strdup(result == 0 ? "t" : ""));
 }
 
@@ -1493,6 +1516,11 @@ Value* SetStageFn(const char* name, State* state, int argc, Expr* argv[]) {
     ota_fclose(f);
 
     free(stagestr);
+
+    if (retry_update) {
+        fprintf((reinterpret_cast<UpdaterInfo*>(state->cookie))->cmd_pipe,
+                "retry_update\n");
+    }
     return StringValue(filename);
 }
 

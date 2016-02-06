@@ -1502,6 +1502,11 @@ pbiudone:
         DeleteStash(params.stashbase);
     }
 
+    // Request recovery process to reboot and retry when flag is set.
+    if (retry_update) {
+        fprintf(cmd_pipe, "retry_update\n");
+    }
+
     return StringValue(rc == 0 ? strdup("t") : strdup(""));
 }
 

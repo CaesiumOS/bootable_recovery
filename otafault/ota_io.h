@@ -26,6 +26,8 @@
 #include <stdio.h>
 #include <sys/stat.h>
 
+extern bool retry_update;
+
 int ota_open(const char* path, int oflags);
 
 int ota_open(const char* path, int oflags, mode_t mode);
