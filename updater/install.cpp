@@ -567,6 +567,9 @@ Value* PackageExtractFileFn(const char* name, State* state,
             if (fsync(fd) == -1) {
                 printf("fsync of \"%s\" failed: %s\n", dest_path, strerror(errno));
                 success = false;
+                if (errno == EIO) {
+                    retry_update = true;
+                }
             }
             if (close(fd) == -1) {
                 printf("close of \"%s\" failed: %s\n", dest_path, strerror(errno));
@@ -577,6 +580,9 @@ Value* PackageExtractFileFn(const char* name, State* state,
       done2:
         free(zip_path);
         free(dest_path);
+        if (retry_update) {
+            fprintf(((UpdaterInfo*)(state->cookie))->cmd_pipe, "retry_update\n");
+        }
         return StringValue(strdup(success ? "t" : ""));
     } else {
         // The one-argument version returns the contents of the file

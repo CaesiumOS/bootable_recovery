@@ -24,4 +24,6 @@ void uiPrintf(State* state, const char* format, ...);
 
 static int make_parents(char* name);
 
+static bool retry_update = false;
+
 #endif

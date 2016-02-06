@@ -142,6 +142,10 @@ static int read_all(int fd, uint8_t* data, size_t size) {
         ssize_t r = TEMP_FAILURE_RETRY(read(fd, data+so_far, size-so_far));
         if (r == -1) {
             fprintf(stderr, "read failed: %s\n", strerror(errno));
+            // If I/O error occurs, set the retry-update flag.
+            if (errno == EIO) {
+                retry_update = true;
+            }
             return -1;
         }
         so_far += r;
@@ -159,6 +163,9 @@ static int write_all(int fd, const uint8_t* data, size_t size) {
         ssize_t w = TEMP_FAILURE_RETRY(write(fd, data+written, size-written));
         if (w == -1) {
             fprintf(stderr, "write failed: %s\n", strerror(errno));
+            if (errno == EIO) {
+                retry_update = true;
+            }
             return -1;
         }
         written += w;
@@ -624,6 +631,9 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
 
     if (fsync(fd) == -1) {
         fprintf(stderr, "fsync \"%s\" failed: %s\n", fn.c_str(), strerror(errno));
+        if (errno == EIO) {
+            retry_update = true;
+        }
         return -1;
     }
 
@@ -644,6 +654,9 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
 
     if (fsync(dfd) == -1) {
         fprintf(stderr, "fsync \"%s\" failed: %s\n", dname.c_str(), strerror(errno));
+        if (errno == EIO) {
+            retry_update = true;
+        }
         return -1;
     }
 
@@ -1461,12 +1474,16 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
 
         if (cmd->f != nullptr && cmd->f(params) == -1) {
             fprintf(stderr, "failed to execute command [%s]\n", line_str.c_str());
+
             goto pbiudone;
         }
 
         if (params.canwrite) {
             if (fsync(params.fd) == -1) {
                 fprintf(stderr, "fsync failed: %s\n", strerror(errno));
+                if (errno == EIO) {
+                    retry_update = true;
+                }
                 goto pbiudone;
             }
             fprintf(cmd_pipe, "set_progress %.4f\n", (double) params.written / total_blocks);
@@ -1492,6 +1509,9 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
 pbiudone:
     if (fsync(params.fd) == -1) {
         fprintf(stderr, "fsync failed: %s\n", strerror(errno));
+        if (errno == EIO) {
+            retry_update = true;
+        }
     }
     // params.fd will be automatically closed because of the fd_holder above.
 
@@ -1499,6 +1519,11 @@ pbiudone:
     // a verification run and we created the stash.
     if (params.isunresumable || (!params.canwrite && params.createdstash)) {
         DeleteStash(params.stashbase);
+    }
+
+    // Request recovery process to reboot and retry when flag is set.
+    if (retry_update) {
+        fprintf(cmd_pipe, "retry_update\n");
     }
 
     return StringValue(rc == 0 ? strdup("t") : strdup(""));

@@ -36,6 +36,7 @@
 
 #include <adb.h>
 #include <android-base/file.h>
+#include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
 #include <cutils/android_reboot.h>
 #include <cutils/properties.h>
@@ -58,6 +59,7 @@ struct selabel_handle *sehandle;
 static const struct option OPTIONS[] = {
   { "send_intent", required_argument, NULL, 'i' },
   { "update_package", required_argument, NULL, 'u' },
+  { "retry_count", required_argument, NULL, 'n' },
   { "wipe_data", no_argument, NULL, 'w' },
   { "wipe_cache", no_argument, NULL, 'c' },
   { "show_text", no_argument, NULL, 't' },
@@ -84,6 +86,7 @@ static const char *TEMPORARY_INSTALL_FILE = "/tmp/last_install";
 static const char *LAST_KMSG_FILE = "/cache/recovery/last_kmsg";
 static const char *LAST_LOG_FILE = "/cache/recovery/last_log";
 static const int KEEP_LOG_COUNT = 10;
+static const int EIO_RETRY_COUNT = 2;
 
 RecoveryUI* ui = NULL;
 char* locale = NULL;
@@ -1092,11 +1095,13 @@ main(int argc, char **argv) {
     bool sideload_auto_reboot = false;
     bool just_exit = false;
     bool shutdown_after = false;
+    int retry_count = 0;
 
     int arg;
     while ((arg = getopt_long(argc, argv, "", OPTIONS, NULL)) != -1) {
         switch (arg) {
         case 'i': send_intent = optarg; break;
+        case 'n': android::base::ParseInt(optarg, &retry_count, 0); break;
         case 'u': update_package = optarg; break;
         case 'w': should_wipe_data = true; break;
         case 'c': should_wipe_cache = true; break;
@@ -1195,7 +1200,34 @@ main(int argc, char **argv) {
         }
         if (status != INSTALL_SUCCESS) {
             ui->Print("Installation aborted.\n");
+            // When I/O error happens, reboot and retry installation two times
+            // before we abandon this OTA update.
+            if (status == INSTALL_RETRY && retry_count < EIO_RETRY_COUNT) {
+                struct bootloader_message boot {};
+                strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
+                strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
+                // Find and increment the retry counter field in BCB.
+                for (int i = 1; i < argc; ++i) {
+                    if (strstr(argv[i], "retry_count") != nullptr) {
+                        char buffer[20];
+                        sprintf(buffer, "--retry_count=%d\n", retry_count+1);
+                        strlcat(boot.recovery, buffer, sizeof(boot.recovery));
+                    }
+                    else {
+                        strlcat(boot.recovery, argv[i], sizeof(boot.recovery));
+                        strlcat(boot.recovery, "\n", sizeof(boot.recovery));
+                    }
+                }
+                if (retry_count == 0) {
+                    strlcat(boot.recovery, "--retry_count=1\n", sizeof(boot.recovery));
+                }
 
+                copy_logs();
+                ui->Print("Retry %d times\n", retry_count);
+                set_bootloader_message(&boot);
+                property_set(ANDROID_RB_PROPERTY,  "reboot,recovery");
+                sleep(10);
+            }
             // If this is an eng or userdebug build, then automatically
             // turn the text display on if the script fails so the error
             // message is visible.
