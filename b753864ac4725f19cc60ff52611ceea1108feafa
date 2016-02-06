@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91890cab_4504be5f",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-06T19:14:01Z",
+      "side": 1,
+      "message": "what if it\u0027s a sideload?",
+      "revId": "b753864ac4725f19cc60ff52611ceea1108feafa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f165e8c4_5d380fa4",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-06T19:14:01Z",
+      "side": 1,
+      "message": "too late to check errno here. it may have been reset by other I/O operations",
+      "range": {
+        "startLine": 1504,
+        "startChar": 8,
+        "endLine": 1504,
+        "endChar": 13
+      },
+      "revId": "b753864ac4725f19cc60ff52611ceea1108feafa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
