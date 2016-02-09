@@ -22,6 +22,30 @@
       "revId": "b6816ad57f2b48c800fc5379075edacdbd454c9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddbd58cb_d6a56211",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-02-09T23:48:43Z",
+      "side": 1,
+      "message": "Done\ntarget_len is actually the length of *uncompressed* target ¯\\_(ツ)_/¯",
+      "parentUuid": "3115c084_3ffe5056",
+      "range": {
+        "startLine": 233,
+        "startChar": 36,
+        "endLine": 233,
+        "endChar": 40
+      },
+      "revId": "b6816ad57f2b48c800fc5379075edacdbd454c9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
