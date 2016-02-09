@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd9a6476_52b894ee",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-09T02:56:51Z",
+      "side": 1,
+      "message": "use snprintf or android::base::StringPrintf() instead?",
+      "range": {
+        "startLine": 1213,
+        "startChar": 24,
+        "endLine": 1213,
+        "endChar": 31
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_d2cba467",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-09T02:56:51Z",
+      "side": 1,
+      "message": "if retry_count \u003d\u003d 0, add --retry_count argument, else increase --retry_count argument. will making this logic to a separate function be more readable?",
+      "range": {
+        "startLine": 1221,
+        "startChar": 16,
+        "endLine": 1221,
+        "endChar": 39
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d8e7442_aeceb778",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-09T02:56:51Z",
+      "side": 1,
+      "message": "add comment? sleep(UINT_MAX)?",
+      "range": {
+        "startLine": 1229,
+        "startChar": 16,
+        "endLine": 1229,
+        "endChar": 26
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd92b865_8bd1ed1d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-09T02:56:51Z",
+      "side": 1,
+      "message": "in internal master, read has been wrapped by ota_read. Shall we apply that patch to aosp first, and set io error flag in ota_io.cpp if errno \u003d\u003d EIO, then retry_update here?",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 43
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd83441c_4aa1b3be",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-09T02:56:51Z",
+      "side": 1,
+      "message": "extra blank line",
+      "range": {
+        "startLine": 1477,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 26
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_edc8c56d",
+        "filename": "updater/install.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-09T02:56:51Z",
+      "side": 1,
+      "message": "It makes a separate copy for each .cpp file including install.h, I guess it may not be what you want.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
