@@ -22,6 +22,30 @@
       "revId": "696692a3c9fe4bd8879f98f3e85341303f85afd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dd0d03a_1b61237b",
+        "filename": "applypatch/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-02-10T18:12:28Z",
+      "side": 1,
+      "message": "Not a coincidence, I added zlib in https://android-review.googlesource.com/#/c/198551/5/update_engine.gyp\nI\u0027ll add the .pc file in another cl.",
+      "parentUuid": "dd92b865_a54252e4",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "696692a3c9fe4bd8879f98f3e85341303f85afd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
