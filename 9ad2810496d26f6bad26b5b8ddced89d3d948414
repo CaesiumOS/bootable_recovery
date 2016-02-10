@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd0fc4b0_6d00714e",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-10T23:33:11Z",
+      "side": 1,
+      "message": "I was fooled by the logic. we only need to set pSurface \u003d NULL here, because functions like gr_get_width() takes care the case when surface \u003d\u003d nullptr.",
+      "parentUuid": "1da7f0d2_8cc5efaf",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 36
+      },
+      "revId": "9ad2810496d26f6bad26b5b8ddced89d3d948414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bde6e426_f22e8842",
         "filename": "minui/resources.cpp",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2016-02-10T23:20:49Z",
       "side": 1,
       "message": "make path_start as const char*?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "9ad2810496d26f6bad26b5b8ddced89d3d948414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d09ccae_28a14b1c",
+        "filename": "minzip/DirUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-10T23:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0fc4b0_4da80da2",
       "range": {
         "startLine": 99,
         "startChar": 4,
