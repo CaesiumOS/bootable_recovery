@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1da7f0d2_8cc5efaf",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T23:20:49Z",
+      "side": 1,
+      "message": "don\u0027t quite understand the original code. does surface ever get used or free\u0027d? maybe it meant to set pSurface?",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 36
+      },
+      "revId": "9ad2810496d26f6bad26b5b8ddced89d3d948414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bde6e426_f22e8842",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T23:20:49Z",
+      "side": 1,
+      "message": "leaking the surface at L408?",
+      "range": {
+        "startLine": 417,
+        "startChar": 27,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "9ad2810496d26f6bad26b5b8ddced89d3d948414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd0fc4b0_4da80da2",
+        "filename": "minzip/DirUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T23:20:49Z",
+      "side": 1,
+      "message": "make path_start as const char*?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "9ad2810496d26f6bad26b5b8ddced89d3d948414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
