@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dacb4b4_2444b63d",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "same line",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 187,
+        "endChar": 8
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdce9ca2_fa230141",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "remove WS",
+      "range": {
+        "startLine": 1064,
+        "startChar": 32,
+        "endLine": 1064,
+        "endChar": 33
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddc9d89d_79437feb",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "not needed for cpp code as long as it doesn\u0027t incur ambiguity",
+      "range": {
+        "startLine": 1064,
+        "startChar": 34,
+        "endLine": 1064,
+        "endChar": 40
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dbb8cf2_fbb1cb2c",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "EIO_RETRY_COUNT",
+      "range": {
+        "startLine": 1225,
+        "startChar": 69,
+        "endLine": 1225,
+        "endChar": 72
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dbb8cf2_1be6bf2b",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "why do we need to define boot outside update_retry_counter()? move this and L1232 into the function?",
+      "range": {
+        "startLine": 1229,
+        "startChar": 16,
+        "endLine": 1229,
+        "endChar": 50
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dacb4b4_843dcac6",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "\"set_retry_bootloader_message()\"?",
+      "range": {
+        "startLine": 1230,
+        "startChar": 16,
+        "endLine": 1230,
+        "endChar": 36
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdce9ca2_5a679591",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "extra WS",
+      "range": {
+        "startLine": 1235,
+        "startChar": 60,
+        "endLine": 1235,
+        "endChar": 61
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdb5bcf8_5f8aef47",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "ed",
+      "range": {
+        "startLine": 1237,
+        "startChar": 42,
+        "endLine": 1237,
+        "endChar": 43
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dc4c07e_bcda2d92",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "recovery doesn\u0027t have anywhere to exit. change the sleep() line below into else branch and let it fall through from here?",
+      "range": {
+        "startLine": 1238,
+        "startChar": 20,
+        "endLine": 1238,
+        "endChar": 29
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdc1846e_7d7ed342",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "try to use cpp casts for newly added codes reinterpret_cast\u003c\u003e()",
+      "range": {
+        "startLine": 584,
+        "startChar": 21,
+        "endLine": 584,
+        "endChar": 35
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dbec8e3_fa98a5a6",
+        "filename": "updater/install.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-10T06:37:32Z",
+      "side": 1,
+      "message": "since it\u0027s not defined in install.cpp, why declare it here? move the definition to updater.cpp and move the declaration to updater.h?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
