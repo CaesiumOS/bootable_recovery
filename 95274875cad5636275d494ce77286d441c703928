@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d09ccae_c8850ffa",
+        "filename": "otafault/ota_io.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-10T22:31:03Z",
+      "side": 1,
+      "message": "would name like have_eio_error be better. Because this is a flag to notify that EIO error happens, but it doesn\u0027t control how to handle it.",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "95274875cad5636275d494ce77286d441c703928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddc9d89d_dc3cbc1c",
+        "filename": "otafault/ota_io.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-10T22:31:03Z",
+      "side": 1,
+      "message": "if fread() successes, it won\u0027t reset errno to 0. So the error maybe set by a previous function call. Even if you don\u0027t care why sets EIO, I hope you can check both status and errno to make things clear.",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "95274875cad5636275d494ce77286d441c703928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7df0ecdc_9004d433",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-10T22:31:03Z",
+      "side": 1,
+      "message": "no need to wrap line? I guess the column limit here is 100.",
+      "range": {
+        "startLine": 1065,
+        "startChar": 42,
+        "endLine": 1065,
+        "endChar": 56
+      },
+      "revId": "95274875cad5636275d494ce77286d441c703928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bde6e426_32abf04f",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-10T22:31:03Z",
+      "side": 1,
+      "message": "do we need to check every possible places? I think only checking after Evaluate() in main() updater.cpp would be enough. But I am not sure.",
+      "range": {
+        "startLine": 582,
+        "startChar": 8,
+        "endLine": 585,
+        "endChar": 9
+      },
+      "revId": "95274875cad5636275d494ce77286d441c703928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
