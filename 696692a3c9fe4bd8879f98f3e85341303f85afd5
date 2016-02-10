@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd92b865_a54252e4",
+        "filename": "applypatch/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2016-02-10T06:04:29Z",
+      "side": 1,
+      "message": "Since you are building a static library it looks like you need to install a .pc file stating that people linking against \"libimgpatch\" should include these two libraries as well. It could be the case that update_engine compiles just by coincidence because bz2 and z are already dependencies from other libs as well.",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "696692a3c9fe4bd8879f98f3e85341303f85afd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
