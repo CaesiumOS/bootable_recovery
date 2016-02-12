@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7df0ecdc_1799f3a8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-12T19:36:50Z",
+      "side": 1,
+      "message": "can you help reword it a bit since we no longer error out? the message at L480 can be merged here. \"imgdiff only supports gzip kernel compression\" doesn\u0027t hold either (even before this CL).\n\nmaybe something like \"Warning: ... failed at offset ...treating as a normal chunk\"?",
+      "range": {
+        "startLine": 463,
+        "startChar": 17,
+        "endLine": 465,
+        "endChar": 52
+      },
+      "revId": "9fbb734bb23d52fb479179bbce4882343ac59232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
