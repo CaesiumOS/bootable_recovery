@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7df0ecdc_ca0627b4",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-12T02:07:40Z",
+      "side": 1,
+      "message": "(let\u0027s add a printf() here in case we need to debug a \"\u003csha1\u003e\" only failure case some day.)",
+      "revId": "de2e835850d00702f01e6f4f898cf67fd6d85db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d37606b_81fd9a85",
         "filename": "applypatch/main.cpp",
         "patchSetId": 3
