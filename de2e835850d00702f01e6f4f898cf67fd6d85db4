@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd0fc4b0_7f8db35d",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-12T02:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df0ecdc_ca0627b4",
+      "revId": "de2e835850d00702f01e6f4f898cf67fd6d85db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d37606b_81fd9a85",
         "filename": "applypatch/main.cpp",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2016-02-12T02:02:15Z",
       "side": 1,
       "message": "(feels like some day we can change applypatch() to take a const std::vector\u003cValue\u003e\u0026 to avoid generating patch_ptrs.)",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "de2e835850d00702f01e6f4f898cf67fd6d85db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bde6e426_9c974ac0",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-12T02:11:40Z",
+      "side": 1,
+      "message": "I think so.",
+      "parentUuid": "9d37606b_81fd9a85",
       "range": {
         "startLine": 127,
         "startChar": 24,
