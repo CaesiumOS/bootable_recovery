@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bde6e426_3961907b",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-12T00:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9de920fd_f755589c",
+      "range": {
+        "startLine": 80,
+        "startChar": 52,
+        "endLine": 80,
+        "endChar": 54
+      },
+      "revId": "00408848dd016dfafc6fc33af2928c005e996339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7df0ecdc_0430a6e6",
         "filename": "applypatch/applypatch.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9d1200d7_5e1f9140",
+        "filename": "applypatch/applypatch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-12T00:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df0ecdc_0430a6e6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "00408848dd016dfafc6fc33af2928c005e996339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ddaf464_34e998fd",
         "filename": "applypatch/main.cpp",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-02-11T17:20:30Z",
       "side": 1,
       "message": "i\u0027m not sure if this is still a useful case. don\u0027t think we can do anything if we only have sha1 for an (empty) patch. if this is no longer needed, the code below (like L71 and L134) would be cleaner.",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "00408848dd016dfafc6fc33af2928c005e996339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d09ccae_1297c965",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-12T00:29:29Z",
+      "side": 1,
+      "message": "I agree, removed.",
+      "parentUuid": "3ddaf464_34e998fd",
       "range": {
         "startLine": 49,
         "startChar": 48,
