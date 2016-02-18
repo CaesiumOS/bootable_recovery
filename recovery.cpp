@@ -33,10 +33,13 @@
 #include <unistd.h>
 
 #include <chrono>
+#include <map>
 
 #include <adb.h>
 #include <android-base/file.h>
+#include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
+#include <android-base/strings.h>
 #include <cutils/android_reboot.h>
 #include <cutils/properties.h>
 
@@ -84,6 +87,9 @@ static const char *TEMPORARY_INSTALL_FILE = "/tmp/last_install";
 static const char *LAST_KMSG_FILE = "/cache/recovery/last_kmsg";
 static const char *LAST_LOG_FILE = "/cache/recovery/last_log";
 static const int KEEP_LOG_COUNT = 10;
+static const char *BATTERY_INFO_FILE = "/tmp/battery_info";
+static const int BATTERY_OK_LEVEL = 50;  // Valid range is [0,100]
+static const int BATTERY_WITH_CHARGER_OK_LEVEL = 10;
 
 RecoveryUI* ui = NULL;
 char* locale = NULL;
@@ -1058,6 +1064,44 @@ ui_print(const char* format, ...) {
     }
 }
 
+static bool is_battery_ok(int timeout_in_sec = 20) {
+    std::string content;
+    int wait_second = 0;
+    while (!android::base::ReadFileToString(BATTERY_INFO_FILE, &content)) {
+        if (++wait_second > timeout_in_sec) {
+            ui_print("timeout waiting for battery info\n");
+            return false;
+        }
+        sleep(1);
+    }
+    ui_print("wait battery info for %d seconds\n", wait_second);
+    ui_print("%s: %s\n", BATTERY_INFO_FILE, content.c_str());
+    std::map<std::string, std::string> info_map;
+    for (const auto& s : android::base::Split(content, " ")) {
+        size_t pos = s.find('=');
+        if (pos != std::string::npos) {
+            info_map[s.substr(0, pos)] = s.substr(pos + 1);
+        }
+    }
+    bool is_charged = (info_map.find("chg") != info_map.end() && !info_map["chg"].empty());
+    int battery_level = 0;
+    if (info_map.find("l") != info_map.end()) {
+        if (!android::base::ParseInt(info_map["l"].c_str(), &battery_level, 0)) {
+            ui_print("unknown battery level: %s\n", info_map["l"].c_str());
+            return false;
+        }
+    } else {
+        ui_print("no battery level info\n");
+        return false;
+    }
+    if (is_charged) {
+        ui_print("battery charged\n");
+    }
+    ui_print("battery_level: %d\n", battery_level);
+    return is_charged ? (battery_level >= BATTERY_WITH_CHARGER_OK_LEVEL) :
+            (battery_level >= BATTERY_OK_LEVEL);
+}
+
 int
 main(int argc, char **argv) {
     // If this binary is started with the single argument "--adbd",
@@ -1189,18 +1233,23 @@ main(int argc, char **argv) {
     int status = INSTALL_SUCCESS;
 
     if (update_package != NULL) {
-        status = install_package(update_package, &should_wipe_cache, TEMPORARY_INSTALL_FILE, true);
-        if (status == INSTALL_SUCCESS && should_wipe_cache) {
-            wipe_cache(false, device);
-        }
-        if (status != INSTALL_SUCCESS) {
-            ui->Print("Installation aborted.\n");
+        if (!is_battery_ok()) {
+            ui_print("battery capacity is not enough for installing package.\n");
+            status = INSTALL_OMITTED;
+        } else {
+            status = install_package(update_package, &should_wipe_cache, TEMPORARY_INSTALL_FILE, true);
+            if (status == INSTALL_SUCCESS && should_wipe_cache) {
+                wipe_cache(false, device);
+            }
+            if (status != INSTALL_SUCCESS) {
+                ui->Print("Installation aborted.\n");
 
-            // If this is an eng or userdebug build, then automatically
-            // turn the text display on if the script fails so the error
-            // message is visible.
-            if (is_ro_debuggable()) {
-                ui->ShowText(true);
+                // If this is an eng or userdebug build, then automatically
+                // turn the text display on if the script fails so the error
+                // message is visible.
+                if (is_ro_debuggable()) {
+                    ui->ShowText(true);
+                }
             }
         }
     } else if (should_wipe_data) {
@@ -1249,7 +1298,8 @@ main(int argc, char **argv) {
     }
 
     Device::BuiltinAction after = shutdown_after ? Device::SHUTDOWN : Device::REBOOT;
-    if ((status != INSTALL_SUCCESS && !sideload_auto_reboot) || ui->IsTextVisible()) {
+    if ((status != INSTALL_SUCCESS && status != INSTALL_OMITTED && !sideload_auto_reboot) ||
+            ui->IsTextVisible()) {
         Device::BuiltinAction temp = prompt_and_wait(device, status);
         if (temp != Device::NO_ACTION) {
             after = temp;
