@@ -22,6 +22,30 @@
       "revId": "7d626df079196780635068ae13de2fdadccdfa2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82bb7df1_7896e1c6",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-02-19T21:14:41Z",
+      "side": 1,
+      "message": "because even searching for it, i can\u0027t find any documentation about these, so i don\u0027t want to throw away the only \"documentation\" we have.",
+      "parentUuid": "82dc5dfe_f68a98d4",
+      "range": {
+        "startLine": 424,
+        "startChar": 27,
+        "endLine": 424,
+        "endChar": 30
+      },
+      "revId": "7d626df079196780635068ae13de2fdadccdfa2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
