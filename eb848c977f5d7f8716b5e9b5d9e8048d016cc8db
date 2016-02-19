@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82dc5dfe_f3214a96",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-19T06:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b53dae_280bebbc",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "eb848c977f5d7f8716b5e9b5d9e8048d016cc8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2a3597e_490d0589",
         "filename": "install.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-02-19T03:42:51Z",
       "side": 1,
       "message": "OMITTED is an odd choice. SKIPPED? LOW_BATTERY?",
+      "range": {
+        "startLine": 26,
+        "startChar": 70,
+        "endLine": 26,
+        "endChar": 85
+      },
+      "revId": "eb848c977f5d7f8716b5e9b5d9e8048d016cc8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2ca7938_9170fcab",
+        "filename": "install.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-19T06:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a3597e_490d0589",
       "range": {
         "startLine": 26,
         "startChar": 70,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "c2301515_25ebd85a",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-19T06:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82dc5dfe_f3c5ca06",
+      "revId": "eb848c977f5d7f8716b5e9b5d9e8048d016cc8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22aad153_cb7ec940",
         "filename": "recovery.cpp",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2016-02-19T03:42:51Z",
       "side": 1,
       "message": "just call this what it is -- PERCENTAGE -- and lose the comment?",
+      "range": {
+        "startLine": 89,
+        "startChar": 28,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "eb848c977f5d7f8716b5e9b5d9e8048d016cc8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2d5e1d0_54e60295",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-19T06:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22aad153_cb7ec940",
       "range": {
         "startLine": 89,
         "startChar": 28,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "a2d5e1d0_74eb065a",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-19T06:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2301515_05aa1448",
+      "range": {
+        "startLine": 1064,
+        "startChar": 26,
+        "endLine": 1064,
+        "endChar": 49
+      },
+      "revId": "eb848c977f5d7f8716b5e9b5d9e8048d016cc8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22aad153_ebc0659f",
         "filename": "recovery.cpp",
         "patchSetId": 2
@@ -122,6 +236,30 @@
       "writtenOn": "2016-02-19T03:42:51Z",
       "side": 1,
       "message": "so do they time out, or does something initialize them? if so, what?",
+      "range": {
+        "startLine": 1094,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 35
+      },
+      "revId": "eb848c977f5d7f8716b5e9b5d9e8048d016cc8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2a3597e_49d505bc",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-02-19T06:19:05Z",
+      "side": 1,
+      "message": "comment changed based on what I know.",
+      "parentUuid": "22aad153_ebc0659f",
       "range": {
         "startLine": 1094,
         "startChar": 0,
