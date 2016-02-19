@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82dc5dfe_f68a98d4",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2016-02-19T18:39:15Z",
+      "side": 1,
+      "message": "Why not just remove this line?",
+      "range": {
+        "startLine": 424,
+        "startChar": 27,
+        "endLine": 424,
+        "endChar": 30
+      },
+      "revId": "7d626df079196780635068ae13de2fdadccdfa2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
