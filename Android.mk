@@ -14,6 +14,33 @@
 
 LOCAL_PATH := $(call my-dir)
 
+# common flags
+recovery_static_libs := \
+    libbatterymonitor \
+    libext4_utils_static \
+    libsparse_static \
+    libminzip \
+    libmtdutils \
+    libmincrypt \
+    libminadbd \
+    libfusesideload \
+    libminui \
+    libpng \
+    libfs_mgr \
+    libbase \
+    libcutils \
+    libutils \
+    liblog \
+    libselinux \
+    libz
+
+recovery_include_dirs := \
+    system/vold \
+    system/extras/ext4_utils \
+    system/core/adb
+
+recovery_api_version := 3
+
 # libfusesideload (static library)
 # ===============================
 include $(CLEAR_VARS)
@@ -26,7 +53,7 @@ LOCAL_MODULE := libfusesideload
 LOCAL_STATIC_LIBRARIES := libcutils libc libmincrypt
 include $(BUILD_STATIC_LIBRARY)
 
-# recovery (static executable)
+# librecovery (static library)
 # ===============================
 include $(CLEAR_VARS)
 
@@ -44,9 +71,7 @@ LOCAL_SRC_FILES := \
     verifier.cpp \
     wear_ui.cpp \
 
-LOCAL_MODULE := recovery
-
-LOCAL_FORCE_STATIC_EXECUTABLE := true
+LOCAL_MODULE := librecovery
 
 ifeq ($(TARGET_USERIMAGES_USE_F2FS),true)
 ifeq ($(HOST_OS),linux)
@@ -54,37 +79,13 @@ LOCAL_REQUIRED_MODULES := mkfs.f2fs
 endif
 endif
 
-RECOVERY_API_VERSION := 3
-RECOVERY_FSTAB_VERSION := 2
-LOCAL_CFLAGS += -DRECOVERY_API_VERSION=$(RECOVERY_API_VERSION)
+LOCAL_CFLAGS += -DRECOVERY_API_VERSION=$(recovery_api_version)
 LOCAL_CFLAGS += -Wno-unused-parameter
 LOCAL_CLANG := true
 
-LOCAL_C_INCLUDES += \
-    system/vold \
-    system/extras/ext4_utils \
-    system/core/adb \
+LOCAL_C_INCLUDES += $(recovery_include_dirs)
 
-LOCAL_STATIC_LIBRARIES := \
-    libbatterymonitor \
-    libext4_utils_static \
-    libsparse_static \
-    libminzip \
-    libz \
-    libmtdutils \
-    libmincrypt \
-    libminadbd \
-    libfusesideload \
-    libminui \
-    libpng \
-    libfs_mgr \
-    libbase \
-    libcutils \
-    libutils \
-    liblog \
-    libselinux \
-    libm \
-    libc
+LOCAL_STATIC_LIBRARIES := $(recovery_static_libs)
 
 LOCAL_HAL_STATIC_LIBRARIES := libhealthd
 
@@ -94,13 +95,38 @@ ifeq ($(TARGET_USERIMAGES_USE_EXT4), true)
     LOCAL_STATIC_LIBRARIES += libext4_utils_static libz
 endif
 
-LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)/sbin
-
 ifeq ($(TARGET_RECOVERY_UI_LIB),)
   LOCAL_SRC_FILES += default_device.cpp
-else
+endif
+
+include $(BUILD_STATIC_LIBRARY)
+
+# recovery (static executable)
+# ===============================
+include $(CLEAR_VARS)
+LOCAL_MODULE := recovery
+LOCAL_FORCE_STATIC_EXECUTABLE := true
+LOCAL_CLANG := true
+LOCAL_SRC_FILES = recovery_main.cpp
+LOCAL_C_INCLUDES += $(recovery_include_dirs)
+LOCAL_CFLAGS += -DRECOVERY_API_VERSION=$(recovery_api_version)
+LOCAL_CFLAGS += -Wno-unused-parameter
+
+ifneq ($(TARGET_RECOVERY_UI_LIB),)
   LOCAL_STATIC_LIBRARIES += $(TARGET_RECOVERY_UI_LIB)
 endif
+
+LOCAL_STATIC_LIBRARIES += \
+    librecovery \
+    $(recovery_static_libs)
+
+ifeq ($(TARGET_USERIMAGES_USE_EXT4), true)
+    LOCAL_STATIC_LIBRARIES += libext4_utils_static libz
+endif
+
+LOCAL_HAL_STATIC_LIBRARIES := libhealthd
+
+LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)/sbin
 
 include $(BUILD_EXECUTABLE)
 
