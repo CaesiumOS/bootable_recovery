@@ -25,13 +25,14 @@
 #include <signal.h>
 #include <fcntl.h>
 
-#include "ui.h"
-#include "cutils/properties.h"
-#include "install.h"
-#include "common.h"
+#include <cutils/properties.h>
+
 #include "adb_install.h"
-#include "minadbd/fuse_adb_provider.h"
+#include "common.h"
 #include "fuse_sideload.h"
+#include "install.h"
+#include "minadbd/fuse_adb_provider.h"
+#include "ui.h"
 
 static RecoveryUI* ui = NULL;
 
