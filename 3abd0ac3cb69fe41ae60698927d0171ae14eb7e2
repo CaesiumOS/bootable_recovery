@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82bb7df1_06b2b812",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-02-28T05:41:05Z",
+      "side": 1,
+      "message": "intent file sits in /cache, do we care about the read attempt here?",
+      "revId": "3abd0ac3cb69fe41ae60698927d0171ae14eb7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
