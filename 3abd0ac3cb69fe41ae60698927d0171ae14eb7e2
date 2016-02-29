@@ -16,6 +16,24 @@
       "revId": "3abd0ac3cb69fe41ae60698927d0171ae14eb7e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e27a7932_ca3c067b",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-02-29T18:34:50Z",
+      "side": 1,
+      "message": "good catch. added in PS3.\n\nthis looks like a dead feature in the recovery code though. the caller (android.os.RecoverySystem) no longer sets the intent, and no one checks and handles the intent on a post-OTA boot. will come up with follow-up CLs to address that.",
+      "parentUuid": "82bb7df1_06b2b812",
+      "revId": "3abd0ac3cb69fe41ae60698927d0171ae14eb7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
