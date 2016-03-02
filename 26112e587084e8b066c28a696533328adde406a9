@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e211990a_1c8af408",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-02T23:37:22Z",
+      "side": 1,
+      "message": "new bits in PS4",
+      "range": {
+        "startLine": 486,
+        "startChar": 22,
+        "endLine": 486,
+        "endChar": 35
+      },
+      "revId": "26112e587084e8b066c28a696533328adde406a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
