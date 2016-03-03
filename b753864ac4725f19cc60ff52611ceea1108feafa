@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dd9c782c_3bbd57de",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Retry isn\u0027t attempted for sideload because the package won\u0027t be available after reboot; and debuggers can resend the same package in recovery mode anyway. \nStill working on radio image EIO scenario",
+      "parentUuid": "91890cab_4504be5f",
+      "revId": "b753864ac4725f19cc60ff52611ceea1108feafa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f165e8c4_5d380fa4",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
