@@ -22,6 +22,30 @@
       "revId": "8eee0dd4d00c4f058f9e3ab50e20c639791ae698",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c26bb568_66de52fa",
+        "filename": "applypatch/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-03T22:55:19Z",
+      "side": 1,
+      "message": "yes. libotafault has a dependency on libminzip.",
+      "parentUuid": "02feade5_4815c581",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "8eee0dd4d00c4f058f9e3ab50e20c639791ae698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "5ffc038be6cffd9155fce4f2212ff351415ee7ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82d1bd8e_0e9daf2e",
+        "filename": "updater/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-03T22:55:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "02feade5_0880dde9",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "5ffc038be6cffd9155fce4f2212ff351415ee7ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
