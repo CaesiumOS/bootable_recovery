@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a26ec178_b923148f",
+        "filename": "otafault/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-03T21:02:55Z",
+      "side": 1,
+      "message": "this is the part that removes the \"WHOLE\" thing. thanks deymo for pointing out the issue (and with examples)!",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "2be50ae537effeb29ebf6d78b25ffd30a02f3ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
