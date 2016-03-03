@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ddc9d89d_87c6f680",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dacb4b4_2444b63d",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 187,
+        "endChar": 8
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdce9ca2_fa230141",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ddc9d89d_427facb3",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc9d89d_79437feb",
+      "range": {
+        "startLine": 1064,
+        "startChar": 34,
+        "endLine": 1064,
+        "endChar": 40
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dbb8cf2_fbb1cb2c",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -82,6 +130,30 @@
       "writtenOn": "2016-02-10T06:37:32Z",
       "side": 1,
       "message": "EIO_RETRY_COUNT",
+      "range": {
+        "startLine": 1225,
+        "startChar": 69,
+        "endLine": 1225,
+        "endChar": 72
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dbb8cf2_ec37d335",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dbb8cf2_fbb1cb2c",
       "range": {
         "startLine": 1225,
         "startChar": 69,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "1dd0d03a_7e1a4593",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dbb8cf2_1be6bf2b",
+      "range": {
+        "startLine": 1229,
+        "startChar": 16,
+        "endLine": 1229,
+        "endChar": 50
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dacb4b4_843dcac6",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -128,6 +224,30 @@
       "writtenOn": "2016-02-10T06:37:32Z",
       "side": 1,
       "message": "\"set_retry_bootloader_message()\"?",
+      "range": {
+        "startLine": 1230,
+        "startChar": 16,
+        "endLine": 1230,
+        "endChar": 36
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1da7f0d2_a6220c3a",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dacb4b4_843dcac6",
       "range": {
         "startLine": 1230,
         "startChar": 16,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "ddc9d89d_6273c8b8",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdce9ca2_5a679591",
+      "range": {
+        "startLine": 1235,
+        "startChar": 60,
+        "endLine": 1235,
+        "endChar": 61
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdb5bcf8_5f8aef47",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -174,6 +318,30 @@
       "writtenOn": "2016-02-10T06:37:32Z",
       "side": 1,
       "message": "ed",
+      "range": {
+        "startLine": 1237,
+        "startChar": 42,
+        "endLine": 1237,
+        "endChar": 43
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdb5bcf8_30c99070",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb5bcf8_5f8aef47",
       "range": {
         "startLine": 1237,
         "startChar": 42,
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "ddc9d89d_226dd0cf",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc4c07e_bcda2d92",
+      "range": {
+        "startLine": 1238,
+        "startChar": 20,
+        "endLine": 1238,
+        "endChar": 29
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdc1846e_7d7ed342",
         "filename": "updater/install.cpp",
         "patchSetId": 4
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "3dacb4b4_ede911d3",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc1846e_7d7ed342",
+      "range": {
+        "startLine": 584,
+        "startChar": 21,
+        "endLine": 584,
+        "endChar": 35
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dbec8e3_fa98a5a6",
         "filename": "updater/install.h",
         "patchSetId": 4
@@ -243,6 +459,30 @@
       "writtenOn": "2016-02-10T06:37:32Z",
       "side": 1,
       "message": "since it\u0027s not defined in install.cpp, why declare it here? move the definition to updater.cpp and move the declaration to updater.h?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "04fb0e271372b6eb415e5cf2813f110e65246863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ddaf464_ce1083a5",
+        "filename": "updater/install.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "moved definition to ota_fault.cpp",
+      "parentUuid": "5dbec8e3_fa98a5a6",
       "range": {
         "startLine": 27,
         "startChar": 0,
