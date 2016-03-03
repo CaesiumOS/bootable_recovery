@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ddbd58cb_5956e3d7",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9a6476_52b894ee",
+      "range": {
+        "startLine": 1213,
+        "startChar": 24,
+        "endLine": 1213,
+        "endChar": 31
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9a6476_d2cba467",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-02-09T02:56:51Z",
       "side": 1,
       "message": "if retry_count \u003d\u003d 0, add --retry_count argument, else increase --retry_count argument. will making this logic to a separate function be more readable?",
+      "range": {
+        "startLine": 1221,
+        "startChar": 16,
+        "endLine": 1221,
+        "endChar": 39
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddbd58cb_795b9ffe",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9a6476_d2cba467",
       "range": {
         "startLine": 1221,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d89b03a_b6db6e63",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d8e7442_aeceb778",
+      "range": {
+        "startLine": 1229,
+        "startChar": 16,
+        "endLine": 1229,
+        "endChar": 26
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd92b865_8bd1ed1d",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2016-02-09T02:56:51Z",
       "side": 1,
       "message": "in internal master, read has been wrapped by ota_read. Shall we apply that patch to aosp first, and set io error flag in ota_io.cpp if errno \u003d\u003d EIO, then retry_update here?",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 43
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_121a8cb5",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "I thought about this idea; and the concern is ota_read/write wrapper was intended for fault injection. Not sure if we want that change in AOSP.",
+      "parentUuid": "dd92b865_8bd1ed1d",
       "range": {
         "startLine": 142,
         "startChar": 39,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3d8e7442_f160a278",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd83441c_4aa1b3be",
+      "range": {
+        "startLine": 1477,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 26
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d89b03a_edc8c56d",
         "filename": "updater/install.h",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2016-02-09T02:56:51Z",
       "side": 1,
       "message": "It makes a separate copy for each .cpp file including install.h, I guess it may not be what you want.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "a66056ab92cfcb55de32f9146fbf27fd1bdc271e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da7a8bf_8ff2d58a",
+        "filename": "updater/install.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "Though multiple copies happens to be fine in this case, it was not my intention. Done.",
+      "parentUuid": "1d89b03a_edc8c56d",
       "range": {
         "startLine": 27,
         "startChar": 0,
