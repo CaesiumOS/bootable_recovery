@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d3aacf7_4306d83f",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-03-03T01:33:48Z",
+      "side": 1,
+      "message": "writeblocks, save stash will return immediately on an EIO failure; so no errno reset should happen before this check.",
+      "range": {
+        "startLine": 1467,
+        "startChar": 49,
+        "endLine": 1467,
+        "endChar": 52
+      },
+      "revId": "79e7bfbd3d5769072afd2dc860363c596af8698c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
