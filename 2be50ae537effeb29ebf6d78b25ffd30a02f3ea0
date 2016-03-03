@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a26ec178_395724a7",
+        "filename": "applypatch/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2016-03-03T21:31:20Z",
+      "side": 1,
+      "message": "LOCAL_MODULE_HOST_OS?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "2be50ae537effeb29ebf6d78b25ffd30a02f3ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a26ec178_b923148f",
         "filename": "otafault/Android.mk",
         "patchSetId": 1
