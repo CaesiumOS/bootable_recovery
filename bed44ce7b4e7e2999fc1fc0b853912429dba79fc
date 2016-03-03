@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ea9d1e_7b1691dd",
+        "filename": "recovery.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-03T00:23:46Z",
+      "side": 1,
+      "message": "what does this mean?",
+      "range": {
+        "startLine": 1231,
+        "startChar": 27,
+        "endLine": 1231,
+        "endChar": 41
+      },
+      "revId": "bed44ce7b4e7e2999fc1fc0b853912429dba79fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e27a7932_bee8c1f8",
+        "filename": "recovery.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-03T00:23:46Z",
+      "side": 1,
+      "message": "you can see at the bottom of the file how this is supposed to be done.",
+      "range": {
+        "startLine": 1237,
+        "startChar": 16,
+        "endLine": 1239,
+        "endChar": 17
+      },
+      "revId": "bed44ce7b4e7e2999fc1fc0b853912429dba79fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
