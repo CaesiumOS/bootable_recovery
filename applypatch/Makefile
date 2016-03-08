@@ -20,7 +20,7 @@ LDLIBS += -lbz2 -lz
 
 .PHONY: all clean
 
-all: imgdiff libimgpatch.a
+all: libimgpatch.a imgdiff
 
 clean:
 	rm -f *.o imgdiff libimgpatch.a
@@ -28,5 +28,6 @@ clean:
 imgdiff: imgdiff.o bsdiff.o utils.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDLIBS) -o $@ $^
 
+libimgpatch.a: CXXFLAGS += -fPIC
 libimgpatch.a: imgpatch.o bspatch.o utils.o
 	${AR} rcs $@ $^
