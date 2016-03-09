@@ -1,0 +1,2 @@
+on post-fs-data
+    exec - system system -- /system/bin/recovery-persist
