@@ -46,6 +46,30 @@
       "revId": "f5840a838c9a87f23bd94f01cf132244fb5db4d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3703f592_c6d74268",
+        "filename": "applypatch/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2016-03-09T00:56:46Z",
+      "side": 1,
+      "message": "Then add a comment or make it explicit with something like:\n\n  utils.o: CXXFLAGS +\u003d -fPIC",
+      "parentUuid": "3703f592_a661e6a3",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "f5840a838c9a87f23bd94f01cf132244fb5db4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
