@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3703f592_868f0aaa",
+        "filename": "applypatch/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2016-03-09T00:51:53Z",
+      "side": 1,
+      "message": "Is this part intentional?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "f5840a838c9a87f23bd94f01cf132244fb5db4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
