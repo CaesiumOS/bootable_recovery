@@ -30,16 +30,16 @@ extern "C" {
  * slight speed hit and a modest reduction in memory usage.
  */
 typedef struct ZipEntry {
-    unsigned int fileNameLen;
-    const char*  fileName;       // not null-terminated
-    long         offset;
-    long         compLen;
-    long         uncompLen;
-    int          compression;
-    long         modTime;
-    long         crc32;
-    int          versionMadeBy;
-    long         externalFileAttributes;
+    unsigned int  fileNameLen;
+    const char*   fileName;       // not null-terminated
+    unsigned long offset;
+    unsigned long compLen;
+    unsigned long uncompLen;
+    int           compression;
+    long          modTime;
+    long          crc32;
+    int           versionMadeBy;
+    long          externalFileAttributes;
 } ZipEntry;
 
 /*
