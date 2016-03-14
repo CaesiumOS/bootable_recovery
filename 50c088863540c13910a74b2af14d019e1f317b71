@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_740075e5",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-14T18:46:16Z",
+      "side": 1,
+      "message": "copy_logs() may be called multiple times on the same log. will there be any concern about that?\n\nand for devices with /cache partition, it seems we will have two copies of the logs? (one gets written here, and the other through pmsg on boot)",
+      "range": {
+        "startLine": 455,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 25
+      },
+      "revId": "50c088863540c13910a74b2af14d019e1f317b71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
