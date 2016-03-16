@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c811ac9_168abc9a",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-16T17:37:38Z",
+      "side": 1,
+      "message": "can you make it into a bool with a name like \"success\"?",
+      "range": {
+        "startLine": 508,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c811ac9_d693e4d1",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-16T17:37:38Z",
+      "side": 1,
+      "message": "they\u0027re both lu now for unsigned long. (there\u0027s another occurrence at L94, although that\u0027s being commented out. please help change there to keep them consistent)",
+      "range": {
+        "startLine": 582,
+        "startChar": 50,
+        "endLine": 582,
+        "endChar": 60
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c811ac9_b955fb25",
+        "filename": "minzip/Zip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-16T17:37:38Z",
+      "side": 1,
+      "message": "i realized that it\u0027s the issue in our existing code: all these \"long\" fields here are really meant to be uint32_t according to zip spec. (it should be working fine since we\u0027re upcasting though)\n\nso shall we just change them to uint32_t for this CL?",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c811ac9_99f91f6e",
+        "filename": "minzip/Zip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-16T17:37:38Z",
+      "side": 1,
+      "message": "we should update here and L91 accordingly",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c811ac9_f915b35e",
+        "filename": "minzip/Zip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-16T17:37:38Z",
+      "side": 1,
+      "message": "(this looks like another issue prior to this CL. but looks fine to leave it to later CLs since we need to change updater/blockimg.cpp accordingly)",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
