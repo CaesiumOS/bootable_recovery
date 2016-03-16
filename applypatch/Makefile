@@ -20,12 +20,16 @@ LDLIBS += -lbz2 -lz
 
 .PHONY: all clean
 
-all: imgdiff libimgpatch.a
+all: imgdiff imgpatch libimgpatch.a
 
 clean:
-	rm -f *.o imgdiff libimgpatch.a
+	rm -f *.o imgdiff imgpatch libimgpatch.a
 
 imgdiff: imgdiff.o bsdiff.o utils.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDLIBS) -o $@ $^
+
+imgpatch: LDLIBS += -lcrypto
+imgpatch: imgpatch_main.o libimgpatch.a
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDLIBS) -o $@ $^
 
 libimgpatch.a utils.o: CXXFLAGS += -fPIC
