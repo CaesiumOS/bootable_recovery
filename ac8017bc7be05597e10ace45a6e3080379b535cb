@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_037d0e8d",
+        "filename": "Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-17T18:01:40Z",
+      "side": 1,
+      "message": "nit: can you put a comment line (and separator) for these two new modules?",
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_e36ef2cd",
         "filename": "recovery-persist.cpp",
         "patchSetId": 3
@@ -41,6 +58,52 @@
         "startChar": 8,
         "endLine": 164,
         "endChar": 17
+      },
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_c31db654",
+        "filename": "recovery-refresh.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-17T18:01:40Z",
+      "side": 1,
+      "message": "what does pmsg_refresh do? to drop everything there?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_e320b294",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-17T18:01:40Z",
+      "side": 1,
+      "message": "since we only include the two new modules for devices w/o /cache, do we need to write to pmsg for non-A/B devices?",
+      "range": {
+        "startLine": 455,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 25
       },
       "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
