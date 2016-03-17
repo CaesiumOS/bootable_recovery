@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_e36ef2cd",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-17T17:54:07Z",
+      "side": 1,
+      "message": "We should consider copy-and-erase recovery log content in /cache and move it to the secure /data/misc/recovery/ directory?",
+      "range": {
+        "startLine": 164,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
