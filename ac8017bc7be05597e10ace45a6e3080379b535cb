@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc0f1e77_23e48a8c",
+        "filename": "Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-17T18:00:34Z",
+      "side": 1,
+      "message": "NB: If tbao@ likes the idea of this tool performing the act of moving/synchronizing /cache/recovery/* to /data/misc/recovery/ then we will consider this _always_ required.",
+      "range": {
+        "startLine": 106,
+        "startChar": 26,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_e36ef2cd",
         "filename": "recovery-persist.cpp",
         "patchSetId": 3
