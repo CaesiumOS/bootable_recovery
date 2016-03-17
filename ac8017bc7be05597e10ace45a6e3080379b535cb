@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_033b4eb2",
+        "filename": "recovery-refresh.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-17T18:13:45Z",
+      "side": 1,
+      "message": "pmsg.h defines the function. I will add a comment there.\n\nIt has __android_log_pmsg_file_read iteratively call __android_log_pmsg_file_write for all recovery-associated files it finds in \u0027last\u0027 pmsg to place it into \u0027current\u0027 pmsg so that if we reboot the content remains visible.\n\nIt handles the case where we reboot back into recovery so that the pmsg content can (eventually) be transferred to /data/misc/recovery if we manage to reboot.\n\nThis does not handle file rotation (eg: OTA failed, we reboot into recovery to retry the OTA) though. Do you need it. File rotation is complicated and two-pass because we only want to rotate if the base file(s) exist in pmsg. Do tell if rotation is _required_.",
+      "parentUuid": "dc0f1e77_c31db654",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_e320b294",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -99,6 +123,30 @@
       "writtenOn": "2016-03-17T18:01:40Z",
       "side": 1,
       "message": "since we only include the two new modules for devices w/o /cache, do we need to write to pmsg for non-A/B devices?",
+      "range": {
+        "startLine": 455,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 25
+      },
+      "revId": "ac8017bc7be05597e10ace45a6e3080379b535cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_83261e97",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-17T18:13:45Z",
+      "side": 1,
+      "message": "logcat -b all -L in bugreport, which can be collected after an OTA, will serendipitously contain the last log content as well for easy-triage. I view this as an important added-value.",
+      "parentUuid": "dc0f1e77_e320b294",
       "range": {
         "startLine": 455,
         "startChar": 4,
