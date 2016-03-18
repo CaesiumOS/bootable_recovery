@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_b7ca7016",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-18T17:17:50Z",
+      "side": 1,
+      "message": "!success",
+      "range": {
+        "startLine": 581,
+        "startChar": 12,
+        "endLine": 581,
+        "endChar": 19
+      },
+      "revId": "3e3773ec6d91c08f73d48dc064d2ac3970da6ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
