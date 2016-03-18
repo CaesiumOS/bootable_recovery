@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bcc18a6e_ba8111c1",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1073563
+      },
+      "writtenOn": "2016-03-18T05:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c811ac9_168abc9a",
+      "range": {
+        "startLine": 508,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c811ac9_d693e4d1",
         "filename": "minzip/Zip.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-16T17:37:38Z",
       "side": 1,
       "message": "they\u0027re both lu now for unsigned long. (there\u0027s another occurrence at L94, although that\u0027s being commented out. please help change there to keep them consistent)",
+      "range": {
+        "startLine": 582,
+        "startChar": 50,
+        "endLine": 582,
+        "endChar": 60
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc18a6e_9a864dd5",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1073563
+      },
+      "writtenOn": "2016-03-18T05:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c811ac9_d693e4d1",
       "range": {
         "startLine": 582,
         "startChar": 50,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bcc18a6e_1ac23dff",
+        "filename": "minzip/Zip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1073563
+      },
+      "writtenOn": "2016-03-18T05:38:54Z",
+      "side": 1,
+      "message": "Yes, makes more sense. See the new patch.",
+      "parentUuid": "3c811ac9_b955fb25",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c811ac9_99f91f6e",
         "filename": "minzip/Zip.h",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bcc18a6e_fa7789ad",
+        "filename": "minzip/Zip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1073563
+      },
+      "writtenOn": "2016-03-18T05:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c811ac9_99f91f6e",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c811ac9_f915b35e",
         "filename": "minzip/Zip.h",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2016-03-16T17:37:38Z",
       "side": 1,
       "message": "(this looks like another issue prior to this CL. but looks fine to leave it to later CLs since we need to change updater/blockimg.cpp accordingly)",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "e2aeab697a388bac56619cc9379188a29cc3c550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc18a6e_da7cc592",
+        "filename": "minzip/Zip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1073563
+      },
+      "writtenOn": "2016-03-18T05:38:54Z",
+      "side": 1,
+      "message": "Will check this later and upload a new change if necessary.",
+      "parentUuid": "3c811ac9_f915b35e",
       "range": {
         "startLine": 100,
         "startChar": 4,
