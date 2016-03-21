@@ -22,6 +22,30 @@
       "revId": "3e3773ec6d91c08f73d48dc064d2ac3970da6ade",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc18a6e_3a98619b",
+        "filename": "minzip/Zip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1073563
+      },
+      "writtenOn": "2016-03-21T01:01:15Z",
+      "side": 1,
+      "message": "Hi Tao, I think you have a misunderstanding here.\nsuccess means we have successfully got the total_out but it\u0027s not the exact size we expected, while !success means we bail out before we get the size, isn\u0027t it? So here we need to report size mismatch error only when we get the size.",
+      "parentUuid": "dc0f1e77_b7ca7016",
+      "range": {
+        "startLine": 581,
+        "startChar": 12,
+        "endLine": 581,
+        "endChar": 19
+      },
+      "revId": "3e3773ec6d91c08f73d48dc064d2ac3970da6ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
