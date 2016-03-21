@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_65bcbddf",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2016-03-21T21:00:58Z",
+      "side": 1,
+      "message": "This needs a file-level comment about what this tool is about. This starts to overlap with the main.cpp file which already has multiple modes; is the separated tool needed? could be merge this into the main.cpp with different flags?",
+      "revId": "030d430dcc41bfbd1277b7617a135fc2851b246d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
