@@ -16,6 +16,24 @@
       "revId": "030d430dcc41bfbd1277b7617a135fc2851b246d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_80f567a6",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-03-22T00:39:46Z",
+      "side": 1,
+      "message": "Done.\nI could use applypatch, but it depends on libbase (the Android one, not libchrome) and libotafault, building those in Chrome OS seems a lot of effort.",
+      "parentUuid": "dc0f1e77_65bcbddf",
+      "revId": "030d430dcc41bfbd1277b7617a135fc2851b246d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
