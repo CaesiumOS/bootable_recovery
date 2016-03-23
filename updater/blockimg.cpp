@@ -39,6 +39,7 @@
 
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
+#include <android-base/unique_fd.h>
 
 #include "applypatch/applypatch.h"
 #include "edify/expr.h"
@@ -47,7 +48,6 @@
 #include "minzip/Hash.h"
 #include "ota_io.h"
 #include "print_sha1.h"
-#include "unique_fd.h"
 #include "updater.h"
 
 #define BLOCKSIZE 4096
@@ -555,7 +555,7 @@ static int LoadStash(const std::string& base, const std::string& id, bool verify
     }
 
     int fd = TEMP_FAILURE_RETRY(ota_open(fn.c_str(), O_RDONLY));
-    unique_fd fd_holder(fd);
+    android::base::unique_fd fd_holder(fd);
 
     if (fd == -1) {
         fprintf(stderr, "open \"%s\" failed: %s\n", fn.c_str(), strerror(errno));
@@ -612,7 +612,7 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
     fprintf(stderr, " writing %d blocks to %s\n", blocks, cn.c_str());
 
     int fd = TEMP_FAILURE_RETRY(ota_open(fn.c_str(), O_WRONLY | O_CREAT | O_TRUNC, STASH_FILE_MODE));
-    unique_fd fd_holder(fd);
+    android::base::unique_fd fd_holder(fd);
 
     if (fd == -1) {
         fprintf(stderr, "failed to create \"%s\": %s\n", fn.c_str(), strerror(errno));
@@ -636,7 +636,7 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
 
     std::string dname = GetStashFileName(base, "", "");
     int dfd = TEMP_FAILURE_RETRY(ota_open(dname.c_str(), O_RDONLY | O_DIRECTORY));
-    unique_fd dfd_holder(dfd);
+    android::base::unique_fd dfd_holder(dfd);
 
     if (dfd == -1) {
         fprintf(stderr, "failed to open \"%s\" failed: %s\n", dname.c_str(), strerror(errno));
@@ -1348,7 +1348,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
     }
 
     params.fd = TEMP_FAILURE_RETRY(ota_open(blockdev_filename->data, O_RDWR));
-    unique_fd fd_holder(params.fd);
+    android::base::unique_fd fd_holder(params.fd);
 
     if (params.fd == -1) {
         fprintf(stderr, "open \"%s\" failed: %s\n", blockdev_filename->data, strerror(errno));
@@ -1616,7 +1616,7 @@ Value* RangeSha1Fn(const char* name, State* state, int /* argc */, Expr* argv[])
     }
 
     int fd = ota_open(blockdev_filename->data, O_RDWR);
-    unique_fd fd_holder(fd);
+    android::base::unique_fd fd_holder(fd);
     if (fd < 0) {
         ErrorAbort(state, "open \"%s\" failed: %s", blockdev_filename->data, strerror(errno));
         return StringValue(strdup(""));
@@ -1670,7 +1670,7 @@ Value* CheckFirstBlockFn(const char* name, State* state, int argc, Expr* argv[])
     }
 
     int fd = ota_open(arg_filename->data, O_RDONLY);
-    unique_fd fd_holder(fd);
+    android::base::unique_fd fd_holder(fd);
     if (fd == -1) {
         ErrorAbort(state, "open \"%s\" failed: %s", arg_filename->data, strerror(errno));
         return StringValue(strdup(""));
