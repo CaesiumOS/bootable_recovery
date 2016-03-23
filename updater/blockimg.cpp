@@ -40,6 +40,7 @@
 
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
+#include <android-base/unique_fd.h>
 
 #include "applypatch/applypatch.h"
 #include "edify/expr.h"
@@ -48,7 +49,6 @@
 #include "minzip/Hash.h"
 #include "ota_io.h"
 #include "print_sha1.h"
-#include "unique_fd.h"
 #include "updater.h"
 
 #define BLOCKSIZE 4096
@@ -368,7 +368,7 @@ struct CommandParameters {
     std::string stashbase;
     bool canwrite;
     int createdstash;
-    int fd;
+    android::base::unique_fd fd;
     bool foundwrites;
     bool isunresumable;
     int version;
@@ -535,7 +535,7 @@ static int LoadStash(CommandParameters& params, const std::string& base, const s
             const RangeSet& src = stash_map[id];
             allocate(src.size * BLOCKSIZE, buffer);
 
-            if (ReadBlocks(src, buffer, params.fd) == -1) {
+            if (ReadBlocks(src, buffer, params.fd.get()) == -1) {
                 fprintf(stderr, "failed to read source blocks in stash map.\n");
                 return -1;
             }
@@ -577,17 +577,15 @@ static int LoadStash(CommandParameters& params, const std::string& base, const s
         return -1;
     }
 
-    int fd = TEMP_FAILURE_RETRY(ota_open(fn.c_str(), O_RDONLY));
-    unique_fd fd_holder(fd);
-
-    if (fd == -1) {
+    android::base::unique_fd fd(TEMP_FAILURE_RETRY(ota_open(fn.c_str(), O_RDONLY)));
+    if (fd.get() == -1) {
         fprintf(stderr, "open \"%s\" failed: %s\n", fn.c_str(), strerror(errno));
         return -1;
     }
 
     allocate(sb.st_size, buffer);
 
-    if (read_all(fd, buffer, sb.st_size) == -1) {
+    if (read_all(fd.get(), buffer, sb.st_size) == -1) {
         return -1;
     }
 
@@ -634,19 +632,19 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
 
     fprintf(stderr, " writing %d blocks to %s\n", blocks, cn.c_str());
 
-    int fd = TEMP_FAILURE_RETRY(ota_open(fn.c_str(), O_WRONLY | O_CREAT | O_TRUNC, STASH_FILE_MODE));
-    unique_fd fd_holder(fd);
-
-    if (fd == -1) {
+    android::base::unique_fd fd(TEMP_FAILURE_RETRY(ota_open(fn.c_str(),
+                                                            O_WRONLY | O_CREAT | O_TRUNC,
+                                                            STASH_FILE_MODE)));
+    if (fd.get() == -1) {
         fprintf(stderr, "failed to create \"%s\": %s\n", fn.c_str(), strerror(errno));
         return -1;
     }
 
-    if (write_all(fd, buffer, blocks * BLOCKSIZE) == -1) {
+    if (write_all(fd.get(), buffer, blocks * BLOCKSIZE) == -1) {
         return -1;
     }
 
-    if (ota_fsync(fd) == -1) {
+    if (ota_fsync(fd.get()) == -1) {
         fprintf(stderr, "fsync \"%s\" failed: %s\n", fn.c_str(), strerror(errno));
         return -1;
     }
@@ -658,15 +656,13 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
     }
 
     std::string dname = GetStashFileName(base, "", "");
-    int dfd = TEMP_FAILURE_RETRY(ota_open(dname.c_str(), O_RDONLY | O_DIRECTORY));
-    unique_fd dfd_holder(dfd);
-
-    if (dfd == -1) {
+    android::base::unique_fd dfd(TEMP_FAILURE_RETRY(ota_open(dname.c_str(), O_RDONLY | O_DIRECTORY)));
+    if (dfd.get() == -1) {
         fprintf(stderr, "failed to open \"%s\" failed: %s\n", dname.c_str(), strerror(errno));
         return -1;
     }
 
-    if (ota_fsync(dfd) == -1) {
+    if (ota_fsync(dfd.get()) == -1) {
         fprintf(stderr, "fsync \"%s\" failed: %s\n", dname.c_str(), strerror(errno));
         return -1;
     }
@@ -942,14 +938,14 @@ static int LoadSrcTgtVersion3(CommandParameters& params, RangeSet& tgt, size_t& 
         tgthash = params.tokens[params.cpos++];
     }
 
-    if (LoadSrcTgtVersion2(params, tgt, src_blocks, params.buffer, params.fd, params.stashbase,
+    if (LoadSrcTgtVersion2(params, tgt, src_blocks, params.buffer, params.fd.get(), params.stashbase,
             &overlap) == -1) {
         return -1;
     }
 
     std::vector<uint8_t> tgtbuffer(tgt.size * BLOCKSIZE);
 
-    if (ReadBlocks(tgt, tgtbuffer, params.fd) == -1) {
+    if (ReadBlocks(tgt, tgtbuffer, params.fd.get()) == -1) {
         return -1;
     }
 
@@ -1005,9 +1001,9 @@ static int PerformCommandMove(CommandParameters& params) {
     RangeSet tgt;
 
     if (params.version == 1) {
-        status = LoadSrcTgtVersion1(params, tgt, blocks, params.buffer, params.fd);
+        status = LoadSrcTgtVersion1(params, tgt, blocks, params.buffer, params.fd.get());
     } else if (params.version == 2) {
-        status = LoadSrcTgtVersion2(params, tgt, blocks, params.buffer, params.fd,
+        status = LoadSrcTgtVersion2(params, tgt, blocks, params.buffer, params.fd.get(),
                 params.stashbase, nullptr);
     } else if (params.version >= 3) {
         status = LoadSrcTgtVersion3(params, tgt, blocks, true, overlap);
@@ -1028,7 +1024,7 @@ static int PerformCommandMove(CommandParameters& params) {
         if (status == 0) {
             fprintf(stderr, "  moving %zu blocks\n", blocks);
 
-            if (WriteBlocks(tgt, params.buffer, params.fd) == -1) {
+            if (WriteBlocks(tgt, params.buffer, params.fd.get()) == -1) {
                 return -1;
             }
         } else {
@@ -1048,7 +1044,7 @@ static int PerformCommandMove(CommandParameters& params) {
 }
 
 static int PerformCommandStash(CommandParameters& params) {
-    return SaveStash(params, params.stashbase, params.buffer, params.fd,
+    return SaveStash(params, params.stashbase, params.buffer, params.fd.get(),
             (params.version >= 3));
 }
 
@@ -1090,12 +1086,12 @@ static int PerformCommandZero(CommandParameters& params) {
 
     if (params.canwrite) {
         for (size_t i = 0; i < tgt.count; ++i) {
-            if (!check_lseek(params.fd, (off64_t) tgt.pos[i * 2] * BLOCKSIZE, SEEK_SET)) {
+            if (!check_lseek(params.fd.get(), (off64_t) tgt.pos[i * 2] * BLOCKSIZE, SEEK_SET)) {
                 return -1;
             }
 
             for (size_t j = tgt.pos[i * 2]; j < tgt.pos[i * 2 + 1]; ++j) {
-                if (write_all(params.fd, params.buffer, BLOCKSIZE) == -1) {
+                if (write_all(params.fd.get(), params.buffer, BLOCKSIZE) == -1) {
                     return -1;
                 }
             }
@@ -1125,11 +1121,11 @@ static int PerformCommandNew(CommandParameters& params) {
         fprintf(stderr, " writing %zu blocks of new data\n", tgt.size);
 
         RangeSinkState rss(tgt);
-        rss.fd = params.fd;
+        rss.fd = params.fd.get();
         rss.p_block = 0;
         rss.p_remain = (tgt.pos[1] - tgt.pos[0]) * BLOCKSIZE;
 
-        if (!check_lseek(params.fd, (off64_t) tgt.pos[0] * BLOCKSIZE, SEEK_SET)) {
+        if (!check_lseek(params.fd.get(), (off64_t) tgt.pos[0] * BLOCKSIZE, SEEK_SET)) {
             return -1;
         }
 
@@ -1174,9 +1170,9 @@ static int PerformCommandDiff(CommandParameters& params) {
     bool overlap = false;
     int status = 0;
     if (params.version == 1) {
-        status = LoadSrcTgtVersion1(params, tgt, blocks, params.buffer, params.fd);
+        status = LoadSrcTgtVersion1(params, tgt, blocks, params.buffer, params.fd.get());
     } else if (params.version == 2) {
-        status = LoadSrcTgtVersion2(params, tgt, blocks, params.buffer, params.fd,
+        status = LoadSrcTgtVersion2(params, tgt, blocks, params.buffer, params.fd.get(),
                 params.stashbase, nullptr);
     } else if (params.version >= 3) {
         status = LoadSrcTgtVersion3(params, tgt, blocks, false, overlap);
@@ -1203,11 +1199,11 @@ static int PerformCommandDiff(CommandParameters& params) {
             patch_value.data = (char*) (params.patch_start + offset);
 
             RangeSinkState rss(tgt);
-            rss.fd = params.fd;
+            rss.fd = params.fd.get();
             rss.p_block = 0;
             rss.p_remain = (tgt.pos[1] - tgt.pos[0]) * BLOCKSIZE;
 
-            if (!check_lseek(params.fd, (off64_t) tgt.pos[0] * BLOCKSIZE, SEEK_SET)) {
+            if (!check_lseek(params.fd.get(), (off64_t) tgt.pos[0] * BLOCKSIZE, SEEK_SET)) {
                 return -1;
             }
 
@@ -1245,7 +1241,7 @@ static int PerformCommandErase(CommandParameters& params) {
     }
 
     struct stat sb;
-    if (fstat(params.fd, &sb) == -1) {
+    if (fstat(params.fd.get(), &sb) == -1) {
         fprintf(stderr, "failed to fstat device to erase: %s\n", strerror(errno));
         return -1;
     }
@@ -1273,7 +1269,7 @@ static int PerformCommandErase(CommandParameters& params) {
             // length in bytes
             blocks[1] = (tgt.pos[i * 2 + 1] - tgt.pos[i * 2]) * (uint64_t) BLOCKSIZE;
 
-            if (ioctl(params.fd, BLKDISCARD, &blocks) == -1) {
+            if (ioctl(params.fd.get(), BLKDISCARD, &blocks) == -1) {
                 fprintf(stderr, "BLKDISCARD ioctl failed: %s\n", strerror(errno));
                 return -1;
             }
@@ -1385,10 +1381,8 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
         return StringValue(strdup(""));
     }
 
-    params.fd = TEMP_FAILURE_RETRY(ota_open(blockdev_filename->data, O_RDWR));
-    unique_fd fd_holder(params.fd);
-
-    if (params.fd == -1) {
+    params.fd.reset(TEMP_FAILURE_RETRY(ota_open(blockdev_filename->data, O_RDWR)));
+    if (params.fd.get() == -1) {
         fprintf(stderr, "open \"%s\" failed: %s\n", blockdev_filename->data, strerror(errno));
         return StringValue(strdup(""));
     }
@@ -1504,7 +1498,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
         }
 
         if (params.canwrite) {
-            if (ota_fsync(params.fd) == -1) {
+            if (ota_fsync(params.fd.get()) == -1) {
                 fprintf(stderr, "fsync failed: %s\n", strerror(errno));
                 goto pbiudone;
             }
@@ -1529,10 +1523,10 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
     rc = 0;
 
 pbiudone:
-    if (ota_fsync(params.fd) == -1) {
+    if (ota_fsync(params.fd.get()) == -1) {
         fprintf(stderr, "fsync failed: %s\n", strerror(errno));
     }
-    // params.fd will be automatically closed because of the fd_holder above.
+    // params.fd will be automatically closed because it's a unique_fd.
 
     // Only delete the stash if the update cannot be resumed, or it's
     // a verification run and we created the stash.
@@ -1653,9 +1647,8 @@ Value* RangeSha1Fn(const char* name, State* state, int /* argc */, Expr* argv[])
         return StringValue(strdup(""));
     }
 
-    int fd = ota_open(blockdev_filename->data, O_RDWR);
-    unique_fd fd_holder(fd);
-    if (fd < 0) {
+    android::base::unique_fd fd(ota_open(blockdev_filename->data, O_RDWR));
+    if (fd.get() == -1) {
         ErrorAbort(state, "open \"%s\" failed: %s", blockdev_filename->data, strerror(errno));
         return StringValue(strdup(""));
     }
@@ -1668,13 +1661,13 @@ Value* RangeSha1Fn(const char* name, State* state, int /* argc */, Expr* argv[])
 
     std::vector<uint8_t> buffer(BLOCKSIZE);
     for (size_t i = 0; i < rs.count; ++i) {
-        if (!check_lseek(fd, (off64_t)rs.pos[i*2] * BLOCKSIZE, SEEK_SET)) {
+        if (!check_lseek(fd.get(), (off64_t)rs.pos[i*2] * BLOCKSIZE, SEEK_SET)) {
             ErrorAbort(state, "failed to seek %s: %s", blockdev_filename->data, strerror(errno));
             return StringValue(strdup(""));
         }
 
         for (size_t j = rs.pos[i*2]; j < rs.pos[i*2+1]; ++j) {
-            if (read_all(fd, buffer, BLOCKSIZE) == -1) {
+            if (read_all(fd.get(), buffer, BLOCKSIZE) == -1) {
                 ErrorAbort(state, "failed to read %s: %s", blockdev_filename->data,
                         strerror(errno));
                 return StringValue(strdup(""));
@@ -1707,9 +1700,8 @@ Value* CheckFirstBlockFn(const char* name, State* state, int argc, Expr* argv[])
         return StringValue(strdup(""));
     }
 
-    int fd = ota_open(arg_filename->data, O_RDONLY);
-    unique_fd fd_holder(fd);
-    if (fd == -1) {
+    android::base::unique_fd fd(ota_open(arg_filename->data, O_RDONLY));
+    if (fd.get() == -1) {
         ErrorAbort(state, "open \"%s\" failed: %s", arg_filename->data, strerror(errno));
         return StringValue(strdup(""));
     }
@@ -1717,7 +1709,7 @@ Value* CheckFirstBlockFn(const char* name, State* state, int argc, Expr* argv[])
     RangeSet blk0 {1 /*count*/, 1/*size*/, std::vector<size_t> {0, 1}/*position*/};
     std::vector<uint8_t> block0_buffer(BLOCKSIZE);
 
-    if (ReadBlocks(blk0, block0_buffer, fd) == -1) {
+    if (ReadBlocks(blk0, block0_buffer, fd.get()) == -1) {
         ErrorAbort(state, "failed to read %s: %s", arg_filename->data,
                 strerror(errno));
         return StringValue(strdup(""));
