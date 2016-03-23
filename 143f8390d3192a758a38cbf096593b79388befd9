@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_3bbf7df2",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T16:01:00Z",
+      "side": 1,
+      "message": "yeah, one day we should use the google3-style LOG() \u003c\u003c stuff from android-base and then each executable can just plugin the correct logger and the code stays the same. but that\u0027s too big for today.\n\nif you do need different logging, i guess just leave a TODO for now.",
+      "parentUuid": "dc0f1e77_1ba6011f",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_db3c6977",
         "filename": "recovery-persist.cpp",
         "patchSetId": 5
@@ -235,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_5bb6b923",
+        "filename": "recovery-persist.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T16:01:00Z",
+      "side": 1,
+      "message": "yeah, makes sense.",
+      "parentUuid": "dc0f1e77_fb3fa568",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc45660_180d491c",
         "filename": "recovery.cpp",
         "patchSetId": 5
@@ -270,6 +318,30 @@
       "side": 1,
       "message": "I need less copy n paste in my diet ... I saw this as data from file.",
       "parentUuid": "1cc45660_180d491c",
+      "range": {
+        "startLine": 383,
+        "startChar": 16,
+        "endLine": 383,
+        "endChar": 19
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_fbc4c57e",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T16:01:00Z",
+      "side": 1,
+      "message": "ah, we usually use \"content\" for, well, content :-)\n\n\u0027file\u0027 could be the path or a FILE* (or the content), so we tend to explicitly use x_path/x_fp/x_content.\n\n(\"dt\" actually makes me think \"device tree\". i blame romlem.)",
+      "parentUuid": "dc0f1e77_9b3b117f",
       "range": {
         "startLine": 383,
         "startChar": 16,
