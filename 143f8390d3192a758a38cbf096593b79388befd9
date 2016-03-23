@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc0f1e77_7b55759a",
+        "filename": "Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "We also need to create a companion Android.bp",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc45660_58eee16b",
         "filename": "pmsg.h",
         "patchSetId": 5
@@ -18,6 +41,53 @@
         "startChar": 10,
         "endLine": 22,
         "endChar": 17
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_3ba93dee",
+        "filename": "pmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "I have no excuses ...",
+      "parentUuid": "1cc45660_58eee16b",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_1b4721f8",
+        "filename": "pmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "I am not liking this level of abstraction/enforcement to the library calls into liblog ...",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
       },
       "revId": "143f8390d3192a758a38cbf096593b79388befd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -48,6 +118,53 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_1ba6011f",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "copy-n-paste into a standalone executable, I should know better and should have cleansed the log message. check_and_fclose needs to be moved into a Library if it did not change subtly moving here. recovery-persist is _not_ a standalone recovery, it is run after /data has mounted, where logging goes to logd.",
+      "parentUuid": "1cc45660_b8f45537",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_db3c6977",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "NO, this belongs in init (and this will add the side benefit of removing some static library dependencies).",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 61
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc45660_d80111ec",
         "filename": "recovery-persist.cpp",
         "patchSetId": 5
@@ -71,6 +188,53 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_7b2c554c",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "1cc45660_d80111ec",
+      "range": {
+        "startLine": 154,
+        "startChar": 16,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_fb3fa568",
+        "filename": "recovery-persist.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "recovery-persist _creates_ /data/misc/recovery on demand, that is wrong, we need init to create the files and perms and just let recovery-persist drop content in the directory.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc45660_180d491c",
         "filename": "recovery.cpp",
         "patchSetId": 5
@@ -87,6 +251,53 @@
         "startChar": 16,
         "endLine": 383,
         "endChar": 19
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_9b3b117f",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "I need less copy n paste in my diet ... I saw this as data from file.",
+      "parentUuid": "1cc45660_180d491c",
+      "range": {
+        "startLine": 383,
+        "startChar": 16,
+        "endLine": 383,
+        "endChar": 19
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_5b5a39ca",
+        "filename": "tests/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-23T14:44:26Z",
+      "side": 1,
+      "message": "Adjust Android.bp as well.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 32
       },
       "revId": "143f8390d3192a758a38cbf096593b79388befd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
