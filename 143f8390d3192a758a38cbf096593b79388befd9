@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cc45660_58eee16b",
+        "filename": "pmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T01:15:35Z",
+      "side": 1,
+      "message": "/me grumbles at the logger header file mess.\n\nis this the lord telling us that these should be actual functions in liblog?",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc45660_b8f45537",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T01:15:35Z",
+      "side": 1,
+      "message": "why the blank line? wouldn\u0027t \"error in %s: %s\" be more convenient for the person reading the log?\n\ndo we need a second copy of this function?",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc45660_d80111ec",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T01:15:35Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 154,
+        "startChar": 16,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc45660_180d491c",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-23T01:15:35Z",
+      "side": 1,
+      "message": "dt? log?",
+      "range": {
+        "startLine": 383,
+        "startChar": 16,
+        "endLine": 383,
+        "endChar": 19
+      },
+      "revId": "143f8390d3192a758a38cbf096593b79388befd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
