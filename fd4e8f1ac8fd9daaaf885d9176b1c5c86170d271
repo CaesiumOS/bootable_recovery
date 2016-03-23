@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c483afd_7ecef17c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-03-23T04:22:53Z",
+      "side": 1,
+      "message": "join the two together and drop the fd_holder\u0027s in this file?",
+      "range": {
+        "startLine": 557,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 43
+      },
+      "revId": "fd4e8f1ac8fd9daaaf885d9176b1c5c86170d271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
