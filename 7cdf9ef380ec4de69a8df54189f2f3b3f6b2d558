@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd7ca7d_cd90bd3a",
+        "filename": "recovery.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-24T19:12:50Z",
+      "side": 1,
+      "message": "merde space",
+      "range": {
+        "startLine": 1191,
+        "startChar": 0,
+        "endLine": 1191,
+        "endChar": 1
+      },
+      "revId": "7cdf9ef380ec4de69a8df54189f2f3b3f6b2d558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
