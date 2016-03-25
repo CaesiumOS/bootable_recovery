@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "313f85ea_1d0d538e",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-25T20:14:03Z",
+      "side": 1,
+      "message": "This is not enough to prevent superfluous rotates, we should consider checking if anything was saved above (logsave sets a flag when content is written)",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 43
+      },
+      "revId": "f1e0fe4b839dab007f89caf8c76d43214bfdeb96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
