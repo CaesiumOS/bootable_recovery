@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c39b6b4_9077daae",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-03-25T16:41:35Z",
+      "side": 1,
+      "message": "It is console-ramoops-0",
+      "range": {
+        "startLine": 52,
+        "startChar": 55,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "223dd274ee606f041782a7cb05128495d52a0b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
