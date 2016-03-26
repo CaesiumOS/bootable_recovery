@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51e079e0_c11a0454",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-03-26T17:42:22Z",
+      "side": 0,
+      "message": "note, btw, that some of these were wrong before.",
+      "range": {
+        "startLine": 312,
+        "startChar": 14,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "867e60db16d2ec687a12e525cf26f203da8396b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
