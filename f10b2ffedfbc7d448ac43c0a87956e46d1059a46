@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b13615c6_ace72b88",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-01T04:04:49Z",
+      "side": 1,
+      "message": "i\u0027m not sure about the exact code style, but it seems to prefer using std::vector directly in the code (in particular since there\u0027re just a few occurrences).",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "f10b2ffedfbc7d448ac43c0a87956e46d1059a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b13615c6_ccec5f6f",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-01T04:04:49Z",
+      "side": 1,
+      "message": "use an explicit compound statement if the then clause starts in a separate line.",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "f10b2ffedfbc7d448ac43c0a87956e46d1059a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b13615c6_ecf12346",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-01T04:04:49Z",
+      "side": 1,
+      "message": "\u0027* \u0027",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "f10b2ffedfbc7d448ac43c0a87956e46d1059a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b13615c6_8ce26779",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-01T04:04:49Z",
+      "side": 1,
+      "message": "static_cast would suffice.",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "f10b2ffedfbc7d448ac43c0a87956e46d1059a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
