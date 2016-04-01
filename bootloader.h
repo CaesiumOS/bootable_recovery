@@ -17,6 +17,8 @@
 #ifndef _RECOVERY_BOOTLOADER_H
 #define _RECOVERY_BOOTLOADER_H
 
+#include <assert.h>
+
 /* Bootloader Message
  *
  * This structure describes the content of a block in flash
@@ -58,9 +60,61 @@ struct bootloader_message {
     // stage string (for multistage packages) and possible future
     // expansion.
     char stage[32];
+    // The 'slot_suffix' field contains the active "slot suffix" in
+    // the slotAB feature context when it is not supplied via the
+    // kernel command line. The 'slot_suffix' field may also be used
+    // to store all the necessary data to manage the slotAB
+    // feature. In this case, it is encouraged to use the
+    // 'bootloader_control' structure describes below.
     char slot_suffix[32];
     char reserved[192];
 };
+
+/*
+ * Bootloader Control AB
+ *
+ * This structure describes all the necessary data to handle the
+ * slotAB feature.  It is designed to be put in the 'slot_suffix'
+ * field of the 'bootloader_message' structure described above. It is
+ * encouraged to use the 'bootloader_control' structure to store the
+ * slotAB data, but not mandatory.
+ */
+#define BOOT_CTRL_MAGIC   0x42414342 /* Bootloader Control AB */
+#define BOOT_CTRL_VERSION 1
+
+struct slot_metadata {
+    uint8_t priority : 4;
+    uint8_t tries_remaining : 3;
+    uint8_t successful_boot : 1;
+    uint8_t reserved; // reserved for further usage
+} __attribute__((packed));
+
+struct bootloader_control {
+    // NUL terminated active slot suffix.
+    char slot_suffix[4];
+    // bootloader control AB magic number.
+    uint32_t magic;
+    // bootloader control AB structure version.
+    uint8_t version;
+    // Number of slot in use. Value goes form to 4.
+    uint8_t nb_slot;
+    // number of remaining tries to boot recovery.
+    uint8_t recovery_tries_remaining;
+    // ensure 4-bytes alignment for slot_info field
+    uint8_t reserved0;
+    // per-slot information.  Up to 4 slots.
+    struct slot_metadata slot_info[4];
+    // reserved for further usage.
+    uint8_t reserved1[8];
+    // CRC32 of all 28 bytes preceding this field.
+    uint32_t crc32;
+} __attribute__((packed));
+
+#if (__STDC_VERSION__ >= 201112L)
+_Static_assert(sizeof(struct bootloader_control) ==
+               sizeof(((struct bootloader_message *)0)->slot_suffix),
+               "struct bootloader_control has wrong size");
+#endif
 
 /* Read and write the bootloader command from the "misc" partition.
  * These return zero on success.
