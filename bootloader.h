@@ -62,6 +62,30 @@ struct bootloader_message {
     char reserved[192];
 };
 
+/* Bootloader Control AB
+ *
+ * This structure describes the content of the bootloader_message's
+ * slot_suffix field when it is used to store the slotAB data.
+ */
+#define BOOT_CTRL_MAGIC   0x42414342 /* Bootloader Control AB */
+#define BOOT_CTRL_VERSION 1
+
+struct slot_metadata {
+    unsigned char priority : 4;
+    unsigned char tries_remaining : 3;
+    unsigned char successful_boot : 1;
+} __attribute__((packed));
+
+struct bootloader_control {
+    char slot_suffix[4];
+    unsigned int magic;
+    unsigned char version;
+    unsigned char checksum; /* Sum of all fields must be 0 */
+    unsigned char nb_slot;
+    unsigned char recovery_tries_remaining;
+    slot_metadata_t slot_info[4];
+} __attribute__((packed));
+
 /* Read and write the bootloader command from the "misc" partition.
  * These return zero on success.
  */
