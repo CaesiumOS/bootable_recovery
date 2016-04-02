@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb56cae_d1c43611",
+        "filename": "minzip/DirUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-02T02:39:10Z",
+      "side": 1,
+      "message": "why do we need to move this above?",
+      "revId": "4bbd5bf8a6383d31341221b97e5e320d5abba085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
