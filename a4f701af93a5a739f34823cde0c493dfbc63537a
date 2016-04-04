@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb56cae_4fddfe5b",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-04-04T22:40:06Z",
+      "side": 1,
+      "message": "Angler has this misconfigured, the kernel is reporting /sys/fs/pstore/console-ramoops rather than /sys/fs/pstore/console-ramoops-0. This was also true of Shamu, so we need to deal with _both_files here.",
+      "range": {
+        "startLine": 196,
+        "startChar": 18,
+        "endLine": 196,
+        "endChar": 35
+      },
+      "revId": "a4f701af93a5a739f34823cde0c493dfbc63537a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
