@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ec48060_d5d1dc77",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_987795d9",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_d85aed59",
         "filename": "bootloader.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2ec48060_f5ced8d2",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_d85aed59",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_b87459d5",
         "filename": "bootloader.h",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2016-04-04T14:50:31Z",
       "side": 1,
       "message": "Also document this struct and all fields.",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ee0d4e0_9e9bfd3f",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_b87459d5",
       "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "2ec48060_15bd142c",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_b85d3955",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 8
+      },
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_d8810dee",
         "filename": "bootloader.h",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2016-04-04T14:50:31Z",
       "side": 1,
       "message": "Reference BOOT_CTRL_MAGIC so it\u0027s clear that is to be used.",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec48060_35c210a7",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_d8810dee",
       "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "2ec48060_55b78c4b",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_f87ed1b0",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_186d4502",
         "filename": "bootloader.h",
         "patchSetId": 3
@@ -121,6 +235,24 @@
       "writtenOn": "2016-04-04T14:50:31Z",
       "side": 1,
       "message": "Grammar. Suggest to just say \"Number of slots being managed.\". Also suggest to add \": 3\" to save some space and combine it with recovery_tries_remaining.",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec48060_5534ec8e",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_186d4502",
       "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "8e3accf4_e0a0c215",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_387209e5",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_786c8103",
         "filename": "bootloader.h",
         "patchSetId": 3
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "2eaac053_05561204",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_786c8103",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_98607508",
         "filename": "bootloader.h",
         "patchSetId": 3
@@ -172,6 +340,24 @@
       "writtenOn": "2016-04-04T14:50:31Z",
       "side": 1,
       "message": "Need to specify endianness.",
+      "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec48060_d5471cf8",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T15:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_98607508",
       "revId": "7ca04276c8380069cccca705d7cf0e25d0ed47e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
