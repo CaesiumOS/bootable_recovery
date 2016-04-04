@@ -168,6 +168,24 @@ static const int MAX_ARGS = 100;
 // open a given path, mounting partitions as necessary
 FILE* fopen_path(const char *path, const char *mode) {
     if (ensure_path_mounted(path) != 0) {
+        if (!access("/sys/fs/pstore/pmsg-ramoops-0", R_OK) &&
+                strchr("r", mode[0])) {
+            // check if base file name requested is transferred
+            // from pmsg and present in /tmp for pickup?
+            std::string name(path);
+            size_t slash = name.find_last_of("/");
+            std::string source("/tmp/");
+
+            if (slash == std::string::npos) {
+                source += name;
+            } else {
+                source += name.substr(slash + 1);
+            }
+            FILE *fp = fopen(source.c_str(), mode);
+            if (fp) {
+                return fp;
+            }
+        }
         LOGE("Can't mount %s\n", path);
         return NULL;
     }
@@ -812,11 +830,6 @@ static bool wipe_cache(bool should_confirm, Device* device) {
 }
 
 static void choose_recovery_file(Device* device) {
-    if (!has_cache) {
-        ui->Print("No /cache partition found.\n");
-        return;
-    }
-
     // "Back" + KEEP_LOG_COUNT * 2 + terminating nullptr entry
     char* entries[1 + KEEP_LOG_COUNT * 2 + 1];
     memset(entries, 0, sizeof(entries));
@@ -834,7 +847,9 @@ static void choose_recovery_file(Device* device) {
             // memory allocation failure - return early. Should never happen.
             return;
         }
-        if ((ensure_path_mounted(log_file) != 0) || (access(log_file, R_OK) == -1)) {
+        FILE *fp = fopen_path(log_file, "r");
+        fclose(fp);
+        if (!fp) {
             free(log_file);
         } else {
             entries[n++] = log_file;
@@ -847,7 +862,9 @@ static void choose_recovery_file(Device* device) {
             // memory allocation failure - return early. Should never happen.
             return;
         }
-        if ((ensure_path_mounted(kmsg_file) != 0) || (access(kmsg_file, R_OK) == -1)) {
+        fp = fopen_path(kmsg_file, "r");
+        fclose(fp);
+        if (!fp) {
             free(kmsg_file);
         } else {
             entries[n++] = kmsg_file;
@@ -1185,6 +1202,19 @@ static ssize_t logbasename(
     return len;
 }
 
+static void logsave(const char *filename, const char *buf, size_t len) {
+    std::string name(filename);
+    size_t slash = name.find_last_of("/");
+    std::string destination("/tmp/");
+
+    if (slash == std::string::npos) {
+        destination += name;
+    } else {
+        destination += name.substr(slash + 1);
+    }
+    android::base::WriteStringToFile(std::string(buf, len), destination);
+}
+
 static ssize_t logrotate(
         log_id_t logId,
         char prio,
@@ -1193,6 +1223,7 @@ static ssize_t logrotate(
         void *arg) {
     bool *doRotate = reinterpret_cast<bool *>(arg);
     if (!*doRotate) {
+        logsave(filename, buf, len);
         return __android_log_pmsg_file_write(logId, prio, filename, buf, len);
     }
 
@@ -1202,6 +1233,7 @@ static ssize_t logrotate(
 
     if (!strstr(LAST_KMSG_FILE, sub.c_str()) &&
                 !strstr(LAST_LOG_FILE, sub.c_str())) {
+        logsave(filename, buf, len);
         return __android_log_pmsg_file_write(logId, prio, filename, buf, len);
     }
 
@@ -1218,6 +1250,7 @@ static ssize_t logrotate(
         }
     }
 
+    logsave(name.c_str(), buf, len);
     return __android_log_pmsg_file_write(logId, prio, name.c_str(), buf, len);
 }
 
