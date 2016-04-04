@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e1fbc56_5ad6f5cd",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T12:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13615c6_ec5683d8",
+      "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b13615c6_cc51bfe3",
         "filename": "bootloader.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-04-01T15:54:45Z",
       "side": 1,
       "message": "Add a comment saying that this structure is designed so it can be put in the |slot_suffix| field above in |struct bootloader_message|.\n\nAlso point out that A/B implementations (bootloader and bootctrl HAL implementations) is encouraged to use this struct but they strictly don\u0027t have to. Point out the same thing above in the docs for |slot_suffix|.\n\nAlso document all fields in the struct even obvious/trivial things like e.g. slot_suffix must be a NUL-terminated string etc.",
+      "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec48060_95912413",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T12:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13615c6_cc51bfe3",
       "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6e0e782a_7a841503",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T12:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13615c6_ac5c8bfc",
+      "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b13615c6_0c4cb745",
         "filename": "bootloader.h",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-04-01T15:54:45Z",
       "side": 1,
       "message": "I would prefer using CRC32, put this at the very end and define it as the CRC32 of all 28 bytes preceeding it, including zeroes in reserved fields (see below).",
+      "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec48060_b58e20ec",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T12:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13615c6_0c4cb745",
       "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2ec48060_d59b9c2c",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T12:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13615c6_4c46af25",
+      "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b13615c6_2c497b36",
         "filename": "bootloader.h",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2016-04-01T15:54:45Z",
       "side": 1,
       "message": "I would add a |reserved| field and then uint32_t |crc32| field so the size of the struct sums up to 32 bytes.\n\nAlso make sure that |slot_info| starts on a 4-byte boundary (for alignment purposes).\n\nI would also add something like this\n\n #if defined(__GNUC__) \u0026\u0026 __GNUC__ \u003e\u003d 4 \u0026\u0026 __GNUC_MINOR__ \u003e\u003d 6                                                                                                                                                                                                                                                                                                                \n _Static_assert(sizeof(struct bootloader_control) \u003d\u003d 32, \"struct bootloader_control has wrong size\");                                                                                                                                                                                                                                                                                               \n #endif\n\nto easily catch errors that may be introduced in the future. (There\u0027s probably a better way to test if _Static_assert is available than what I pasted above.)",
+      "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eaff461_66726ee6",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-04T12:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13615c6_2c497b36",
       "revId": "611e9129b6cc7b1d5d42111ce9e0c8737de02f30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
