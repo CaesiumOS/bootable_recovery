@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ec48060_f5e898f4",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1052303
+      },
+      "writtenOn": "2016-04-04T16:33:19Z",
+      "side": 1,
+      "message": "Do not drop the initial field purpose prio that:\n\n// The \u0027slot_suffix\u0027 field contains the active \"slot suffix\" in\n// the slotAB feature context when it is not supplied via the\n// kernel command line. The \u0027slot_suffix\u0027 field may also be used\n// to store all the necessary data to manage the slotAB\n// feature.",
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
