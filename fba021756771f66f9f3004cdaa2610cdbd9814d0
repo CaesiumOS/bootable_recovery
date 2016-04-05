@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb6dc04_458220f3",
+        "filename": "bootloader.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-04-05T23:51:10Z",
+      "side": 1,
+      "message": "you don\u0027t need \u003cassert.h\u003e for _Static_assert, only for static_assert.",
+      "revId": "fba021756771f66f9f3004cdaa2610cdbd9814d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
