@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2ec48060_d89bd12c",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-05T07:49:17Z",
+      "side": 1,
+      "message": "I realized that on my way home...\n\nDone",
+      "parentUuid": "8eaf2c8f_989b1540",
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_d8a58d76",
         "filename": "bootloader.h",
         "patchSetId": 4
@@ -65,6 +83,30 @@
       "writtenOn": "2016-04-04T19:21:15Z",
       "side": 1,
       "message": "I\u0027d said \"Reserved for future use\" instead.",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eaff461_e6965ec8",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-05T07:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_d8a58d76",
       "range": {
         "startLine": 80,
         "startChar": 20,
@@ -100,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ceb5a4db_5a1b350a",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-05T07:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_b898d943",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_f8a2516b",
         "filename": "bootloader.h",
         "patchSetId": 4
@@ -111,6 +177,30 @@
       "writtenOn": "2016-04-04T19:21:15Z",
       "side": 1,
       "message": "I\u0027d reword this to \"This struct can be used to manage A/B metadata.",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eaff461_86a3ea20",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-05T07:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_f8a2516b",
       "range": {
         "startLine": 87,
         "startChar": 3,
@@ -146,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "eebd08cb_569cf289",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-05T07:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_18d1c5d4",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf2c8f_38d689cd",
         "filename": "bootloader.h",
         "patchSetId": 4
@@ -157,6 +271,30 @@
       "writtenOn": "2016-04-04T19:21:15Z",
       "side": 1,
       "message": "Just something like \"Version of struct being used\".",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "137ed444897b43e676e8f37811eb510e0cff25a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae86b02b_691e85ab",
+        "filename": "bootloader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-05T07:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf2c8f_38d689cd",
       "range": {
         "startLine": 98,
         "startChar": 7,
