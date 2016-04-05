@@ -150,7 +150,11 @@ public class Main extends Activity {
         Arrays.sort(localeNames);
         ArrayList<Locale> locales = new ArrayList<Locale>();
         for (String ln : localeNames) {
+            // Format of locale string changes from 'en_US' to 'en-US'.
             int u = ln.indexOf('_');
+            if (u < 0) {
+                u = ln.indexOf('-');
+            }
             if (u >= 0) {
                 Log.i(TAG, "locale = " + ln);
                 locales.add(new Locale(ln.substring(0, u), ln.substring(u+1)));
