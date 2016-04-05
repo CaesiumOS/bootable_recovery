@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb6dc04_22a14a18",
+        "filename": "tools/recovery_l10n/src/com/android/recovery_l10n/Main.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-04-05T23:19:10Z",
+      "side": 1,
+      "message": "i think this should actually be\n\n  locales.add(Locale.forLanguageTag(ln));\n\n+narayan",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 13
+      },
+      "revId": "0ce1a3c8ab0683ea884af9db90ff525b2eee3052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
