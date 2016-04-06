@@ -16,6 +16,24 @@
       "revId": "fba021756771f66f9f3004cdaa2610cdbd9814d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e2b3c19_74a368c3",
+        "filename": "bootloader.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-04-06T07:58:09Z",
+      "side": 1,
+      "message": "Indeed, you\u0027re right.",
+      "parentUuid": "0eb6dc04_458220f3",
+      "revId": "fba021756771f66f9f3004cdaa2610cdbd9814d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
