@@ -22,6 +22,30 @@
       "revId": "0ce1a3c8ab0683ea884af9db90ff525b2eee3052",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e172cd8_9e873dd5",
+        "filename": "tools/recovery_l10n/src/com/android/recovery_l10n/Main.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-04-07T18:53:03Z",
+      "side": 1,
+      "message": "Yes, use Locale.forLanguageTag(ln.replace(\u0027_\u0027, \u0027-\u0027));\n\nIf you don\u0027t care about pre-L devices, you can lose the ln.replace() call.",
+      "parentUuid": "0eb6dc04_22a14a18",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 13
+      },
+      "revId": "0ce1a3c8ab0683ea884af9db90ff525b2eee3052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
