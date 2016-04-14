@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"ဖျက်နေသည် ..."</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"ညွှန်ကြားချက်မပေးထားပါ"</string>
     <string name="recovery_error" msgid="4550265746256727080">"မှားနေပါသည်!"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"လုံခြုံရေးအပ်ဒိတ် ထည့်သွင်းနေသည်…"</string>
 </resources>

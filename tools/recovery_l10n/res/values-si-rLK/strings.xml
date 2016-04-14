@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"මකමින්...."</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"විධානයක් නොමැත."</string>
     <string name="recovery_error" msgid="4550265746256727080">"දෝෂය!"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"ආරක්ෂක යාවත්කාලීනය ස්ථාපනය කරමින්..."</string>
 </resources>

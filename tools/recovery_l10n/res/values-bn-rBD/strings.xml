@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"মোছা হচ্ছে…"</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"কোনো নির্দেশ নেই।"</string>
     <string name="recovery_error" msgid="4550265746256727080">"ত্রুটি!"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"নিরাপত্তার আপডেট ইনস্টল করা হচ্ছে…"</string>
 </resources>

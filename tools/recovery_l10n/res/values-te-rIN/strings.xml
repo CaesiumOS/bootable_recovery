@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"ఎరేజ్ చేస్తోంది…"</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"ఆదేశం లేదు."</string>
     <string name="recovery_error" msgid="4550265746256727080">"లోపం!"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"భద్రతా నవీకరణను ఇన్‌స్టాల్ చేస్తోంది…"</string>
 </resources>

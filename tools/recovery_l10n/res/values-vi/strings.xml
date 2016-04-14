@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"Đang xóa…"</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"Không có lệnh nào."</string>
     <string name="recovery_error" msgid="4550265746256727080">"Lỗi!"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"Đang cài đặt bản cập nhật bảo mật..."</string>
 </resources>

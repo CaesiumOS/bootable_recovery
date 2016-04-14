@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"正在清除…"</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"无命令。"</string>
     <string name="recovery_error" msgid="4550265746256727080">"出错了！"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"正在安装安全更新…"</string>
 </resources>

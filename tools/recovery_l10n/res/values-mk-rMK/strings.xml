@@ -5,4 +5,5 @@
     <string name="recovery_erasing" msgid="4612809744968710197">"Се брише..."</string>
     <string name="recovery_no_command" msgid="1915703879031023455">"Нема наредба."</string>
     <string name="recovery_error" msgid="4550265746256727080">"Грешка!"</string>
+    <string name="recovery_installing_security" msgid="241961948312007086">"Се инсталира безбедносно ажурирање…"</string>
 </resources>
