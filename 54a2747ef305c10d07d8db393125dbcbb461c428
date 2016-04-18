@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_b2451d1c",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-18T21:28:33Z",
+      "side": 1,
+      "message": "my understanding is that size_t may not be always wider than off_t (or long long for arm). should we use int64_t here?",
+      "range": {
+        "startLine": 996,
+        "startChar": 31,
+        "endLine": 996,
+        "endChar": 37
+      },
+      "revId": "54a2747ef305c10d07d8db393125dbcbb461c428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
