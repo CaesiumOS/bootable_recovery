@@ -22,6 +22,30 @@
       "revId": "54a2747ef305c10d07d8db393125dbcbb461c428",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8f6e09c_ebc6d166",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2016-04-18T21:54:32Z",
+      "side": 1,
+      "message": "size_t is the limit of malloc at line 993.\nDo you need larger buffer?",
+      "parentUuid": "8859e447_b2451d1c",
+      "range": {
+        "startLine": 996,
+        "startChar": 31,
+        "endLine": 996,
+        "endChar": 37
+      },
+      "revId": "54a2747ef305c10d07d8db393125dbcbb461c428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
