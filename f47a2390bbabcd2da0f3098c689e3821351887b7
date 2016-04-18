@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_4fe2bebc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-18T19:11:13Z",
+      "side": 1,
+      "message": "static_cast?\n\n(and L1009)",
+      "range": {
+        "startLine": 996,
+        "startChar": 19,
+        "endLine": 996,
+        "endChar": 28
+      },
+      "revId": "f47a2390bbabcd2da0f3098c689e3821351887b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
