@@ -46,6 +46,30 @@
       "revId": "54a2747ef305c10d07d8db393125dbcbb461c428",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_68b4a3ad",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-04-18T22:17:54Z",
+      "side": 1,
+      "message": "makes sense. i was thinking from the type of st.st_size itself.",
+      "parentUuid": "e8f6e09c_ebc6d166",
+      "range": {
+        "startLine": 996,
+        "startChar": 31,
+        "endLine": 996,
+        "endChar": 37
+      },
+      "revId": "54a2747ef305c10d07d8db393125dbcbb461c428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
