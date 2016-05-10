@@ -37,6 +37,7 @@ LOCAL_STATIC_LIBRARIES += \
     libcrypto_utils_static \
     libcrypto_static \
     libapplypatch \
+    libbspatch \
     libbase \
     libotafault \
     libedify \

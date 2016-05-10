@@ -36,7 +36,8 @@ LOCAL_STATIC_LIBRARIES += \
     libbase \
     libcrypto_static \
     libbz \
-    libz
+    libz \
+    libbspatch
 include $(BUILD_STATIC_LIBRARY)
 
 # libimgpatch (static library)
@@ -49,7 +50,7 @@ LOCAL_C_INCLUDES += \
     $(LOCAL_PATH)/include \
     bootable/recovery
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
-LOCAL_STATIC_LIBRARIES += libcrypto_static libbz libz
+LOCAL_STATIC_LIBRARIES += libcrypto_static libbz libz libbspatch
 include $(BUILD_STATIC_LIBRARY)
 
 # libimgpatch (host static library)
@@ -63,7 +64,7 @@ LOCAL_C_INCLUDES += \
     $(LOCAL_PATH)/include \
     bootable/recovery
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
-LOCAL_STATIC_LIBRARIES += libcrypto_static libbz libz
+LOCAL_STATIC_LIBRARIES += libcrypto_static libbz libz libbspatch
 include $(BUILD_HOST_STATIC_LIBRARY)
 
 # applypatch (executable)
@@ -81,6 +82,7 @@ LOCAL_STATIC_LIBRARIES += \
     libminzip \
     libmtdutils \
     libcrypto_static \
+    libbspatch \
     libbz
 LOCAL_SHARED_LIBRARIES += libz libcutils libc
 include $(BUILD_EXECUTABLE)
