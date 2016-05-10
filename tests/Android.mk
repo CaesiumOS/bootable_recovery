@@ -38,6 +38,7 @@ LOCAL_SRC_FILES := component/verifier_test.cpp
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 LOCAL_STATIC_LIBRARIES := \
     libbase \
+    libbspatch \
     libverifier \
     libcrypto_utils \
     libcrypto \
