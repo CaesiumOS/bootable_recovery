@@ -51,6 +51,24 @@
       "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_dbfd534a",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2016-05-23T15:49:15Z",
+      "side": 1,
+      "message": "There\u0027s no need for logging mode.",
+      "parentUuid": "9ce84f67_82be5ae0",
+      "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
