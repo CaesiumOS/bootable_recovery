@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf6ab4a_3dce8fca",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-05-23T13:16:03Z",
+      "side": 1,
+      "message": "should I increase the version number.  I\u0027m not sure this structure is even used by anyone left.",
+      "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c5cc335_874e66b3",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-05-23T13:16:03Z",
+      "side": 1,
+      "message": "another option is to store the verity mode using two bits.",
+      "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
