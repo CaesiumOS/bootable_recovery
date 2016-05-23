@@ -33,6 +33,24 @@
       "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ce84f67_82be5ae0",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1052303
+      },
+      "writtenOn": "2016-05-23T13:37:24Z",
+      "side": 1,
+      "message": "may be we could manage two bits and align kernel enum def (EIO/logging/restart modes)",
+      "parentUuid": "3c5cc335_874e66b3",
+      "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
