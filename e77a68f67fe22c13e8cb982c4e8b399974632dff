@@ -69,6 +69,24 @@
       "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc7b0bab_359a5077",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2016-05-23T16:01:20Z",
+      "side": 1,
+      "message": "That\u0027s why I thought. Let\u0027s keep on 1 bit then.",
+      "parentUuid": "bc9c332b_dbfd534a",
+      "revId": "e77a68f67fe22c13e8cb982c4e8b399974632dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
