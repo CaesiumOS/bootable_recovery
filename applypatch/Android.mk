@@ -97,6 +97,10 @@ LOCAL_STATIC_LIBRARIES += \
     libdivsufsort64 \
     libdivsufsort \
     libz
+# Build statically linked host executable on Linux only.
+# Until we have b/29057661 resolved.
+ifeq ($(HOST_OS),linux)
 LOCAL_NO_FPIE := true
 LOCAL_LDFLAGS := -static
+endif  # HOST_OS == linux
 include $(BUILD_HOST_EXECUTABLE)
