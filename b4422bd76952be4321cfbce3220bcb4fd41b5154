@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59a269c0_29437536",
+        "filename": "applypatch/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-02T16:59:08Z",
+      "side": 1,
+      "message": "why this?",
+      "revId": "b4422bd76952be4321cfbce3220bcb4fd41b5154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
