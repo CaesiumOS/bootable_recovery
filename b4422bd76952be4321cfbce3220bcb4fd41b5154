@@ -16,6 +16,24 @@
       "revId": "b4422bd76952be4321cfbce3220bcb4fd41b5154",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a269c0_49691977",
+        "filename": "applypatch/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-02T17:19:20Z",
+      "side": 1,
+      "message": "i was seeing warnings about -fpie when specifying -static alone. so i thought \"-fpie\" shouldn\u0027t go with \"-static\".\n\n(the CL was already reverted in https://android-review.googlesource.com/#/c/234545/, because building statically linked host executable is a bad idea.)",
+      "parentUuid": "59a269c0_29437536",
+      "revId": "b4422bd76952be4321cfbce3220bcb4fd41b5154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
