@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644b287_615af01d",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2016-06-03T04:32:48Z",
+      "side": 1,
+      "message": "Why this? it will log \"Invalid command argument\"...",
+      "range": {
+        "startLine": 1378,
+        "startChar": 0,
+        "endLine": 1378,
+        "endChar": 28
+      },
+      "revId": "d921ad2352f27c33580ea32709ad133fd8ecb229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
