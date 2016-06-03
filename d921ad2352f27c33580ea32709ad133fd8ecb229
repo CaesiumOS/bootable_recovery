@@ -22,6 +22,30 @@
       "revId": "d921ad2352f27c33580ea32709ad133fd8ecb229",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_4dba857c",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-03T18:13:37Z",
+      "side": 1,
+      "message": "a legit \"--brick\" should not reach here.\n\nbut i wrongly thought for any unrecognized long options, it would fall into \u0027case 0\u0027 as well. when checking the manual again, it shows unrecognized long option would just give a \u0027?\u0027 return value. so this line should be effectively unreachable.\n\nps2 changes it to a \u0027break;\u0027 to avoid future confusion.",
+      "parentUuid": "2644b287_615af01d",
+      "range": {
+        "startLine": 1378,
+        "startChar": 0,
+        "endLine": 1378,
+        "endChar": 28
+      },
+      "revId": "d921ad2352f27c33580ea32709ad133fd8ecb229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
