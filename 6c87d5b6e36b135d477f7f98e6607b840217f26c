@@ -142,6 +142,30 @@
       "revId": "6c87d5b6e36b135d477f7f98e6607b840217f26c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_ad56f5df",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-09T22:00:14Z",
+      "side": 1,
+      "message": "PS2 bumped up the bootloader_message struct size to 2-KiB, and set bootloader_message_ab struct size to 4-KiB.\n\nAlso changed uint8_t[] to \"struct bootloader_message\". I was hoping to not touch the fields from _ab struct, but it feels not necessary.",
+      "parentUuid": "4f0b7c18_d2a664d4",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "6c87d5b6e36b135d477f7f98e6607b840217f26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
