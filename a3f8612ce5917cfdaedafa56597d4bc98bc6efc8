@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_2deae5e4",
+        "filename": "bootloader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-09T22:23:27Z",
+      "side": 1,
+      "message": "we might want to change these to || defined(__cplusplus), #include \u003cassert.h\u003e, and use `static_assert`. otherwise these are all inactive in C++, which is the majority of (all of?) our callers!",
+      "revId": "a3f8612ce5917cfdaedafa56597d4bc98bc6efc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
