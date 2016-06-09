@@ -46,6 +46,30 @@
       "revId": "6c87d5b6e36b135d477f7f98e6607b840217f26c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_12bcdc1f",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1052976
+      },
+      "writtenOn": "2016-06-09T20:38:23Z",
+      "side": 1,
+      "message": "There is already an static_assert, just didn\u0027t think it was totally obvious why we\u0027d define this struct as a fixed sized uint8_t[].\n\nIf you think its clear enough as-is, then I\u0027m easy",
+      "parentUuid": "4f0b7c18_32f00004",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "6c87d5b6e36b135d477f7f98e6607b840217f26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
