@@ -94,6 +94,30 @@
       "revId": "6c87d5b6e36b135d477f7f98e6607b840217f26c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_32c1205b",
+        "filename": "bootloader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-09T20:54:28Z",
+      "side": 1,
+      "message": "if there\u0027s no actual reason for 1088, i think that\u0027s an excellent idea. 1088 is weird.",
+      "parentUuid": "4f0b7c18_32c7e0a1",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "6c87d5b6e36b135d477f7f98e6607b840217f26c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
