@@ -16,6 +16,24 @@
       "revId": "a3f8612ce5917cfdaedafa56597d4bc98bc6efc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_e2219744",
+        "filename": "bootloader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-10T04:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0b7c18_2deae5e4",
+      "revId": "a3f8612ce5917cfdaedafa56597d4bc98bc6efc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
