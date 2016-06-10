@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_025dabff",
+        "filename": "mounts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-10T02:20:53Z",
+      "side": 1,
+      "message": "false\n\n(and L60)",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_02b5ab92",
+        "filename": "mounts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-10T02:20:53Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_e2b197a6",
+        "filename": "mounts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-10T02:20:53Z",
+      "side": 1,
+      "message": "nit: update the name",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_e2599713",
+        "filename": "updater/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-10T02:20:53Z",
+      "side": 1,
+      "message": "although effectively equivalent, this libmounts should go with L30?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
