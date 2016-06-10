@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f21bce1_2b23c50b",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1006523
+      },
+      "writtenOn": "2016-06-10T19:16:10Z",
+      "side": 1,
+      "message": "This change broke recovery\u0027s read_file feature because it inverted the error / non-error paths but did not invert the conditional for LoadFileContents(). If LoadFileContents() fails it returns -1 (!\u003d 0) which ends up copying data into the Value object, but if it succeeds then the blob ends up containing no data. This breaks any recovery script using read_file().",
+      "revId": "d6c93afcc28cc65217ba65eeb646009c4f15a2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
