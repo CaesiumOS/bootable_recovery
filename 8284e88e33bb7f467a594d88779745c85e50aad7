@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4f21bce1_ae9a2377",
+        "filename": "mounts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-10T20:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0b7c18_025dabff",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f0b7c18_02b5ab92",
         "filename": "mounts.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-10T02:20:53Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f21bce1_8e975f4f",
+        "filename": "mounts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-10T20:44:25Z",
+      "side": 1,
+      "message": "d\u0027oh!",
+      "parentUuid": "4f0b7c18_02b5ab92",
       "range": {
         "startLine": 53,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4f21bce1_cea157ac",
+        "filename": "mounts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-10T20:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0b7c18_e2b197a6",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f0b7c18_e2599713",
         "filename": "updater/Android.mk",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-06-10T02:20:53Z",
       "side": 1,
       "message": "although effectively equivalent, this libmounts should go with L30?",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "8284e88e33bb7f467a594d88779745c85e50aad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f21bce1_2eae339c",
+        "filename": "updater/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-10T20:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0b7c18_e2599713",
       "range": {
         "startLine": 65,
         "startChar": 4,
