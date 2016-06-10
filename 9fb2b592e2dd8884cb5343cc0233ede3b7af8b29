@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af75d8ba_162ddaf4",
+        "filename": "bootloader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1052303
+      },
+      "writtenOn": "2016-06-10T08:57:40Z",
+      "side": 1,
+      "message": "getting this patch a bit late, but as we are moving the slot_suffix out of BCB, we could take the opportunity to remove the bootloader_control struct overlapp with slot_suffix[] and mapp it right after. This allows to start the bootloader_control bu a magic followed by a version.",
+      "revId": "9fb2b592e2dd8884cb5343cc0233ede3b7af8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
