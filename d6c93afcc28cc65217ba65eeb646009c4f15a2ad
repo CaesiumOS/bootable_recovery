@@ -16,6 +16,24 @@
       "revId": "d6c93afcc28cc65217ba65eeb646009c4f15a2ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f1d041b_76a510b7",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-06-11T11:04:07Z",
+      "side": 1,
+      "message": "Thanks for catching this!\n\nhttps://android-review.googlesource.com/#/c/238440/",
+      "parentUuid": "4f21bce1_2b23c50b",
+      "revId": "d6c93afcc28cc65217ba65eeb646009c4f15a2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
