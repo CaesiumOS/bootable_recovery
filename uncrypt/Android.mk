@@ -18,7 +18,9 @@ include $(CLEAR_VARS)
 
 LOCAL_CLANG := true
 
-LOCAL_SRC_FILES := uncrypt.cpp
+LOCAL_SRC_FILES := \
+    uncrypt.cpp \
+    ../bootloader.cpp \
 
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/..
 

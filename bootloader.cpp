@@ -131,3 +131,22 @@ static int set_bootloader_message_block(const bootloader_message* in,
     }
     return 0;
 }
+
+bool write_boot_command_message(struct bootloader_message& boot, std::string boot_command) {
+    if (boot_command.size() + 1 > sizeof(boot.command)) {
+        printf("message of boot command is too long\n");
+        return false;
+    }
+    memcpy(boot.command, boot_command.c_str(), boot_command.size() + 1);
+    return true;
+
+}
+
+bool write_boot_recovery_message(struct bootloader_message& boot, std::string boot_recovery) {
+    if (boot_recovery.size() + 1 > sizeof(boot.recovery)) {
+        printf("message of boot recovery is too long\n");
+        return false;
+    }
+    memcpy(boot.recovery, boot_recovery.c_str(), boot_recovery.size() + 1);
+    return true;
+}
