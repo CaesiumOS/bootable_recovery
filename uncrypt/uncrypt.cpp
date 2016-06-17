@@ -501,9 +501,10 @@ static int setup_bcb(const std::string& command_file, const std::string& status_
         return 1;
     }
     bootloader_message boot = {};
-    strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
-    strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
-    strlcat(boot.recovery, content.c_str(), sizeof(boot.recovery));
+    content = "recovery\n" + content;
+    write_boot_command_message(boot, "boot-recovery");
+    write_boot_recovery_message(boot, content);
+
     if (write_bootloader_message(&boot) != 0) {
         ALOGE("failed to set bootloader message");
         android::base::WriteStringToFd("-1\n", status_fd);

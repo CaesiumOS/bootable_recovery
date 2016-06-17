@@ -305,10 +305,11 @@ get_args(int *argc, char ***argv) {
         LOGI("Boot status: %.*s\n", (int)sizeof(boot.status), boot.status);
     }
 
+    char* boot_recovery = reinterpret_cast<char*>(boot.recovery);
     // --- if arguments weren't supplied, look in the bootloader control block
     if (*argc <= 1) {
-        boot.recovery[sizeof(boot.recovery) - 1] = '\0';  // Ensure termination
-        const char *arg = strtok(boot.recovery, "\n");
+        boot_recovery[sizeof(boot.recovery) - 1] = '\0';  // Ensure termination
+        const char *arg = strtok(boot_recovery, "\n");
         if (arg != NULL && !strcmp(arg, "recovery")) {
             *argv = (char **) malloc(sizeof(char *) * MAX_ARGS);
             (*argv)[0] = strdup(arg);
@@ -349,13 +350,15 @@ get_args(int *argc, char ***argv) {
 
     // --> write the arguments we have back into the bootloader control block
     // always boot into recovery after this (until finish_recovery() is called)
-    strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
-    strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
+    std::string recovery_string;
+    recovery_string.append("recovery\n");
     int i;
     for (i = 1; i < *argc; ++i) {
-        strlcat(boot.recovery, (*argv)[i], sizeof(boot.recovery));
-        strlcat(boot.recovery, "\n", sizeof(boot.recovery));
+        recovery_string.append((*argv)[i]);
+        recovery_string.append("\n");
     }
+    write_boot_command_message(boot, "boot-recovery");
+    write_boot_recovery_message(boot, recovery_string);
     set_bootloader_message(&boot);
 }
 
@@ -363,8 +366,8 @@ static void
 set_sdcard_update_bootloader_message() {
     struct bootloader_message boot;
     memset(&boot, 0, sizeof(boot));
-    strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
-    strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
+    write_boot_command_message(boot, "boot-recovery");
+    write_boot_recovery_message(boot, "recovery\n");
     set_bootloader_message(&boot);
 }
 
@@ -1227,24 +1230,24 @@ static bool is_battery_ok() {
 
 static void set_retry_bootloader_message(int retry_count, int argc, char** argv) {
     struct bootloader_message boot {};
-    strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
-    strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
-
-    for (int i = 1; i < argc; ++i) {
+    std::string recovery_string;
+    recovery_string.append("recovery\n");
+    int i;
+    for (i = 1; i < argc; ++i) {
         if (strstr(argv[i], "retry_count") == nullptr) {
-            strlcat(boot.recovery, argv[i], sizeof(boot.recovery));
-            strlcat(boot.recovery, "\n", sizeof(boot.recovery));
+            recovery_string.append(argv[i]);
+            recovery_string.append("\n");
         }
     }
-
     // Initialize counter to 1 if it's not in BCB, otherwise increment it by 1.
     if (retry_count == 0) {
-        strlcat(boot.recovery, "--retry_count=1\n", sizeof(boot.recovery));
+        recovery_string.append("--retry_count=1\n");
     } else {
-        char buffer[20];
-        snprintf(buffer, sizeof(buffer), "--retry_count=%d\n", retry_count+1);
-        strlcat(boot.recovery, buffer, sizeof(boot.recovery));
+        recovery_string.append(android::base::StringPrintf("--retry_count=%d\n", retry_count + 1));
     }
+
+    write_boot_command_message(boot, "boot-recovery");
+    write_boot_recovery_message(boot, recovery_string);
     set_bootloader_message(&boot);
 }
 
