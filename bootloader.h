@@ -48,9 +48,11 @@
  * issue.
  */
 struct bootloader_message {
-    char command[32];
-    char status[32];
-    char recovery[768];
+    // Switch to uint8_t arrays to avoid the inconsistent representation
+    // of "char" between ARM and X86.
+    uint8_t command[32];
+    uint8_t status[32];
+    uint8_t recovery[768];
 
     // The 'recovery' field used to be 1024 bytes.  It has only ever
     // been used to store the recovery command line, so 768 bytes

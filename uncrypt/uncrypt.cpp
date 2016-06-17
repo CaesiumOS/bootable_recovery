@@ -501,9 +501,14 @@ static int setup_bcb(const std::string& command_file, const std::string& status_
         return 1;
     }
     bootloader_message boot = {};
-    strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
-    strlcpy(boot.recovery, "recovery\n", sizeof(boot.recovery));
-    strlcat(boot.recovery, content.c_str(), sizeof(boot.recovery));
+    memcpy(boot.command, "boot-recovery", sizeof(boot.command));
+    content = "recovery\n" + content;
+    if (content.size() > sizeof(boot.recovery)) {
+        ALOGE("message of boot recovery is too long\n");
+        return 1;
+    }
+    memcpy(boot.recovery, content.c_str(), sizeof(boot.recovery));
+
     if (write_bootloader_message(&boot) != 0) {
         ALOGE("failed to set bootloader message");
         android::base::WriteStringToFd("-1\n", status_fd);
