@@ -114,6 +114,30 @@
       "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae2ebe8e_8be9cdb6",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-06-21T20:49:57Z",
+      "side": 1,
+      "message": "hmm..tried to implement in bootloader message, and it doesn\u0027t seem to take c++ library, the error message says:\n\nIn file included from bootable/recovery/bootloader.h:20:\nIn file included from external/libcxx/include/string:438:\nexternal/libcxx/include/iosfwd:96:1: error: unknown type name \u0027_LIBCPP_BEGIN_NAMESPACE_STD\u0027\n_LIBCPP_BEGIN_NAMESPACE_STD\n^\nexternal/libcxx/include/iosfwd:98:6: error: expected \u0027;\u0027 after top level declarator\nclass _LIBCPP_TYPE_VIS ios_base;\n     \ntried to look up but haven\u0027t figured out a clue.",
+      "parentUuid": "ae2ebe8e_cb94754c",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 64
+      },
+      "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
