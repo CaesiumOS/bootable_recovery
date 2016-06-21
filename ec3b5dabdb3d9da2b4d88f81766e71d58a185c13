@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0990a4c9_272a5826",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-21T20:44:19Z",
+      "side": 1,
+      "message": "the callers don\u0027t have any way to report failure?",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 14
+      },
+      "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9992cfb_a2aada9f",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-21T20:44:19Z",
+      "side": 1,
+      "message": "i don\u0027t think this is what you meant to say :-)",
+      "range": {
+        "startLine": 320,
+        "startChar": 29,
+        "endLine": 320,
+        "endChar": 42
+      },
+      "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae2ebe8e_6b846121",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-21T20:44:19Z",
+      "side": 1,
+      "message": "is \"boot-recovery\" guaranteed to be this many bytes long?",
+      "range": {
+        "startLine": 369,
+        "startChar": 42,
+        "endLine": 369,
+        "endChar": 62
+      },
+      "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae2ebe8e_4b89a535",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-21T20:44:19Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 63
+      },
+      "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae2ebe8e_cb94754c",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-06-21T20:44:19Z",
+      "side": 1,
+      "message": "i think you should have functions to set the command and recovery fields of bootloader_message, given a std::string, rather than inline it everywhere.",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 64
+      },
+      "revId": "ec3b5dabdb3d9da2b4d88f81766e71d58a185c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
