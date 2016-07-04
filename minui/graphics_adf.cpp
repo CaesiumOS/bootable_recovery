@@ -26,11 +26,13 @@
 #include <sys/mman.h>
 
 #include <adf/adf.h>
+#include <linux/sync.h>
 
 #include "graphics.h"
 
 struct adf_surface_pdata {
     GRSurface base;
+    int fence_fd;
     int fd;
     __u32 offset;
     __u32 pitch;
@@ -55,6 +57,7 @@ static void adf_blank(minui_backend *backend, bool blank);
 static int adf_surface_init(adf_pdata *pdata, drm_mode_modeinfo *mode, adf_surface_pdata *surf) {
     memset(surf, 0, sizeof(*surf));
 
+    surf->fence_fd = -1;
     surf->fd = adf_interface_simple_buffer_alloc(pdata->intf_fd, mode->hdisplay,
             mode->vdisplay, pdata->format, &surf->offset, &surf->pitch);
     if (surf->fd < 0)
@@ -194,6 +197,23 @@ static GRSurface* adf_init(minui_backend *backend)
     return ret;
 }
 
+static void adf_sync(GRSurface *draw)
+{
+    struct adf_surface_pdata *surf = (struct adf_surface_pdata *)draw;
+    unsigned int warningTimeout = 3000;
+
+    if (surf == NULL)
+        return;
+
+    if (surf->fence_fd >= 0){
+        int err = ioctl(surf->fence_fd, SYNC_IOC_WAIT, &warningTimeout);
+        if (err < 0)
+            perror("adf sync fence wait error\n");
+
+        close(surf->fence_fd);
+    }
+}
+
 static GRSurface* adf_flip(minui_backend *backend)
 {
     adf_pdata *pdata = (adf_pdata *)backend;
@@ -202,8 +222,10 @@ static GRSurface* adf_flip(minui_backend *backend)
     int fence_fd = adf_interface_simple_post(pdata->intf_fd, pdata->eng_id,
             surf->base.width, surf->base.height, pdata->format, surf->fd,
             surf->offset, surf->pitch, -1);
-    if (fence_fd >= 0)
+    if (fence_fd >= 0) {
+        surf->fence_fd = dup(fence_fd);
         close(fence_fd);
+    }
 
     pdata->current_surface = (pdata->current_surface + 1) % pdata->n_surfaces;
     return &pdata->surfaces[pdata->current_surface].base;
@@ -219,6 +241,7 @@ static void adf_blank(minui_backend *backend, bool blank)
 static void adf_surface_destroy(adf_surface_pdata *surf)
 {
     munmap(surf->base.data, surf->pitch * surf->base.height);
+    close(surf->fence_fd);
     close(surf->fd);
 }
 
@@ -244,6 +267,7 @@ minui_backend *open_adf()
     }
 
     pdata->base.init = adf_init;
+    pdata->base.sync = adf_sync;
     pdata->base.flip = adf_flip;
     pdata->base.blank = adf_blank;
     pdata->base.exit = adf_exit;

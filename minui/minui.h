@@ -39,6 +39,7 @@ void gr_exit();
 int gr_fb_width();
 int gr_fb_height();
 
+void gr_sync();
 void gr_flip();
 void gr_fb_blank(bool blank);
 

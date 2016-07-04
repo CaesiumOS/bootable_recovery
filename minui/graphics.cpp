@@ -352,6 +352,14 @@ static void gr_test() {
 }
 #endif
 
+void gr_sync() {
+    if (gr_backend == NULL)
+        return;
+
+    if (gr_backend->sync)
+        gr_backend->sync(gr_draw);
+}
+
 void gr_flip() {
     gr_draw = gr_backend->flip(gr_backend);
 }
