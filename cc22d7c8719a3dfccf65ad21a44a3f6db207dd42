@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f39c5b7_094bc963",
+        "filename": "tools/recovery_l10n/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-07-28T23:43:35Z",
+      "side": 1,
+      "message": "compresses",
+      "range": {
+        "startLine": 26,
+        "startChar": 49,
+        "endLine": 26,
+        "endChar": 57
+      },
+      "revId": "cc22d7c8719a3dfccf65ad21a44a3f6db207dd42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
