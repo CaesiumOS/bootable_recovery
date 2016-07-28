@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_898339af",
+        "filename": "tools/recovery_l10n/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-07-28T23:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_8ca06b8e",
+      "revId": "75ef4aba5735ec22852ce947731b3851fab7c27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_aca5279d",
         "filename": "tools/recovery_l10n/README",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-07-28T22:05:53Z",
       "side": 1,
       "message": "\u0026\u0026",
+      "range": {
+        "startLine": 4,
+        "startChar": 23,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "75ef4aba5735ec22852ce947731b3851fab7c27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_29f08d63",
+        "filename": "tools/recovery_l10n/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-07-28T23:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_aca5279d",
       "range": {
         "startLine": 4,
         "startChar": 23,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_09f3c972",
+        "filename": "tools/recovery_l10n/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-07-28T23:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_0cb55bca",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "75ef4aba5735ec22852ce947731b3851fab7c27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_2cb297e3",
         "filename": "tools/recovery_l10n/README",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_e9dd95d9",
+        "filename": "tools/recovery_l10n/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-07-28T23:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_2cb297e3",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "75ef4aba5735ec22852ce947731b3851fab7c27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5fd9c9_cccbc34d",
         "filename": "tools/recovery_l10n/README",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2016-07-28T22:05:53Z",
       "side": 1,
       "message": "tests?",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "75ef4aba5735ec22852ce947731b3851fab7c27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_89ded9d6",
+        "filename": "tools/recovery_l10n/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-07-28T23:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5fd9c9_cccbc34d",
       "range": {
         "startLine": 20,
         "startChar": 35,
