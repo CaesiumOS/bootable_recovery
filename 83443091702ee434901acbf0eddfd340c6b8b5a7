@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "148e0681_cf3dfd77",
+        "filename": "minui/graphics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2016-08-03T23:22:55Z",
+      "side": 1,
+      "message": "It would be simpler to directly call adf_sync() on the new buffer before adf_flip() returns it.  This way, the flip() operation will block until the buffer is safe to use, and you don\u0027t need to explicitly synchronize anything.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f42a5279_78578e5a",
+        "filename": "minui/graphics_adf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2016-08-03T23:22:55Z",
+      "side": 1,
+      "message": "Please use libsync\u0027s sync_wait() rather than calling the ioctl directly.  The sync API will be changing in a future version of the kernel.",
+      "range": {
+        "startLine": 209,
+        "startChar": 18,
+        "endLine": 209,
+        "endChar": 71
+      },
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_af98b970",
+        "filename": "minui/graphics_adf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2016-08-03T23:22:55Z",
+      "side": 1,
+      "message": "You need to reset surf-\u003efence_fd \u003d 1 after closing it, or adf_surface_destroy() will try to close the fence fd a second time.",
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_5291b240",
+        "filename": "minui/graphics_adf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2016-08-03T23:22:55Z",
+      "side": 1,
+      "message": "You don\u0027t need to dup() and then close fence_fd.  You can just set surf-\u003efence_fd \u003d fence_fd directly.",
+      "range": {
+        "startLine": 226,
+        "startChar": 7,
+        "endLine": 227,
+        "endChar": 24
+      },
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
