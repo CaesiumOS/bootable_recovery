@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b90293f5_3c33311b",
+        "filename": "minui/graphics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1111898
+      },
+      "writtenOn": "2016-08-05T07:21:19Z",
+      "side": 1,
+      "message": "thanks for your advise, i will update patch",
+      "parentUuid": "148e0681_cf3dfd77",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f42a5279_78578e5a",
         "filename": "minui/graphics_adf.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-03T23:22:55Z",
       "side": 1,
       "message": "Please use libsync\u0027s sync_wait() rather than calling the ioctl directly.  The sync API will be changing in a future version of the kernel.",
+      "range": {
+        "startLine": 209,
+        "startChar": 18,
+        "endLine": 209,
+        "endChar": 71
+      },
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90293f5_dc49ed8b",
+        "filename": "minui/graphics_adf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1111898
+      },
+      "writtenOn": "2016-08-05T07:21:19Z",
+      "side": 1,
+      "message": "hi Greg Hackmann,\n\nthanks for your advice.\n\ni have update the patch as your advice. and upload another libsync patch for building static library.\n\npatch id :\nhttps://android-review.googlesource.com/#/c/254050/\n\nplease help review. very thanks.",
+      "parentUuid": "f42a5279_78578e5a",
       "range": {
         "startLine": 209,
         "startChar": 18,
@@ -76,6 +124,30 @@
       "writtenOn": "2016-08-03T23:22:55Z",
       "side": 1,
       "message": "You don\u0027t need to dup() and then close fence_fd.  You can just set surf-\u003efence_fd \u003d fence_fd directly.",
+      "range": {
+        "startLine": 226,
+        "startChar": 7,
+        "endLine": 227,
+        "endChar": 24
+      },
+      "revId": "83443091702ee434901acbf0eddfd340c6b8b5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90293f5_bc46217a",
+        "filename": "minui/graphics_adf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1111898
+      },
+      "writtenOn": "2016-08-05T07:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148e0681_5291b240",
       "range": {
         "startLine": 226,
         "startChar": 7,
