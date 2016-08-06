@@ -30,6 +30,7 @@
 
 #include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <android-base/stringprintf.h>
 #include <cutils/properties.h>
@@ -363,7 +364,7 @@ void ScreenRecoveryUI::ProgressThreadLoop() {
 void ScreenRecoveryUI::LoadBitmap(const char* filename, GRSurface** surface) {
     int result = res_create_display_surface(filename, surface);
     if (result < 0) {
-        LOGE("missing bitmap %s\n(Code %d)\n", filename, result);
+        LOG(ERROR) << "missing bitmap " << filename << " (Code " << result << ")";
     }
 }
 
@@ -371,14 +372,14 @@ void ScreenRecoveryUI::LoadBitmapArray(const char* filename, int* frames, int* f
         GRSurface*** surface) {
     int result = res_create_multi_display_surface(filename, frames, fps, surface);
     if (result < 0) {
-        LOGE("missing bitmap %s\n(Code %d)\n", filename, result);
+        LOG(ERROR) << "missing bitmap " << filename << " (Code " << result << ")";
     }
 }
 
 void ScreenRecoveryUI::LoadLocalizedBitmap(const char* filename, GRSurface** surface) {
     int result = res_create_localized_alpha_surface(filename, locale, surface);
     if (result < 0) {
-        LOGE("missing bitmap %s\n(Code %d)\n", filename, result);
+        LOG(ERROR) << "missing bitmap " << filename << " (Code " << result << ")";
     }
 }
 
