@@ -37,14 +37,15 @@ LOCAL_C_INCLUDES := bootable/recovery
 LOCAL_SRC_FILES := component/verifier_test.cpp
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 LOCAL_STATIC_LIBRARIES := \
-    libbase \
     libverifier \
     libcrypto_utils_static \
     libcrypto_static \
     libminui \
     libminzip \
     libcutils \
-    libc
+    libc \
+    libbase \
+    liblog
 
 testdata_out_path := $(TARGET_OUT_DATA_NATIVE_TESTS)/recovery
 testdata_files := $(call find-subdir-files, testdata/*)
