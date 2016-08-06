@@ -29,6 +29,8 @@
 
 #include <vector>
 
+#include <android-base/logging.h>
+
 #include "common.h"
 #include "device.h"
 #include "minui/minui.h"
@@ -327,7 +329,7 @@ void WearRecoveryUI::progress_loop() {
 void WearRecoveryUI::LoadBitmap(const char* filename, GRSurface** surface) {
     int result = res_create_display_surface(filename, surface);
     if (result < 0) {
-        LOGE("missing bitmap %s\n(Code %d)\n", filename, result);
+        LOG(ERROR) << "missing bitmap " << filename << "\n(Code " << result << ")";
     }
 }
 
