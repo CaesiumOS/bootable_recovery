@@ -27,6 +27,8 @@
 
 #include <vector>
 
+#include <android-base/logging.h>
+
 #include "common.h"
 #include "device.h"
 #include "wear_ui.h"
