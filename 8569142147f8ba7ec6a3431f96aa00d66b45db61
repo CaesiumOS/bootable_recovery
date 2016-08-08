@@ -46,6 +46,30 @@
       "revId": "8569142147f8ba7ec6a3431f96aa00d66b45db61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b94a9396_ffe4dbd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2016-08-08T18:17:30Z",
+      "side": 1,
+      "message": "you can check behavior by:\n\n  fastboot erase cache\n\nand then boot directly into recovery from fastboot.",
+      "parentUuid": "990eaf7b_c32656be",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "8569142147f8ba7ec6a3431f96aa00d66b45db61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
