@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9974efbe_c60ec78a",
+        "filename": "minzip/SysUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-08T23:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9974efbe_709a0969",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "bad9961c08c29fda6592e808e40ce3b41b22321f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_6b8bfc15",
         "filename": "minzip/Zip.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-08T21:46:00Z",
       "side": 1,
       "message": "i suspect all living humans would prefer hex :-)",
+      "range": {
+        "startLine": 180,
+        "startChar": 68,
+        "endLine": 181,
+        "endChar": 48
+      },
+      "revId": "bad9961c08c29fda6592e808e40ce3b41b22321f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_e60bc377",
+        "filename": "minzip/Zip.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-08T23:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9974efbe_6b8bfc15",
       "range": {
         "startLine": 180,
         "startChar": 68,
