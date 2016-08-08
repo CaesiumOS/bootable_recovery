@@ -1,0 +1,9 @@
+Autosubmit+1: Greg Hackmann <ghackmann@google.com>
+Code-Review+2: Greg Hackmann <ghackmann@google.com>
+Verified+1: Greg Hackmann <ghackmann@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 08 Aug 2016 17:55:15 +0000
+Reviewed-on: https://android-review.googlesource.com/245670
+Project: platform/bootable/recovery
+Branch: refs/heads/master
