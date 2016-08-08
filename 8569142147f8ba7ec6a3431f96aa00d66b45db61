@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_3205791b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-08-08T17:34:17Z",
+      "side": 1,
+      "message": "want to check if i miss something: when this happens, the current CL will avoid a boot loop into recovery, but boot up the device normally? and the device may or may not work correctly with the corrupted /cache, right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "8569142147f8ba7ec6a3431f96aa00d66b45db61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
