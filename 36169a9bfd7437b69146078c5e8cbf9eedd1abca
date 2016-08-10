@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9924ef48_a2322014",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-08-10T17:10:31Z",
+      "side": 1,
+      "message": "shall we just return -1 after this line? otherwise the errno at L117 doesn\u0027t make sense?",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 81
+      },
+      "revId": "36169a9bfd7437b69146078c5e8cbf9eedd1abca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
