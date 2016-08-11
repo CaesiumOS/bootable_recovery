@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eef6971_e95d0d85",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-08-11T17:19:21Z",
+      "side": 1,
+      "message": "the change lgtm.\n\nbut when verifying on device, i found fs_mgr_do_format() expects two arguments now (https://android-review.googlesource.com/#/c/206992/3).",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "f4e35181565148dfec342668284122bfe3bc15f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
