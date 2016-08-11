@@ -22,6 +22,30 @@
       "revId": "f4e35181565148dfec342668284122bfe3bc15f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e3721db_120cec0e",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2016-08-11T17:36:57Z",
+      "side": 1,
+      "message": "doh.. did not verify on latest aosp/master.",
+      "parentUuid": "3eef6971_e95d0d85",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "f4e35181565148dfec342668284122bfe3bc15f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
