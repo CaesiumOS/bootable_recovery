@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b2d0fd5_090fe936",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-16T18:31:17Z",
+      "side": 1,
+      "message": "nit, doesn\u0027t need",
+      "range": {
+        "startLine": 159,
+        "startChar": 46,
+        "endLine": 159,
+        "endChar": 48
+      },
+      "revId": "bdf1f195ca7c20e19f2a879535d8747d09a68164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
