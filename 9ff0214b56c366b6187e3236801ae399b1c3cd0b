@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b24e748_f6ad3e31",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-08-17T23:39:56Z",
+      "side": 1,
+      "message": "move this before the mzCloseZipArchive and make it PLOG so we can see why creat(2) failed?",
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b24e748_f6f53e84",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-08-17T23:39:56Z",
+      "side": 1,
+      "message": "seems like mzOpenZipArchive never returns an errno value, so this was always wrong.",
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b24e748_b62ca6fb",
+        "filename": "minzip/Hash.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-08-17T23:39:56Z",
+      "side": 1,
+      "message": "copy \u0026 paste\n\nmake this LOG(FATAL)?",
+      "range": {
+        "startLine": 223,
+        "startChar": 35,
+        "endLine": 223,
+        "endChar": 41
+      },
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b24e748_166a3a15",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-08-17T23:39:56Z",
+      "side": 1,
+      "message": "constexpr?",
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b24e748_d6da82e8",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-08-17T23:39:56Z",
+      "side": 1,
+      "message": "these all probably make more sense on one line rather than with a \\n in the middle...",
+      "range": {
+        "startLine": 367,
+        "startChar": 56,
+        "endLine": 367,
+        "endChar": 58
+      },
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
