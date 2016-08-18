@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b24e748_f9a76fa0",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-18T00:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b24e748_f6ad3e31",
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b24e748_f6f53e84",
         "filename": "install.cpp",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-17T23:39:56Z",
       "side": 1,
       "message": "seems like mzOpenZipArchive never returns an errno value, so this was always wrong.",
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b24e748_b905776d",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-18T00:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b24e748_f6f53e84",
       "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "9b24e748_5949c3bc",
+        "filename": "minzip/Hash.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-18T00:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b24e748_b62ca6fb",
+      "range": {
+        "startLine": 223,
+        "startChar": 35,
+        "endLine": 223,
+        "endChar": 41
+      },
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b24e748_166a3a15",
         "filename": "recovery.cpp",
         "patchSetId": 5
@@ -70,6 +130,24 @@
       "writtenOn": "2016-08-17T23:39:56Z",
       "side": 1,
       "message": "constexpr?",
+      "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b24e748_79711feb",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-08-18T00:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b24e748_166a3a15",
       "revId": "9ff0214b56c366b6187e3236801ae399b1c3cd0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
