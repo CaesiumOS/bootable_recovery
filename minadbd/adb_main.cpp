@@ -22,8 +22,9 @@
 #include "adb.h"
 #include "adb_auth.h"
 #include "transport.h"
+#include "minadbd.h"
 
-int adb_server_main(int is_daemon, int server_port, int /* reply_fd */) {
+int minadbd_main() {
     adb_device_banner = "sideload";
 
     signal(SIGPIPE, SIG_IGN);
