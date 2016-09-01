@@ -34,6 +34,24 @@
       "revId": "0787ab1ff49150efed6ddb19e61dc4d1222037d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51625590_08e0e7e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-01T18:36:10Z",
+      "side": 1,
+      "message": "yeah, that seems to be a new change that dwillemsen@ claims is WAI. (it\u0027s confused the rest of us too!)",
+      "parentUuid": "51625590_e8d6b316",
+      "revId": "0787ab1ff49150efed6ddb19e61dc4d1222037d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
