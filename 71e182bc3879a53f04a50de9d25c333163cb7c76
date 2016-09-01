@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d7c939_19fa4e62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-01T16:00:54Z",
+      "side": 1,
+      "message": "always a good idea. if there\u0027s one instance of a mistake in some code, there are usually others...",
+      "revId": "71e182bc3879a53f04a50de9d25c333163cb7c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
