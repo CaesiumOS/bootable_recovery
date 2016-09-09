@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bcd7a7b_a8fcff9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "saves",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_28462f09",
+        "filename": "install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "redundant blank line",
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_28daaf6b",
+        "filename": "install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "it will still try to print something when ReadFileToString fails?\n\nalso trim uncrypt_status and put a new line \"%s\\n\"?",
+      "range": {
+        "startLine": 397,
+        "startChar": 12,
+        "endLine": 397,
+        "endChar": 63
+      },
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_68f3d7d0",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "i\u0027m thinking whether we should just write down something into UNCRYPT_STATUS at the beginning. the file can be overwritten on normal exit. and we will have some clue about the uncrypt result if it\u0027s killed (or not even started).",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 465,
+        "endChar": 50
+      },
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_88f81bad",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "this line should come after the uncrypt status logging",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 40
+      },
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_88457bfb",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 1
+      },
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_08316ba2",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-09T19:24:33Z",
+      "side": 1,
+      "message": "just use WriteStringToFile()?",
+      "range": {
+        "startLine": 481,
+        "startChar": 31,
+        "endLine": 481,
+        "endChar": 46
+      },
+      "revId": "816a56f3eb3a0d4e5aa792840ca15dfbf4c28452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
