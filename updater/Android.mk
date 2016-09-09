@@ -40,6 +40,8 @@ LOCAL_STATIC_LIBRARIES += \
     libotafault \
     libedify \
     libminzip \
+    libziparchive \
+    libutils \
     libmounts \
     libz \
     libbz \
