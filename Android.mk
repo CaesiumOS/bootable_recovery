@@ -78,7 +78,7 @@ LOCAL_STATIC_LIBRARIES := \
     libbatterymonitor \
     libext4_utils_static \
     libsparse_static \
-    libminzip \
+    libziparchive \
     libmounts \
     libz \
     libminadbd \
@@ -149,7 +149,6 @@ LOCAL_STATIC_LIBRARIES := libcrypto_utils libcrypto libbase
 include $(BUILD_STATIC_LIBRARY)
 
 include $(LOCAL_PATH)/minui/Android.mk \
-    $(LOCAL_PATH)/minzip/Android.mk \
     $(LOCAL_PATH)/minadbd/Android.mk \
     $(LOCAL_PATH)/tests/Android.mk \
     $(LOCAL_PATH)/tools/Android.mk \

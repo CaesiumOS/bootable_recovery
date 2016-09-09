@@ -29,10 +29,10 @@
 #include <openssl/sha.h>
 
 #include <android-base/stringprintf.h>
+#include <ziparchive/zip_archive.h>
 
 #include "common.h"
 #include "common/test_constants.h"
-#include "minzip/SysUtil.h"
 #include "ui.h"
 #include "verifier.h"
 
@@ -86,7 +86,7 @@ ui_print(const char* format, ...) {
 
 class VerifierTest : public testing::TestWithParam<std::vector<std::string>> {
   public:
-    MemMapping memmap;
+    android::FileMap memmap;
     std::vector<Certificate> certs;
 
     virtual void SetUp() {
@@ -94,7 +94,7 @@ class VerifierTest : public testing::TestWithParam<std::vector<std::string>> {
         std::string package =
             android::base::StringPrintf("%s%s%s%s", DATA_PATH, NATIVE_TEST_PATH,
                                         TESTDATA_PATH, args[0].c_str());
-        if (sysMapFile(package.c_str(), &memmap) != 0) {
+        if (!CreateFileMap(package.c_str(), memmap)) {
             FAIL() << "Failed to mmap " << package << ": " << strerror(errno) << "\n";
         }
 
@@ -118,11 +118,13 @@ class VerifierFailureTest : public VerifierTest {
 };
 
 TEST_P(VerifierSuccessTest, VerifySucceed) {
-    ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs), VERIFY_SUCCESS);
+    ASSERT_EQ(verify_file(static_cast<uint8_t*>(memmap.getDataPtr()), memmap.getDataLength(),
+                          certs), VERIFY_SUCCESS);
 }
 
 TEST_P(VerifierFailureTest, VerifyFailure) {
-    ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs), VERIFY_FAILURE);
+    ASSERT_EQ(verify_file(static_cast<uint8_t*>(memmap.getDataPtr()), memmap.getDataLength(),
+                          certs), VERIFY_FAILURE);
 }
 
 INSTANTIATE_TEST_CASE_P(SingleKeySuccess, VerifierSuccessTest,

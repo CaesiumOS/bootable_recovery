@@ -50,7 +50,8 @@ LOCAL_STATIC_LIBRARIES := \
     libcrypto_utils \
     libcrypto \
     libminui \
-    libminzip \
+	libziparchive \
+	libutils \
     libcutils \
     libbz \
     libz \
