@@ -2,11 +2,10 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := \
-	Hash.cpp \
 	SysUtil.cpp \
 	DirUtil.cpp \
-	Inlines.c \
-	Zip.cpp
+	ZipUtil.cpp \
+	Inlines.c
 
 LOCAL_C_INCLUDES := \
 	external/zlib \
@@ -14,7 +13,7 @@ LOCAL_C_INCLUDES := \
 
 LOCAL_STATIC_LIBRARIES := libselinux libbase
 
-LOCAL_MODULE := libminzip
+LOCAL_MODULE := libotautil
 
 LOCAL_CLANG := true
 
