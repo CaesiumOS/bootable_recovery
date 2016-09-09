@@ -39,7 +39,8 @@ LOCAL_STATIC_LIBRARIES += \
     libapplypatch \
     libotafault \
     libedify \
-    libminzip \
+    libziparchive \
+    libotautil \
     libmounts \
     libz \
     libbz \
