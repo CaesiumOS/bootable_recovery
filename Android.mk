@@ -79,6 +79,7 @@ LOCAL_STATIC_LIBRARIES := \
     libext4_utils_static \
     libsparse_static \
     libminzip \
+    libziparchive \
     libmounts \
     libz \
     libminadbd \
