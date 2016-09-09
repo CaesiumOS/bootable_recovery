@@ -130,6 +130,7 @@
 // devices, on which /cache partitions always exist.
 static const std::string CACHE_BLOCK_MAP = "/cache/recovery/block.map";
 static const std::string UNCRYPT_PATH_FILE = "/cache/recovery/uncrypt_file";
+static const std::string UNCRYPT_STATUS = "/cache/recovery/uncrypt_status";
 static const std::string UNCRYPT_SOCKET = "uncrypt";
 
 static struct fstab* fstab = nullptr;
@@ -461,12 +462,27 @@ static bool uncrypt_wrapper(const char* input_path, const char* map_file, const 
         input_path = package.c_str();
     }
     CHECK(map_file != nullptr);
+    auto start = std::chrono::system_clock::now();
     int status = uncrypt(input_path, map_file, socket);
     if (status != 0) {
         write_status_to_socket(-1, socket);
         return false;
     }
+
     write_status_to_socket(100, socket);
+
+    std::chrono::duration<double> duration = std::chrono::system_clock::now() - start;
+    int count = static_cast<int>(duration.count());
+    android::base::unique_fd wfd(open(UNCRYPT_STATUS.c_str(), O_WRONLY | O_CREAT,
++                                     S_IRUSR | S_IWUSR));
+
+    if (wfd == -1) {
+        PLOG(WARNING) << "failed to open " << UNCRYPT_STATUS;
+    } else if (!android::base::WriteStringToFd(
+            android::base::StringPrintf("uncrypt_time: %d\n", count), wfd)) {
+        PLOG(WARNING) << "failed to write to " << UNCRYPT_STATUS;
+    }
+
     return true;
 }
 
