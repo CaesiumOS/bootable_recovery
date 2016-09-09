@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2007 The Android Open Source Project
+ * Copyright (C) 2016 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,13 +14,20 @@
  * limitations under the License.
  */
 
-#ifndef MINZIP_INLINE_MAGIC_H_
-#define MINZIP_INLINE_MAGIC_H_
+#ifndef _OTA_ZIPUTIL_H
+#define _OTA_ZIPUTIL_H
 
-#ifndef MINZIP_GENERATE_INLINES
-#define INLINE extern inline __attribute((__gnu_inline__))
-#else
-#define INLINE
+#include <unistd.h>
+#include <utime.h>
+
+#include <string>
+
+#include <selinux/label.h>
+#include <selinux/selinux.h>
+#include <ziparchive/zip_archive.h>
+
+bool ExtractPackageRecursive(ZipArchiveHandle zip, const std::string& zip_path,
+                            const std::string& dest_path, const struct utimbuf* timestamp,
+                            struct selabel_handle* sehnd);
+
 #endif
-
-#endif  // MINZIP_INLINE_MAGIC_H_
