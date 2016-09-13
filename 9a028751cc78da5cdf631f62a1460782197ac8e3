@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3b825a_47f23d62",
+        "filename": "install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-13T05:00:29Z",
+      "side": 1,
+      "message": "nit: probably no need to match the space here",
+      "range": {
+        "startLine": 395,
+        "startChar": 80,
+        "endLine": 395,
+        "endChar": 81
+      },
+      "revId": "9a028751cc78da5cdf631f62a1460782197ac8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
