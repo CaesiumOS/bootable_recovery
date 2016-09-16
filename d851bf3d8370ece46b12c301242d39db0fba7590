@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_94043221",
+        "filename": "install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-09-16T00:30:43Z",
+      "side": 1,
+      "message": "this will not work on block.map. Plan to add a function in libziparchive to open a zip file from memory.",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "d851bf3d8370ece46b12c301242d39db0fba7590",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
