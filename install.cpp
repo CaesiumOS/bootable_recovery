@@ -362,6 +362,7 @@ install_package(const char* path, bool* wipe_cache, const char* install_file,
     if (install_log) {
         fputs(path, install_log);
         fputc('\n', install_log);
+        LOG(INFO) << "package: " << path;
     } else {
         PLOG(ERROR) << "failed to open last_install";
     }
@@ -374,16 +375,20 @@ install_package(const char* path, bool* wipe_cache, const char* install_file,
         result = really_install_package(path, wipe_cache, needs_mount, log_buffer, retry_count);
     }
     if (install_log != nullptr) {
-        fputc(result == INSTALL_SUCCESS ? '1' : '0', install_log);
-        fputc('\n', install_log);
+        fprintf(install_log, "%s\n", result == INSTALL_SUCCESS ? "1" : "0");
+        LOG(INFO) << "install_result: " << (result == INSTALL_SUCCESS ? "1" : "0");
+
         std::chrono::duration<double> duration = std::chrono::system_clock::now() - start;
         int count = static_cast<int>(duration.count());
         // Report the time spent to apply OTA update in seconds.
         fprintf(install_log, "time_total: %d\n", count);
         fprintf(install_log, "retry: %d\n", retry_count);
+        LOG(INFO) << "time_total: " << count;
+        LOG(INFO) << "retry: " << retry_count;
 
         for (const auto& s : log_buffer) {
             fprintf(install_log, "%s\n", s.c_str());
+            LOG(INFO) << s;
         }
 
         if (ensure_path_mounted(UNCRYPT_STATUS) != 0) {
@@ -396,6 +401,7 @@ install_package(const char* path, bool* wipe_cache, const char* install_file,
                 PLOG(WARNING) << "corrupted uncrypt_status: " << uncrypt_status;
             } else {
                 fprintf(install_log, "%s\n", android::base::Trim(uncrypt_status).c_str());
+                LOG(INFO) << android::base::Trim(uncrypt_status);
             }
         }
         fclose(install_log);

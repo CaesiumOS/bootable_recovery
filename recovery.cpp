@@ -1563,6 +1563,10 @@ int main(int argc, char **argv) {
                 fprintf(install_log, "0\n");
                 fprintf(install_log, "error: %d\n", kLowBattery);
                 fclose(install_log);
+
+                LOG(INFO) << "package: " << update_package;
+                LOG(INFO) << "install_result: 0";
+                LOG(INFO) << "error: " << kLowBattery;
             } else {
                 PLOG(ERROR) << "failed to open last_install";
             }
