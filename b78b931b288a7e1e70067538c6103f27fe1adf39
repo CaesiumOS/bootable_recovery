@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5e0e714_f24a0027",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-27T02:03:01Z",
+      "side": 1,
+      "message": "Mkdir",
+      "range": {
+        "startLine": 194,
+        "startChar": 13,
+        "endLine": 194,
+        "endChar": 18
+      },
+      "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e0e714_d24f0435",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-27T02:03:01Z",
+      "side": 1,
+      "message": "PLOG?",
+      "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e0e714_b25478ca",
+        "filename": "tests/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-27T02:03:01Z",
+      "side": 1,
+      "message": "tab",
+      "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e0e714_725f30e6",
+        "filename": "tests/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-27T02:03:01Z",
+      "side": 1,
+      "message": "ugh. we should do something about that FileMap dependency...",
+      "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
