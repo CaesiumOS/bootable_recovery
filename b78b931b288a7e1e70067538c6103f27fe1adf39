@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c55203c6_c3a63616",
+        "filename": "otafault/config.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-09-27T18:18:29Z",
+      "side": 1,
+      "message": "note to self / future maintainers of libziparchive : If we\u0027ve lost all our C callers, we can get rid of this horrible ZipArchiveHandle API as well.",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5e0e714_f24a0027",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -70,6 +93,24 @@
       "writtenOn": "2016-09-27T02:03:01Z",
       "side": 1,
       "message": "ugh. we should do something about that FileMap dependency...",
+      "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "650077b3_187045ce",
+        "filename": "tests/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-09-27T18:18:29Z",
+      "side": 1,
+      "message": "yeah, i hated it. it was only done to avoid copy-pasta of the windows mmap code - it\u0027s a little bit more complicated than just mmap().",
+      "parentUuid": "e5e0e714_725f30e6",
       "revId": "b78b931b288a7e1e70067538c6103f27fe1adf39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
