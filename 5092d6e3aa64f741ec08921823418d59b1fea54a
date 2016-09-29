@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5be8336_fb4a8aab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-29T02:34:10Z",
+      "side": 1,
+      "message": "if \"recovery\" means the recovery module only (m recovery), it won\u0027t cover the libverifier module that\u0027s also changed in this CL. unless you meant the recovery folder (mmma bootable/recovery).",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "5092d6e3aa64f741ec08921823418d59b1fea54a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_3bb262e0",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-29T02:34:10Z",
+      "side": 1,
+      "message": "seems no need to add this flag? adding it relaxes the checking for unused parameters, unless enh@ knows better reason to have that...",
+      "range": {
+        "startLine": 149,
+        "startChar": 16,
+        "endLine": 149,
+        "endChar": 37
+      },
+      "revId": "5092d6e3aa64f741ec08921823418d59b1fea54a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_bbec92b6",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-09-29T02:34:10Z",
+      "side": 1,
+      "message": "(is the plan to enable the same flag for these files in later CLs?)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 39
+      },
+      "revId": "5092d6e3aa64f741ec08921823418d59b1fea54a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
