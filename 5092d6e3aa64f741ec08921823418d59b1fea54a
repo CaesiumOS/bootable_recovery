@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5be8336_31aba374",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-29T15:36:57Z",
+      "side": 1,
+      "message": "(or just \"mm -j32\" in bootable/recovery.)",
+      "parentUuid": "c5be8336_fb4a8aab",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "5092d6e3aa64f741ec08921823418d59b1fea54a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5be8336_3bb262e0",
         "filename": "Android.mk",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-29T02:34:10Z",
       "side": 1,
       "message": "seems no need to add this flag? adding it relaxes the checking for unused parameters, unless enh@ knows better reason to have that...",
+      "range": {
+        "startLine": 149,
+        "startChar": 16,
+        "endLine": 149,
+        "endChar": 37
+      },
+      "revId": "5092d6e3aa64f741ec08921823418d59b1fea54a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_91a89776",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-09-29T15:36:57Z",
+      "side": 1,
+      "message": "yeah, since this is all our code we should probably just fix that.",
+      "parentUuid": "c5be8336_3bb262e0",
       "range": {
         "startLine": 149,
         "startChar": 16,
