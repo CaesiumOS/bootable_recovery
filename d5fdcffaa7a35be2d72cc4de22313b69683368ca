@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ac1d9_b41df128",
+        "filename": "otautil/Inlines.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-01T15:38:11Z",
+      "side": 1,
+      "message": "haven\u0027t you deleted all remaining uses of this?",
+      "revId": "d5fdcffaa7a35be2d72cc4de22313b69683368ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_54226562",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-01T15:38:11Z",
+      "side": 1,
+      "message": "either an include guard or #pragma once.\n\nplus copyright header.",
+      "revId": "d5fdcffaa7a35be2d72cc4de22313b69683368ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
