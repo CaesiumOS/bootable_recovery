@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "828ac1d9_af64b747",
+        "filename": "otautil/Inlines.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-02T22:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_b41df128",
+      "revId": "d5fdcffaa7a35be2d72cc4de22313b69683368ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_54226562",
         "filename": "otautil/ZipUtil.h",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-01T15:38:11Z",
       "side": 1,
       "message": "either an include guard or #pragma once.\n\nplus copyright header.",
+      "revId": "d5fdcffaa7a35be2d72cc4de22313b69683368ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_cf69fb1d",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-02T22:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_54226562",
       "revId": "d5fdcffaa7a35be2d72cc4de22313b69683368ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
