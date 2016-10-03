@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a2f97b_a3ee1a0e",
+        "filename": "install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-10-03T10:25:29Z",
+      "side": 1,
+      "message": "given that the ZipArchiveHandle is created by the caller, shouldn\u0027t the responsibility of closing the archive belong to the caller too ?",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a2f97b_036dae8f",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-10-03T10:25:29Z",
+      "side": 1,
+      "message": "Is zip_path.empty() allowed (i guess that implies iteration over the entire archive) ? Please document that clearly in the header file or here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a2f97b_e383b23c",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-10-03T10:25:29Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of these defines. DIRMODE is only used once and can be inlined. FILEMODE is used twice, but i think it might be better as a constexpr.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a2f97b_c386b64f",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-10-03T10:25:29Z",
+      "side": 1,
+      "message": "was this supposed by the earlier library ? If so, please file a bug to track this work.\n\nPS. I don\u0027t really know if anyone uses symlinks in update archives or not.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
