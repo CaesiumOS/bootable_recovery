@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "828ac1d9_b2dd006a",
+        "filename": "otautil/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "since you\u0027re here, can you replace the tabs with space? (same below).\n\nalso add the missing copyright header back",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_f26708b4",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "move this line to top",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a2f97b_036dae8f",
         "filename": "otautil/ZipUtil.cpp",
         "patchSetId": 7
@@ -87,6 +133,218 @@
         "startChar": 8,
         "endLine": 58,
         "endChar": 34
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_159a96c1",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "maybe follow the directory name?\n\n\"OTAUTIL_...\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_f59cd2bf",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "no need?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_d5f98edf",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "probably you only need one of them (selinux/label.h)?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_d278c454",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "nit: one more space...",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_9540e6ec",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "give it a comment \"// ..._H\"",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_55cedeae",
+        "filename": "tests/testdata/test.zip",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "can we give it a more specific name? so we know this file is for zip tests only",
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_d54f4e34",
+        "filename": "tests/testdata/update.zip",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "same for this file. \"update\" is too general in this bootable/recovery folder",
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_72221863",
+        "filename": "tests/unit/zip_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "copyright header",
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82a001a7_d1a80476",
+        "filename": "tests/unit/zip_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "nit: why it carries a different name than L32?",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_b573aa78",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-03T20:16:57Z",
+      "side": 1,
+      "message": "since you\u0027re only using this for lookup purpose, use unordered_map?",
+      "range": {
+        "startLine": 1517,
+        "startChar": 9,
+        "endLine": 1517,
+        "endChar": 12
       },
       "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
