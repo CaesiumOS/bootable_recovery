@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "c2911963_ab9f89b2",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_f26708b4",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a2f97b_036dae8f",
         "filename": "otautil/ZipUtil.cpp",
         "patchSetId": 7
@@ -82,6 +106,30 @@
       "writtenOn": "2016-10-03T10:25:29Z",
       "side": 1,
       "message": "Is zip_path.empty() allowed (i guess that implies iteration over the entire archive) ? Please document that clearly in the header file or here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_15313659",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Yes it\u0027s allowed. Done with the doc. I am trying to check the value of zip_path[0] here.",
+      "parentUuid": "c2a2f97b_036dae8f",
       "range": {
         "startLine": 19,
         "startChar": 4,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "c2911963_eb9991cd",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done, change into constexpr in case it\u0027s used later",
+      "parentUuid": "c2a2f97b_e383b23c",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a2f97b_c386b64f",
         "filename": "otautil/ZipUtil.cpp",
         "patchSetId": 7
@@ -128,6 +200,30 @@
       "writtenOn": "2016-10-03T10:25:29Z",
       "side": 1,
       "message": "was this supposed by the earlier library ? If so, please file a bug to track this work.\n\nPS. I don\u0027t really know if anyone uses symlinks in update archives or not.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2911963_0bf41de8",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Not that I know of in OTA package. Filed a bug anyway Bug:31917448",
+      "parentUuid": "c2a2f97b_c386b64f",
       "range": {
         "startLine": 58,
         "startChar": 8,
@@ -163,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "c2911963_8b156d4f",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_159a96c1",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_f59cd2bf",
         "filename": "otautil/ZipUtil.h",
         "patchSetId": 7
@@ -174,6 +294,30 @@
       "writtenOn": "2016-10-03T20:16:57Z",
       "side": 1,
       "message": "no need?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2911963_2b071928",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_f59cd2bf",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "c2911963_0b025d17",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_d5f98edf",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_d278c454",
         "filename": "otautil/ZipUtil.h",
         "patchSetId": 7
@@ -220,6 +388,30 @@
       "writtenOn": "2016-10-03T20:16:57Z",
       "side": 1,
       "message": "nit: one more space...",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2911963_4b0c6548",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_d278c454",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -255,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "c2911963_6b112161",
+        "filename": "otautil/ZipUtil.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_9540e6ec",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_55cedeae",
         "filename": "tests/testdata/test.zip",
         "patchSetId": 7
@@ -266,6 +482,24 @@
       "writtenOn": "2016-10-03T20:16:57Z",
       "side": 1,
       "message": "can we give it a more specific name? so we know this file is for zip tests only",
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2911963_2bf9d9de",
+        "filename": "tests/testdata/test.zip",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_55cedeae",
       "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -289,6 +523,24 @@
     },
     {
       "key": {
+        "uuid": "c2911963_4bfe25c8",
+        "filename": "tests/testdata/update.zip",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_d54f4e34",
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_72221863",
         "filename": "tests/unit/zip_test.cpp",
         "patchSetId": 7
@@ -300,6 +552,24 @@
       "writtenOn": "2016-10-03T20:16:57Z",
       "side": 1,
       "message": "copyright header",
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2911963_6b03e1e8",
+        "filename": "tests/unit/zip_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_72221863",
       "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -340,6 +610,30 @@
       "writtenOn": "2016-10-03T20:16:57Z",
       "side": 1,
       "message": "since you\u0027re only using this for lookup purpose, use unordered_map?",
+      "range": {
+        "startLine": 1517,
+        "startChar": 9,
+        "endLine": 1517,
+        "endChar": 12
+      },
+      "revId": "959aa22575aa81184343bc27623a5b6eda593b49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2911963_cbf135f4",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T00:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828ac1d9_b573aa78",
       "range": {
         "startLine": 1517,
         "startChar": 9,
