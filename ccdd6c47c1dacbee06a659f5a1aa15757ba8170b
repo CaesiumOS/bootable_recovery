@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "025df1d3_a58d3e8c",
+        "filename": "install.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_1f00e70e",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b29d10_fc78a985",
         "filename": "otautil/Android.mk",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-04T05:38:31Z",
       "side": 1,
       "message": "four space",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_e59336b3",
+        "filename": "otautil/Android.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_fc78a985",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "025df1d3_c58e3a8a",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_7c449946",
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b29d10_ff01bb13",
         "filename": "otautil/ZipUtil.cpp",
         "patchSetId": 9
@@ -76,6 +142,30 @@
       "writtenOn": "2016-10-04T05:38:31Z",
       "side": 1,
       "message": "nit: one more space",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_25c14e94",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_ff01bb13",
       "range": {
         "startLine": 21,
         "startChar": 28,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "025df1d3_05c452a3",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_5c41dd34",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b29d10_df06ff29",
         "filename": "otautil/ZipUtil.cpp",
         "patchSetId": 9
@@ -122,6 +236,30 @@
       "writtenOn": "2016-10-04T05:38:31Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 83,
+        "startChar": 46,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_e5aa56d9",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_df06ff29",
       "range": {
         "startLine": 83,
         "startChar": 46,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "025df1d3_a5b45e3e",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_bf0b3330",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b29d10_9f10775f",
         "filename": "otautil/ZipUtil.cpp",
         "patchSetId": 9
@@ -168,6 +330,30 @@
       "writtenOn": "2016-10-04T05:38:31Z",
       "side": 1,
       "message": "PLOG",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_45ba4a2a",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_9f10775f",
       "range": {
         "startLine": 94,
         "startChar": 12,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "025df1d3_e5f816dd",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_5c6afda6",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b29d10_5f58af52",
         "filename": "updater/updater.cpp",
         "patchSetId": 9
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "025df1d3_c5407af1",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_5f58af52",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b29d10_3f55e31a",
         "filename": "updater/updater.cpp",
         "patchSetId": 9
@@ -237,6 +471,30 @@
       "writtenOn": "2016-10-04T05:38:31Z",
       "side": 1,
       "message": "can also print ErrorCodeString().\n\n(same below at L108)",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_25138e18",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-04T18:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b29d10_3f55e31a",
       "range": {
         "startLine": 99,
         "startChar": 8,
