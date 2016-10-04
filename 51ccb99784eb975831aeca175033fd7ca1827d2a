@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025df1d3_c8dc0f6e",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-04T19:57:49Z",
+      "side": 1,
+      "message": "CHECK_LE",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "51ccb99784eb975831aeca175033fd7ca1827d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_885377e3",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-04T19:57:49Z",
+      "side": 1,
+      "message": "should this be a fatal error?",
+      "revId": "51ccb99784eb975831aeca175033fd7ca1827d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025df1d3_a858b3fd",
+        "filename": "updater/install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-04T19:57:49Z",
+      "side": 1,
+      "message": "should probably be \u003csys/xattr.h\u003e instead?",
+      "revId": "51ccb99784eb975831aeca175033fd7ca1827d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
