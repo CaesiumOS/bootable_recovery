@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2b29d10_1f00e70e",
+        "filename": "install.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "log the error with ErrorCodeString().",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_fc78a985",
+        "filename": "otautil/Android.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "four space",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_7c449946",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "copyright header",
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_ff01bb13",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "nit: one more space",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_5c41dd34",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "\"// TODO(b/xyz): ...\" since you have the bug id",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_df06ff29",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 83,
+        "startChar": 46,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_bf0b3330",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "same not needed",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_9f10775f",
+        "filename": "otautil/ZipUtil.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "PLOG",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_5c6afda6",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "move between \u0027s\u0027 and \u0027u\u0027 (L39)?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_5f58af52",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "the err returned by OpenArchiveFromMemory is libziparchive specific. should use ErrorCodeString() from there.",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b29d10_3f55e31a",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-04T05:38:31Z",
+      "side": 1,
+      "message": "can also print ErrorCodeString().\n\n(same below at L108)",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "ccdd6c47c1dacbee06a659f5a1aa15757ba8170b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
