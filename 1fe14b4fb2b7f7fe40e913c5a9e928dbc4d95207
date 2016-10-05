@@ -39,6 +39,24 @@
       "revId": "1fe14b4fb2b7f7fe40e913c5a9e928dbc4d95207",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a5991c_6ee54ff4",
+        "filename": "updater/install.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-05T21:10:20Z",
+      "side": 1,
+      "message": "done, we\u0027re including both headers previously",
+      "parentUuid": "c2a5991c_6e2f0f3d",
+      "revId": "1fe14b4fb2b7f7fe40e913c5a9e928dbc4d95207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
