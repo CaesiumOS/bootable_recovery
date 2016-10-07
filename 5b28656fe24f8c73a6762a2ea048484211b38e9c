@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f3b445a_066c3e2e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-10-07T21:21:11Z",
+      "side": 1,
+      "message": "If we remove android/log.h, not needed.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "5b28656fe24f8c73a6762a2ea048484211b38e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f3b445a_837cc0ba",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -13,6 +36,93 @@
       "writtenOn": "2016-10-07T20:25:57Z",
       "side": 1,
       "message": "can\u0027t we just delete this instead? i don\u0027t think it\u0027s needed any more...",
+      "revId": "5b28656fe24f8c73a6762a2ea048484211b38e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3b445a_e666fa4f",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-10-07T21:21:11Z",
+      "side": 1,
+      "message": "Yes with some notes.",
+      "parentUuid": "5f3b445a_837cc0ba",
+      "revId": "5b28656fe24f8c73a6762a2ea048484211b38e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3b445a_86260e22",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-10-07T21:21:11Z",
+      "side": 1,
+      "message": "android/log.h is included here, so yes, we can delete the android/log.h above.",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "5b28656fe24f8c73a6762a2ea048484211b38e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3b445a_86db6e0e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-10-07T21:21:11Z",
+      "side": 1,
+      "message": "log interface is needed here ... but we should be getting this all from private/android_logger.h.",
+      "range": {
+        "startLine": 405,
+        "startChar": 41,
+        "endLine": 405,
+        "endChar": 73
+      },
+      "revId": "5b28656fe24f8c73a6762a2ea048484211b38e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3b445a_4607a679",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2016-10-07T21:21:11Z",
+      "side": 1,
+      "message": "interfaces from private/android_logger.h",
+      "range": {
+        "startLine": 1397,
+        "startChar": 3,
+        "endLine": 1403,
+        "endChar": 30
+      },
       "revId": "5b28656fe24f8c73a6762a2ea048484211b38e9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
