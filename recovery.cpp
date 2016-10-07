@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#define LOG_TAG "recovery"
+
 #include <ctype.h>
 #include <dirent.h>
 #include <errno.h>
