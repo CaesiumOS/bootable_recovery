@@ -44,7 +44,6 @@ LOCAL_STATIC_LIBRARIES += \
     libz \
     libbz \
     libcutils \
-    liblog \
     libselinux \
     libbase \
     liblog
