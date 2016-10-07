@@ -396,6 +396,7 @@ static int WriteBlocks(const RangeSet& tgt, const std::vector<uint8_t>& buffer, 
 struct CommandParameters {
     std::vector<std::string> tokens;
     size_t cpos;
+    size_t source_pos;
     const char* cmdname;
     const char* cmdline;
     std::string freestash;
@@ -431,6 +432,7 @@ static int LoadSrcTgtVersion1(CommandParameters& params, RangeSet& tgt, size_t& 
     }
 
     // <src_range>
+    params.source_pos = params.cpos;
     RangeSet src;
     parse_range(params.tokens[params.cpos++], src);
 
@@ -442,6 +444,75 @@ static int LoadSrcTgtVersion1(CommandParameters& params, RangeSet& tgt, size_t& 
     src_blocks = src.size;
 
     return rc;
+}
+
+// Print the hash in hex for corrupted source blocks (exclusing the stashed
+// blocks which is handled separately).
+static void PrintHashForCorruptedSourceBlocks(CommandParameters& params, const std::vector<uint8_t>& buffer) {
+    fprintf(stderr, "unexpected contents of source blocks in %s\n", params.cmdline);
+    if (params.version == 1) {
+        // TODO handle version
+        fprintf(stderr, "version number is 1\n");
+        return;
+    }
+
+    size_t pos = params.source_pos;
+    // Source blocks in stash only.
+    if (params.tokens[pos] == "-") {
+        return;
+    }
+
+    RangeSet src;
+    parse_range(params.tokens[pos++], src);
+    assert(pos <= params.tokens.size());
+
+    RangeSet locs;
+    // If there's no stashed blocks, content in the buffer is consecutive and has the same
+    // order as the source blocks.
+    if (pos == params.tokens.size()) {
+        locs.count = 1;
+        locs.pos = {0, src.size};
+    } else {
+        parse_range(params.tokens[pos++], locs);
+        assert(src.size == locs.size);
+        assert(src.count > static_cast<size_t>(0));
+        assert(src.count % 2 == static_cast<size_t>(0));
+    }
+
+    uint8_t digest[SHA_DIGEST_LENGTH];
+    size_t locs_pos = 0;
+    size_t buffer_index = locs.pos[locs_pos];
+    fprintf(stderr, "printing hash in hex for %zu source blocks\n", src.size);
+    for (size_t i = 0; i < src.count; i++) {
+        for (size_t block_num = src.pos[i * 2]; block_num < src.pos[i * 2 + 1]; block_num++) {
+            assert(buffer_index < buffer.size());
+
+            SHA1(buffer.data() + buffer_index * BLOCKSIZE, BLOCKSIZE, digest);
+            std::string hexdigest = print_sha1(digest);
+            fprintf(stderr, "block number %zu: %s\n", block_num, hexdigest.c_str());
+
+            buffer_index ++;
+            if (buffer_index == locs.pos[locs_pos + 1]) {
+                locs_pos += 2;
+                assert(locs_pos < locs.pos.size());
+                buffer_index = locs.pos[locs_pos];
+            }
+        }
+    }
+}
+
+// If the calculated hash for the whole stash doesn't match the stash id,
+// print the hash in hex for each block.
+// TODO map the block number to corrupted block?
+static void PrintHashForCorruptedStashedBlocks(const std::string& id, const std::vector<uint8_t>& buffer, size_t blocks) {
+    uint8_t digest[SHA_DIGEST_LENGTH];
+    fprintf(stderr, "printing hash in hex for stash_id: %s\n", id.c_str());
+    for (size_t i = 0; i < blocks; i++) {
+        SHA1(buffer.data() + i * BLOCKSIZE, BLOCKSIZE, digest);
+        std::string hexdigest = print_sha1(digest);
+
+        fprintf(stderr, "stash_block_%zu: %s\n", i, hexdigest.c_str());
+    }
 }
 
 static int VerifyBlocks(const std::string& expected, const std::vector<uint8_t>& buffer,
@@ -576,6 +647,7 @@ static int LoadStash(CommandParameters& params, const std::string& base, const s
             }
             if (VerifyBlocks(id, buffer, src.size, true) != 0) {
                 fprintf(stderr, "failed to verify loaded source blocks in stash map.\n");
+                PrintHashForCorruptedStashedBlocks(id, buffer, src.size);
                 return -1;
             }
             return 0;
@@ -628,6 +700,7 @@ static int LoadStash(CommandParameters& params, const std::string& base, const s
 
     if (verify && VerifyBlocks(id, buffer, *blocks, true) != 0) {
         fprintf(stderr, "unexpected contents in %s\n", fn.c_str());
+        PrintHashForCorruptedStashedBlocks(id, buffer, *blocks);
         DeleteFile(fn, nullptr);
         return -1;
     }
@@ -805,6 +878,7 @@ static int SaveStash(CommandParameters& params, const std::string& base,
         // that uses the data may have already completed previously, so the
         // possible failure will occur during source block verification.
         fprintf(stderr, "failed to load source blocks for stash %s\n", id.c_str());
+        PrintHashForCorruptedStashedBlocks(id, buffer, blocks);
         return 0;
     }
 
@@ -886,6 +960,7 @@ static int LoadSrcTgtVersion2(CommandParameters& params, RangeSet& tgt, size_t& 
 
     allocate(src_blocks * BLOCKSIZE, buffer);
 
+    params.source_pos = params.cpos;
     // "-" or <src_range> [<src_loc>]
     if (params.tokens[params.cpos] == "-") {
         // no source ranges, only stashes
@@ -1033,6 +1108,8 @@ static int LoadSrcTgtVersion3(CommandParameters& params, RangeSet& tgt, size_t& 
 
     // Valid source data not available, update cannot be resumed
     fprintf(stderr, "partition has unexpected contents\n");
+    PrintHashForCorruptedSourceBlocks(params, params.buffer);
+
     params.isunresumable = true;
 
     return -1;
