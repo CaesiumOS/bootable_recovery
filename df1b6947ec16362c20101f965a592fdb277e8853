@@ -1,0 +1,10 @@
+Verified+1: Mark Salyzyn <salyzyn@google.com>
+Code-Review+1: Mark Salyzyn <salyzyn@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Autosubmit+1: Mark Salyzyn <salyzyn@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Mark Salyzyn <salyzyn@google.com>
+Submitted-at: Mon, 10 Oct 2016 14:14:30 +0000
+Reviewed-on: https://android-review.googlesource.com/286002
+Project: platform/bootable/recovery
+Branch: refs/heads/master
