@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "updater.h"
+#include "updater/updater.h"
 
 #include <stdio.h>
 #include <unistd.h>
@@ -27,8 +27,8 @@
 
 #include "config.h"
 #include "edify/expr.h"
-#include "blockimg.h"
-#include "install.h"
+#include "updater/blockimg.h"
+#include "updater/install.h"
 #include "minzip/Zip.h"
 #include "minzip/SysUtil.h"
 
