@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca69ec4_12ec4aef",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-12T23:50:32Z",
+      "side": 1,
+      "message": "plan to remove these 4 functions and clean up the callers in follow up cl.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 1
+      },
+      "revId": "387ff6ae0c83e18f2a6a438128e3b8b3925572fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca69ec4_72fbd6a3",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-12T23:50:32Z",
+      "side": 1,
+      "message": "we can avoid using a result holder and lots of gotos after cleaning up readargs",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 27
+      },
+      "revId": "387ff6ae0c83e18f2a6a438128e3b8b3925572fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
