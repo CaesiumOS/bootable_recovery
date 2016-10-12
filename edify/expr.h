@@ -56,11 +56,15 @@ struct State {
 #define VAL_STRING  1  // data will be NULL-terminated; size doesn't count null
 #define VAL_BLOB    2
 
-typedef struct {
+struct Value {
     int type;
     ssize_t size;
-    char* data;
-} Value;
+    std::string data;
+
+    Value ();
+    Value (int type, ssize_t size, const char* str);
+
+};
 
 typedef Value* (*Function)(const char* name, State* state,
                            int argc, Expr* argv[]);
@@ -83,7 +87,7 @@ Value* EvaluateValue(State* state, Expr* expr);
 // char*.  The caller takes ownership of the returned char*.  This is
 // a convenience function for older functions that want to deal only
 // with strings.
-char* Evaluate(State* state, Expr* expr);
+bool Evaluate(State* state, Expr* expr, std::string& result);
 
 // Glue to make an Expr out of a literal.
 Value* Literal(const char* name, State* state, int argc, Expr* argv[]);
@@ -140,6 +144,16 @@ Function FindFunction(const char* name);
 
 // --- convenience functions for use in functions ---
 
+// Evaluate the expressions in argv, and put the results of strings in
+// args. If any expression evaluates to nullptr, free the rest and return
+// false. Return true on success.
+bool ReadArgs(State* state, int argc, Expr* argv[], std::vector<std::string>& args);
+
+// Evaluate the expressions in argv, and put the results of Value* in
+// args. If any expression evaluate to nullptr, free the rest and return
+// false. Return true on success.
+bool ReadValueArgs(State* state, int argc, Expr* argv[], std::vector<Value*>& args);
+
 // Evaluate the expressions in argv, giving 'count' char* (the ... is
 // zero or more char** to put them in).  If any expression evaluates
 // to NULL, free the rest and return -1.  Return 0 on success.
@@ -173,10 +187,9 @@ Value* ErrorAbort(State* state, CauseCode cause_code, const char* format, ...)
     __attribute__((format(printf, 3, 4)));
 
 // Wrap a string into a Value, taking ownership of the string.
-Value* StringValue(char* str);
+Value* StringValue(const char* str);
 
-// Free a Value object.
-void FreeValue(Value* v);
+Value* StringValue(const std::string& str);
 
 int parse_string(const char* str, Expr** root, int* error_count);
 

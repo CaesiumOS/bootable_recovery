@@ -27,15 +27,15 @@ static void expect(const char* expr_str, const char* expected) {
 
     State state(expr_str, nullptr);
 
-    char* result = Evaluate(&state, e);
+    std::string result;
+    bool status = Evaluate(&state, e, result);
 
     if (expected == nullptr) {
-        EXPECT_EQ(result, nullptr);
+        EXPECT_EQ(false, status);
     } else {
-        EXPECT_STREQ(result, expected);
+        EXPECT_STREQ(result.c_str(), expected);
     }
 
-    free(result);
 }
 
 class EdifyTest : public ::testing::Test {

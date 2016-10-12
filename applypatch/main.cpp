@@ -20,6 +20,7 @@
 #include <unistd.h>
 
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "applypatch/applypatch.h"
@@ -30,7 +31,12 @@ static int CheckMode(int argc, char** argv) {
     if (argc < 3) {
         return 2;
     }
-    return applypatch_check(argv[2], argc-3, argv+3);
+    std::vector<std::string> sha1;
+    for (int i = 3; i < argc; i++) {
+        sha1.push_back(argv[i]);
+    }
+
+    return applypatch_check(argv[2], argc-3, sha1);
 }
 
 static int SpaceMode(int argc, char** argv) {
@@ -49,7 +55,7 @@ static int SpaceMode(int argc, char** argv) {
 // Parse arguments (which should be of the form "<sha1>:<filename>"
 // into the new parallel arrays *sha1s and *files.Returns true on
 // success.
-static bool ParsePatchArgs(int argc, char** argv, std::vector<char*>* sha1s,
+static bool ParsePatchArgs(int argc, char** argv, std::vector<std::string>& sha1s,
                            std::vector<FileContents>* files) {
     uint8_t digest[SHA_DIGEST_LENGTH];
 
@@ -66,7 +72,7 @@ static bool ParsePatchArgs(int argc, char** argv, std::vector<char*>* sha1s,
             return false;
         }
 
-        sha1s->push_back(argv[i]);
+        sha1s.push_back(argv[i]);
         FileContents fc;
         if (LoadFileContents(colon, &fc) != 0) {
             return false;
@@ -118,9 +124,9 @@ static int PatchMode(int argc, char** argv) {
         }
         return FlashMode(argv[1], argv[2], argv[3], target_size);
     }
-    std::vector<char*> sha1s;
+    std::vector<std::string> sha1s;
     std::vector<FileContents> files;
-    if (!ParsePatchArgs(argc-5, argv+5, &sha1s, &files)) {
+    if (!ParsePatchArgs(argc-5, argv+5, sha1s, &files)) {
         printf("failed to parse patch args\n");
         return 1;
     }
@@ -133,8 +139,7 @@ static int PatchMode(int argc, char** argv) {
         patch_ptrs[i] = &patches[i];
     }
     return applypatch(argv[1], argv[2], argv[3], target_size,
-                      patch_ptrs.size(), sha1s.data(),
-                      patch_ptrs.data(), bonus);
+                      patch_ptrs.size(), sha1s, patch_ptrs.data(), bonus);
 }
 
 // This program applies binary patches to files in a way that is safe
