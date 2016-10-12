@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c2d76d5_2ff62df0",
+        "filename": "edify/parser.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-12T19:21:43Z",
+      "side": 1,
+      "message": "it seems we have a leak for the created Expr-s. filed b/32117870 to track a fix.",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "996978f07df56bd2de9bab6fa0a6bc5a3f18aa39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
