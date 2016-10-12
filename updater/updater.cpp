@@ -165,13 +165,6 @@ int main(int argc, char** argv) {
             printf("script aborted: %s\n", state.errmsg.c_str());
             const std::vector<std::string> lines = android::base::Split(state.errmsg, "\n");
             for (const std::string& line : lines) {
-                // Parse the error code in abort message.
-                // Example: "E30: This package is for bullhead devices."
-                if (!line.empty() && line[0] == 'E') {
-                    if (sscanf(line.c_str(), "E%u: ", &state.error_code) != 1) {
-                         printf("Failed to parse error code: [%s]\n", line.c_str());
-                    }
-                }
                 fprintf(cmd_pipe, "ui_print %s\n", line.c_str());
             }
             fprintf(cmd_pipe, "ui_print\n");
