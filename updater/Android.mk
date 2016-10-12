@@ -56,8 +56,7 @@ LOCAL_SRC_FILES := \
 
 LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/.. \
-    $(LOCAL_PATH)/include \
-    external/e2fsprogs/misc
+    $(LOCAL_PATH)/include
 
 LOCAL_CFLAGS := \
     -Wno-unused-parameter \

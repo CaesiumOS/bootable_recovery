@@ -48,6 +48,7 @@
 #include <openssl/sha.h>
 #include <selinux/label.h>
 #include <selinux/selinux.h>
+#include <tune2fs/tune2fs.h>
 
 #include "applypatch/applypatch.h"
 #include "bootloader.h"
@@ -57,7 +58,6 @@
 #include "mounts.h"
 #include "ota_io.h"
 #include "print_sha1.h"
-#include "tune2fs.h"
 #include "updater/updater.h"
 
 // Send over the buffer to recovery though the command pipe.
