@@ -408,11 +408,11 @@ int ParseSha1(const char* str, uint8_t* digest) {
 // Search an array of sha1 strings for one matching the given sha1.
 // Return the index of the match on success, or -1 if no match is
 // found.
-int FindMatchingPatch(uint8_t* sha1, char* const * const patch_sha1_str,
+int FindMatchingPatch(uint8_t* sha1, const std::vector<std::string>& patch_sha1_str,
                       int num_patches) {
     uint8_t patch_sha1[SHA_DIGEST_LENGTH];
     for (int i = 0; i < num_patches; ++i) {
-        if (ParseSha1(patch_sha1_str[i], patch_sha1) == 0 &&
+        if (ParseSha1(patch_sha1_str[i].c_str(), patch_sha1) == 0 &&
             memcmp(patch_sha1, sha1, SHA_DIGEST_LENGTH) == 0) {
             return i;
         }
@@ -424,7 +424,8 @@ int FindMatchingPatch(uint8_t* sha1, char* const * const patch_sha1_str,
 // match any of the sha1's on the command line (argv[3:]).  Returns
 // nonzero otherwise.
 int applypatch_check(const char* filename, int num_patches,
-                     char** const patch_sha1_str) {
+                     const std::vector<std::string>& patch_sha1_str) {
+    assert(num_patches == patch_sha1_str.size());
     FileContents file;
 
     // It's okay to specify no sha1s; the check will pass if the
@@ -533,7 +534,7 @@ int applypatch(const char* source_filename,
                const char* target_sha1_str,
                size_t target_size,
                int num_patches,
-               char** const patch_sha1_str,
+               const std::vector<std::string>& patch_sha1_str,
                Value** patch_data,
                Value* bonus_data) {
     printf("patch %s: ", source_filename);
@@ -701,7 +702,7 @@ static int GenerateTarget(FileContents* source_file,
         printf("patch is not a blob\n");
         return 1;
     }
-    char* header = patch->data;
+    const char* header = &patch->data[0];
     ssize_t header_bytes_read = patch->size;
     bool use_bsdiff = false;
     if (header_bytes_read >= 8 && memcmp(header, "BSDIFF40", 8) == 0) {
