@@ -24,7 +24,9 @@
 
 #include <string>
 #include <unordered_map>
+#include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 
@@ -39,8 +41,23 @@ int BooleanString(const char* s) {
 
 char* Evaluate(State* state, Expr* expr) {
     Value* v = expr->fn(expr->name, state, expr->argc, expr->argv);
-    if (v == NULL) return NULL;
+    if (v == nullptr) {
+        if (!state->errmsg.empty()) {
+            const std::vector<std::string> lines = android::base::Split(state->errmsg, "\n");
+            for (const std::string& line : lines) {
+                // Parse the error code in the abort message.
+                // Example: "E30: This package is for bullhead devices."
+                if (!line.empty() && line[0] == 'E') {
+                    if (sscanf(line.c_str(), "E%u: ", &state->error_code) != 1) {
+                         LOG(ERROR) << "Failed to parse error code: " << line;
+                    }
+                }
+            }
+        }
+        return nullptr;
+    }
     if (v->type != VAL_STRING) {
+        // ErrorAbort sets the error message, but without error code.
         ErrorAbort(state, kArgsParsingFailure, "expecting string, got value type %d", v->type);
         FreeValue(v);
         return NULL;

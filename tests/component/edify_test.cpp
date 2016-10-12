@@ -20,7 +20,8 @@
 
 #include "edify/expr.h"
 
-static void expect(const char* expr_str, const char* expected) {
+static void expect(const char* expr_str, const char* expected,
+                   ErrorCode error_code, CauseCode cause_code) {
     Expr* e;
     int error_count = 0;
     EXPECT_EQ(0, parse_string(expr_str, &e, &error_count));
@@ -36,7 +37,14 @@ static void expect(const char* expr_str, const char* expected) {
         EXPECT_STREQ(expected, result);
     }
 
+    EXPECT_EQ(error_code, state.error_code);
+    EXPECT_EQ(cause_code, state.cause_code);
+
     free(result);
+}
+
+static void expect(const char* expr_str, const char* expected) {
+    expect(expr_str, expected, kNoError, kNoCause);
 }
 
 class EdifyTest : public ::testing::Test {
@@ -142,6 +150,19 @@ TEST_F(EdifyTest, comparison) {
     expect("greater_than_int(14, 3)", "t");
     expect("greater_than_int(x, 3)", "");
     expect("greater_than_int(3, x)", "");
+}
+
+TEST_F(EdifyTest, abort) {
+    expect("abort()", nullptr, kNoError, kNoCause);
+    expect("abort(\"E1001: update failed\")", nullptr,
+           static_cast<ErrorCode>(1001), kNoCause);
+    expect("abort(\"E1001: first line\\nE1002: second line\\nE1003: third line\")",
+           nullptr,
+           static_cast<ErrorCode>(1003), kNoCause);
+    expect("abort(\"1001: error message\")", nullptr,
+           kNoError, kNoCause);
+    expect("abort(\"A1001: error message\")", nullptr,
+           kNoError, kNoCause);
 }
 
 TEST_F(EdifyTest, big_string) {
