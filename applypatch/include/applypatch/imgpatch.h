@@ -20,7 +20,7 @@
 typedef ssize_t (*SinkFn)(const unsigned char*, ssize_t, void*);
 
 int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size,
-                    const unsigned char* patch_data, ssize_t patch_size,
+                    const unsigned char* patch_data,
                     SinkFn sink, void* token);
 
 #endif  //_IMGPATCH_H
