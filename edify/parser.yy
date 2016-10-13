@@ -19,6 +19,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <memory>
+#include <vector>
+
 #include "expr.h"
 #include "yydefs.h"
 #include "parser.h"
@@ -38,13 +41,11 @@ struct yy_buffer_state* yy_scan_string(const char* yystr);
 static Expr* Build(Function fn, YYLTYPE loc, size_t count, ...) {
     va_list v;
     va_start(v, count);
-    Expr* e = static_cast<Expr*>(malloc(sizeof(Expr)));
+    Expr* e = new Expr;
     e->fn = fn;
     e->name = "(operator)";
-    e->argc = count;
-    e->argv = static_cast<Expr**>(malloc(count * sizeof(Expr*)));
     for (size_t i = 0; i < count; ++i) {
-        e->argv[i] = va_arg(v, Expr*);
+        e->argv.push_back(std::unique_ptr<Expr>(va_arg(v, Expr*)));
     }
     va_end(v);
     e->start = loc.start;
@@ -59,10 +60,7 @@ static Expr* Build(Function fn, YYLTYPE loc, size_t count, ...) {
 %union {
     char* str;
     Expr* expr;
-    struct {
-        int argc;
-        Expr** argv;
-    } args;
+    std::vector<std::unique_ptr<Expr>>* args;
 }
 
 %token AND OR SUBSTR SUPERSTR EQ NE IF THEN ELSE ENDIF
@@ -89,11 +87,9 @@ input:  expr           { *root = $1; }
 ;
 
 expr:  STRING {
-    $$ = static_cast<Expr*>(malloc(sizeof(Expr)));
+    $$ = new Expr;
     $$->fn = Literal;
     $$->name = $1;
-    $$->argc = 0;
-    $$->argv = NULL;
     $$->start = @$.start;
     $$->end = @$.end;
 }
@@ -110,7 +106,7 @@ expr:  STRING {
 |  IF expr THEN expr ENDIF           { $$ = Build(IfElseFn, @$, 2, $2, $4); }
 |  IF expr THEN expr ELSE expr ENDIF { $$ = Build(IfElseFn, @$, 3, $2, $4, $6); }
 | STRING '(' arglist ')' {
-    $$ = static_cast<Expr*>(malloc(sizeof(Expr)));
+    $$ = new Expr;
     $$->fn = FindFunction($1);
     if ($$->fn == nullptr) {
         char buffer[256];
@@ -119,26 +115,26 @@ expr:  STRING {
         YYERROR;
     }
     $$->name = $1;
-    $$->argc = $3.argc;
-    $$->argv = $3.argv;
+    if ($3 != nullptr) {
+        $$->argv = std::move(*$3);
+    }
     $$->start = @$.start;
     $$->end = @$.end;
 }
 ;
 
 arglist:    /* empty */ {
-    $$.argc = 0;
-    $$.argv = NULL;
+    $$ = new std::vector<std::unique_ptr<Expr>>;
 }
 | expr {
-    $$.argc = 1;
-    $$.argv = static_cast<Expr**>(malloc(sizeof(Expr*)));
-    $$.argv[0] = $1;
+    $$ = new std::vector<std::unique_ptr<Expr>>;
+    $$->push_back(std::unique_ptr<Expr>($1));
 }
 | arglist ',' expr {
-    $$.argc = $1.argc + 1;
-    $$.argv = static_cast<Expr**>(realloc($$.argv, $$.argc * sizeof(Expr*)));
-    $$.argv[$$.argc-1] = $3;
+    if ($$ == nullptr) {
+        $$ = new std::vector<std::unique_ptr<Expr>>;
+    }
+    $$->push_back(std::unique_ptr<Expr>($3));
 }
 ;
 

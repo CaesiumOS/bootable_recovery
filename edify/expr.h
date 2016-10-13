@@ -20,6 +20,9 @@
 #include <unistd.h>
 #include <string>
 
+#include <memory>
+#include <vector>
+
 #include "error_code.h"
 
 struct State {
@@ -70,9 +73,13 @@ using Function = Value* (*)(const char* name, State* state, int argc, Expr* argv
 struct Expr {
     Function fn;
     const char* name;
-    int argc;
-    Expr** argv;
+    std::vector<std::unique_ptr<Expr>> argv;
     int start, end;
+    Expr() :
+      fn(nullptr),
+      name(nullptr),
+      start(0),
+      end(0) {}
 };
 
 // Take one of the Expr*s passed to the function as an argument,

@@ -45,7 +45,12 @@ bool Evaluate(State* state, Expr* expr, std::string* result) {
         return false;
     }
 
-    std::unique_ptr<Value> v(expr->fn(expr->name, state, expr->argc, expr->argv));
+    std::vector<Expr*> argv;
+    for (size_t i = 0; i < expr->argv.size(); i++) {
+        argv.push_back(expr->argv[i].get());
+    }
+
+    std::unique_ptr<Value> v(expr->fn(expr->name, state, expr->argv.size(), argv.data()));
     if (!v) {
         return false;
     }
@@ -59,7 +64,12 @@ bool Evaluate(State* state, Expr* expr, std::string* result) {
 }
 
 Value* EvaluateValue(State* state, Expr* expr) {
-    return expr->fn(expr->name, state, expr->argc, expr->argv);
+    std::vector<Expr*> argv;
+    for (size_t i = 0; i < expr->argv.size(); i++) {
+        argv.push_back(expr->argv[i].get());
+    }
+
+    return expr->fn(expr->name, state, expr->argv.size(), argv.data());
 }
 
 Value* StringValue(const char* str) {
