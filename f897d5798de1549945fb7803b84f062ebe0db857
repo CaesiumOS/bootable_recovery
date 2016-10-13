@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cc22a70_3aa18143",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "if you actually want the assert to be used, use CHECK_EQ instead. asserts are off anywhere this code actually gets used.",
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc22a70_9a6acde0",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "or use `std::unique_ptr` here and remove the `delete`s?",
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc22a70_7a7019cf",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "probably makes more sense (and is clearer) to just return nullptr?",
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc22a70_fa5b0959",
+        "filename": "edify/expr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "do you need the `size` field if `data` is a std::string?",
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc22a70_ba659114",
+        "filename": "edify/expr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "\"copying\" would be more accurate.",
+      "range": {
+        "startLine": 189,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 47
+      },
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc22a70_ba37d100",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 34
+      },
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc22a70_da328512",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-13T16:56:09Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "range": {
+        "startLine": 1165,
+        "startChar": 64,
+        "endLine": 1165,
+        "endChar": 72
+      },
+      "revId": "f897d5798de1549945fb7803b84f062ebe0db857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
