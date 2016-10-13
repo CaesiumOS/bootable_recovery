@@ -20,6 +20,9 @@
 #include <unistd.h>
 #include <string>
 
+#include <memory>
+#include <vector>
+
 #include "error_code.h"
 
 struct State {
@@ -65,13 +68,13 @@ struct Value {
 
 struct Expr;
 
-using Function = Value* (*)(const char* name, State* state, int argc, Expr* argv[]);
+using Function = Value* (*)(const char* name, State* state,
+                            std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
 
 struct Expr {
     Function fn;
     const char* name;
-    int argc;
-    Expr** argv;
+    std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv;
     int start, end;
 };
 
@@ -88,24 +91,24 @@ Value* EvaluateValue(State* state, Expr* expr);
 bool Evaluate(State* state, Expr* expr, std::string* result);
 
 // Glue to make an Expr out of a literal.
-Value* Literal(const char* name, State* state, int argc, Expr* argv[]);
+Value* Literal(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
 
 // Functions corresponding to various syntactic sugar operators.
 // ("concat" is also available as a builtin function, to concatenate
 // more than two strings.)
-Value* ConcatFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* LogicalAndFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* LogicalOrFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* LogicalNotFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* SubstringFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* EqualityFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* InequalityFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* SequenceFn(const char* name, State* state, int argc, Expr* argv[]);
+Value* ConcatFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* LogicalAndFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* LogicalOrFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* LogicalNotFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* SubstringFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* EqualityFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* InequalityFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* SequenceFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
 
 // Global builtins, registered by RegisterBuiltins().
-Value* IfElseFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* AssertFn(const char* name, State* state, int argc, Expr* argv[]);
-Value* AbortFn(const char* name, State* state, int argc, Expr* argv[]);
+Value* IfElseFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* AssertFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
+Value* AbortFn(const char* name, State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv);
 
 // Register a new function.  The same Function may be registered under
 // multiple names, but a given name should only be used once.
@@ -123,12 +126,12 @@ Function FindFunction(const std::string& name);
 // Evaluate the expressions in argv, and put the results of strings in
 // args. If any expression evaluates to nullptr, free the rest and return
 // false. Return true on success.
-bool ReadArgs(State* state, int argc, Expr* argv[], std::vector<std::string>* args);
+bool ReadArgs(State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv, std::vector<std::string>* args);
 
 // Evaluate the expressions in argv, and put the results of Value* in
 // args. If any expression evaluate to nullptr, free the rest and return
 // false. Return true on success.
-bool ReadValueArgs(State* state, int argc, Expr* argv[], std::vector<std::unique_ptr<Value>>* args);
+bool ReadValueArgs(State* state, std::vector<std::unique_ptr<Expr, decltype(&free)>>& argv, std::vector<std::unique_ptr<Value>>* args);
 
 // Use printf-style arguments to compose an error message to put into
 // *state.  Returns NULL.

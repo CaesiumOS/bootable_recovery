@@ -19,6 +19,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <memory>
+#include <vector>
+
 #include "expr.h"
 #include "yydefs.h"
 #include "parser.h"
@@ -41,10 +44,8 @@ static Expr* Build(Function fn, YYLTYPE loc, size_t count, ...) {
     Expr* e = static_cast<Expr*>(malloc(sizeof(Expr)));
     e->fn = fn;
     e->name = "(operator)";
-    e->argc = count;
-    e->argv = static_cast<Expr**>(malloc(count * sizeof(Expr*)));
     for (size_t i = 0; i < count; ++i) {
-        e->argv[i] = va_arg(v, Expr*);
+        e->argv.push_back(std::unique_ptr<Expr, decltype(&free)>(va_arg(v, Expr*), free));
     }
     va_end(v);
     e->start = loc.start;
@@ -92,8 +93,6 @@ expr:  STRING {
     $$ = static_cast<Expr*>(malloc(sizeof(Expr)));
     $$->fn = Literal;
     $$->name = $1;
-    $$->argc = 0;
-    $$->argv = NULL;
     $$->start = @$.start;
     $$->end = @$.end;
 }
@@ -119,8 +118,9 @@ expr:  STRING {
         YYERROR;
     }
     $$->name = $1;
-    $$->argc = $3.argc;
-    $$->argv = $3.argv;
+    for (int i = 0; i < $3.argc; i++) {
+        $$->argv.push_back(std::unique_ptr<Expr, decltype(&free)>($3.argv[i], free));
+    }
     $$->start = @$.start;
     $$->end = @$.end;
 }
