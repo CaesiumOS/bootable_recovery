@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c1eaaf2_dae0658f",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-13T21:29:17Z",
+      "side": 1,
+      "message": "this a side effect of removing size in Value. Although the data_len is defined in header of the patch. It might be safer to trim the string. I should add a checker before constructing the string. Thinking.",
+      "range": {
+        "startLine": 1252,
+        "startChar": 20,
+        "endLine": 1252,
+        "endChar": 96
+      },
+      "revId": "07dbc00c359b53e59766b09cee023c3fb16c7ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
