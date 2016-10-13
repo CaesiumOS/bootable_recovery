@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ca69ec4_d5870cc2",
+        "filename": "edify/expr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-13T06:31:03Z",
+      "side": 1,
+      "message": "L64 (struct Expr) and L62 (Function) have circular dependency. We have to go with a forward declaration. PS2 moved this line closer to Function to hopefully avoid some confusion.",
+      "parentUuid": "3ca69ec4_d2948247",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "996978f07df56bd2de9bab6fa0a6bc5a3f18aa39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2d76d5_2ff62df0",
         "filename": "edify/parser.yy",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3ca69ec4_75166062",
+        "filename": "edify/parser.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-13T06:31:03Z",
+      "side": 1,
+      "message": "I imagine we can use std::vector of unique_ptr\u0027s as argv for struct Expr, so that an Expr owns all its arguments. We can proactively free the arguments after evaluating an Expr (e.g. in Evaluate() and EvaluteValue()) (or even lazily to wait for the top-level Expr gets destroyed).\n\n(This is based on the assumption that one Expr* should ever have one owner only.)",
+      "parentUuid": "3ca69ec4_55ccfc61",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "996978f07df56bd2de9bab6fa0a6bc5a3f18aa39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ca69ec4_55931c51",
         "filename": "edify/parser.yy",
         "patchSetId": 1
@@ -83,6 +131,30 @@
       "writtenOn": "2016-10-13T00:10:48Z",
       "side": 1,
       "message": "not clear about the casting type here. I saw the code elsewhere using reinterpret cast on malloc mems?",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "996978f07df56bd2de9bab6fa0a6bc5a3f18aa39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca69ec4_3e6bd518",
+        "filename": "edify/parser.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-13T06:31:03Z",
+      "side": 1,
+      "message": "using reinterpret_cast was my mistake when converting to c++. it\u0027s an overuse of reinterpret_cast. static_cast would be sufficient to cast from void*.\n\n(and i was too lazy to clean them up, by hoping to kill them someday with vector or smart pointers if possible)",
+      "parentUuid": "3ca69ec4_55931c51",
       "range": {
         "startLine": 92,
         "startChar": 9,
