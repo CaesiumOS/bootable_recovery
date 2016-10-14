@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc240697_85b7a2a2",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "use pointer?",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_2d630d5a",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 169,
+        "startChar": 27,
+        "endLine": 169,
+        "endChar": 34
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_0d685132",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "!",
+      "range": {
+        "startLine": 182,
+        "startChar": 27,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_0df7311f",
+        "filename": "edify/expr.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_adfffd42",
+        "filename": "edify/expr.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "how about simplifying the use of Value? i\u0027m thinking about:\n\nMove ValueType inside, and make type private. we can provide functions like is_blob_type(), is_string_type(), or even is_valid().\n\nChange the ctor\u0027s to get rid of the type parameter, e.g.\n\n- Value() -\u003e VAL_INVALID (if needed)\n\n- Value(const std::string\u0026 str) -\u003e VAL_STRING\n\n- Value(const std::vector\u003cunsigned char\u003e\u0026 blob) -\u003e VAL_BLOB: for constructing from FileContents.data\n\n- Value(const char* start, size_t len) -\u003e VAL_BLOB: for constructing VAL_BLOB in ApplyImagePatch",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_2d3aed2f",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "then we can just simplify to\n\nValue* patch1 \u003d new Value(fc.data);",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 69
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_0db61192",
+        "filename": "tests/component/edify_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "that\u0027s EXPECT_FALSE...",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_0dcdf117",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "this var can go away",
+      "range": {
+        "startLine": 1476,
+        "startChar": 23,
+        "endLine": 1476,
+        "endChar": 36
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_6d7595ef",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "you don\u0027t need this",
+      "range": {
+        "startLine": 1769,
+        "startChar": 41,
+        "endLine": 1769,
+        "endChar": 49
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_ad37fd11",
+        "filename": "updater/install.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 1192,
+        "startChar": 27,
+        "endLine": 1192,
+        "endChar": 60
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c28fb81_6d435587",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-14T20:28:49Z",
+      "side": 1,
+      "message": "!status",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "96268c007054c92a7d02993940d2ef6d445faf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
