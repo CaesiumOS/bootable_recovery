@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c4b0a46_350b7ae1",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-14T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7ca22f_06052e1f",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 42
+      },
+      "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7ca22f_a609ba3b",
         "filename": "applypatch/imgpatch.cpp",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-14T17:43:19Z",
       "side": 1,
       "message": "no need to drop the const",
+      "range": {
+        "startLine": 40,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c4b0a46_d56a2e7a",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-14T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7ca22f_a609ba3b",
       "range": {
         "startLine": 40,
         "startChar": 36,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9c4b0a46_f56f3287",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-14T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7ca22f_c60e4641",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7ca22f_c6796684",
         "filename": "updater/install.cpp",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2016-10-14T17:43:19Z",
       "side": 1,
       "message": "i think it would be much easier if we have some ReadValueVarArgs() func that returns std::vector\u003cValue\u003e (either as return value or passed as a pointer parameter).\n\nWe won\u0027t need std::vector\u003cstd::unique_ptr\u003cValue*\u003e\u003e anymore. For this particular case, we have std::vector\u003cValue\u003e args for all the parsed args. Then we just need to separate patch_sha_str from patches (one goes into std::vector\u003cstd::string\u003e, while the other goes into std::vector\u003cValue\u003e).\n\nIf we want to avoid touching the Function signature (i.e. still returning Value* for functions like IfElseFn), we can free the allocated Value* in ReadValueVarArgs(). e.g.\n\nbool ReadValueVarArgs(State* state, int argc, Expr* argv[], std::vector\u003cValue\u003e* args) {\n    if (args \u003d\u003d nullptr) {\n        return false;\n    }\n\n    for (int i \u003d 0; i \u003c argc; i++) {\n        Value* value \u003d EvaluateValue(state, argv[i]);\n        if (value-\u003etype \u003d\u003d VAL_INVALID) {\n            return false;\n        }\n        args-\u003epush_back(*value);\n        delete value;\n    }\n\n    return true;\n}",
+      "range": {
+        "startLine": 1032,
+        "startChar": 39,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c4b0a46_55cd5eb0",
+        "filename": "updater/install.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-14T18:29:01Z",
+      "side": 1,
+      "message": "plan to fix all the readargs in the follow up CL. https://android-review.googlesource.com/#/c/288844/",
+      "parentUuid": "dc7ca22f_c6796684",
       "range": {
         "startLine": 1032,
         "startChar": 39,
