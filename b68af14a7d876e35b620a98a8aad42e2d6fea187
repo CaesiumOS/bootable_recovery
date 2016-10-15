@@ -187,6 +187,30 @@
       "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c821fce_99afdfc9",
+        "filename": "updater/install.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-15T00:37:19Z",
+      "side": 1,
+      "message": "While implementing, I feel\n bool ReadValueVarArgs(State* state, int argc, Expr* argv[], std::vector\u003cstd::unique_ptr\u003cValue\u003e\u003e* args) {... }\ncan be a better choice, because we\u0027re using Value* everywhere in our recovery code, and it saves some copying of patches for VAL_BLOB.",
+      "parentUuid": "dc7ca22f_c6796684",
+      "range": {
+        "startLine": 1032,
+        "startChar": 39,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
