@@ -211,6 +211,30 @@
       "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c821fce_7c2af147",
+        "filename": "updater/install.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-15T05:42:56Z",
+      "side": 1,
+      "message": "std::vector\u003cstd::unique_ptr\u003cValue\u003e\u003e is fine.\n\n\u003e it saves some copying of patches for VAL_BLOB.\n\nIf the concern is about the pattern like:\n  Value* v \u003d somefunc() { return new Value(...); }\n  std::vector\u003cValue\u003e args;\n  args.push(std::move(*v));\n  delete v;\n\nyes, it will re-construct a Value struct, but the VAL_BLOB (i.e. the std::string part) will just be moved (since it\u0027s held with std::string). so i don\u0027t think \"copying of patches for VAL_BLOB\" is a concern.\n\na larger surgery could be changing the Function signature. \"you need to provide me your pointer to Value and let me fill it up. otherwise i won\u0027t allocate a new one for you.\" the catch is it also affects vendor specific updater libs.",
+      "parentUuid": "3c821fce_99afdfc9",
+      "range": {
+        "startLine": 1032,
+        "startChar": 39,
+        "endLine": 1032,
+        "endChar": 55
+      },
+      "revId": "b68af14a7d876e35b620a98a8aad42e2d6fea187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
