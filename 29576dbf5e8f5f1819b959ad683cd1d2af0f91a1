@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c821fce_19150fb2",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-15T00:53:02Z",
+      "side": 1,
+      "message": "I think this line was actually talking about \"Function\"s, such as ConcatFn(). They\u0027re still returning malloc()\u0027d string/Value.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "29576dbf5e8f5f1819b959ad683cd1d2af0f91a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c821fce_399b2b00",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-15T00:53:02Z",
+      "side": 1,
+      "message": "this will leak the Value*-s that are already in the vector",
+      "range": {
+        "startLine": 366,
+        "startChar": 12,
+        "endLine": 366,
+        "endChar": 26
+      },
+      "revId": "29576dbf5e8f5f1819b959ad683cd1d2af0f91a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c821fce_b91f3b1e",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-15T00:53:02Z",
+      "side": 1,
+      "message": "Value* patch1 \u003d new Value(VAL_BLOB, std::string(fc.data.cbegin(), fc.data.cend()));",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 69
+      },
+      "revId": "29576dbf5e8f5f1819b959ad683cd1d2af0f91a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
