@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_07cfbe3d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-19T21:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc28cfc6_db1e2cd5",
+      "range": {
+        "startLine": 1376,
+        "startChar": 4,
+        "endLine": 1376,
+        "endChar": 10
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_1b29e4fc",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -82,6 +106,30 @@
       "writtenOn": "2016-10-19T04:14:10Z",
       "side": 1,
       "message": "is this an intentional change?",
+      "range": {
+        "startLine": 1752,
+        "startChar": 15,
+        "endLine": 1752,
+        "endChar": 31
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_cc678dd0",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-19T21:48:05Z",
+      "side": 1,
+      "message": "actually it is. When I\u0027m modifying the code, I realize we\u0027re returning empty string everywhere else. And if we failed to checkfirstblock, we should failed the update anyway. \nIt also make sense to abort the update immediately when such error occurs, then I should change everywhere including install.cpp",
+      "parentUuid": "bc28cfc6_1b29e4fc",
       "range": {
         "startLine": 1752,
         "startChar": 15,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_ac2fb954",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-19T21:48:05Z",
+      "side": 1,
+      "message": "I thought ErrorAbort returns a nullptr. Trying to make the code consistent everywhere so we don\u0027t depend on the return value of ErrorAbort.",
+      "parentUuid": "bc28cfc6_9becb4a2",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_bb02586b",
         "filename": "updater/install.cpp",
         "patchSetId": 3
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_c753e651",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-19T21:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc28cfc6_bb02586b",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 18
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_db058c77",
         "filename": "updater/install.cpp",
         "patchSetId": 3
@@ -151,6 +247,30 @@
       "writtenOn": "2016-10-19T04:14:10Z",
       "side": 1,
       "message": "Looks like an ErrorAbort to me",
+      "range": {
+        "startLine": 311,
+        "startChar": 8,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_e756ea43",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-19T21:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc28cfc6_db058c77",
       "range": {
         "startLine": 311,
         "startChar": 8,
