@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc28cfc6_1ba4448b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_5b0b5c97",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "this is a change of behavior. not sure if you intentionally make the change.\n\nreturning nullptr (which will terminate the parsing) makes sense to me. but you should set the errmsg accordingly.",
+      "range": {
+        "startLine": 265,
+        "startChar": 8,
+        "endLine": 265,
+        "endChar": 23
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_db1e2cd5",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "const Value*",
+      "range": {
+        "startLine": 1376,
+        "startChar": 4,
+        "endLine": 1376,
+        "endChar": 10
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_1b29e4fc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "is this an intentional change?",
+      "range": {
+        "startLine": 1752,
+        "startChar": 15,
+        "endLine": 1752,
+        "endChar": 31
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_9becb4a2",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "(just make sure i\u0027m not missing something) the change here is semantically equivalent to the original?",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_bb02586b",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "according to the comment of the function, fs_size could be negative.",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 18
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_db058c77",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-19T04:14:10Z",
+      "side": 1,
+      "message": "Looks like an ErrorAbort to me",
+      "range": {
+        "startLine": 311,
+        "startChar": 8,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
