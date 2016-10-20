@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6c4f82_f050d8d4",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "the \"\" after PRId64 is redundant.\n\nor you can just use \"\u003d std::to_string(size/512);\", since you don\u0027t need any fancy formatted text here",
+      "range": {
+        "startLine": 317,
+        "startChar": 73,
+        "endLine": 317,
+        "endChar": 75
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_9977477e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "i was thinking about getting \"android::base::ParseDouble\", and found yabinc@ just did that :)\n\nhttps://android-review.googlesource.com/#/c/284223/\n\nfeel free to leave the change in a separate CL (in case there\u0027re other occurrences).",
+      "range": {
+        "startLine": 405,
+        "startChar": 18,
+        "endLine": 405,
+        "endChar": 24
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_103a4c8c",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "change the selabel at L613 to const char*, and we can have const vector here.",
+      "range": {
+        "startLine": 619,
+        "startChar": 45,
+        "endLine": 619,
+        "endChar": 75
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_d0f274c8",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "nit: too long (and L894)",
+      "range": {
+        "startLine": 887,
+        "startChar": 86,
+        "endLine": 887,
+        "endChar": 109
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_7004e8c0",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "it\u0027s expecting the value _after_ the \u0027\u003d\u0027.",
+      "range": {
+        "startLine": 926,
+        "startChar": 59,
+        "endLine": 926,
+        "endChar": 75
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_39cf3b3e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "nit: android::base::Join",
+      "range": {
+        "startLine": 1034,
+        "startChar": 0,
+        "endLine": 1036,
+        "endChar": 5
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_59e22f8c",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T18:58:19Z",
+      "side": 1,
+      "message": "this way you are freeing the memory allocated inside std::string (except for args2[0]).\n\nmight just get another vector for args2, so it becomes free-free. (similar for RunProgram above)",
+      "range": {
+        "startLine": 1327,
+        "startChar": 8,
+        "endLine": 1327,
+        "endChar": 23
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
