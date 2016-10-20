@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc6c4f82_11e9eba1",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T22:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6c4f82_f050d8d4",
+      "range": {
+        "startLine": 317,
+        "startChar": 73,
+        "endLine": 317,
+        "endChar": 75
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc6c4f82_9977477e",
         "filename": "updater/install.cpp",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-20T18:58:19Z",
       "side": 1,
       "message": "i was thinking about getting \"android::base::ParseDouble\", and found yabinc@ just did that :)\n\nhttps://android-review.googlesource.com/#/c/284223/\n\nfeel free to leave the change in a separate CL (in case there\u0027re other occurrences).",
+      "range": {
+        "startLine": 405,
+        "startChar": 18,
+        "endLine": 405,
+        "endChar": 24
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_911cfbdc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T22:04:44Z",
+      "side": 1,
+      "message": "Done, these are the only two occurrences in bootable",
+      "parentUuid": "bc6c4f82_9977477e",
       "range": {
         "startLine": 405,
         "startChar": 18,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bc6c4f82_d1f03377",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T22:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6c4f82_103a4c8c",
+      "range": {
+        "startLine": 619,
+        "startChar": 45,
+        "endLine": 619,
+        "endChar": 75
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc6c4f82_d0f274c8",
         "filename": "updater/install.cpp",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2016-10-20T18:58:19Z",
       "side": 1,
       "message": "nit: too long (and L894)",
+      "range": {
+        "startLine": 887,
+        "startChar": 86,
+        "endLine": 887,
+        "endChar": 109
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_3100af63",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T22:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6c4f82_d0f274c8",
       "range": {
         "startLine": 887,
         "startChar": 86,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "bc6c4f82_f158d7a6",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T22:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6c4f82_39cf3b3e",
+      "range": {
+        "startLine": 1034,
+        "startChar": 0,
+        "endLine": 1036,
+        "endChar": 5
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc6c4f82_59e22f8c",
         "filename": "updater/install.cpp",
         "patchSetId": 5
@@ -151,6 +271,30 @@
       "writtenOn": "2016-10-20T18:58:19Z",
       "side": 1,
       "message": "this way you are freeing the memory allocated inside std::string (except for args2[0]).\n\nmight just get another vector for args2, so it becomes free-free. (similar for RunProgram above)",
+      "range": {
+        "startLine": 1327,
+        "startChar": 8,
+        "endLine": 1327,
+        "endChar": 23
+      },
+      "revId": "e5ead1df7ca96e267a8faaa5bc9c0a29a0974e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_91315b51",
+        "filename": "updater/install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T22:04:44Z",
+      "side": 1,
+      "message": "Done, should only free args2[0]",
+      "parentUuid": "bc6c4f82_59e22f8c",
       "range": {
         "startLine": 1327,
         "startChar": 8,
