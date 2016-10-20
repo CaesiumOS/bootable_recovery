@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "bc6c4f82_0dc555f3",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T00:36:05Z",
+      "side": 1,
+      "message": "i\u0027m confused. isn\u0027t it the opposite? returning nullptr will abort the update, but returning StringValue(\"\") will NOT.\n\ni think it\u0027s the behavior in blockimg.cpp that should be corrected, not the ones in install.cpp. we can do that in later CLs, but at least shouldn\u0027t change towards the other direction.",
+      "parentUuid": "bc28cfc6_cc678dd0",
+      "range": {
+        "startLine": 1752,
+        "startChar": 15,
+        "endLine": 1752,
+        "endChar": 31
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_9becb4a2",
         "filename": "updater/install.cpp",
         "patchSetId": 3
@@ -177,6 +201,30 @@
       "side": 1,
       "message": "I thought ErrorAbort returns a nullptr. Trying to make the code consistent everywhere so we don\u0027t depend on the return value of ErrorAbort.",
       "parentUuid": "bc28cfc6_9becb4a2",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_6d02d127",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T00:36:05Z",
+      "side": 1,
+      "message": "not that convincing to me. I think the original code had to trigger a \"goto done\" to bail out, so they couldn\u0027t return ErrorAbort() directly.\n\nit doesn\u0027t offer anything nicer to separate \"return ErrorAbort\" into two lines (which makes ErrorAbort appearing to be returning void).",
+      "parentUuid": "bc28cfc6_ac2fb954",
       "range": {
         "startLine": 123,
         "startChar": 8,
