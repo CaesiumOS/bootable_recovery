@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bc6c4f82_cdbadd19",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T01:50:31Z",
+      "side": 1,
+      "message": "I was thinking, if CheckFirstBlock failed, we can still call the updaterecover function and continue the update.\nYeah, it make more sense to me to abort the update immediately in the case of a script error.",
+      "parentUuid": "bc6c4f82_0dc555f3",
+      "range": {
+        "startLine": 1752,
+        "startChar": 15,
+        "endLine": 1752,
+        "endChar": 31
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_9becb4a2",
         "filename": "updater/install.cpp",
         "patchSetId": 3
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "not that convincing to me. I think the original code had to trigger a \"goto done\" to bail out, so they couldn\u0027t return ErrorAbort() directly.\n\nit doesn\u0027t offer anything nicer to separate \"return ErrorAbort\" into two lines (which makes ErrorAbort appearing to be returning void).",
       "parentUuid": "bc28cfc6_ac2fb954",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "b3dcb334dc1f26614c5016a948c36f2e38e05a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_4dcfcdb7",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-20T01:50:31Z",
+      "side": 1,
+      "message": "The behavior is the same. I changed everything to return ErrorAbort once. Then I thought returning nullptr could be more clear to readers...",
+      "parentUuid": "bc6c4f82_6d02d127",
       "range": {
         "startLine": 123,
         "startChar": 8,
