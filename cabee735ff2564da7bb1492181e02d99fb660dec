@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6c4f82_6d54113b",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T00:36:05Z",
+      "side": 1,
+      "message": "move to L136?\n\nor shall we just kill it? mount_options.empty() looks sufficient",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 27
+      },
+      "revId": "cabee735ff2564da7bb1492181e02d99fb660dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_ed4481b6",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T00:36:05Z",
+      "side": 1,
+      "message": "since you\u0027re referencing to the element in vector, should make it const (unless you intend to change).",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "cabee735ff2564da7bb1492181e02d99fb660dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_2d5e195b",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-20T00:36:05Z",
+      "side": 1,
+      "message": "may just add a similar check to make sure mount_options is not empty.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 32
+      },
+      "revId": "cabee735ff2564da7bb1492181e02d99fb660dec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
