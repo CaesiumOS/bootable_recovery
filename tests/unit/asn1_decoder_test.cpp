@@ -18,7 +18,7 @@
 
 #include <cutils/log.h>
 #include <gtest/gtest.h>
-#include <stdint.h>
+#include <cstdint>
 #include <unistd.h>
 
 #include "asn1_decoder.h"
@@ -32,11 +32,11 @@ TEST_F(Asn1DecoderTest, Empty_Failure) {
     uint8_t empty[] = { };
     asn1_context_t* ctx = asn1_context_new(empty, sizeof(empty));
 
-    EXPECT_EQ(NULL, asn1_constructed_get(ctx));
+    EXPECT_EQ(nullptr, asn1_constructed_get(ctx));
     EXPECT_FALSE(asn1_constructed_skip_all(ctx));
     EXPECT_EQ(0, asn1_constructed_type(ctx));
-    EXPECT_EQ(NULL, asn1_sequence_get(ctx));
-    EXPECT_EQ(NULL, asn1_set_get(ctx));
+    EXPECT_EQ(nullptr, asn1_sequence_get(ctx));
+    EXPECT_EQ(nullptr, asn1_set_get(ctx));
     EXPECT_FALSE(asn1_sequence_next(ctx));
 
     uint8_t* junk;
@@ -50,7 +50,7 @@ TEST_F(Asn1DecoderTest, Empty_Failure) {
 TEST_F(Asn1DecoderTest, ConstructedGet_TruncatedLength_Failure) {
     uint8_t truncated[] = { 0xA0, 0x82, };
     asn1_context_t* ctx = asn1_context_new(truncated, sizeof(truncated));
-    EXPECT_EQ(NULL, asn1_constructed_get(ctx));
+    EXPECT_EQ(nullptr, asn1_constructed_get(ctx));
     asn1_context_free(ctx);
 }
 
@@ -58,7 +58,7 @@ TEST_F(Asn1DecoderTest, ConstructedGet_LengthTooBig_Failure) {
     uint8_t truncated[] = { 0xA0, 0x8a, 0xA5, 0x5A, 0xA5, 0x5A,
                             0xA5, 0x5A, 0xA5, 0x5A, 0xA5, 0x5A, };
     asn1_context_t* ctx = asn1_context_new(truncated, sizeof(truncated));
-    EXPECT_EQ(NULL, asn1_constructed_get(ctx));
+    EXPECT_EQ(nullptr, asn1_constructed_get(ctx));
     asn1_context_free(ctx);
 }
 
@@ -66,7 +66,7 @@ TEST_F(Asn1DecoderTest, ConstructedGet_TooSmallForChild_Failure) {
     uint8_t data[] = { 0xA5, 0x02, 0x06, 0x01, 0x01, };
     asn1_context_t* ctx = asn1_context_new(data, sizeof(data));
     asn1_context_t* ptr = asn1_constructed_get(ctx);
-    ASSERT_NE((asn1_context_t*)NULL, ptr);
+    ASSERT_NE((asn1_context_t*)nullptr, ptr);
     EXPECT_EQ(5, asn1_constructed_type(ptr));
     uint8_t* oid;
     size_t length;
@@ -79,7 +79,7 @@ TEST_F(Asn1DecoderTest, ConstructedGet_Success) {
     uint8_t data[] = { 0xA5, 0x03, 0x06, 0x01, 0x01, };
     asn1_context_t* ctx = asn1_context_new(data, sizeof(data));
     asn1_context_t* ptr = asn1_constructed_get(ctx);
-    ASSERT_NE((asn1_context_t*)NULL, ptr);
+    ASSERT_NE((asn1_context_t*)nullptr, ptr);
     EXPECT_EQ(5, asn1_constructed_type(ptr));
     uint8_t* oid;
     size_t length;
@@ -114,7 +114,7 @@ TEST_F(Asn1DecoderTest, ConstructedSkipAll_Success) {
 TEST_F(Asn1DecoderTest, SequenceGet_TruncatedLength_Failure) {
     uint8_t truncated[] = { 0x30, 0x82, };
     asn1_context_t* ctx = asn1_context_new(truncated, sizeof(truncated));
-    EXPECT_EQ(NULL, asn1_sequence_get(ctx));
+    EXPECT_EQ(nullptr, asn1_sequence_get(ctx));
     asn1_context_free(ctx);
 }
 
@@ -122,7 +122,7 @@ TEST_F(Asn1DecoderTest, SequenceGet_TooSmallForChild_Failure) {
     uint8_t data[] = { 0x30, 0x02, 0x06, 0x01, 0x01, };
     asn1_context_t* ctx = asn1_context_new(data, sizeof(data));
     asn1_context_t* ptr = asn1_sequence_get(ctx);
-    ASSERT_NE((asn1_context_t*)NULL, ptr);
+    ASSERT_NE((asn1_context_t*)nullptr, ptr);
     uint8_t* oid;
     size_t length;
     EXPECT_FALSE(asn1_oid_get(ptr, &oid, &length));
@@ -134,7 +134,7 @@ TEST_F(Asn1DecoderTest, SequenceGet_Success) {
     uint8_t data[] = { 0x30, 0x03, 0x06, 0x01, 0x01, };
     asn1_context_t* ctx = asn1_context_new(data, sizeof(data));
     asn1_context_t* ptr = asn1_sequence_get(ctx);
-    ASSERT_NE((asn1_context_t*)NULL, ptr);
+    ASSERT_NE((asn1_context_t*)nullptr, ptr);
     uint8_t* oid;
     size_t length;
     ASSERT_TRUE(asn1_oid_get(ptr, &oid, &length));
@@ -147,7 +147,7 @@ TEST_F(Asn1DecoderTest, SequenceGet_Success) {
 TEST_F(Asn1DecoderTest, SetGet_TruncatedLength_Failure) {
     uint8_t truncated[] = { 0x31, 0x82, };
     asn1_context_t* ctx = asn1_context_new(truncated, sizeof(truncated));
-    EXPECT_EQ(NULL, asn1_set_get(ctx));
+    EXPECT_EQ(nullptr, asn1_set_get(ctx));
     asn1_context_free(ctx);
 }
 
@@ -155,7 +155,7 @@ TEST_F(Asn1DecoderTest, SetGet_TooSmallForChild_Failure) {
     uint8_t data[] = { 0x31, 0x02, 0x06, 0x01, 0x01, };
     asn1_context_t* ctx = asn1_context_new(data, sizeof(data));
     asn1_context_t* ptr = asn1_set_get(ctx);
-    ASSERT_NE((asn1_context_t*)NULL, ptr);
+    ASSERT_NE((asn1_context_t*)nullptr, ptr);
     uint8_t* oid;
     size_t length;
     EXPECT_FALSE(asn1_oid_get(ptr, &oid, &length));
@@ -167,7 +167,7 @@ TEST_F(Asn1DecoderTest, SetGet_Success) {
     uint8_t data[] = { 0x31, 0x03, 0x06, 0x01, 0xBA, };
     asn1_context_t* ctx = asn1_context_new(data, sizeof(data));
     asn1_context_t* ptr = asn1_set_get(ctx);
-    ASSERT_NE((asn1_context_t*)NULL, ptr);
+    ASSERT_NE((asn1_context_t*)nullptr, ptr);
     uint8_t* oid;
     size_t length;
     ASSERT_TRUE(asn1_oid_get(ptr, &oid, &length));

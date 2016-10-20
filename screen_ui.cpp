@@ -15,18 +15,18 @@
  */
 
 #include <dirent.h>
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <linux/input.h>
 #include <pthread.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/types.h>
-#include <time.h>
+#include <ctime>
 #include <unistd.h>
 
 #include <vector>
@@ -260,13 +260,13 @@ void ScreenRecoveryUI::DrawTextLines(int x, int* y, const char* const* lines) {
 
 static const char* REGULAR_HELP[] = {
     "Use volume up/down and power.",
-    NULL
+    nullptr
 };
 
 static const char* LONG_PRESS_HELP[] = {
     "Any button cycles highlight.",
     "Long-press activates.",
-    NULL
+    nullptr
 };
 
 // Redraw everything on the screen.  Does not flip pages.
@@ -418,7 +418,7 @@ void ScreenRecoveryUI::LoadLocalizedBitmap(const char* filename, GRSurface** sur
 }
 
 static char** Alloc2d(size_t rows, size_t cols) {
-    char** result = new char*[rows];
+    auto result = new char*[rows];
     for (size_t i = 0; i < rows; ++i) {
         result[i] = new char[cols];
         memset(result[i], 0, cols);

@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
-#include <stdarg.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/types.h>
-#include <time.h>
+#include <ctime>
 #include <unistd.h>
 
 #include <vector>
@@ -37,12 +37,12 @@
 // There's only (at most) one of these objects, and global callbacks
 // (for pthread_create, and the input event system) need to find it,
 // so use a global variable.
-static WearRecoveryUI* self = NULL;
+static WearRecoveryUI* self = nullptr;
 
 // Return the current time as a double (including fractions of a second).
 static double now() {
     struct timeval tv;
-    gettimeofday(&tv, NULL);
+    gettimeofday(&tv, nullptr);
     return tv.tv_sec + tv.tv_usec / 1000000.0;
 }
 
@@ -74,8 +74,8 @@ WearRecoveryUI::WearRecoveryUI() :
     menu_items(0),
     menu_sel(0) {
 
-    for (size_t i = 0; i < 5; i++)
-        backgroundIcon[i] = NULL;
+    for (auto & i : backgroundIcon)
+        i = nullptr;
 
     self = this;
 }
@@ -144,7 +144,7 @@ static const char* HEADERS[] = {
     "Swipe up/down to move.",
     "Swipe left/right to select.",
     "",
-    NULL
+    nullptr
 };
 
 void WearRecoveryUI::draw_screen_locked()
@@ -177,7 +177,7 @@ void WearRecoveryUI::draw_screen_locked()
             // items don't fit on the screen.
             if (menu_items > menu_end - menu_start) {
                 sprintf(cur_selection_str, "Current item: %d/%d", menu_sel + 1, menu_items);
-                gr_text(x+4, y, cur_selection_str, 1);
+                gr_text(x+4, y, cur_selection_str, true);
                 y += char_height_+4;
             }
 
@@ -192,10 +192,10 @@ void WearRecoveryUI::draw_screen_locked()
                     gr_fill(x, y-2, gr_fb_width()-x, y+char_height_+2);
                     // white text of selected item
                     SetColor(MENU_SEL_FG);
-                    if (menu[i][0]) gr_text(x+4, y, menu[i], 1);
+                    if (menu[i][0]) gr_text(x+4, y, menu[i], true);
                     SetColor(MENU);
                 } else {
-                    if (menu[i][0]) gr_text(x+4, y, menu[i], 0);
+                    if (menu[i][0]) gr_text(x+4, y, menu[i], false);
                 }
                 y += char_height_+4;
             }
@@ -216,7 +216,7 @@ void WearRecoveryUI::draw_screen_locked()
         for (int ty = gr_fb_height() - char_height_ - outer_height;
              ty > y+2 && count < text_rows;
              ty -= char_height_, ++count) {
-            gr_text(x+4, ty, text[row], 0);
+            gr_text(x+4, ty, text[row], false);
             --row;
             if (row < 0) row = text_rows-1;
         }
@@ -232,7 +232,7 @@ void WearRecoveryUI::update_screen_locked()
 // Keeps the progress bar updated, even when the process is otherwise busy.
 void* WearRecoveryUI::progress_thread(void *cookie) {
     self->progress_loop();
-    return NULL;
+    return nullptr;
 }
 
 void WearRecoveryUI::progress_loop() {
@@ -315,7 +315,7 @@ void WearRecoveryUI::Init()
         LoadBitmap(filename, loopFrames + i);
     }
 
-    pthread_create(&progress_t, NULL, progress_thread, NULL);
+    pthread_create(&progress_t, nullptr, progress_thread, nullptr);
     RecoveryUI::Init();
 }
 
@@ -419,7 +419,7 @@ void WearRecoveryUI::StartMenu(const char* const * headers, const char* const * 
             menu[i][text_cols - 1] = '\0';
         }
         menu_items = i;
-        show_menu = 1;
+        show_menu = true;
         menu_sel = initial_selection;
         menu_start = 0;
         menu_end = visible_text_rows - 1 - menu_unusable_rows;
@@ -456,7 +456,7 @@ void WearRecoveryUI::EndMenu() {
     int i;
     pthread_mutex_lock(&updateMutex);
     if (show_menu > 0 && text_rows > 0 && text_cols > 0) {
-        show_menu = 0;
+        show_menu = true;
         update_screen_locked();
     }
     pthread_mutex_unlock(&updateMutex);
@@ -487,7 +487,7 @@ void WearRecoveryUI::ShowText(bool visible)
         return;
     }
     show_text = visible;
-    if (show_text) show_text_ever = 1;
+    if (show_text) show_text_ever = true;
     update_screen_locked();
     pthread_mutex_unlock(&updateMutex);
 }

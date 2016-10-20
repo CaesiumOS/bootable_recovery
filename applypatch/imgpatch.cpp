@@ -17,12 +17,12 @@
 // See imgdiff.c in this directory for a description of the patch file
 // format.
 
-#include <stdio.h>
+#include <cstdio>
 #include <sys/cdefs.h>
 #include <sys/stat.h>
-#include <errno.h>
+#include <cerrno>
 #include <unistd.h>
-#include <string.h>
+#include <cstring>
 
 #include <string>
 #include <vector>
@@ -149,7 +149,7 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size,
             // the patch was constructed with bonus data.  The
             // deflation will come up 'bonus_size' bytes short; these
             // must be appended from the bonus_data value.
-            size_t bonus_size = (i == 1 && bonus_data != NULL) ? bonus_data->data.size() : 0;
+            size_t bonus_size = (i == 1 && bonus_data != nullptr) ? bonus_data->data.size() : 0;
 
             std::vector<unsigned char> expanded_source(expanded_len);
 

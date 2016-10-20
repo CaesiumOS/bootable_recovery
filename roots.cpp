@@ -16,14 +16,14 @@
 
 #include "roots.h"
 
-#include <errno.h>
-#include <stdlib.h>
+#include <cerrno>
+#include <cstdlib>
 #include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include <ctype.h>
+#include <cctype>
 #include <fcntl.h>
 
 #include <android-base/logging.h>
@@ -35,7 +35,7 @@
 #include "mounts.h"
 #include "cryptfs.h"
 
-static struct fstab *fstab = NULL;
+static struct fstab *fstab = nullptr;
 
 extern struct selabel_handle *sehandle;
 
@@ -54,7 +54,7 @@ void load_volume_table()
     if (ret < 0 ) {
         LOG(ERROR) << "failed to add /tmp entry to fstab";
         fs_mgr_free_fstab(fstab);
-        fstab = NULL;
+        fstab = nullptr;
         return;
     }
 
@@ -75,7 +75,7 @@ Volume* volume_for_path(const char* path) {
 // Mount the volume specified by path at the given mount_point.
 int ensure_path_mounted_at(const char* path, const char* mount_point) {
     Volume* v = volume_for_path(path);
-    if (v == NULL) {
+    if (v == nullptr) {
         LOG(ERROR) << "unknown volume for path [" << path << "]";
         return -1;
     }
@@ -124,7 +124,7 @@ int ensure_path_mounted_at(const char* path, const char* mount_point) {
         return 0;
     }
 
-    LOG(ERROR) << "unknown fs_type \"" << v->fs_type << "\" for " << mount_point;
+    LOG(ERROR) << R"(unknown fs_type ")" << v->fs_type << R"(" for )" << mount_point;
     return -1;
 }
 
@@ -135,7 +135,7 @@ int ensure_path_mounted(const char* path) {
 
 int ensure_path_unmounted(const char* path) {
     Volume* v = volume_for_path(path);
-    if (v == NULL) {
+    if (v == nullptr) {
         LOG(ERROR) << "unknown volume for path [" << path << "]";
         return -1;
     }
@@ -150,7 +150,7 @@ int ensure_path_unmounted(const char* path) {
     }
 
     MountedVolume* mv = find_mounted_volume_by_mount_point(v->mount_point);
-    if (mv == NULL) {
+    if (mv == nullptr) {
         // volume is already unmounted
         return 0;
     }
@@ -174,29 +174,29 @@ static int exec_cmd(const char* path, char* const argv[]) {
 
 int format_volume(const char* volume, const char* directory) {
     Volume* v = volume_for_path(volume);
-    if (v == NULL) {
-        LOG(ERROR) << "unknown volume \"" << volume << "\"";
+    if (v == nullptr) {
+        LOG(ERROR) << R"(unknown volume ")" << volume << R"(")";
         return -1;
     }
     if (strcmp(v->fs_type, "ramdisk") == 0) {
         // you can't format the ramdisk.
-        LOG(ERROR) << "can't format_volume \"" << volume << "\"";
+        LOG(ERROR) << R"(can't format_volume ")" << volume << R"(")";
         return -1;
     }
     if (strcmp(v->mount_point, volume) != 0) {
-        LOG(ERROR) << "can't give path \"" << volume << "\" to format_volume";
+        LOG(ERROR) << R"(can't give path ")" << volume << R"(" to format_volume)";
         return -1;
     }
 
     if (ensure_path_unmounted(volume) != 0) {
-        LOG(ERROR) << "format_volume failed to unmount \"" << v->mount_point << "\"";
+        LOG(ERROR) << R"(format_volume failed to unmount ")" << v->mount_point << R"(")";
         return -1;
     }
 
     if (strcmp(v->fs_type, "ext4") == 0 || strcmp(v->fs_type, "f2fs") == 0) {
         // if there's a key_loc that looks like a path, it should be a
         // block device for storing encryption metadata.  wipe it too.
-        if (v->key_loc != NULL && v->key_loc[0] == '/') {
+        if (v->key_loc != nullptr && v->key_loc[0] == '/') {
             LOG(INFO) << "wiping " << v->key_loc;
             int fd = open(v->key_loc, O_WRONLY | O_CREAT, 0644);
             if (fd < 0) {
@@ -210,14 +210,14 @@ int format_volume(const char* volume, const char* directory) {
         ssize_t length = 0;
         if (v->length != 0) {
             length = v->length;
-        } else if (v->key_loc != NULL && strcmp(v->key_loc, "footer") == 0) {
+        } else if (v->key_loc != nullptr && strcmp(v->key_loc, "footer") == 0) {
             length = -CRYPT_FOOTER_OFFSET;
         }
         int result;
         if (strcmp(v->fs_type, "ext4") == 0) {
             result = make_ext4fs_directory(v->blk_device, length, volume, sehandle, directory);
         } else {   /* Has to be f2fs because we checked earlier. */
-            if (v->key_loc != NULL && strcmp(v->key_loc, "footer") == 0 && length < 0) {
+            if (v->key_loc != nullptr && strcmp(v->key_loc, "footer") == 0 && length < 0) {
                 LOG(ERROR) << "format_volume: crypt footer + negative length (" << length
                            << ") not supported on " << v->fs_type;
                 return -1;
@@ -234,7 +234,7 @@ int format_volume(const char* volume, const char* directory) {
                 return -1;
             }
             const char *f2fs_path = "/sbin/mkfs.f2fs";
-            const char* const f2fs_argv[] = {"mkfs.f2fs", "-t", "-d1", v->blk_device, num_sectors, NULL};
+            const char* const f2fs_argv[] = {"mkfs.f2fs", "-t", "-d1", v->blk_device, num_sectors, nullptr};
 
             result = exec_cmd(f2fs_path, (char* const*)f2fs_argv);
             free(num_sectors);
@@ -246,16 +246,16 @@ int format_volume(const char* volume, const char* directory) {
         return 0;
     }
 
-    LOG(ERROR) << "format_volume: fs_type \"" << v->fs_type << "\" unsupported";
+    LOG(ERROR) << R"(format_volume: fs_type ")" << v->fs_type << R"(" unsupported)";
     return -1;
 }
 
 int format_volume(const char* volume) {
-    return format_volume(volume, NULL);
+    return format_volume(volume, nullptr);
 }
 
 int setup_install_mounts() {
-    if (fstab == NULL) {
+    if (fstab == nullptr) {
         LOG(ERROR) << "can't set up install mounts: no fstab loaded";
         return -1;
     }

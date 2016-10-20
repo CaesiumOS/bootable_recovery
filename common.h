@@ -17,15 +17,15 @@
 #ifndef RECOVERY_COMMON_H
 #define RECOVERY_COMMON_H
 
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdarg.h>
+#include <cstdbool>
+#include <cstdio>
+#include <cstdarg>
 
 #define STRINGIFY(x) #x
 #define EXPAND(x) STRINGIFY(x)
 
 extern bool modified_flash;
-typedef struct fstab_rec Volume;
+using Volume = struct fstab_rec;
 
 // fopen a file, mounting volumes and making parent dirs as necessary.
 FILE* fopen_path(const char *path, const char *mode);

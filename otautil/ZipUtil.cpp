@@ -16,7 +16,7 @@
 
 #include "ZipUtil.h"
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <utime.h>
 
@@ -81,7 +81,7 @@ bool ExtractPackageRecursive(ZipArchiveHandle zip, const std::string& zip_path,
             return false;
         }
 
-        char *secontext = NULL;
+        char *secontext = nullptr;
         if (sehnd) {
             selabel_lookup(sehnd, &secontext, path.c_str(), UNZIP_FILEMODE);
             setfscreatecon(secontext);
@@ -93,7 +93,7 @@ bool ExtractPackageRecursive(ZipArchiveHandle zip, const std::string& zip_path,
         }
         if (secontext) {
             freecon(secontext);
-            setfscreatecon(NULL);
+            setfscreatecon(nullptr);
         }
 
         int err = ExtractEntryToFile(zip, &entry, fd);

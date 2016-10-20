@@ -16,12 +16,12 @@
 
 #include <fcntl.h>
 #include <gtest/gtest.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #include <sys/types.h>
-#include <time.h>
+#include <ctime>
 
 #include <string>
 
@@ -89,7 +89,7 @@ class ApplyPatchTest : public ::testing::Test {
             // set up SHA constants
             old_sha1 = sha1sum(old_file);
             new_sha1 = sha1sum(new_file);
-            srand(time(NULL));
+            srand(time(nullptr));
             bad_sha1_a = android::base::StringPrintf("%040x", rand());
             bad_sha1_b = android::base::StringPrintf("%040x", rand());
 
@@ -132,11 +132,11 @@ static void restore_old() {
 
 class ApplyPatchCacheTest : public ApplyPatchTest {
     public:
-        virtual void SetUp() {
+        void SetUp() override {
             backup_old();
         }
 
-        virtual void TearDown() {
+        void TearDown() override {
             restore_old();
         }
 };
@@ -162,8 +162,8 @@ class ApplyPatchFullTest : public ApplyPatchCacheTest {
         }
         static void TearDownTestCase() {
             delete output_f;
-            for (auto it = patches.begin(); it != patches.end(); ++it) {
-                delete *it;
+            for (auto & patche : patches) {
+                delete patche;
             }
             patches.clear();
         }
@@ -175,12 +175,12 @@ class ApplyPatchFullTest : public ApplyPatchCacheTest {
 
 class ApplyPatchDoubleCacheTest : public ApplyPatchFullTest {
     public:
-        virtual void SetUp() {
+        void SetUp() override {
             ApplyPatchCacheTest::SetUp();
             cp(cache_file, "/cache/reallysaved.file");
         }
 
-        virtual void TearDown() {
+        void TearDown() override {
             cp("/cache/reallysaved.file", cache_file);
             ApplyPatchCacheTest::TearDown();
         }

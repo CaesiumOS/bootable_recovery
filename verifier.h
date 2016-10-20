@@ -37,10 +37,10 @@ struct ECKEYDeleter {
 };
 
 struct Certificate {
-    typedef enum {
+    enum KeyType {
         KEY_TYPE_RSA,
         KEY_TYPE_EC,
-    } KeyType;
+    };
 
     Certificate(int hash_len_,
                 KeyType key_type_,

@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-#include <errno.h>
-#include <inttypes.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cerrno>
+#include <cinttypes>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include "adb.h"
@@ -26,7 +26,7 @@
 #include "fuse_adb_provider.h"
 #include "sysdeps.h"
 
-typedef struct stinfo stinfo;
+using stinfo = struct stinfo;
 
 struct stinfo {
     void (*func)(int fd, void *cookie);
@@ -67,7 +67,7 @@ static int create_service_thread(void (*func)(int, void *), void *cookie) {
     }
 
     stinfo* sti = reinterpret_cast<stinfo*>(malloc(sizeof(stinfo)));
-    if(sti == 0) fatal("cannot allocate stinfo");
+    if(sti == nullptr) fatal("cannot allocate stinfo");
     sti->func = func;
     sti->cookie = cookie;
     sti->fd = s[1];

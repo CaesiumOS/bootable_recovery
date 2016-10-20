@@ -19,14 +19,14 @@
 
 #include <linux/input.h>
 #include <pthread.h>
-#include <time.h>
+#include <ctime>
 
 // Abstract class for controlling the user interface during recovery.
 class RecoveryUI {
   public:
     RecoveryUI();
 
-    virtual ~RecoveryUI() { }
+    virtual ~RecoveryUI() = default;
 
     // Initialize the object; called before anything else.
     virtual void Init();

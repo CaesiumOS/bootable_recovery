@@ -86,15 +86,15 @@
  */
 
 #include <arpa/inet.h>
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
-#include <inttypes.h>
+#include <cinttypes>
 #include <libgen.h>
 #include <linux/fs.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/mman.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
@@ -162,13 +162,13 @@ static void add_block_to_ranges(std::vector<int>& ranges, int new_block) {
 }
 
 static struct fstab* read_fstab() {
-    fstab = NULL;
+    fstab = nullptr;
 
     // The fstab path is always "/fstab.${ro.hardware}".
     std::string ro_hardware = android::base::GetProperty("ro.hardware", "");
     if (ro_hardware.empty()) {
         LOG(ERROR) << "failed to get ro.hardware";
-        return NULL;
+        return nullptr;
     }
 
     std::string fstab_path = "/fstab." + ro_hardware;
@@ -176,7 +176,7 @@ static struct fstab* read_fstab() {
     fstab = fs_mgr_read_fstab(fstab_path.c_str());
     if (!fstab) {
         LOG(ERROR) << "failed to read " << fstab_path;
-        return NULL;
+        return nullptr;
     }
 
     return fstab;
@@ -206,7 +206,7 @@ static const char* find_block_device(const char* path, bool* encryptable, bool* 
         }
     }
 
-    return NULL;
+    return nullptr;
 }
 
 static bool write_status_to_socket(int status, int socket) {
@@ -219,7 +219,7 @@ static bool find_uncrypt_package(const std::string& uncrypt_path_file, std::stri
     CHECK(package_name != nullptr);
     std::string uncrypt_path;
     if (!android::base::ReadFileToString(uncrypt_path_file, &uncrypt_path)) {
-        PLOG(ERROR) << "failed to open \"" << uncrypt_path_file << "\"";
+        PLOG(ERROR) << R"(failed to open ")" << uncrypt_path_file << R"(")";
         return false;
     }
 
@@ -370,7 +370,7 @@ static int produce_block_map(const char* path, const char* map_file, const char*
     }
 
     if (fsync(mapfd) == -1) {
-        PLOG(ERROR) << "failed to fsync \"" << tmp_map_file << "\"";
+        PLOG(ERROR) << R"(failed to fsync ")" << tmp_map_file << R"(")";
         return kUncryptFileSyncError;
     }
     if (close(mapfd.release()) == -1) {
@@ -380,7 +380,7 @@ static int produce_block_map(const char* path, const char* map_file, const char*
 
     if (encrypted) {
         if (fsync(wfd) == -1) {
-            PLOG(ERROR) << "failed to fsync \"" << blk_dev << "\"";
+            PLOG(ERROR) << R"(failed to fsync ")" << blk_dev << R"(")";
             return kUncryptFileSyncError;
         }
         if (close(wfd.release()) == -1) {
@@ -413,20 +413,20 @@ static int produce_block_map(const char* path, const char* map_file, const char*
 }
 
 static int uncrypt(const char* input_path, const char* map_file, const int socket) {
-    LOG(INFO) << "update package is \"" << input_path << "\"";
+    LOG(INFO) << R"(update package is ")" << input_path << R"(")";
 
     // Turn the name of the file we're supposed to convert into an
     // absolute path, so we can find what filesystem it's on.
     char path[PATH_MAX+1];
-    if (realpath(input_path, path) == NULL) {
-        PLOG(ERROR) << "failed to convert \"" << input_path << "\" to absolute path";
+    if (realpath(input_path, path) == nullptr) {
+        PLOG(ERROR) << R"(failed to convert ")" << input_path << R"(" to absolute path)";
         return 1;
     }
 
     bool encryptable;
     bool encrypted;
     const char* blk_dev = find_block_device(path, &encryptable, &encrypted);
-    if (blk_dev == NULL) {
+    if (blk_dev == nullptr) {
         LOG(ERROR) << "failed to find block device for " << path;
         return 1;
     }
@@ -597,7 +597,7 @@ int main(int argc, char** argv) {
     // will use the socket to communicate with its caller.
     android::base::unique_fd service_socket(android_get_control_socket(UNCRYPT_SOCKET.c_str()));
     if (service_socket == -1) {
-        PLOG(ERROR) << "failed to open socket \"" << UNCRYPT_SOCKET << "\"";
+        PLOG(ERROR) << R"(failed to open socket ")" << UNCRYPT_SOCKET << R"(")";
         if (!android::base::WriteStringToFile(android::base::StringPrintf(
                 "uncrypt_error: %d\n", kUncryptSocketOpenError), UNCRYPT_STATUS)) {
             PLOG(WARNING) << "failed to write to " << UNCRYPT_STATUS;

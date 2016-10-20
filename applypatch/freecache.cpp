@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <libgen.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <sys/statfs.h>
 #include <unistd.h>
 #include <dirent.h>
-#include <ctype.h>
+#include <cctype>
 
 #include <memory>
 #include <set>
@@ -41,7 +41,7 @@ static int EliminateOpenFiles(std::set<std::string>* files) {
     return -1;
   }
   struct dirent* de;
-  while ((de = readdir(d.get())) != 0) {
+  while ((de = readdir(d.get())) != nullptr) {
     unsigned int pid;
     if (!android::base::ParseUint(de->d_name, &pid)) {
         continue;
@@ -54,7 +54,7 @@ static int EliminateOpenFiles(std::set<std::string>* files) {
       printf("error opening %s: %s\n", path.c_str(), strerror(errno));
       continue;
     }
-    while ((fdde = readdir(fdd.get())) != 0) {
+    while ((fdde = readdir(fdd.get())) != nullptr) {
       std::string fd_path = path + fdde->d_name;
       char link[FILENAME_MAX];
 
@@ -78,17 +78,17 @@ static std::set<std::string> FindExpendableFiles() {
   // directories.
   const char* dirs[2] = {"/cache", "/cache/recovery/otatest"};
 
-  for (size_t i = 0; i < sizeof(dirs)/sizeof(dirs[0]); ++i) {
-    std::unique_ptr<DIR, decltype(&closedir)> d(opendir(dirs[i]), closedir);
+  for (auto & dir : dirs) {
+    std::unique_ptr<DIR, decltype(&closedir)> d(opendir(dir), closedir);
     if (!d) {
-      printf("error opening %s: %s\n", dirs[i], strerror(errno));
+      printf("error opening %s: %s\n", dir, strerror(errno));
       continue;
     }
 
     // Look for regular files in the directory (not in any subdirectories).
     struct dirent* de;
-    while ((de = readdir(d.get())) != 0) {
-      std::string path = std::string(dirs[i]) + "/" + de->d_name;
+    while ((de = readdir(d.get())) != nullptr) {
+      std::string path = std::string(dir) + "/" + de->d_name;
 
       // We can't delete CACHE_TEMP_SOURCE; if it's there we might have
       // restarted during installation and could be depending on it to

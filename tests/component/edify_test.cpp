@@ -41,15 +41,15 @@ static void expect(const char* expr_str, const char* expected) {
 
 class EdifyTest : public ::testing::Test {
   protected:
-    virtual void SetUp() {
+    void SetUp() override {
         RegisterBuiltins();
     }
 };
 
 TEST_F(EdifyTest, parsing) {
     expect("a", "a");
-    expect("\"a\"", "a");
-    expect("\"\\x61\"", "a");
+    expect(R"("a")", "a");
+    expect(R"("\x61")", "a");
     expect("# this is a comment\n"
            "  a\n"
            "   \n",
@@ -77,29 +77,29 @@ TEST_F(EdifyTest, concat) {
 TEST_F(EdifyTest, logical) {
     // logical and
     expect("a && b", "b");
-    expect("a && \"\"", "");
-    expect("\"\" && b", "");
-    expect("\"\" && \"\"", "");
-    expect("\"\" && abort()", "");   // test short-circuiting
+    expect(R"(a && "")", "");
+    expect(R"("" && b)", "");
+    expect(R"("" && "")", "");
+    expect(R"("" && abort())", "");   // test short-circuiting
     expect("t && abort()", nullptr);
 
     // logical or
     expect("a || b", "a");
-    expect("a || \"\"", "a");
-    expect("\"\" || b", "b");
-    expect("\"\" || \"\"", "");
+    expect(R"(a || "")", "a");
+    expect(R"("" || b)", "b");
+    expect(R"("" || "")", "");
     expect("a || abort()", "a");     // test short-circuiting
-    expect("\"\" || abort()", NULL);
+    expect(R"("" || abort())", nullptr);
 
     // logical not
     expect("!a", "");
-    expect("! \"\"", "t");
+    expect(R"(! "")", "t");
     expect("!!a", "t");
 }
 
 TEST_F(EdifyTest, precedence) {
     // precedence
-    expect("\"\" == \"\" && b", "b");
+    expect(R"("" == "" && b)", "b");
     expect("a + b == ab", "t");
     expect("ab == a + b", "t");
     expect("a + (b == ab)", "a");
@@ -127,9 +127,9 @@ TEST_F(EdifyTest, ifelse) {
 TEST_F(EdifyTest, if_statement) {
     // if "statements"
     expect("if t then yes else no endif", "yes");
-    expect("if \"\" then yes else no endif", "no");
-    expect("if \"\" then yes endif", "");
-    expect("if \"\"; t then yes endif", "yes");
+    expect(R"(if "" then yes else no endif)", "no");
+    expect(R"(if "" then yes endif)", "");
+    expect(R"(if ""; t then yes endif)", "yes");
 }
 
 TEST_F(EdifyTest, comparison) {

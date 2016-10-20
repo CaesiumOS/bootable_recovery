@@ -17,17 +17,17 @@
 #ifndef _UPDATER_UPDATER_H_
 #define _UPDATER_UPDATER_H_
 
-#include <stdio.h>
+#include <cstdio>
 #include <ziparchive/zip_archive.h>
 
-typedef struct {
+struct UpdaterInfo {
     FILE* cmd_pipe;
     ZipArchiveHandle package_zip;
     int version;
 
     uint8_t* package_zip_addr;
     size_t package_zip_len;
-} UpdaterInfo;
+};
 
 struct selabel_handle;
 extern struct selabel_handle *sehandle;

@@ -16,10 +16,10 @@
 
 #include "updater/updater.h"
 
-#include <stdio.h>
+#include <cstdio>
 #include <unistd.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdlib>
+#include <cstring>
 
 #include <string>
 
@@ -53,8 +53,8 @@ int main(int argc, char** argv) {
     // at random (though we've tried to standardize on stdout).  The
     // log file makes more sense if buffering is turned off so things
     // appear in the right order.
-    setbuf(stdout, NULL);
-    setbuf(stderr, NULL);
+    setbuf(stdout, nullptr);
+    setbuf(stderr, nullptr);
 
     if (argc != 4 && argc != 5) {
         printf("unexpected number of arguments (%d)\n", argc);

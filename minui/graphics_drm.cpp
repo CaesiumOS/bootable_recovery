@@ -16,10 +16,10 @@
 
 #include <drm_fourcc.h>
 #include <fcntl.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdbool>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/cdefs.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -52,9 +52,9 @@ static void drm_disable_crtc(int drm_fd, drmModeCrtc *crtc) {
         drmModeSetCrtc(drm_fd, crtc->crtc_id,
                        0, // fb_id
                        0, 0,  // x,y
-                       NULL,  // connectors
+                       nullptr,  // connectors
                        0,     // connector_count
-                       NULL); // mode
+                       nullptr); // mode
     }
 }
 
@@ -136,7 +136,7 @@ static drm_surface *drm_create_surface(int width, int height) {
     surface = (struct drm_surface*)calloc(1, sizeof(*surface));
     if (!surface) {
         printf("Can't allocate memory\n");
-        return NULL;
+        return nullptr;
     }
 
 #if defined(RECOVERY_ABGR)
@@ -159,7 +159,7 @@ static drm_surface *drm_create_surface(int width, int height) {
     if (ret) {
         printf("DRM_IOCTL_MODE_CREATE_DUMB failed ret=%d\n",ret);
         drm_destroy_surface(surface);
-        return NULL;
+        return nullptr;
     }
     surface->handle = create_dumb.handle;
 
@@ -175,7 +175,7 @@ static drm_surface *drm_create_surface(int width, int height) {
     if (ret) {
         printf("drmModeAddFB2 failed ret=%d\n", ret);
         drm_destroy_surface(surface);
-        return NULL;
+        return nullptr;
     }
 
     struct drm_mode_map_dumb map_dumb;
@@ -185,7 +185,7 @@ static drm_surface *drm_create_surface(int width, int height) {
     if (ret) {
         printf("DRM_IOCTL_MODE_MAP_DUMB failed ret=%d\n",ret);
         drm_destroy_surface(surface);
-        return NULL;;
+        return nullptr;;
     }
 
     surface->base.height = height;
@@ -193,14 +193,14 @@ static drm_surface *drm_create_surface(int width, int height) {
     surface->base.row_bytes = create_dumb.pitch;
     surface->base.pixel_bytes = create_dumb.bpp / 8;
     surface->base.data = (unsigned char*)
-                         mmap(NULL,
+                         mmap(nullptr,
                               surface->base.height * surface->base.row_bytes,
                               PROT_READ | PROT_WRITE, MAP_SHARED,
                               drm_fd, map_dumb.offset);
     if (surface->base.data == MAP_FAILED) {
         perror("mmap() failed");
         drm_destroy_surface(surface);
-        return NULL;
+        return nullptr;
     }
 
     return surface;
@@ -219,7 +219,7 @@ static drmModeCrtc *find_crtc_for_connector(int fd,
     if (connector->encoder_id)
         encoder = drmModeGetEncoder(fd, connector->encoder_id);
     else
-        encoder = NULL;
+        encoder = nullptr;
 
     if (encoder && encoder->crtc_id) {
         crtc = encoder->crtc_id;
@@ -248,7 +248,7 @@ static drmModeCrtc *find_crtc_for_connector(int fd,
         }
     }
 
-    return NULL;
+    return nullptr;
 }
 
 static drmModeConnector *find_used_connector_by_type(int fd,
@@ -268,7 +268,7 @@ static drmModeConnector *find_used_connector_by_type(int fd,
             drmModeFreeConnector(connector);
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 static drmModeConnector *find_first_connected_connector(int fd,
@@ -286,7 +286,7 @@ static drmModeConnector *find_first_connected_connector(int fd,
             drmModeFreeConnector(connector);
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 static drmModeConnector *find_main_monitor(int fd, drmModeRes *resources,
@@ -300,7 +300,7 @@ static drmModeConnector *find_main_monitor(int fd, drmModeRes *resources,
         DRM_MODE_CONNECTOR_DSI,
     };
 
-    drmModeConnector *main_monitor_connector = NULL;
+    drmModeConnector *main_monitor_connector = nullptr;
     do {
         main_monitor_connector = find_used_connector_by_type(fd,
                                          resources,
@@ -315,7 +315,7 @@ static drmModeConnector *find_main_monitor(int fd, drmModeRes *resources,
 
     /* If we still didn't find a connector, give up and return. */
     if (!main_monitor_connector)
-        return NULL;
+        return nullptr;
 
     *mode_index = 0;
     for (modes = 0; modes < main_monitor_connector->count_modes; modes++) {
@@ -347,7 +347,7 @@ static void disable_non_main_crtcs(int fd,
 }
 
 static GRSurface* drm_init(minui_backend* backend __unused) {
-    drmModeRes *res = NULL;
+    drmModeRes *res = nullptr;
     uint32_t selected_mode;
     char *dev_name;
     int width, height;
@@ -386,12 +386,12 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
 
         drmModeFreeResources(res);
         close(drm_fd);
-        res = NULL;
+        res = nullptr;
     }
 
-    if (drm_fd < 0 || res == NULL) {
+    if (drm_fd < 0 || res == nullptr) {
         perror("cannot find/open a drm device");
-        return NULL;
+        return nullptr;
     }
 
     main_monitor_connector = find_main_monitor(drm_fd,
@@ -401,7 +401,7 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
         printf("main_monitor_connector not found\n");
         drmModeFreeResources(res);
         close(drm_fd);
-        return NULL;
+        return nullptr;
     }
 
     main_monitor_crtc = find_crtc_for_connector(drm_fd, res,
@@ -411,7 +411,7 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
         printf("main_monitor_crtc not found\n");
         drmModeFreeResources(res);
         close(drm_fd);
-        return NULL;
+        return nullptr;
     }
 
     disable_non_main_crtcs(drm_fd,
@@ -431,7 +431,7 @@ static GRSurface* drm_init(minui_backend* backend __unused) {
         drm_destroy_surface(drm_surfaces[1]);
         drmModeFreeResources(res);
         close(drm_fd);
-        return NULL;
+        return nullptr;
     }
 
     current_buffer = 0;
@@ -445,10 +445,10 @@ static GRSurface* drm_flip(minui_backend* backend __unused) {
     int ret;
 
     ret = drmModePageFlip(drm_fd, main_monitor_crtc->crtc_id,
-                          drm_surfaces[current_buffer]->fb_id, 0, NULL);
+                          drm_surfaces[current_buffer]->fb_id, 0, nullptr);
     if (ret < 0) {
         printf("drmModePageFlip failed ret=%d\n", ret);
-        return NULL;
+        return nullptr;
     }
     current_buffer = 1 - current_buffer;
     return &(drm_surfaces[current_buffer]->base);

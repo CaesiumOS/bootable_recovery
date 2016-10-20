@@ -24,8 +24,8 @@
  * makes the tool less useful. We should either extend the tool or remove it.
  */
 
-#include <errno.h>
-#include <stdio.h>
+#include <cerrno>
+#include <cstdio>
 
 #include <string>
 
@@ -36,7 +36,7 @@
 static void ExprDump(int depth, const Expr* n, const std::string& script) {
     printf("%*s", depth*2, "");
     printf("%s %p (%d-%d) \"%s\"\n",
-           n->name == NULL ? "(NULL)" : n->name, n->fn, n->start, n->end,
+           n->name == nullptr ? "(NULL)" : n->name, n->fn, n->start, n->end,
            script.substr(n->start, n->end - n->start).c_str());
     for (int i = 0; i < n->argc; ++i) {
         ExprDump(depth+1, n->argv[i], script);

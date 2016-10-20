@@ -15,11 +15,11 @@
  */
 
 #include <dirent.h>
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/epoll.h>
 #include <unistd.h>
 
@@ -62,7 +62,7 @@ int ev_init(ev_callback input_cb, void* data) {
     }
 
     DIR* dir = opendir("/dev/input");
-    if (dir != NULL) {
+    if (dir != nullptr) {
         dirent* de;
         while ((de = readdir(dir))) {
             // Use unsigned long to match ioctl's parameter type.
@@ -114,12 +114,12 @@ int ev_init(ev_callback input_cb, void* data) {
     return 0;
 }
 
-int ev_get_epollfd(void) {
+int ev_get_epollfd() {
     return g_epoll_fd;
 }
 
 int ev_add_fd(int fd, ev_callback cb, void* data) {
-    if (ev_misc_count == MAX_MISC_FDS || cb == NULL) {
+    if (ev_misc_count == MAX_MISC_FDS || cb == nullptr) {
         return -1;
     }
 
@@ -138,7 +138,7 @@ int ev_add_fd(int fd, ev_callback cb, void* data) {
     return ret;
 }
 
-void ev_exit(void) {
+void ev_exit() {
     while (ev_count > 0) {
         close(ev_fdinfo[--ev_count].fd);
     }
@@ -155,7 +155,7 @@ int ev_wait(int timeout) {
     return 0;
 }
 
-void ev_dispatch(void) {
+void ev_dispatch() {
     for (int n = 0; n < npolledevents; n++) {
         fd_info* fdi = reinterpret_cast<fd_info*>(polledevents[n].data.ptr);
         ev_callback cb = fdi->cb;

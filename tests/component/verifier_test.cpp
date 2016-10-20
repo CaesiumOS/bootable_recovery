@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <gtest/gtest.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <sys/stat.h>
 #include <sys/types.h>
 
@@ -40,41 +40,41 @@
 static const char* DATA_PATH = getenv("ANDROID_DATA");
 static const char* TESTDATA_PATH = "/recovery/testdata/";
 
-RecoveryUI* ui = NULL;
+RecoveryUI* ui = nullptr;
 
 class MockUI : public RecoveryUI {
-    void Init() { }
-    void SetStage(int, int) { }
-    void SetLocale(const char*) { }
-    void SetBackground(Icon /*icon*/) { }
-    void SetSystemUpdateText(bool /*security_update*/) { }
+    void Init() override { }
+    void SetStage(int, int) override { }
+    void SetLocale(const char*) override { }
+    void SetBackground(Icon /*icon*/) override { }
+    void SetSystemUpdateText(bool /*security_update*/) override { }
 
-    void SetProgressType(ProgressType /*determinate*/) { }
-    void ShowProgress(float /*portion*/, float /*seconds*/) { }
-    void SetProgress(float /*fraction*/) { }
+    void SetProgressType(ProgressType /*determinate*/) override { }
+    void ShowProgress(float /*portion*/, float /*seconds*/) override { }
+    void SetProgress(float /*fraction*/) override { }
 
-    void ShowText(bool /*visible*/) { }
-    bool IsTextVisible() { return false; }
-    bool WasTextEverVisible() { return false; }
-    void Print(const char* fmt, ...) {
+    void ShowText(bool /*visible*/) override { }
+    bool IsTextVisible() override { return false; }
+    bool WasTextEverVisible() override { return false; }
+    void Print(const char* fmt, ...) override {
         va_list ap;
         va_start(ap, fmt);
         vfprintf(stderr, fmt, ap);
         va_end(ap);
     }
-    void PrintOnScreenOnly(const char* fmt, ...) {
+    void PrintOnScreenOnly(const char* fmt, ...) override {
         va_list ap;
         va_start(ap, fmt);
         vfprintf(stderr, fmt, ap);
         va_end(ap);
     }
-    void ShowFile(const char*) { }
+    void ShowFile(const char*) override { }
 
     void StartMenu(const char* const* /*headers*/,
                    const char* const* /*items*/,
-                   int /*initial_selection*/) { }
-    int SelectMenu(int /*sel*/) { return 0; }
-    void EndMenu() { }
+                   int /*initial_selection*/) override { }
+    int SelectMenu(int /*sel*/) override { return 0; }
+    void EndMenu() override { }
 };
 
 void
@@ -90,7 +90,7 @@ class VerifierTest : public testing::TestWithParam<std::vector<std::string>> {
     MemMapping memmap;
     std::vector<Certificate> certs;
 
-    virtual void SetUp() {
+    void SetUp() override {
         std::vector<std::string> args = GetParam();
         std::string package =
             android::base::StringPrintf("%s%s%s%s", DATA_PATH, NATIVE_TEST_PATH,

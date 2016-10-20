@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <libgen.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <sys/statfs.h>
 #include <sys/types.h>
@@ -66,7 +66,7 @@ int LoadFileContents(const char* filename, FileContents* file) {
 
     std::vector<unsigned char> data(file->st.st_size);
     FILE* f = ota_fopen(filename, "rb");
-    if (f == NULL) {
+    if (f == nullptr) {
         printf("failed to open \"%s\": %s\n", filename, strerror(errno));
         return -1;
     }
@@ -117,7 +117,7 @@ static int LoadPartitionContents(const char* filename, FileContents* file) {
     std::vector<std::string> sha1sum(pairs);
 
     for (size_t i = 0; i < pairs; ++i) {
-        size[i] = strtol(pieces[i*2+2].c_str(), NULL, 10);
+        size[i] = strtol(pieces[i*2+2].c_str(), nullptr, 10);
         if (size[i] == 0) {
             printf("LoadPartitionContents called with bad size (%s)\n", filename);
             return -1;
@@ -134,7 +134,7 @@ static int LoadPartitionContents(const char* filename, FileContents* file) {
     );
 
     FILE* dev = ota_fopen(partition, "rb");
-    if (dev == NULL) {
+    if (dev == nullptr) {
         printf("failed to open emmc partition \"%s\": %s\n", partition, strerror(errno));
         return -1;
     }
@@ -546,8 +546,8 @@ int applypatch(const char* source_filename,
 
     FileContents copy_file;
     FileContents source_file;
-    const Value* source_patch_value = NULL;
-    const Value* copy_patch_value = NULL;
+    const Value* source_patch_value = nullptr;
+    const Value* copy_patch_value = nullptr;
 
     // We try to load the target file into the source_file object.
     if (LoadFileContents(target_filename, &source_file) == 0) {
@@ -575,7 +575,7 @@ int applypatch(const char* source_filename,
         }
     }
 
-    if (source_patch_value == NULL) {
+    if (source_patch_value == nullptr) {
         source_file.data.clear();
         printf("source file is bad; trying copy\n");
 
@@ -590,7 +590,7 @@ int applypatch(const char* source_filename,
             copy_patch_value = patch_data[to_use];
         }
 
-        if (copy_patch_value == NULL) {
+        if (copy_patch_value == nullptr) {
             // fail.
             printf("copy file doesn't match source SHA-1s either\n");
             return 1;
@@ -625,7 +625,7 @@ int applypatch_flash(const char* source_filename, const char* target_filename,
 
     std::vector<std::string> pieces = android::base::Split(target_str, ":");
     if (pieces.size() != 2 || pieces[0] != "EMMC") {
-        printf("invalid target name \"%s\"", target_filename);
+        printf(R"(invalid target name "%s")", target_filename);
         return 1;
     }
 
@@ -686,7 +686,7 @@ static int GenerateTarget(FileContents* source_file,
     }
 
     const Value* patch;
-    if (source_patch_value != NULL) {
+    if (source_patch_value != nullptr) {
         source_to_use = source_file;
         patch = source_patch_value;
     } else {
@@ -749,7 +749,7 @@ static int GenerateTarget(FileContents* source_file,
                 retry = 0;
             }
 
-            if (!enough_space && source_patch_value != NULL) {
+            if (!enough_space && source_patch_value != nullptr) {
                 // Using the original source, but not enough free space.  First
                 // copy the source file to cache, then delete it from the original
                 // location.
@@ -780,8 +780,8 @@ static int GenerateTarget(FileContents* source_file,
         }
 
 
-        SinkFn sink = NULL;
-        void* token = NULL;
+        SinkFn sink = nullptr;
+        void* token = nullptr;
         int output_fd = -1;
         if (target_is_partition) {
             // We store the decoded output in memory.

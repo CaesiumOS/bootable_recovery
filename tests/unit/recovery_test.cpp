@@ -15,7 +15,7 @@
  */
 
 #include <fcntl.h>
-#include <string.h>
+#include <cstring>
 #include <sys/types.h>
 #include <unistd.h>
 
@@ -34,10 +34,10 @@ static ssize_t __pmsg_fn(log_id_t logId, char prio, const char *filename,
                          const char *buf, size_t len, void *arg) {
     EXPECT_EQ(LOG_ID_SYSTEM, logId);
     EXPECT_EQ(ANDROID_LOG_INFO, prio);
-    EXPECT_EQ(0, NULL == strstr(myFilename,filename));
+    EXPECT_EQ(0, nullptr == strstr(myFilename,filename));
     EXPECT_EQ(0, strcmp(myContent, buf));
     EXPECT_EQ(sizeof(myContent), len);
-    EXPECT_EQ(0, NULL != arg);
+    EXPECT_EQ(0, nullptr != arg);
     return len;
 }
 
@@ -47,7 +47,7 @@ TEST(recovery, refresh) {
     EXPECT_EQ(0, access("/system/bin/recovery-refresh", F_OK));
 
     ssize_t ret = __android_log_pmsg_file_read(
-        LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", __pmsg_fn, NULL);
+        LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", __pmsg_fn, nullptr);
     if (ret == -ENOENT) {
         EXPECT_LT(0, __android_log_pmsg_file_write(
             LOG_ID_SYSTEM, ANDROID_LOG_INFO,
@@ -65,7 +65,7 @@ TEST(recovery, persist) {
     EXPECT_EQ(0, access("/system/bin/recovery-persist", F_OK));
 
     ssize_t ret = __android_log_pmsg_file_read(
-        LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", __pmsg_fn, NULL);
+        LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", __pmsg_fn, nullptr);
     if (ret == -ENOENT) {
         EXPECT_LT(0, __android_log_pmsg_file_write(
             LOG_ID_SYSTEM, ANDROID_LOG_INFO,

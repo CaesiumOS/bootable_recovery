@@ -16,10 +16,10 @@
 
 #include "expr.h"
 
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include <memory>
@@ -376,7 +376,7 @@ bool ReadValueArgs(State* state, int argc, Expr* argv[],
 // zero or more char** to put them in).  If any expression evaluates
 // to NULL, free the rest and return -1.  Return 0 on success.
 int ReadArgs(State* state, Expr* argv[], int count, ...) {
-    char** args = reinterpret_cast<char**>(malloc(count * sizeof(char*)));
+    auto args = reinterpret_cast<char**>(malloc(count * sizeof(char*)));
     va_list v;
     va_start(v, count);
     int i;
@@ -403,12 +403,12 @@ int ReadArgs(State* state, Expr* argv[], int count, ...) {
 // zero or more Value** to put them in).  If any expression evaluates
 // to NULL, free the rest and return -1.  Return 0 on success.
 int ReadValueArgs(State* state, Expr* argv[], int count, ...) {
-    Value** args = new Value*[count];
+    auto args = new Value*[count];
     va_list v;
     va_start(v, count);
     for (int i = 0; i < count; ++i) {
         args[i] = EvaluateValue(state, argv[i]);
-        if (args[i] == NULL) {
+        if (args[i] == nullptr) {
             va_end(v);
             int j;
             for (j = 0; j < i; ++j) {
@@ -429,7 +429,7 @@ int ReadValueArgs(State* state, Expr* argv[], int count, ...) {
 // The caller is responsible for freeing the returned array and the
 // strings it contains.
 char** ReadVarArgs(State* state, int argc, Expr* argv[]) {
-    char** args = (char**)malloc(argc * sizeof(char*));
+    auto args = (char**)malloc(argc * sizeof(char*));
     for (int i = 0; i < argc; ++i) {
         std::string str;
         if (!Evaluate(state, argv[i], &str) ||
@@ -438,7 +438,7 @@ char** ReadVarArgs(State* state, int argc, Expr* argv[]) {
                 free(args[j]);
             }
             free(args);
-            return NULL;
+            return nullptr;
         }
     }
     return args;
@@ -449,17 +449,17 @@ char** ReadVarArgs(State* state, int argc, Expr* argv[]) {
 // The caller is responsible for freeing the returned array and the
 // Values it contains.
 Value** ReadValueVarArgs(State* state, int argc, Expr* argv[]) {
-    Value** args = new Value*[argc];
+    auto args = new Value*[argc];
     int i = 0;
     for (i = 0; i < argc; ++i) {
         args[i] = EvaluateValue(state, argv[i]);
-        if (args[i] == NULL) {
+        if (args[i] == nullptr) {
             int j;
             for (j = 0; j < i; ++j) {
                 delete args[j];
             }
             delete[] args;
-            return NULL;
+            return nullptr;
         }
     }
     return args;

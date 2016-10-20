@@ -20,12 +20,12 @@
 // applypatch with the -l option will display the bsdiff license
 // notice.
 
-#include <stdio.h>
+#include <cstdio>
 #include <sys/stat.h>
 #include <sys/types.h>
-#include <errno.h>
+#include <cerrno>
 #include <unistd.h>
-#include <string.h>
+#include <cstring>
 
 #include <bzlib.h>
 
@@ -151,9 +151,9 @@ int ApplyBSDiffPatchMem(const unsigned char* old_data, ssize_t old_size,
     bz_stream cstream;
     cstream.next_in = const_cast<char*>(&patch->data[patch_offset + 32]);
     cstream.avail_in = ctrl_len;
-    cstream.bzalloc = NULL;
-    cstream.bzfree = NULL;
-    cstream.opaque = NULL;
+    cstream.bzalloc = nullptr;
+    cstream.bzfree = nullptr;
+    cstream.opaque = nullptr;
     if ((bzerr = BZ2_bzDecompressInit(&cstream, 0, 0)) != BZ_OK) {
         printf("failed to bzinit control stream (%d)\n", bzerr);
     }
@@ -161,9 +161,9 @@ int ApplyBSDiffPatchMem(const unsigned char* old_data, ssize_t old_size,
     bz_stream dstream;
     dstream.next_in = const_cast<char*>(&patch->data[patch_offset + 32 + ctrl_len]);
     dstream.avail_in = data_len;
-    dstream.bzalloc = NULL;
-    dstream.bzfree = NULL;
-    dstream.opaque = NULL;
+    dstream.bzalloc = nullptr;
+    dstream.bzfree = nullptr;
+    dstream.opaque = nullptr;
     if ((bzerr = BZ2_bzDecompressInit(&dstream, 0, 0)) != BZ_OK) {
         printf("failed to bzinit diff stream (%d)\n", bzerr);
     }
@@ -171,9 +171,9 @@ int ApplyBSDiffPatchMem(const unsigned char* old_data, ssize_t old_size,
     bz_stream estream;
     estream.next_in = const_cast<char*>(&patch->data[patch_offset + 32 + ctrl_len + data_len]);
     estream.avail_in = patch->data.size() - (patch_offset + 32 + ctrl_len + data_len);
-    estream.bzalloc = NULL;
-    estream.bzfree = NULL;
-    estream.opaque = NULL;
+    estream.bzalloc = nullptr;
+    estream.bzfree = nullptr;
+    estream.opaque = nullptr;
     if ((bzerr = BZ2_bzDecompressInit(&estream, 0, 0)) != BZ_OK) {
         printf("failed to bzinit extra stream (%d)\n", bzerr);
     }

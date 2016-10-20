@@ -17,7 +17,7 @@
 #ifndef MINZIP_DIRUTIL_H_
 #define MINZIP_DIRUTIL_H_
 
-#include <stdbool.h>
+#include <cstdbool>
 #include <utime.h>
 
 #ifdef __cplusplus

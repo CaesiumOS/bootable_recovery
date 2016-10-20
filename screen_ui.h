@@ -18,7 +18,7 @@
 #define RECOVERY_SCREEN_UI_H
 
 #include <pthread.h>
-#include <stdio.h>
+#include <cstdio>
 
 #include "ui.h"
 #include "minui/minui.h"
@@ -29,37 +29,37 @@ class ScreenRecoveryUI : public RecoveryUI {
   public:
     ScreenRecoveryUI();
 
-    void Init();
-    void SetLocale(const char* locale);
+    void Init() override;
+    void SetLocale(const char* locale) override;
 
     // overall recovery state ("background image")
-    void SetBackground(Icon icon);
-    void SetSystemUpdateText(bool security_update);
+    void SetBackground(Icon icon) override;
+    void SetSystemUpdateText(bool security_update) override;
 
     // progress indicator
-    void SetProgressType(ProgressType type);
-    void ShowProgress(float portion, float seconds);
-    void SetProgress(float fraction);
+    void SetProgressType(ProgressType type) override;
+    void ShowProgress(float portion, float seconds) override;
+    void SetProgress(float fraction) override;
 
-    void SetStage(int current, int max);
+    void SetStage(int current, int max) override;
 
     // text log
-    void ShowText(bool visible);
-    bool IsTextVisible();
-    bool WasTextEverVisible();
+    void ShowText(bool visible) override;
+    bool IsTextVisible() override;
+    bool WasTextEverVisible() override;
 
     // printing messages
-    void Print(const char* fmt, ...) __printflike(2, 3);
-    void PrintOnScreenOnly(const char* fmt, ...) __printflike(2, 3);
-    void ShowFile(const char* filename);
+    void Print(const char* fmt, ...) override __printflike(2, 3);
+    void PrintOnScreenOnly(const char* fmt, ...) override __printflike(2, 3);
+    void ShowFile(const char* filename) override;
 
     // menu display
     void StartMenu(const char* const * headers, const char* const * items,
-                   int initial_selection);
-    int SelectMenu(int sel);
-    void EndMenu();
+                   int initial_selection) override;
+    int SelectMenu(int sel) override;
+    void EndMenu() override;
 
-    void KeyLongPress(int);
+    void KeyLongPress(int) override;
 
     void Redraw();
 

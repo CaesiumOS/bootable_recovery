@@ -17,7 +17,7 @@
 #ifndef RECOVERY_PRINT_SHA1_H
 #define RECOVERY_PRINT_SHA1_H
 
-#include <stdint.h>
+#include <cstdint>
 #include <string>
 
 #include "openssl/sha.h"

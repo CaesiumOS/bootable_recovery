@@ -16,11 +16,11 @@
 
 #include <dirent.h>
 #include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <unistd.h>
-#include <errno.h>
-#include <string.h>
+#include <cerrno>
+#include <cstring>
 
 #include <android-base/logging.h>
 #include <linux/input.h>
@@ -35,11 +35,10 @@ WearSwipeDetector::WearSwipeDetector(int low, int high, OnSwipeCallback callback
     mCallback(callback),
     mCookie(cookie),
     mCurrentSlot(-1) {
-    pthread_create(&mThread, NULL, touch_thread, this);
+    pthread_create(&mThread, nullptr, touch_thread, this);
 }
 
-WearSwipeDetector::~WearSwipeDetector() {
-}
+WearSwipeDetector::~WearSwipeDetector() = default;
 
 void WearSwipeDetector::detect(int dx, int dy) {
     enum SwipeDirection direction;
@@ -119,7 +118,7 @@ void WearSwipeDetector::run() {
 
 void* WearSwipeDetector::touch_thread(void* cookie) {
     ((WearSwipeDetector*)cookie)->run();
-    return NULL;
+    return nullptr;
 }
 
 #define test_bit(bit, array)    ((array)[(bit)/8] & (1<<((bit)%8)))
@@ -154,14 +153,14 @@ int WearSwipeDetector::openDevice(const char *device) {
 
 int WearSwipeDetector::findDevice(const char* path) {
     DIR* dir = opendir(path);
-    if (dir == NULL) {
+    if (dir == nullptr) {
         PLOG(ERROR) << "Could not open directory " << path;
         return false;
     }
 
     struct dirent* entry;
     int ret = -1;
-    while (ret < 0 && (entry = readdir(dir)) != NULL) {
+    while (ret < 0 && (entry = readdir(dir)) != nullptr) {
         if (entry->d_name[0] == '.') continue;
 
         char device[PATH_MAX];

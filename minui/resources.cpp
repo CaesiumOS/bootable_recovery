@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-#include <stdlib.h>
-#include <string.h>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include <fcntl.h>
-#include <stdio.h>
+#include <cstdio>
 
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -38,7 +38,7 @@
 static GRSurface* malloc_surface(size_t data_size) {
     size_t size = sizeof(GRSurface) + data_size + SURFACE_DATA_ALIGNMENT;
     unsigned char* temp = reinterpret_cast<unsigned char*>(malloc(size));
-    if (temp == NULL) return NULL;
+    if (temp == nullptr) return nullptr;
     GRSurface* surface = reinterpret_cast<GRSurface*>(temp);
     surface->data = temp + sizeof(GRSurface) +
         (SURFACE_DATA_ALIGNMENT - (sizeof(GRSurface) % SURFACE_DATA_ALIGNMENT));
@@ -56,7 +56,7 @@ static int open_png(const char* name, png_structp* png_ptr, png_infop* info_ptr,
     snprintf(resPath, sizeof(resPath)-1, "/res/images/%s.png", name);
     resPath[sizeof(resPath)-1] = '\0';
     FILE* fp = fopen(resPath, "rb");
-    if (fp == NULL) {
+    if (fp == nullptr) {
         result = -1;
         goto exit;
     }
@@ -72,7 +72,7 @@ static int open_png(const char* name, png_structp* png_ptr, png_infop* info_ptr,
         goto exit;
     }
 
-    *png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
+    *png_ptr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
     if (!*png_ptr) {
         result = -4;
         goto exit;
@@ -94,7 +94,7 @@ static int open_png(const char* name, png_structp* png_ptr, png_infop* info_ptr,
     png_read_info(*png_ptr, *info_ptr);
 
     png_get_IHDR(*png_ptr, *info_ptr, width, height, &bit_depth,
-            &color_type, NULL, NULL, NULL);
+            &color_type, nullptr, nullptr, nullptr);
 
     *channels = png_get_channels(*png_ptr, *info_ptr);
 
@@ -121,9 +121,9 @@ static int open_png(const char* name, png_structp* png_ptr, png_infop* info_ptr,
 
   exit:
     if (result < 0) {
-        png_destroy_read_struct(png_ptr, info_ptr, NULL);
+        png_destroy_read_struct(png_ptr, info_ptr, nullptr);
     }
-    if (fp != NULL) {
+    if (fp != nullptr) {
         fclose(fp);
     }
 
@@ -141,7 +141,7 @@ static int open_png(const char* name, png_structp* png_ptr, png_infop* info_ptr,
 // the indicated size in the framebuffer pixel format.
 static GRSurface* init_display_surface(png_uint_32 width, png_uint_32 height) {
     GRSurface* surface = malloc_surface(width * height * 4);
-    if (surface == NULL) return NULL;
+    if (surface == nullptr) return nullptr;
 
     surface->width = width;
     surface->height = height;
@@ -197,22 +197,22 @@ static void transform_rgb_to_draw(unsigned char* input_row,
 }
 
 int res_create_display_surface(const char* name, GRSurface** pSurface) {
-    GRSurface* surface = NULL;
+    GRSurface* surface = nullptr;
     int result = 0;
-    png_structp png_ptr = NULL;
-    png_infop info_ptr = NULL;
+    png_structp png_ptr = nullptr;
+    png_infop info_ptr = nullptr;
     png_uint_32 width, height;
     png_byte channels;
     unsigned char* p_row;
     unsigned int y;
 
-    *pSurface = NULL;
+    *pSurface = nullptr;
 
     result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
     if (result < 0) return result;
 
     surface = init_display_surface(width, height);
-    if (surface == NULL) {
+    if (surface == nullptr) {
         result = -8;
         goto exit;
     }
@@ -223,7 +223,7 @@ int res_create_display_surface(const char* name, GRSurface** pSurface) {
 
     p_row = reinterpret_cast<unsigned char*>(malloc(width * 4));
     for (y = 0; y < height; ++y) {
-        png_read_row(png_ptr, p_row, NULL);
+        png_read_row(png_ptr, p_row, nullptr);
         transform_rgb_to_draw(p_row, surface->data + y * surface->row_bytes, channels, width);
     }
     free(p_row);
@@ -231,17 +231,17 @@ int res_create_display_surface(const char* name, GRSurface** pSurface) {
     *pSurface = surface;
 
   exit:
-    png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
-    if (result < 0 && surface != NULL) free(surface);
+    png_destroy_read_struct(&png_ptr, &info_ptr, nullptr);
+    if (result < 0 && surface != nullptr) free(surface);
     return result;
 }
 
 int res_create_multi_display_surface(const char* name, int* frames, int* fps,
         GRSurface*** pSurface) {
-    GRSurface** surface = NULL;
+    GRSurface** surface = nullptr;
     int result = 0;
-    png_structp png_ptr = NULL;
-    png_infop info_ptr = NULL;
+    png_structp png_ptr = nullptr;
+    png_infop info_ptr = nullptr;
     png_uint_32 width, height;
     png_byte channels;
     png_textp text;
@@ -249,7 +249,7 @@ int res_create_multi_display_surface(const char* name, int* frames, int* fps,
     unsigned char* p_row;
     unsigned int y;
 
-    *pSurface = NULL;
+    *pSurface = nullptr;
     *frames = -1;
 
     result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
@@ -269,7 +269,7 @@ int res_create_multi_display_surface(const char* name, int* frames, int* fps,
         printf("  found fps = %d\n", *fps);
     }
 
-    if (frames <= 0 || fps <= 0) {
+    if (frames <= nullptr || fps <= nullptr) {
         printf("bad number of frames (%d) and/or FPS (%d)\n", *frames, *fps);
         result = -10;
         goto exit;
@@ -282,13 +282,13 @@ int res_create_multi_display_surface(const char* name, int* frames, int* fps,
     }
 
     surface = reinterpret_cast<GRSurface**>(calloc(*frames, sizeof(GRSurface*)));
-    if (surface == NULL) {
+    if (surface == nullptr) {
         result = -8;
         goto exit;
     }
     for (int i = 0; i < *frames; ++i) {
         surface[i] = init_display_surface(width, height / *frames);
-        if (surface[i] == NULL) {
+        if (surface[i] == nullptr) {
             result = -8;
             goto exit;
         }
@@ -300,7 +300,7 @@ int res_create_multi_display_surface(const char* name, int* frames, int* fps,
 
     p_row = reinterpret_cast<unsigned char*>(malloc(width * 4));
     for (y = 0; y < height; ++y) {
-        png_read_row(png_ptr, p_row, NULL);
+        png_read_row(png_ptr, p_row, nullptr);
         int frame = y % *frames;
         unsigned char* out_row = surface[frame]->data +
             (y / *frames) * surface[frame]->row_bytes;
@@ -311,7 +311,7 @@ int res_create_multi_display_surface(const char* name, int* frames, int* fps,
     *pSurface = reinterpret_cast<GRSurface**>(surface);
 
 exit:
-    png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
+    png_destroy_read_struct(&png_ptr, &info_ptr, nullptr);
 
     if (result < 0) {
         if (surface) {
@@ -325,14 +325,14 @@ exit:
 }
 
 int res_create_alpha_surface(const char* name, GRSurface** pSurface) {
-    GRSurface* surface = NULL;
+    GRSurface* surface = nullptr;
     int result = 0;
-    png_structp png_ptr = NULL;
-    png_infop info_ptr = NULL;
+    png_structp png_ptr = nullptr;
+    png_infop info_ptr = nullptr;
     png_uint_32 width, height;
     png_byte channels;
 
-    *pSurface = NULL;
+    *pSurface = nullptr;
 
     result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
     if (result < 0) return result;
@@ -343,7 +343,7 @@ int res_create_alpha_surface(const char* name, GRSurface** pSurface) {
     }
 
     surface = malloc_surface(width * height);
-    if (surface == NULL) {
+    if (surface == nullptr) {
         result = -8;
         goto exit;
     }
@@ -360,21 +360,21 @@ int res_create_alpha_surface(const char* name, GRSurface** pSurface) {
     unsigned int y;
     for (y = 0; y < height; ++y) {
         p_row = surface->data + y * surface->row_bytes;
-        png_read_row(png_ptr, p_row, NULL);
+        png_read_row(png_ptr, p_row, nullptr);
     }
 
     *pSurface = surface;
 
   exit:
-    png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
-    if (result < 0 && surface != NULL) free(surface);
+    png_destroy_read_struct(&png_ptr, &info_ptr, nullptr);
+    if (result < 0 && surface != nullptr) free(surface);
     return result;
 }
 
 // This function tests if a locale string stored in PNG (prefix) matches
 // the locale string provided by the system (locale).
 bool matches_locale(const char* prefix, const char* locale) {
-    if (locale == NULL) return false;
+    if (locale == nullptr) return false;
 
     // Return true if the whole string of prefix matches the top part of
     // locale. For instance, prefix == "en" matches locale == "en_US";
@@ -386,18 +386,18 @@ bool matches_locale(const char* prefix, const char* locale) {
 int res_create_localized_alpha_surface(const char* name,
                                        const char* locale,
                                        GRSurface** pSurface) {
-    GRSurface* surface = NULL;
+    GRSurface* surface = nullptr;
     int result = 0;
-    png_structp png_ptr = NULL;
-    png_infop info_ptr = NULL;
+    png_structp png_ptr = nullptr;
+    png_infop info_ptr = nullptr;
     png_uint_32 width, height;
     png_byte channels;
     png_uint_32 y;
     std::vector<unsigned char> row;
 
-    *pSurface = NULL;
+    *pSurface = nullptr;
 
-    if (locale == NULL) {
+    if (locale == nullptr) {
         return result;
     }
 
@@ -411,7 +411,7 @@ int res_create_localized_alpha_surface(const char* name,
 
     row.resize(width);
     for (y = 0; y < height; ++y) {
-        png_read_row(png_ptr, row.data(), NULL);
+        png_read_row(png_ptr, row.data(), nullptr);
         int w = (row[1] << 8) | row[0];
         int h = (row[3] << 8) | row[2];
         __unused int len = row[4];
@@ -421,7 +421,7 @@ int res_create_localized_alpha_surface(const char* name,
             printf("  %20s: %s (%d x %d @ %d)\n", name, loc, w, h, y);
 
             surface = malloc_surface(w*h);
-            if (surface == NULL) {
+            if (surface == nullptr) {
                 result = -8;
                 goto exit;
             }
@@ -432,7 +432,7 @@ int res_create_localized_alpha_surface(const char* name,
 
             int i;
             for (i = 0; i < h; ++i, ++y) {
-                png_read_row(png_ptr, row.data(), NULL);
+                png_read_row(png_ptr, row.data(), nullptr);
                 memcpy(surface->data + i*w, row.data(), w);
             }
 
@@ -441,14 +441,14 @@ int res_create_localized_alpha_surface(const char* name,
         } else {
             int i;
             for (i = 0; i < h; ++i, ++y) {
-                png_read_row(png_ptr, row.data(), NULL);
+                png_read_row(png_ptr, row.data(), nullptr);
             }
         }
     }
 
 exit:
-    png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
-    if (result < 0 && surface != NULL) free(surface);
+    png_destroy_read_struct(&png_ptr, &info_ptr, nullptr);
+    if (result < 0 && surface != nullptr) free(surface);
     return result;
 }
 

@@ -41,16 +41,16 @@
 // two files is implemented.  In particular, you can't opendir() or
 // readdir() on the "/sideload" directory; ls on it won't work.
 
-#include <ctype.h>
+#include <cctype>
 #include <dirent.h>
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
-#include <limits.h>
+#include <climits>
 #include <linux/fuse.h>
 #include <pthread.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/inotify.h>
 #include <sys/mount.h>
 #include <sys/param.h>
@@ -395,7 +395,7 @@ int run_fuse_sideload(struct provider_vtab* vtab, void* cookie,
     }
 
     fd.hashes = (uint8_t*)calloc(fd.file_blocks, SHA256_DIGEST_LENGTH);
-    if (fd.hashes == NULL) {
+    if (fd.hashes == nullptr) {
         fprintf(stderr, "failed to allocate %d bites for hashes\n",
                 fd.file_blocks * SHA256_DIGEST_LENGTH);
         result = -1;
@@ -407,13 +407,13 @@ int run_fuse_sideload(struct provider_vtab* vtab, void* cookie,
 
     fd.curr_block = -1;
     fd.block_data = (uint8_t*)malloc(block_size);
-    if (fd.block_data == NULL) {
+    if (fd.block_data == nullptr) {
         fprintf(stderr, "failed to allocate %d bites for block_data\n", block_size);
         result = -1;
         goto done;
     }
     fd.extra_block = (uint8_t*)malloc(block_size);
-    if (fd.extra_block == NULL) {
+    if (fd.extra_block == nullptr) {
         fprintf(stderr, "failed to allocate %d bites for extra_block\n", block_size);
         result = -1;
         goto done;

@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <malloc.h>
-#include <stdio.h>
-#include <string.h>
+#include <cstdio>
+#include <cstring>
 
 #include <algorithm>
 #include <memory>
@@ -65,24 +65,24 @@ static constexpr size_t MiB = 1024 * 1024;
 static bool read_pkcs7(uint8_t* pkcs7_der, size_t pkcs7_der_len, uint8_t** sig_der,
         size_t* sig_der_length) {
     asn1_context_t* ctx = asn1_context_new(pkcs7_der, pkcs7_der_len);
-    if (ctx == NULL) {
+    if (ctx == nullptr) {
         return false;
     }
 
     asn1_context_t* pkcs7_seq = asn1_sequence_get(ctx);
-    if (pkcs7_seq != NULL && asn1_sequence_next(pkcs7_seq)) {
+    if (pkcs7_seq != nullptr && asn1_sequence_next(pkcs7_seq)) {
         asn1_context_t *signed_data_app = asn1_constructed_get(pkcs7_seq);
-        if (signed_data_app != NULL) {
+        if (signed_data_app != nullptr) {
             asn1_context_t* signed_data_seq = asn1_sequence_get(signed_data_app);
-            if (signed_data_seq != NULL
+            if (signed_data_seq != nullptr
                     && asn1_sequence_next(signed_data_seq)
                     && asn1_sequence_next(signed_data_seq)
                     && asn1_sequence_next(signed_data_seq)
                     && asn1_constructed_skip_all(signed_data_seq)) {
                 asn1_context_t *sig_set = asn1_set_get(signed_data_seq);
-                if (sig_set != NULL) {
+                if (sig_set != nullptr) {
                     asn1_context_t* sig_seq = asn1_sequence_get(sig_set);
-                    if (sig_seq != NULL
+                    if (sig_seq != nullptr
                             && asn1_sequence_next(sig_seq)
                             && asn1_sequence_next(sig_seq)
                             && asn1_sequence_next(sig_seq)
@@ -90,7 +90,7 @@ static bool read_pkcs7(uint8_t* pkcs7_der, size_t pkcs7_der_len, uint8_t** sig_d
                         uint8_t* sig_der_ptr;
                         if (asn1_octet_string_get(sig_seq, &sig_der_ptr, sig_der_length)) {
                             *sig_der = (uint8_t*) malloc(*sig_der_length);
-                            if (*sig_der != NULL) {
+                            if (*sig_der != nullptr) {
                                 memcpy(*sig_der, sig_der_ptr, *sig_der_length);
                             }
                         }
@@ -106,7 +106,7 @@ static bool read_pkcs7(uint8_t* pkcs7_der, size_t pkcs7_der_len, uint8_t** sig_d
     }
     asn1_context_free(ctx);
 
-    return *sig_der != NULL;
+    return *sig_der != nullptr;
 }
 
 // Look for an RSA signature embedded in the .ZIP file comment given
@@ -365,7 +365,7 @@ std::unique_ptr<RSA, RSADeleter> parse_rsa_key(FILE* file, uint32_t exponent) {
     }
 
     key->n = BN_bin2bn((uint8_t*)modulus.get(),
-                       key_len_words * sizeof(uint32_t), NULL);
+                       key_len_words * sizeof(uint32_t), nullptr);
     if (!key->n) {
       return nullptr;
     }
@@ -405,7 +405,7 @@ std::unique_ptr<EC_KEY, ECKEYDeleter> parse_ec_key(FILE* file) {
     // little-endian, so we convert to big-endian here.
     std::unique_ptr<uint8_t[]> bytes(new uint8_t[key_len_bytes]);
     std::unique_ptr<BIGNUM, BNDeleter> point[2];
-    for (int i = 0; i < 2; ++i) {
+    for (auto & i : point) {
         unsigned int byte = 0;
         if (fscanf(file, " , { %u", &byte) != 1) {
             return nullptr;
@@ -419,8 +419,8 @@ std::unique_ptr<EC_KEY, ECKEYDeleter> parse_ec_key(FILE* file) {
             bytes[key_len_bytes - i - 1] = byte;
         }
 
-        point[i].reset(BN_bin2bn(bytes.get(), key_len_bytes, nullptr));
-        if (!point[i]) {
+        i.reset(BN_bin2bn(bytes.get(), key_len_bytes, nullptr));
+        if (!i) {
             return nullptr;
         }
 

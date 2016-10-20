@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdbool>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include <sys/cdefs.h>
@@ -68,7 +68,7 @@ static int adf_surface_init(adf_pdata *pdata, drm_mode_modeinfo *mode, adf_surfa
     surf->base.row_bytes = surf->pitch;
     surf->base.pixel_bytes = (pdata->format == DRM_FORMAT_RGB565) ? 2 : 4;
 
-    surf->base.data = reinterpret_cast<uint8_t*>(mmap(NULL,
+    surf->base.data = reinterpret_cast<uint8_t*>(mmap(nullptr,
                                                       surf->pitch * surf->base.height, PROT_WRITE,
                                                       MAP_SHARED, surf->fd, surf->offset));
     if (surf->base.data == MAP_FAILED) {
@@ -142,7 +142,7 @@ static int adf_device_init(adf_pdata *pdata, adf_device *dev)
 static GRSurface* adf_init(minui_backend *backend)
 {
     adf_pdata *pdata = (adf_pdata *)backend;
-    adf_id_t *dev_ids = NULL;
+    adf_id_t *dev_ids = nullptr;
     ssize_t n_dev_ids, i;
     GRSurface* ret;
 
@@ -158,11 +158,11 @@ static GRSurface* adf_init(minui_backend *backend)
 
     n_dev_ids = adf_devices(&dev_ids);
     if (n_dev_ids == 0) {
-        return NULL;
+        return nullptr;
     } else if (n_dev_ids < 0) {
         fprintf(stderr, "enumerating adf devices failed: %s\n",
                 strerror(-n_dev_ids));
-        return NULL;
+        return nullptr;
     }
 
     pdata->intf_fd = -1;
@@ -187,7 +187,7 @@ static GRSurface* adf_init(minui_backend *backend)
     free(dev_ids);
 
     if (pdata->intf_fd < 0)
-        return NULL;
+        return nullptr;
 
     ret = adf_flip(backend);
 
@@ -201,7 +201,7 @@ static void adf_sync(adf_surface_pdata *surf)
 {
     unsigned int warningTimeout = 3000;
 
-    if (surf == NULL)
+    if (surf == nullptr)
         return;
 
     if (surf->fence_fd >= 0){
@@ -262,7 +262,7 @@ minui_backend *open_adf()
     adf_pdata* pdata = reinterpret_cast<adf_pdata*>(calloc(1, sizeof(*pdata)));
     if (!pdata) {
         perror("allocating adf backend failed");
-        return NULL;
+        return nullptr;
     }
 
     pdata->base.init = adf_init;

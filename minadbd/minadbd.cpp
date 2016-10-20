@@ -16,10 +16,10 @@
 
 #include "minadbd.h"
 
-#include <errno.h>
-#include <signal.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <cerrno>
+#include <csignal>
+#include <cstdio>
+#include <cstdlib>
 
 #include "adb.h"
 #include "adb_auth.h"

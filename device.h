@@ -22,7 +22,7 @@
 class Device {
   public:
     explicit Device(RecoveryUI* ui) : ui_(ui) { }
-    virtual ~Device() { }
+    virtual ~Device() = default;
 
     // Called to obtain the UI object that should be used to display
     // the recovery user interface for this device.  You should not

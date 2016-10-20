@@ -16,22 +16,22 @@
 
 #include "DirUtil.h"
 
-#include <stdlib.h>
-#include <string.h>
-#include <stdio.h>
+#include <cstdlib>
+#include <cstring>
+#include <cstdio>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <errno.h>
+#include <cerrno>
 #include <dirent.h>
-#include <limits.h>
+#include <climits>
 
 #include <string>
 
 #include <selinux/label.h>
 #include <selinux/selinux.h>
 
-typedef enum { DMISSING, DDIR, DILLEGAL } DirStatus;
+enum DirStatus { DMISSING, DDIR, DILLEGAL };
 
 static DirStatus
 getPathDirStatus(const char *path)
@@ -132,7 +132,7 @@ dirCreateHierarchy(const char *path, int mode,
         } else if (ds == DMISSING) {
             int err;
 
-            char *secontext = NULL;
+            char *secontext = nullptr;
 
             if (sehnd) {
                 selabel_lookup(sehnd, &secontext, path_start, mode);
@@ -143,13 +143,13 @@ dirCreateHierarchy(const char *path, int mode,
 
             if (secontext) {
                 freecon(secontext);
-                setfscreatecon(NULL);
+                setfscreatecon(nullptr);
             }
 
             if (err != 0) {
                 return -1;
             }
-            if (timestamp != NULL && utime(path_start, timestamp)) {
+            if (timestamp != nullptr && utime(path_start, timestamp)) {
                 return -1;
             }
         }
@@ -181,13 +181,13 @@ dirUnlinkHierarchy(const char *path)
 
     /* a directory, so open handle */
     dir = opendir(path);
-    if (dir == NULL) {
+    if (dir == nullptr) {
         return -1;
     }
 
     /* recurse over components */
     errno = 0;
-    while ((de = readdir(dir)) != NULL) {
+    while ((de = readdir(dir)) != nullptr) {
         //TODO: don't blow the stack
         char dn[PATH_MAX];
         if (!strcmp(de->d_name, "..") || !strcmp(de->d_name, ".")) {

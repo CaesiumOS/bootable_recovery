@@ -17,7 +17,7 @@
 #include <map>
 #include <string>
 
-#include <stdio.h>
+#include <cstdio>
 #include <unistd.h>
 
 #include <android-base/stringprintf.h>
@@ -41,9 +41,9 @@ void ota_io_init(ZipArchiveHandle za) {
 }
 
 bool should_fault_inject(const char* io_type) {
-    // archive will be NULL if we used an entry point other
+    // archive will be nullptr if we used an entry point other
     // than updater/updater.cpp:main
-    if (archive == NULL) {
+    if (archive == nullptr) {
         return false;
     }
     const std::string type_path = get_type_path(io_type);

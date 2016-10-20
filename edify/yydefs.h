@@ -18,9 +18,9 @@
 #define _YYDEFS_H_
 
 #define YYLTYPE YYLTYPE
-typedef struct {
+struct YYLTYPE {
     int start, end;
-} YYLTYPE;
+};
 
 #define YYLLOC_DEFAULT(Current, Rhs, N) \
     do { \

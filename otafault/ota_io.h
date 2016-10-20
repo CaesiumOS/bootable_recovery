@@ -23,7 +23,7 @@
 #ifndef _UPDATER_OTA_IO_H_
 #define _UPDATER_OTA_IO_H_
 
-#include <stdio.h>
+#include <cstdio>
 #include <sys/stat.h>
 
 #define OTAIO_CACHE_FNAME "/cache/saved.file"

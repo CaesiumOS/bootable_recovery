@@ -17,7 +17,7 @@
 #ifndef __FUSE_ADB_PROVIDER_H
 #define __FUSE_ADB_PROVIDER_H
 
-#include <stdint.h>
+#include <cstdint>
 
 struct adb_data {
     int sfd;  // file descriptor for the adb channel

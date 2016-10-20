@@ -39,7 +39,7 @@
 
 #include <string>
 
-#include <stdbool.h>
+#include <cstdbool>
 
 #include <ziparchive/zip_archive.h>
 

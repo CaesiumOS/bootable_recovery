@@ -16,9 +16,9 @@
 
 #include <bootloader_message/bootloader_message.h>
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
-#include <string.h>
+#include <cstring>
 
 #include <string>
 #include <vector>

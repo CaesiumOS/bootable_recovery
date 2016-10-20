@@ -14,24 +14,24 @@
  * limitations under the License.
  */
 
-#include <ctype.h>
+#include <cctype>
 #include <dirent.h>
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <getopt.h>
-#include <inttypes.h>
-#include <limits.h>
+#include <cinttypes>
+#include <climits>
 #include <linux/fs.h>
 #include <linux/input.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/klog.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-#include <time.h>
+#include <ctime>
 #include <unistd.h>
 
 #include <chrono>
@@ -72,22 +72,22 @@
 struct selabel_handle *sehandle;
 
 static const struct option OPTIONS[] = {
-  { "update_package", required_argument, NULL, 'u' },
-  { "retry_count", required_argument, NULL, 'n' },
-  { "wipe_data", no_argument, NULL, 'w' },
-  { "wipe_cache", no_argument, NULL, 'c' },
-  { "show_text", no_argument, NULL, 't' },
-  { "sideload", no_argument, NULL, 's' },
-  { "sideload_auto_reboot", no_argument, NULL, 'a' },
-  { "just_exit", no_argument, NULL, 'x' },
-  { "locale", required_argument, NULL, 'l' },
-  { "stages", required_argument, NULL, 'g' },
-  { "shutdown_after", no_argument, NULL, 'p' },
-  { "reason", required_argument, NULL, 'r' },
-  { "security", no_argument, NULL, 'e'},
-  { "wipe_ab", no_argument, NULL, 0 },
-  { "wipe_package_size", required_argument, NULL, 0 },
-  { NULL, 0, NULL, 0 },
+  { "update_package", required_argument, nullptr, 'u' },
+  { "retry_count", required_argument, nullptr, 'n' },
+  { "wipe_data", no_argument, nullptr, 'w' },
+  { "wipe_cache", no_argument, nullptr, 'c' },
+  { "show_text", no_argument, nullptr, 't' },
+  { "sideload", no_argument, nullptr, 's' },
+  { "sideload_auto_reboot", no_argument, nullptr, 'a' },
+  { "just_exit", no_argument, nullptr, 'x' },
+  { "locale", required_argument, nullptr, 'l' },
+  { "stages", required_argument, nullptr, 'g' },
+  { "shutdown_after", no_argument, nullptr, 'p' },
+  { "reason", required_argument, nullptr, 'r' },
+  { "security", no_argument, nullptr, 'e'},
+  { "wipe_ab", no_argument, nullptr, 0 },
+  { "wipe_package_size", required_argument, nullptr, 0 },
+  { nullptr, 0, nullptr, 0 },
 };
 
 static const char *CACHE_LOG_DIR = "/cache/recovery";
@@ -115,10 +115,10 @@ static const int BATTERY_OK_PERCENTAGE = 20;
 static const int BATTERY_WITH_CHARGER_OK_PERCENTAGE = 15;
 constexpr const char* RECOVERY_WIPE = "/etc/recovery.wipe";
 
-RecoveryUI* ui = NULL;
+RecoveryUI* ui = nullptr;
 static const char* locale = "en_US";
-char* stage = NULL;
-char* reason = NULL;
+char* stage = nullptr;
+char* reason = nullptr;
 bool modified_flash = false;
 static bool has_cache = false;
 
@@ -186,12 +186,12 @@ static const int MAX_ARGS = 100;
 FILE* fopen_path(const char *path, const char *mode) {
     if (ensure_path_mounted(path) != 0) {
         LOG(ERROR) << "Can't mount " << path;
-        return NULL;
+        return nullptr;
     }
 
     // When writing, try to create the containing directory, if necessary.
     // Use generous permissions, the system (init.rc) will reset them.
-    if (strchr("wa", mode[0])) dirCreateHierarchy(path, 0777, NULL, 1, sehandle);
+    if (strchr("wa", mode[0])) dirCreateHierarchy(path, 0777, nullptr, true, sehandle);
 
     FILE *fp = fopen(path, mode);
     return fp;
@@ -217,8 +217,8 @@ static void redirect_stdio(const char* filename) {
 
         // Fall back to traditional logging mode without timestamps.
         // If these fail, there's not really anywhere to complain...
-        freopen(filename, "a", stdout); setbuf(stdout, NULL);
-        freopen(filename, "a", stderr); setbuf(stderr, NULL);
+        freopen(filename, "a", stdout); setbuf(stdout, nullptr);
+        freopen(filename, "a", stderr); setbuf(stderr, nullptr);
 
         return;
     }
@@ -229,8 +229,8 @@ static void redirect_stdio(const char* filename) {
 
         // Fall back to traditional logging mode without timestamps.
         // If these fail, there's not really anywhere to complain...
-        freopen(filename, "a", stdout); setbuf(stdout, NULL);
-        freopen(filename, "a", stderr); setbuf(stderr, NULL);
+        freopen(filename, "a", stdout); setbuf(stdout, nullptr);
+        freopen(filename, "a", stderr); setbuf(stderr, nullptr);
 
         return;
     }
@@ -244,7 +244,7 @@ static void redirect_stdio(const char* filename) {
         // Child logger to actually write to the log file.
         FILE* log_fp = fopen(filename, "a");
         if (log_fp == nullptr) {
-            PLOG(ERROR) << "fopen \"" << filename << "\" failed";
+            PLOG(ERROR) << R"(fopen ")" << filename << R"(" failed)";
             close(pipefd[0]);
             _exit(1);
         }
@@ -325,24 +325,24 @@ get_args(int *argc, char ***argv) {
     if (*argc <= 1) {
         boot.recovery[sizeof(boot.recovery) - 1] = '\0';  // Ensure termination
         const char *arg = strtok(boot.recovery, "\n");
-        if (arg != NULL && !strcmp(arg, "recovery")) {
+        if (arg != nullptr && !strcmp(arg, "recovery")) {
             *argv = (char **) malloc(sizeof(char *) * MAX_ARGS);
             (*argv)[0] = strdup(arg);
             for (*argc = 1; *argc < MAX_ARGS; ++*argc) {
-                if ((arg = strtok(NULL, "\n")) == NULL) break;
+                if ((arg = strtok(nullptr, "\n")) == nullptr) break;
                 (*argv)[*argc] = strdup(arg);
             }
             LOG(INFO) << "Got arguments from boot message";
         } else if (boot.recovery[0] != 0) {
             std::string boot_recovery = std::string(boot.recovery, 20);
-            LOG(ERROR) << "Bad boot message\n" << "\"" <<boot_recovery << "\"";
+            LOG(ERROR) << "Bad boot message\n" << R"(")" <<boot_recovery << R"(")";
         }
     }
 
     // --- if that doesn't work, try the command file (if we have /cache).
     if (*argc <= 1 && has_cache) {
         FILE *fp = fopen_path(COMMAND_FILE, "r");
-        if (fp != NULL) {
+        if (fp != nullptr) {
             char *token;
             char *argv0 = (*argv)[0];
             *argv = (char **) malloc(sizeof(char *) * MAX_ARGS);
@@ -352,7 +352,7 @@ get_args(int *argc, char ***argv) {
             for (*argc = 1; *argc < MAX_ARGS; ++*argc) {
                 if (!fgets(buf, sizeof(buf), fp)) break;
                 token = strtok(buf, "\r\n");
-                if (token != NULL) {
+                if (token != nullptr) {
                     (*argv)[*argc] = strdup(token);  // Strip newline.
                 } else {
                     --*argc;
@@ -386,7 +386,7 @@ set_sdcard_update_bootloader_message() {
 
 // Read from kernel log into buffer and write out to file.
 static void save_kernel_log(const char* destination) {
-    int klog_buf_len = klogctl(KLOG_SIZE_BUFFER, 0, 0);
+    int klog_buf_len = klogctl(KLOG_SIZE_BUFFER, nullptr, 0);
     if (klog_buf_len <= 0) {
         PLOG(ERROR) << "Error getting klog size";
         return;
@@ -514,13 +514,13 @@ finish_recovery() {
     // Save the locale to cache, so if recovery is next started up
     // without a --locale argument (eg, directly from the bootloader)
     // it will use the last-known locale.
-    if (locale != NULL) {
+    if (locale != nullptr) {
         size_t len = strlen(locale);
         __pmsg_write(LOCALE_FILE, locale, len);
         if (has_cache) {
-            LOG(INFO) << "Saving locale \"" << locale << "\"";
+            LOG(INFO) << R"(Saving locale ")" << locale << R"(")";
             FILE* fp = fopen_path(LOCALE_FILE, "w");
-            if (fp != NULL) {
+            if (fp != nullptr) {
                 fwrite(locale, 1, len, fp);
                 fflush(fp);
                 fsync(fileno(fp));
@@ -548,12 +548,12 @@ finish_recovery() {
     sync();  // For good measure.
 }
 
-typedef struct _saved_log_file {
+struct saved_log_file {
     char* name;
     struct stat st;
     unsigned char* data;
-    struct _saved_log_file* next;
-} saved_log_file;
+    struct saved_log_file* next;
+};
 
 static bool erase_volume(const char* volume) {
     bool is_cache = (strcmp(volume, CACHE_ROOT) == 0);
@@ -562,7 +562,7 @@ static bool erase_volume(const char* volume) {
     ui->SetBackground(RecoveryUI::ERASING);
     ui->SetProgressType(RecoveryUI::INDETERMINATE);
 
-    saved_log_file* head = NULL;
+    saved_log_file* head = nullptr;
 
     if (is_cache) {
         // If we're reformatting /cache, we load any past logs
@@ -580,7 +580,7 @@ static bool erase_volume(const char* volume) {
             strcpy(path, CACHE_LOG_DIR);
             strcat(path, "/");
             int path_len = strlen(path);
-            while ((de = readdir(d)) != NULL) {
+            while ((de = readdir(d)) != nullptr) {
                 if (strncmp(de->d_name, "last_", 5) == 0 || strcmp(de->d_name, "log") == 0) {
                     saved_log_file* p = (saved_log_file*) malloc(sizeof(saved_log_file));
                     strcpy(path+path_len, de->d_name);
@@ -720,9 +720,9 @@ static char* browse_directory(const char* path, Device* device) {
     ensure_path_mounted(path);
 
     DIR* d = opendir(path);
-    if (d == NULL) {
+    if (d == nullptr) {
         PLOG(ERROR) << "error opening " << path;
-        return NULL;
+        return nullptr;
     }
 
     int d_size = 0;
@@ -734,7 +734,7 @@ static char* browse_directory(const char* path, Device* device) {
     zips[0] = strdup("../");
 
     struct dirent* de;
-    while ((de = readdir(d)) != NULL) {
+    while ((de = readdir(d)) != nullptr) {
         int name_len = strlen(de->d_name);
 
         if (de->d_type == DT_DIR) {
@@ -775,9 +775,9 @@ static char* browse_directory(const char* path, Device* device) {
     memcpy(zips + z_size, dirs, d_size * sizeof(char*));
     free(dirs);
     z_size += d_size;
-    zips[z_size] = NULL;
+    zips[z_size] = nullptr;
 
-    const char* headers[] = { "Choose a package to install:", path, NULL };
+    const char* headers[] = { "Choose a package to install:", path, nullptr };
 
     char* result;
     int chosen_item = 0;
@@ -788,7 +788,7 @@ static char* browse_directory(const char* path, Device* device) {
         int item_len = strlen(item);
         if (chosen_item == 0) {          // item 0 is always "../"
             // go up but continue browsing (if the caller is update_directory)
-            result = NULL;
+            result = nullptr;
             break;
         }
 
@@ -816,8 +816,8 @@ static char* browse_directory(const char* path, Device* device) {
 }
 
 static bool yes_no(Device* device, const char* question1, const char* question2) {
-    const char* headers[] = { question1, question2, NULL };
-    const char* items[] = { " No", " Yes", NULL };
+    const char* headers[] = { question1, question2, nullptr };
+    const char* items[] = { " No", " Yes", nullptr };
 
     int chosen_item = get_menu_selection(headers, items, 1, 0, device);
     return (chosen_item == 1);
@@ -866,7 +866,7 @@ static bool wipe_cache(bool should_confirm, Device* device) {
 static bool secure_wipe_partition(const std::string& partition) {
     android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(partition.c_str(), O_WRONLY)));
     if (fd == -1) {
-        PLOG(ERROR) << "failed to open \"" << partition << "\"";
+        PLOG(ERROR) << R"(failed to open ")" << partition << R"(")";
         return false;
     }
 
@@ -975,7 +975,7 @@ static bool wipe_ab_device(size_t wipe_package_size) {
     }
     std::string partition_list;
     if (!android::base::ReadFileToString(RECOVERY_WIPE, &partition_list)) {
-        LOG(ERROR) << "failed to read \"" << RECOVERY_WIPE << "\"";
+        LOG(ERROR) << R"(failed to read ")" << RECOVERY_WIPE << R"(")";
         return false;
     }
 
@@ -1052,8 +1052,8 @@ static void choose_recovery_file(Device* device) {
         ui->ShowFile(entries[chosen_item]);
     }
 
-    for (size_t i = 0; i < (sizeof(entries) / sizeof(*entries)); i++) {
-        free(entries[i]);
+    for (auto & entrie : entries) {
+        free(entrie);
     }
 }
 
@@ -1101,7 +1101,7 @@ static int apply_from_sdcard(Device* device, bool* wipe_cache) {
     }
 
     char* path = browse_directory(SDCARD_ROOT, device);
-    if (path == NULL) {
+    if (path == nullptr) {
         ui->Print("\n-- No package file selected.\n");
         ensure_path_unmounted(SDCARD_ROOT);
         return INSTALL_ERROR;
@@ -1280,7 +1280,7 @@ static void
 load_locale_from_cache() {
     FILE* fp = fopen_path(LOCALE_FILE, "r");
     char buffer[80];
-    if (fp != NULL) {
+    if (fp != nullptr) {
         fgets(buffer, sizeof(buffer), fp);
         int j = 0;
         unsigned int i;
@@ -1295,7 +1295,7 @@ load_locale_from_cache() {
     }
 }
 
-static RecoveryUI* gCurrentUI = NULL;
+static RecoveryUI* gCurrentUI = nullptr;
 
 void
 ui_print(const char* format, ...) {
@@ -1306,7 +1306,7 @@ ui_print(const char* format, ...) {
     vsnprintf(buffer, sizeof(buffer), format, ap);
     va_end(ap);
 
-    if (gCurrentUI != NULL) {
+    if (gCurrentUI != nullptr) {
         gCurrentUI->Print("%s", buffer);
     } else {
         fputs(buffer, stdout);
@@ -1318,7 +1318,7 @@ static constexpr char log_characters[] = "VDIWEF";
 void UiLogger(android::base::LogId id, android::base::LogSeverity severity,
                const char* tag, const char* file, unsigned int line,
                const char* message) {
-    if (severity >= android::base::ERROR && gCurrentUI != NULL) {
+    if (severity >= android::base::ERROR && gCurrentUI != nullptr) {
         gCurrentUI->Print("E:%s\n", message);
     } else {
         fprintf(stdout, "%c:%s\n", log_characters[severity], message);
@@ -1339,9 +1339,9 @@ static bool is_battery_ok() {
             .batteryChargeCounterPath = android::String8(android::String8::kEmptyString),
             .batteryFullChargePath = android::String8(android::String8::kEmptyString),
             .batteryCycleCountPath = android::String8(android::String8::kEmptyString),
-            .energyCounter = NULL,
+            .energyCounter = nullptr,
             .boot_min_cap = 0,
-            .screen_on = NULL
+            .screen_on = nullptr
     };
     healthd_board_init(&healthd_config);
 
@@ -1474,7 +1474,7 @@ int main(int argc, char **argv) {
         return 0;
     }
 
-    time_t start = time(NULL);
+    time_t start = time(nullptr);
 
     // redirect_stdio should be called only in non-sideload mode. Otherwise
     // we may have two logger instances with different timestamps.
@@ -1487,7 +1487,7 @@ int main(int argc, char **argv) {
 
     get_args(&argc, &argv);
 
-    const char *update_package = NULL;
+    const char *update_package = nullptr;
     bool should_wipe_data = false;
     bool should_wipe_cache = false;
     bool should_wipe_ab = false;
@@ -1514,7 +1514,7 @@ int main(int argc, char **argv) {
         case 'x': just_exit = true; break;
         case 'l': locale = optarg; break;
         case 'g': {
-            if (stage == NULL || *stage == '\0') {
+            if (stage == nullptr || *stage == '\0') {
                 char buffer[20] = "1/";
                 strncat(buffer, optarg, sizeof(buffer)-3);
                 stage = strdup(buffer);
@@ -1558,7 +1558,7 @@ int main(int argc, char **argv) {
     ui->SetSystemUpdateText(security_update);
 
     int st_cur, st_max;
-    if (stage != NULL && sscanf(stage, "%d/%d", &st_cur, &st_max) == 2) {
+    if (stage != nullptr && sscanf(stage, "%d/%d", &st_cur, &st_max) == 2) {
         ui->SetStage(st_cur, st_max);
     }
 
@@ -1579,7 +1579,7 @@ int main(int argc, char **argv) {
 
     printf("Command:");
     for (arg = 0; arg < argc; arg++) {
-        printf(" \"%s\"", argv[arg]);
+        printf(R"( "%s")", argv[arg]);
     }
     printf("\n");
 
@@ -1603,14 +1603,14 @@ int main(int argc, char **argv) {
     }
     printf("\n");
 
-    property_list(print_property, NULL);
+    property_list(print_property, nullptr);
     printf("\n");
 
     ui->Print("Supported API: %d\n", RECOVERY_API_VERSION);
 
     int status = INSTALL_SUCCESS;
 
-    if (update_package != NULL) {
+    if (update_package != nullptr) {
         // It's not entirely true that we will modify the flash. But we want
         // to log the update attempt since update_package is non-NULL.
         modified_flash = true;

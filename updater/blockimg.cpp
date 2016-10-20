@@ -14,22 +14,22 @@
  * limitations under the License.
  */
 
-#include <ctype.h>
-#include <errno.h>
+#include <cctype>
+#include <cerrno>
 #include <dirent.h>
 #include <fcntl.h>
-#include <inttypes.h>
+#include <cinttypes>
 #include <linux/fs.h>
 #include <pthread.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/ioctl.h>
-#include <time.h>
+#include <ctime>
 #include <unistd.h>
 #include <fec/io.h>
 
@@ -54,10 +54,10 @@
 
 #define BLOCKSIZE 4096
 
-// Set this to 0 to interpret 'erase' transfers to mean do a
-// BLKDISCARD ioctl (the normal behavior).  Set to 1 to interpret
+// Set this to false to interpret 'erase' transfers to mean do a
+// BLKDISCARD ioctl (the normal behavior).  Set to true to interpret
 // erase to mean fill the region with zeroes.
-#define DEBUG_ERASE  0
+#define DEBUG_ERASE  false
 
 #define STASH_DIRECTORY_BASE "/cache/recovery"
 #define STASH_DIRECTORY_MODE 0700
@@ -476,7 +476,7 @@ static std::string GetStashFileName(const std::string& base, const std::string& 
     return fn;
 }
 
-typedef void (*StashCallback)(const std::string&, void*);
+using StashCallback = void (*)(const std::string &, void *);
 
 // Does a best effort enumeration of stash files. Ignores possible non-file
 // items in the stash directory and continues despite of errors. Calls the
@@ -1344,7 +1344,7 @@ static int PerformCommandErase(CommandParameters& params) {
 }
 
 // Definitions for transfer list command functions
-typedef int (*CommandFunction)(CommandParameters&);
+using CommandFunction = int (*)(CommandParameters &);
 
 struct Command {
     const char* name;
@@ -1416,7 +1416,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
     ZipString path_data(patch_data_fn->data.c_str());
     ZipEntry patch_entry;
     if (FindEntry(za, path_data, &patch_entry) != 0) {
-        fprintf(stderr, "%s(): no file \"%s\" in package", name, patch_data_fn->data.c_str());
+        fprintf(stderr, R"(%s(): no file "%s" in package)", name, patch_data_fn->data.c_str());
         return StringValue("");
     }
 
@@ -1424,7 +1424,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state, int /* arg
     ZipString new_data(new_data_fn->data.c_str());
     ZipEntry new_entry;
     if (FindEntry(za, new_data, &new_entry) != 0) {
-        fprintf(stderr, "%s(): no file \"%s\" in package", name, new_data_fn->data.c_str());
+        fprintf(stderr, R"(%s(): no file "%s" in package)", name, new_data_fn->data.c_str());
         return StringValue("");
     }
 
@@ -1710,7 +1710,7 @@ Value* RangeSha1Fn(const char* name, State* state, int /* argc */, Expr* argv[])
 
     android::base::unique_fd fd(ota_open(blockdev_filename->data.c_str(), O_RDWR));
     if (fd == -1) {
-        ErrorAbort(state, kFileOpenFailure, "open \"%s\" failed: %s",
+        ErrorAbort(state, kFileOpenFailure, R"(open "%s" failed: %s)",
                    blockdev_filename->data.c_str(), strerror(errno));
         return StringValue("");
     }
@@ -1765,7 +1765,7 @@ Value* CheckFirstBlockFn(const char* name, State* state, int argc, Expr* argv[])
 
     android::base::unique_fd fd(ota_open(arg_filename->data.c_str(), O_RDONLY));
     if (fd == -1) {
-        ErrorAbort(state, kFileOpenFailure, "open \"%s\" failed: %s", arg_filename->data.c_str(),
+        ErrorAbort(state, kFileOpenFailure, R"(open "%s" failed: %s)", arg_filename->data.c_str(),
                    strerror(errno));
         return StringValue("");
     }
@@ -1803,7 +1803,7 @@ Value* BlockImageRecoverFn(const char* name, State* state, int argc, Expr* argv[
     Value* arg_ranges;
 
     if (ReadValueArgs(state, argv, 2, &arg_filename, &arg_ranges) < 0) {
-        return NULL;
+        return nullptr;
     }
 
     std::unique_ptr<Value> filename(arg_filename);
@@ -1825,7 +1825,7 @@ Value* BlockImageRecoverFn(const char* name, State* state, int argc, Expr* argv[
     fec::io fh(filename->data.c_str(), O_RDWR);
 
     if (!fh) {
-        ErrorAbort(state, kLibfecFailure, "fec_open \"%s\" failed: %s", filename->data.c_str(),
+        ErrorAbort(state, kLibfecFailure, R"(fec_open "%s" failed: %s)", filename->data.c_str(),
                    strerror(errno));
         return StringValue("");
     }

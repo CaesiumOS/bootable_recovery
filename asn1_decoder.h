@@ -18,9 +18,9 @@
 #ifndef ASN1_DECODER_H_
 #define ASN1_DECODER_H_
 
-#include <stdint.h>
+#include <cstdint>
 
-typedef struct asn1_context asn1_context_t;
+using asn1_context_t = struct asn1_context;
 
 asn1_context_t* asn1_context_new(uint8_t* buffer, size_t length);
 void asn1_context_free(asn1_context_t* ctx);

@@ -121,11 +121,11 @@
  * information that is stored on the system partition.
  */
 
-#include <errno.h>
-#include <inttypes.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cerrno>
+#include <cinttypes>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <sys/types.h>
@@ -136,7 +136,7 @@
 #include "imgdiff.h"
 #include "utils.h"
 
-typedef struct {
+struct ImageChunk {
   int type;             // CHUNK_NORMAL, CHUNK_DEFLATE
   size_t start;         // offset of chunk in original image file
 
@@ -158,14 +158,14 @@ typedef struct {
   int level, method, windowBits, memLevel, strategy;
 
   size_t source_uncompressed_len;
-} ImageChunk;
+};
 
-typedef struct {
+struct ZipFileEntry {
   int data_offset;
   int deflate_len;
   int uncomp_len;
   char* filename;
-} ZipFileEntry;
+};
 
 static int fileentry_compare(const void* a, const void* b) {
   int ao = ((ZipFileEntry*)a)->data_offset;
@@ -185,7 +185,7 @@ unsigned char* ReadZip(const char* filename,
   struct stat st;
   if (stat(filename, &st) != 0) {
     printf("failed to stat \"%s\": %s\n", filename, strerror(errno));
-    return NULL;
+    return nullptr;
   }
 
   size_t sz = static_cast<size_t>(st.st_size);
@@ -194,7 +194,7 @@ unsigned char* ReadZip(const char* filename,
   if (fread(img, 1, sz, f) != sz) {
     printf("failed to read \"%s\" %s\n", filename, strerror(errno));
     fclose(f);
-    return NULL;
+    return nullptr;
   }
   fclose(f);
 
@@ -210,7 +210,7 @@ unsigned char* ReadZip(const char* filename,
   // double-check: this archive consists of a single "disk"
   if (!(img[i+4] == 0 && img[i+5] == 0 && img[i+6] == 0 && img[i+7] == 0)) {
     printf("can't process multi-disk archive\n");
-    return NULL;
+    return nullptr;
   }
 
   int cdcount = Read2(img+i+8);
@@ -224,7 +224,7 @@ unsigned char* ReadZip(const char* filename,
   for (i = 0; i < cdcount; ++i) {
     if (!(cd[0] == 0x50 && cd[1] == 0x4b && cd[2] == 0x01 && cd[3] == 0x02)) {
       printf("bad central directory entry %d\n", i);
-      return NULL;
+      return nullptr;
     }
 
     int clen = Read4(cd+20);   // compressed len
@@ -251,12 +251,12 @@ unsigned char* ReadZip(const char* filename,
 
     if (!(lh[0] == 0x50 && lh[1] == 0x4b && lh[2] == 0x03 && lh[3] == 0x04)) {
       printf("bad local file header entry %d\n", i);
-      return NULL;
+      return nullptr;
     }
 
     if (Read2(lh+26) != nlen || memcmp(lh+30, filename, nlen) != 0) {
       printf("central dir filename doesn't match local header\n");
-      return NULL;
+      return nullptr;
     }
 
     xlen = Read2(lh+28);   // extra field len; might be different from CD entry?
@@ -291,7 +291,7 @@ unsigned char* ReadZip(const char* filename,
     curr->start = 0;
     curr->len = st.st_size;
     curr->data = img;
-    curr->filename = NULL;
+    curr->filename = nullptr;
     ++curr;
     ++*num_chunks;
   }
@@ -326,7 +326,7 @@ unsigned char* ReadZip(const char* filename,
       ret = inflate(&strm, Z_NO_FLUSH);
       if (ret != Z_STREAM_END) {
         printf("failed to inflate \"%s\"; %d\n", curr->filename, ret);
-        return NULL;
+        return nullptr;
       }
 
       inflateEnd(&strm);
@@ -349,7 +349,7 @@ unsigned char* ReadZip(const char* filename,
       curr->len = st.st_size - pos;
     }
     curr->data = img + pos;
-    curr->filename = NULL;
+    curr->filename = nullptr;
     pos += curr->len;
 
     ++*num_chunks;
@@ -374,7 +374,7 @@ unsigned char* ReadImage(const char* filename,
   struct stat st;
   if (stat(filename, &st) != 0) {
     printf("failed to stat \"%s\": %s\n", filename, strerror(errno));
-    return NULL;
+    return nullptr;
   }
 
   size_t sz = static_cast<size_t>(st.st_size);
@@ -383,7 +383,7 @@ unsigned char* ReadImage(const char* filename,
   if (fread(img, 1, sz, f) != sz) {
     printf("failed to read \"%s\" %s\n", filename, strerror(errno));
     fclose(f);
-    return NULL;
+    return nullptr;
   }
   fclose(f);
 
@@ -395,7 +395,7 @@ unsigned char* ReadImage(const char* filename,
   size_t pos = 0;
 
   *num_chunks = 0;
-  *chunks = NULL;
+  *chunks = nullptr;
 
   while (pos < sz) {
     unsigned char* p = img+pos;
@@ -423,7 +423,7 @@ unsigned char* ReadImage(const char* filename,
       ++curr;
 
       curr->type = CHUNK_DEFLATE;
-      curr->filename = NULL;
+      curr->filename = nullptr;
 
       // We must decompress this chunk in order to discover where it
       // ends, and so we can put the uncompressed data and its length
@@ -496,7 +496,7 @@ unsigned char* ReadImage(const char* filename,
         printf("Error: footer size %zu != decompressed size %zu\n",
             footer_size, curr[-2].len);
         free(img);
-        return NULL;
+        return nullptr;
       }
     } else {
       // Reallocate the list for every chunk; we expect the number of
@@ -626,7 +626,7 @@ unsigned char* MakePatch(ImageChunk* src, ImageChunk* tgt, size_t* size) {
   if (fd == -1) {
     printf("MakePatch failed to create a temporary file: %s\n",
            strerror(errno));
-    return NULL;
+    return nullptr;
   }
   close(fd); // temporary file is created and we don't need its file
              // descriptor
@@ -634,14 +634,14 @@ unsigned char* MakePatch(ImageChunk* src, ImageChunk* tgt, size_t* size) {
   int r = bsdiff::bsdiff(src->data, src->len, tgt->data, tgt->len, ptemp);
   if (r != 0) {
     printf("bsdiff() failed: %d\n", r);
-    return NULL;
+    return nullptr;
   }
 
   struct stat st;
   if (stat(ptemp, &st) != 0) {
     printf("failed to stat patch file %s: %s\n",
             ptemp, strerror(errno));
-    return NULL;
+    return nullptr;
   }
 
   size_t sz = static_cast<size_t>(st.st_size);
@@ -659,13 +659,13 @@ unsigned char* MakePatch(ImageChunk* src, ImageChunk* tgt, size_t* size) {
   *size = sz;
 
   FILE* f = fopen(ptemp, "rb");
-  if (f == NULL) {
+  if (f == nullptr) {
     printf("failed to open patch %s: %s\n", ptemp, strerror(errno));
-    return NULL;
+    return nullptr;
   }
   if (fread(data, 1, sz, f) != sz) {
     printf("failed to read patch %s: %s\n", ptemp, strerror(errno));
-    return NULL;
+    return nullptr;
   }
   fclose(f);
 
@@ -785,7 +785,7 @@ ImageChunk* FindChunkByName(const char* name,
       return chunks+i;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 void DumpChunks(ImageChunk* chunks, int num_chunks) {
@@ -805,7 +805,7 @@ int main(int argc, char** argv) {
   }
 
   size_t bonus_size = 0;
-  unsigned char* bonus_data = NULL;
+  unsigned char* bonus_data = nullptr;
   if (argc >= 3 && strcmp(argv[1], "-b") == 0) {
     struct stat st;
     if (stat(argv[2], &st) != 0) {
@@ -815,7 +815,7 @@ int main(int argc, char** argv) {
     bonus_size = st.st_size;
     bonus_data = reinterpret_cast<unsigned char*>(malloc(bonus_size));
     FILE* f = fopen(argv[2], "rb");
-    if (f == NULL) {
+    if (f == nullptr) {
       printf("failed to open bonus file %s: %s\n", argv[2], strerror(errno));
       return 1;
     }
@@ -842,20 +842,20 @@ int main(int argc, char** argv) {
   int i;
 
   if (zip_mode) {
-    if (ReadZip(argv[1], &num_src_chunks, &src_chunks, 1) == NULL) {
+    if (ReadZip(argv[1], &num_src_chunks, &src_chunks, 1) == nullptr) {
       printf("failed to break apart source zip file\n");
       return 1;
     }
-    if (ReadZip(argv[2], &num_tgt_chunks, &tgt_chunks, 0) == NULL) {
+    if (ReadZip(argv[2], &num_tgt_chunks, &tgt_chunks, 0) == nullptr) {
       printf("failed to break apart target zip file\n");
       return 1;
     }
   } else {
-    if (ReadImage(argv[1], &num_src_chunks, &src_chunks) == NULL) {
+    if (ReadImage(argv[1], &num_src_chunks, &src_chunks) == nullptr) {
       printf("failed to break apart source image\n");
       return 1;
     }
-    if (ReadImage(argv[2], &num_tgt_chunks, &tgt_chunks) == NULL) {
+    if (ReadImage(argv[2], &num_tgt_chunks, &tgt_chunks) == nullptr) {
       printf("failed to break apart target image\n");
       return 1;
     }
@@ -925,7 +925,7 @@ int main(int argc, char** argv) {
         src = src_chunks+i;
       }
 
-      if (src == NULL || AreChunksEqual(tgt_chunks+i, src)) {
+      if (src == nullptr || AreChunksEqual(tgt_chunks+i, src)) {
         ChangeDeflateChunkToNormal(tgt_chunks+i);
         if (src) {
           ChangeDeflateChunkToNormal(src);

@@ -14,18 +14,18 @@
  * limitations under the License.
  */
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <linux/input.h>
 #include <pthread.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/types.h>
-#include <time.h>
+#include <ctime>
 #include <unistd.h>
 
 #include <android-base/properties.h>
@@ -147,7 +147,7 @@ void RecoveryUI::ProcessKey(int key_code, int updown) {
         ++key_down_count;
         key_last_down = key_code;
         key_long_press = false;
-        key_timer_t* info = new key_timer_t;
+        auto* info = new key_timer_t;
         info->ui = this;
         info->key_code = key_code;
         info->count = key_down_count;
@@ -248,7 +248,7 @@ bool RecoveryUI::IsUsbConnected() {
     if (fd < 0) {
         printf("failed to open /sys/class/android_usb/android0/state: %s\n",
                strerror(errno));
-        return 0;
+        return false;
     }
 
     char buf;

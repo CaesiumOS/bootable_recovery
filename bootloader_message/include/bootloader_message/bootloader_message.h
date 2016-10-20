@@ -17,9 +17,15 @@
 #ifndef _BOOTLOADER_MESSAGE_H
 #define _BOOTLOADER_MESSAGE_H
 
+#ifdef __cplusplus
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#else
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
+#endif
 
 // Spaces used by misc partition are as below:
 // 0   - 2K     Bootloader Message

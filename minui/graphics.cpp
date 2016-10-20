@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-#include <stdbool.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdbool>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include <fcntl.h>
-#include <stdio.h>
+#include <cstdio>
 
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -29,7 +29,7 @@
 #include <linux/fb.h>
 #include <linux/kd.h>
 
-#include <time.h>
+#include <ctime>
 
 #include "font_10x18.h"
 #include "minui.h"
@@ -41,8 +41,8 @@ struct GRFont {
     int cheight;
 };
 
-static GRFont* gr_font = NULL;
-static minui_backend* gr_backend = NULL;
+static GRFont* gr_font = nullptr;
+static minui_backend* gr_backend = nullptr;
 
 static int overscan_percent = OVERSCAN_PERCENT;
 static int overscan_offset_x = 0;
@@ -53,7 +53,7 @@ static unsigned char gr_current_g = 255;
 static unsigned char gr_current_b = 255;
 static unsigned char gr_current_a = 255;
 
-static GRSurface* gr_draw = NULL;
+static GRSurface* gr_draw = nullptr;
 
 static bool outside(int x, int y)
 {
@@ -135,7 +135,7 @@ void gr_text(int x, int y, const char *s, bool bold)
 }
 
 void gr_texticon(int x, int y, GRSurface* icon) {
-    if (icon == NULL) return;
+    if (icon == nullptr) return;
 
     if (icon->pixel_bytes != 1) {
         printf("gr_texticon: source has wrong format\n");
@@ -230,7 +230,7 @@ void gr_fill(int x1, int y1, int x2, int y2)
 }
 
 void gr_blit(GRSurface* source, int sx, int sy, int w, int h, int dx, int dy) {
-    if (source == NULL) return;
+    if (source == nullptr) return;
 
     if (gr_draw->pixel_bytes != source->pixel_bytes) {
         printf("gr_blit: source has wrong format\n");
@@ -254,20 +254,20 @@ void gr_blit(GRSurface* source, int sx, int sy, int w, int h, int dx, int dy) {
 }
 
 unsigned int gr_get_width(GRSurface* surface) {
-    if (surface == NULL) {
+    if (surface == nullptr) {
         return 0;
     }
     return surface->width;
 }
 
 unsigned int gr_get_height(GRSurface* surface) {
-    if (surface == NULL) {
+    if (surface == nullptr) {
         return 0;
     }
     return surface->height;
 }
 
-static void gr_init_font(void)
+static void gr_init_font()
 {
     gr_font = reinterpret_cast<GRFont*>(calloc(sizeof(*gr_font), 1));
 
@@ -356,7 +356,7 @@ void gr_flip() {
     gr_draw = gr_backend->flip(gr_backend);
 }
 
-int gr_init(void)
+int gr_init()
 {
     gr_init_font();
 
@@ -376,7 +376,7 @@ int gr_init(void)
     if (!gr_draw) {
         gr_backend = open_fbdev();
         gr_draw = gr_backend->init(gr_backend);
-        if (gr_draw == NULL) {
+        if (gr_draw == nullptr) {
             return -1;
         }
     }
@@ -390,17 +390,17 @@ int gr_init(void)
     return 0;
 }
 
-void gr_exit(void)
+void gr_exit()
 {
     gr_backend->exit(gr_backend);
 }
 
-int gr_fb_width(void)
+int gr_fb_width()
 {
     return gr_draw->width - 2*overscan_offset_x;
 }
 
-int gr_fb_height(void)
+int gr_fb_height()
 {
     return gr_draw->height - 2*overscan_offset_y;
 }

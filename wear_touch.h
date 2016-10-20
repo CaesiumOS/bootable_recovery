@@ -23,7 +23,7 @@ class WearSwipeDetector {
 
 public:
     enum SwipeDirection { UP, DOWN, RIGHT, LEFT };
-    typedef void (*OnSwipeCallback)(void* cookie, enum SwipeDirection direction);
+    using OnSwipeCallback = void (*)(void* cookie, enum SwipeDirection direction);
 
     WearSwipeDetector(int low, int high, OnSwipeCallback cb, void* cookie);
     ~WearSwipeDetector();

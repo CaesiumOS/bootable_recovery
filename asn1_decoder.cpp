@@ -15,17 +15,17 @@
  */
 
 #include <malloc.h>
-#include <stdint.h>
-#include <string.h>
+#include <cstdint>
+#include <cstring>
 
 #include "asn1_decoder.h"
 
 
-typedef struct asn1_context {
+struct asn1_context {
     size_t length;
     uint8_t* p;
     int app_type;
-} asn1_context_t;
+};
 
 
 static const int kMaskConstructed = 0xE0;
@@ -40,8 +40,8 @@ static const int kTagConstructed = 0xA0;
 
 asn1_context_t* asn1_context_new(uint8_t* buffer, size_t length) {
     asn1_context_t* ctx = (asn1_context_t*) calloc(1, sizeof(asn1_context_t));
-    if (ctx == NULL) {
-        return NULL;
+    if (ctx == nullptr) {
+        return nullptr;
     }
     ctx->p = buffer;
     ctx->length = length;
@@ -85,7 +85,7 @@ static bool decode_length(asn1_context_t* ctx, size_t* out_len) {
     }
     if ((num_octets & 0x80) == 0x00) {
         *out_len = num_octets;
-        return 1;
+        return true;
     }
     num_octets &= kMaskTag;
     if ((size_t)num_octets >= sizeof(size_t)) {
@@ -110,11 +110,11 @@ static bool decode_length(asn1_context_t* ctx, size_t* out_len) {
 asn1_context_t* asn1_constructed_get(asn1_context_t* ctx) {
     int type = get_byte(ctx);
     if (type == -1 || (type & kMaskConstructed) != kTagConstructed) {
-        return NULL;
+        return nullptr;
     }
     size_t length;
     if (!decode_length(ctx, &length) || length > ctx->length) {
-        return NULL;
+        return nullptr;
     }
     asn1_context_t* app_ctx = asn1_context_new(ctx->p, length);
     app_ctx->app_type = type & kMaskAppType;
@@ -140,22 +140,22 @@ int asn1_constructed_type(asn1_context_t* ctx) {
 
 asn1_context_t* asn1_sequence_get(asn1_context_t* ctx) {
     if ((get_byte(ctx) & kMaskTag) != kTagSequence) {
-        return NULL;
+        return nullptr;
     }
     size_t length;
     if (!decode_length(ctx, &length) || length > ctx->length) {
-        return NULL;
+        return nullptr;
     }
     return asn1_context_new(ctx->p, length);
 }
 
 asn1_context_t* asn1_set_get(asn1_context_t* ctx) {
     if ((get_byte(ctx) & kMaskTag) != kTagSet) {
-        return NULL;
+        return nullptr;
     }
     size_t length;
     if (!decode_length(ctx, &length) || length > ctx->length) {
-        return NULL;
+        return nullptr;
     }
     return asn1_context_new(ctx->p, length);
 }

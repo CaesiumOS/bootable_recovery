@@ -16,22 +16,22 @@
 
 #include "updater/install.h"
 
-#include <ctype.h>
-#include <errno.h>
+#include <cctype>
+#include <cerrno>
+#include <cinttypes>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
 #include <fcntl.h>
 #include <ftw.h>
-#include <inttypes.h>
-#include <stdarg.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include <sys/capability.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/xattr.h>
-#include <time.h>
 #include <unistd.h>
 #include <utime.h>
 
@@ -133,13 +133,13 @@ Value* MountFn(const char* name, State* state, int argc, Expr* argv[]) {
         has_mount_options = true;
         if (ReadArgs(state, argv, 5, &fs_type, &partition_type,
                  &location, &mount_point, &mount_options) < 0) {
-            return NULL;
+            return nullptr;
         }
     } else {
         has_mount_options = false;
         if (ReadArgs(state, argv, 4, &fs_type, &partition_type,
                  &location, &mount_point) < 0) {
-            return NULL;
+            return nullptr;
         }
     }
 
@@ -163,7 +163,7 @@ Value* MountFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
 
     {
-        char *secontext = NULL;
+        char *secontext = nullptr;
 
         if (sehandle) {
             selabel_lookup(sehandle, &secontext, mount_point, 0755);
@@ -174,7 +174,7 @@ Value* MountFn(const char* name, State* state, int argc, Expr* argv[]) {
 
         if (secontext) {
             freecon(secontext);
-            setfscreatecon(NULL);
+            setfscreatecon(nullptr);
         }
     }
 
@@ -206,7 +206,7 @@ Value* IsMountedFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
     char* mount_point;
     if (ReadArgs(state, argv, 1, &mount_point) < 0) {
-        return NULL;
+        return nullptr;
     }
     if (strlen(mount_point) == 0) {
         ErrorAbort(state, kArgsParsingFailure, "mount_point argument to unmount() can't be empty");
@@ -216,7 +216,7 @@ Value* IsMountedFn(const char* name, State* state, int argc, Expr* argv[]) {
     scan_mounted_volumes();
     {
         MountedVolume* vol = find_mounted_volume_by_mount_point(mount_point);
-        if (vol == NULL) {
+        if (vol == nullptr) {
             result = strdup("");
         } else {
             result = mount_point;
@@ -236,7 +236,7 @@ Value* UnmountFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
     char* mount_point;
     if (ReadArgs(state, argv, 1, &mount_point) < 0) {
-        return NULL;
+        return nullptr;
     }
     if (strlen(mount_point) == 0) {
         ErrorAbort(state, kArgsParsingFailure, "mount_point argument to unmount() can't be empty");
@@ -246,7 +246,7 @@ Value* UnmountFn(const char* name, State* state, int argc, Expr* argv[]) {
     scan_mounted_volumes();
     {
         MountedVolume* vol = find_mounted_volume_by_mount_point(mount_point);
-        if (vol == NULL) {
+        if (vol == nullptr) {
             uiPrintf(state, "unmount of %s failed; no such volume\n", mount_point);
             result = strdup("");
         } else {
@@ -298,7 +298,7 @@ Value* FormatFn(const char* name, State* state, int argc, Expr* argv[]) {
     char* mount_point;
 
     if (ReadArgs(state, argv, 5, &fs_type, &partition_type, &location, &fs_size, &mount_point) < 0) {
-        return NULL;
+        return nullptr;
     }
 
     if (strlen(fs_type) == 0) {
@@ -338,7 +338,7 @@ Value* FormatFn(const char* name, State* state, int argc, Expr* argv[]) {
             goto done;
         }
         const char *f2fs_path = "/sbin/mkfs.f2fs";
-        const char* const f2fs_argv[] = {"mkfs.f2fs", "-t", "-d1", location, num_sectors, NULL};
+        const char* const f2fs_argv[] = {"mkfs.f2fs", "-t", "-d1", location, num_sectors, nullptr};
         int status = exec_cmd(f2fs_path, (char* const*)f2fs_argv);
         free(num_sectors);
         if (status != 0) {
@@ -349,7 +349,7 @@ Value* FormatFn(const char* name, State* state, int argc, Expr* argv[]) {
         }
         result = location;
     } else {
-        printf("%s: unsupported fs_type \"%s\" partition_type \"%s\"",
+        printf(R"(%s: unsupported fs_type "%s" partition_type "%s")",
                 name, fs_type, partition_type);
     }
 
@@ -370,7 +370,7 @@ Value* RenameFn(const char* name, State* state, int argc, Expr* argv[]) {
     char* dst_name;
 
     if (ReadArgs(state, argv, 2, &src_name, &dst_name) < 0) {
-        return NULL;
+        return nullptr;
     }
     if (strlen(src_name) == 0) {
         ErrorAbort(state, kArgsParsingFailure, "src_name argument to %s() can't be empty", name);
@@ -427,10 +427,10 @@ Value* ShowProgressFn(const char* name, State* state, int argc, Expr* argv[]) {
     char* frac_str;
     char* sec_str;
     if (ReadArgs(state, argv, 2, &frac_str, &sec_str) < 0) {
-        return NULL;
+        return nullptr;
     }
 
-    double frac = strtod(frac_str, NULL);
+    double frac = strtod(frac_str, nullptr);
     int sec;
     android::base::ParseInt(sec_str, &sec);
 
@@ -447,10 +447,10 @@ Value* SetProgressFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
     char* frac_str;
     if (ReadArgs(state, argv, 1, &frac_str) < 0) {
-        return NULL;
+        return nullptr;
     }
 
-    double frac = strtod(frac_str, NULL);
+    double frac = strtod(frac_str, nullptr);
 
     UpdaterInfo* ui = (UpdaterInfo*)(state->cookie);
     fprintf(ui->cmd_pipe, "set_progress %f\n", frac);
@@ -466,7 +466,7 @@ Value* PackageExtractDirFn(const char* name, State* state,
     }
     char* zip_path;
     char* dest_path;
-    if (ReadArgs(state, argv, 2, &zip_path, &dest_path) < 0) return NULL;
+    if (ReadArgs(state, argv, 2, &zip_path, &dest_path) < 0) return nullptr;
 
     ZipArchiveHandle za = ((UpdaterInfo*)(state->cookie))->package_zip;
 
@@ -501,7 +501,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
 
         char* zip_path;
         char* dest_path;
-        if (ReadArgs(state, argv, 2, &zip_path, &dest_path) < 0) return NULL;
+        if (ReadArgs(state, argv, 2, &zip_path, &dest_path) < 0) return nullptr;
 
         ZipString zip_string_path(zip_path);
         ZipEntry entry;
@@ -537,7 +537,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
         // as the result.
 
         char* zip_path;
-        if (ReadArgs(state, argv, 1, &zip_path) < 0) return NULL;
+        if (ReadArgs(state, argv, 1, &zip_path) < 0) return nullptr;
 
         Value* v = new Value(VAL_INVALID, "");
 
@@ -580,8 +580,8 @@ Value* SymlinkFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
 
     char** srcs = ReadVarArgs(state, argc-1, argv+1);
-    if (srcs == NULL) {
-        return NULL;
+    if (srcs == nullptr) {
+        return nullptr;
     }
 
     int bad = 0;
@@ -827,7 +827,7 @@ static int do_SetMetadataRecursive(const char* filename, const struct stat *stat
 static Value* SetMetadataFn(const char* name, State* state, int argc, Expr* argv[]) {
     int bad = 0;
     struct stat sb;
-    Value* result = NULL;
+    Value* result = nullptr;
 
     bool recursive = (strcmp(name, "set_metadata_recursive") == 0);
 
@@ -837,10 +837,10 @@ static Value* SetMetadataFn(const char* name, State* state, int argc, Expr* argv
     }
 
     char** args = ReadVarArgs(state, argc, argv);
-    if (args == NULL) return NULL;
+    if (args == nullptr) return nullptr;
 
     if (lstat(args[0], &sb) == -1) {
-        result = ErrorAbort(state, kSetMetadataFailure, "%s: Error on lstat of \"%s\": %s",
+        result = ErrorAbort(state, kSetMetadataFailure, R"(%s: Error on lstat of "%s": %s)",
                             name, args[0], strerror(errno));
         goto done;
     }
@@ -853,7 +853,7 @@ static Value* SetMetadataFn(const char* name, State* state, int argc, Expr* argv
             recursive_state = state;
             bad += nftw(args[0], do_SetMetadataRecursive, 30, FTW_CHDIR | FTW_DEPTH | FTW_PHYS);
             memset(&recursive_parsed_args, 0, sizeof(recursive_parsed_args));
-            recursive_state = NULL;
+            recursive_state = nullptr;
         } else {
             bad += ApplyParsedPerms(state, args[0], &sb, parsed);
         }
@@ -865,7 +865,7 @@ done:
     }
     free(args);
 
-    if (result != NULL) {
+    if (result != nullptr) {
         return result;
     }
 
@@ -896,17 +896,17 @@ Value* GetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
 //   per line. # comment lines,blank lines, lines without '=' ignored),
 //   and returns the value for 'key' (or "" if it isn't defined).
 Value* FileGetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
-    char* result = NULL;
-    char* buffer = NULL;
+    char* result = nullptr;
+    char* buffer = nullptr;
     char* filename;
     char* key;
     if (ReadArgs(state, argv, 2, &filename, &key) < 0) {
-        return NULL;
+        return nullptr;
     }
 
     struct stat st;
     if (stat(filename, &st) < 0) {
-        ErrorAbort(state, kFileGetPropFailure, "%s: failed to stat \"%s\": %s", name, filename,
+        ErrorAbort(state, kFileGetPropFailure, R"(%s: failed to stat "%s": %s)", name, filename,
                    strerror(errno));
         goto done;
     }
@@ -920,7 +920,7 @@ Value* FileGetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
 
     buffer = reinterpret_cast<char*>(malloc(st.st_size+1));
-    if (buffer == NULL) {
+    if (buffer == nullptr) {
         ErrorAbort(state, kFileGetPropFailure, "%s: failed to alloc %zu bytes", name,
                    static_cast<size_t>(st.st_size+1));
         goto done;
@@ -928,7 +928,7 @@ Value* FileGetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
 
     FILE* f;
     f = ota_fopen(filename, "rb");
-    if (f == NULL) {
+    if (f == nullptr) {
         ErrorAbort(state, kFileOpenFailure, "%s: failed to open %s: %s", name, filename,
                    strerror(errno));
         goto done;
@@ -954,7 +954,7 @@ Value* FileGetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
         if (*line == '\0' || *line == '#') continue;
 
         char* equal = strchr(line, '=');
-        if (equal == NULL) {
+        if (equal == nullptr) {
             continue;
         }
 
@@ -978,9 +978,9 @@ Value* FileGetPropFn(const char* name, State* state, int argc, Expr* argv[]) {
         result = strdup(val_start);
         break;
 
-    } while ((line = strtok(NULL, "\n")));
+    } while ((line = strtok(nullptr, "\n")));
 
-    if (result == NULL) result = strdup("");
+    if (result == nullptr) result = strdup("");
 
   done:
     free(filename);
@@ -994,7 +994,7 @@ Value* ApplyPatchSpaceFn(const char* name, State* state,
                          int argc, Expr* argv[]) {
     char* bytes_str;
     if (ReadArgs(state, argv, 1, &bytes_str) < 0) {
-        return NULL;
+        return nullptr;
     }
 
     size_t bytes;
@@ -1022,12 +1022,12 @@ Value* ApplyPatchFn(const char* name, State* state, int argc, Expr* argv[]) {
     char* target_size_str;
     if (ReadArgs(state, argv, 4, &source_filename, &target_filename,
                  &target_sha1, &target_size_str) < 0) {
-        return NULL;
+        return nullptr;
     }
 
     size_t target_size;
     if (!android::base::ParseUint(target_size_str, &target_size)) {
-        ErrorAbort(state, kArgsParsingFailure, "%s(): can't parse \"%s\" as byte count",
+        ErrorAbort(state, kArgsParsingFailure, R"(%s(): can't parse "%s" as byte count)",
                    name, target_size_str);
         free(source_filename);
         free(target_filename);
@@ -1069,7 +1069,7 @@ Value* ApplyPatchFn(const char* name, State* state, int argc, Expr* argv[]) {
 
     int result = applypatch(source_filename, target_filename,
                             target_sha1, target_size,
-                            patch_sha_str, patch_ptrs.data(), NULL);
+                            patch_sha_str, patch_ptrs.data(), nullptr);
 
     return StringValue(result == 0 ? "t" : "");
 }
@@ -1101,8 +1101,8 @@ Value* ApplyPatchCheckFn(const char* name, State* state,
 // will be sent over to the recovery side for on-screen display.
 Value* UIPrintFn(const char* name, State* state, int argc, Expr* argv[]) {
     char** args = ReadVarArgs(state, argc, argv);
-    if (args == NULL) {
-        return NULL;
+    if (args == nullptr) {
+        return nullptr;
     }
 
     std::string buffer;
@@ -1130,13 +1130,13 @@ Value* RunProgramFn(const char* name, State* state, int argc, Expr* argv[]) {
         return ErrorAbort(state, kArgsParsingFailure, "%s() expects at least 1 arg", name);
     }
     char** args = ReadVarArgs(state, argc, argv);
-    if (args == NULL) {
-        return NULL;
+    if (args == nullptr) {
+        return nullptr;
     }
 
     char** args2 = reinterpret_cast<char**>(malloc(sizeof(char*) * (argc+1)));
     memcpy(args2, args, sizeof(char*) * argc);
-    args2[argc] = NULL;
+    args2[argc] = nullptr;
 
     printf("about to run program [%s] with %d args\n", args2[0], argc);
 
@@ -1206,7 +1206,7 @@ Value* Sha1CheckFn(const char* name, State* state, int argc, Expr* argv[]) {
             printf("%s(): arg %d is not a string; skipping", name, i);
         } else if (ParseSha1(args[i]->data.c_str(), arg_digest) != 0) {
             // Warn about bad args and skip them.
-            printf("%s(): error parsing \"%s\" as sha-1; skipping", name, args[i]->data.c_str());
+            printf(R"(%s(): error parsing "%s" as sha-1; skipping)", name, args[i]->data.c_str());
         } else if (memcmp(digest, arg_digest, SHA_DIGEST_LENGTH) == 0) {
             // Found a match.
             return args[i].release();
@@ -1224,7 +1224,7 @@ Value* ReadFileFn(const char* name, State* state, int argc, Expr* argv[]) {
         return ErrorAbort(state, kArgsParsingFailure, "%s() expects 1 arg, got %d", name, argc);
     }
     char* filename;
-    if (ReadArgs(state, argv, 1, &filename) < 0) return NULL;
+    if (ReadArgs(state, argv, 1, &filename) < 0) return nullptr;
 
     Value* v = new Value(VAL_INVALID, "");
 
@@ -1253,14 +1253,14 @@ Value* RebootNowFn(const char* name, State* state, int argc, Expr* argv[]) {
 
     char* filename;
     char* property;
-    if (ReadArgs(state, argv, 2, &filename, &property) < 0) return NULL;
+    if (ReadArgs(state, argv, 2, &filename, &property) < 0) return nullptr;
 
     // zero out the 'command' field of the bootloader message.
     char buffer[80];
-    memset(buffer, 0, sizeof(((struct bootloader_message*)0)->command));
+    memset(buffer, 0, sizeof(((struct bootloader_message*)nullptr)->command));
     FILE* f = ota_fopen(filename, "r+b");
     fseek(f, offsetof(struct bootloader_message, command), SEEK_SET);
-    ota_fwrite(buffer, sizeof(((struct bootloader_message*)0)->command), 1, f);
+    ota_fwrite(buffer, sizeof(((struct bootloader_message*)nullptr)->command), 1, f);
     ota_fclose(f);
     free(filename);
 
@@ -1271,7 +1271,7 @@ Value* RebootNowFn(const char* name, State* state, int argc, Expr* argv[]) {
     sleep(5);
     free(property);
     ErrorAbort(state, kRebootFailure, "%s() failed to reboot", name);
-    return NULL;
+    return nullptr;
 }
 
 // Store a string value somewhere that future invocations of recovery
@@ -1291,7 +1291,7 @@ Value* SetStageFn(const char* name, State* state, int argc, Expr* argv[]) {
 
     char* filename;
     char* stagestr;
-    if (ReadArgs(state, argv, 2, &filename, &stagestr) < 0) return NULL;
+    if (ReadArgs(state, argv, 2, &filename, &stagestr) < 0) return nullptr;
 
     // Store this value in the misc partition, immediately after the
     // bootloader message that the main recovery uses to save its
@@ -1300,7 +1300,7 @@ Value* SetStageFn(const char* name, State* state, int argc, Expr* argv[]) {
     FILE* f = ota_fopen(filename, "r+b");
     fseek(f, offsetof(struct bootloader_message, stage), SEEK_SET);
     size_t to_write = strlen(stagestr) + 1;
-    size_t max_size = sizeof(((struct bootloader_message*)0)->stage);
+    size_t max_size = sizeof(((struct bootloader_message*)nullptr)->stage);
     if (to_write > max_size) {
         to_write = max_size;
         stagestr[max_size - 1] = 0;
@@ -1323,9 +1323,9 @@ Value* GetStageFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
 
     char* filename;
-    if (ReadArgs(state, argv, 1, &filename) < 0) return NULL;
+    if (ReadArgs(state, argv, 1, &filename) < 0) return nullptr;
 
-    char buffer[sizeof(((struct bootloader_message*)0)->stage)];
+    char buffer[sizeof(((struct bootloader_message*)nullptr)->stage)];
     FILE* f = ota_fopen(filename, "rb");
     fseek(f, offsetof(struct bootloader_message, stage), SEEK_SET);
     size_t status = ota_fread(buffer, sizeof(buffer), 1, f);
@@ -1345,7 +1345,7 @@ Value* WipeBlockDeviceFn(const char* name, State* state, int argc, Expr* argv[])
 
     char* filename;
     char* len_str;
-    if (ReadArgs(state, argv, 2, &filename, &len_str) < 0) return NULL;
+    if (ReadArgs(state, argv, 2, &filename, &len_str) < 0) return nullptr;
 
     size_t len;
     android::base::ParseUint(len_str, &len);
@@ -1375,7 +1375,7 @@ Value* Tune2FsFn(const char* name, State* state, int argc, Expr* argv[]) {
     }
 
     char** args = ReadVarArgs(state, argc, argv);
-    if (args == NULL) {
+    if (args == nullptr) {
         return ErrorAbort(state, kArgsParsingFailure, "%s() could not read args", name);
     }
 

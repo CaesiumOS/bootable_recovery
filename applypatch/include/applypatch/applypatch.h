@@ -17,7 +17,7 @@
 #ifndef _APPLYPATCH_H
 #define _APPLYPATCH_H
 
-#include <stdint.h>
+#include <cstdint>
 #include <sys/stat.h>
 
 #include <string>
@@ -39,7 +39,7 @@ struct FileContents {
 // and use it as the source instead.
 #define CACHE_TEMP_SOURCE "/cache/saved.file"
 
-typedef ssize_t (*SinkFn)(const unsigned char*, ssize_t, void*);
+using SinkFn = ssize_t (*)(const unsigned char*, ssize_t, void*);
 
 // applypatch.c
 int ShowLicenses();

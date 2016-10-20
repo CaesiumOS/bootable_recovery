@@ -6,28 +6,28 @@
 #ifndef _MINZIP_SYSUTIL
 #define _MINZIP_SYSUTIL
 
-#include <stdio.h>
+#include <cstdio>
 #include <sys/types.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef struct MappedRange {
+struct MappedRange {
     void* addr;
     size_t length;
-} MappedRange;
+};
 
 /*
  * Use this to keep track of mapped segments.
  */
-typedef struct MemMapping {
+struct MemMapping {
     unsigned char* addr;           /* start of data */
     size_t         length;         /* length of data */
 
     int            range_count;
     MappedRange*   ranges;
-} MemMapping;
+};
 
 /*
  * Map a file into a private, read-only memory segment.  If 'fn'

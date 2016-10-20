@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-#include <stdbool.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdbool>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include <fcntl.h>
-#include <stdio.h>
+#include <cstdio>
 
 #include <sys/cdefs.h>
 #include <sys/ioctl.h>
@@ -40,7 +40,7 @@ static void fbdev_exit(minui_backend*);
 
 static GRSurface gr_framebuffer[2];
 static bool double_buffered;
-static GRSurface* gr_draw = NULL;
+static GRSurface* gr_draw = nullptr;
 static int displayed_buffer;
 
 static fb_var_screeninfo vi;
@@ -83,20 +83,20 @@ static GRSurface* fbdev_init(minui_backend* backend) {
     int fd = open("/dev/graphics/fb0", O_RDWR);
     if (fd == -1) {
         perror("cannot open fb0");
-        return NULL;
+        return nullptr;
     }
 
     fb_fix_screeninfo fi;
     if (ioctl(fd, FBIOGET_FSCREENINFO, &fi) < 0) {
         perror("failed to get fb0 info");
         close(fd);
-        return NULL;
+        return nullptr;
     }
 
     if (ioctl(fd, FBIOGET_VSCREENINFO, &vi) < 0) {
         perror("failed to get fb0 info");
         close(fd);
-        return NULL;
+        return nullptr;
     }
 
     // We print this out for informational purposes only, but
@@ -120,11 +120,11 @@ static GRSurface* fbdev_init(minui_backend* backend) {
            vi.green.offset, vi.green.length,
            vi.blue.offset, vi.blue.length);
 
-    void* bits = mmap(0, fi.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    void* bits = mmap(nullptr, fi.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
     if (bits == MAP_FAILED) {
         perror("failed to mmap framebuffer");
         close(fd);
-        return NULL;
+        return nullptr;
     }
 
     memset(bits, 0, fi.smem_len);
@@ -158,7 +158,7 @@ static GRSurface* fbdev_init(minui_backend* backend) {
         gr_draw->data = (unsigned char*) malloc(gr_draw->height * gr_draw->row_bytes);
         if (!gr_draw->data) {
             perror("failed to allocate in-memory surface");
-            return NULL;
+            return nullptr;
         }
     }
 
@@ -197,5 +197,5 @@ static void fbdev_exit(minui_backend* backend __unused) {
         free(gr_draw->data);
         free(gr_draw);
     }
-    gr_draw = NULL;
+    gr_draw = nullptr;
 }

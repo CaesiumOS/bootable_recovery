@@ -61,8 +61,8 @@ unsigned int gr_get_height(GRSurface* surface);
 struct input_event;
 
 // TODO: move these over to std::function.
-typedef int (*ev_callback)(int fd, uint32_t epevents, void* data);
-typedef int (*ev_set_key_callback)(int code, int value, void* data);
+using ev_callback = int (*)(int fd, uint32_t epevents, void* data);
+using ev_set_key_callback = int (*)(int code, int value, void* data);
 
 int ev_init(ev_callback input_cb, void* data);
 void ev_exit();

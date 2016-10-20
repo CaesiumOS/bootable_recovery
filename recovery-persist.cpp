@@ -30,10 +30,10 @@
 //    --force-persist  ignore /cache mount, always rotate in the contents.
 //
 
-#include <errno.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cerrno>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <unistd.h>
 
 #include <string>
@@ -158,7 +158,7 @@ int main(int argc, char **argv) {
     if (!fp) {
         PLOG(ERROR) << "failed to open " << mounts_file;
     } else {
-        char *line = NULL;
+        char *line = nullptr;
         size_t len = 0;
         ssize_t read;
         while ((read = getline(&line, &len, fp)) != -1) {
@@ -189,7 +189,7 @@ int main(int argc, char **argv) {
 
     // Take last pmsg file contents and send it off to the logsave
     __android_log_pmsg_file_read(
-        LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", logsave, NULL);
+        LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", logsave, nullptr);
 
     /* Is there a last console log too? */
     if (rotated) {

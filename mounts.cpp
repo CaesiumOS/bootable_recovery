@@ -16,12 +16,12 @@
 
 #include "mounts.h"
 
-#include <errno.h>
+#include <cerrno>
 #include <fcntl.h>
 #include <mntent.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <sys/mount.h>
 
 #include <string>
@@ -37,19 +37,19 @@ struct MountedVolume {
 std::vector<MountedVolume*> g_mounts_state;
 
 bool scan_mounted_volumes() {
-    for (size_t i = 0; i < g_mounts_state.size(); ++i) {
-        delete g_mounts_state[i];
+    for (auto & i : g_mounts_state) {
+        delete i;
     }
     g_mounts_state.clear();
 
     // Open and read mount table entries.
     FILE* fp = setmntent("/proc/mounts", "re");
-    if (fp == NULL) {
+    if (fp == nullptr) {
         return false;
     }
     mntent* e;
-    while ((e = getmntent(fp)) != NULL) {
-        MountedVolume* v = new MountedVolume;
+    while ((e = getmntent(fp)) != nullptr) {
+        auto* v = new MountedVolume;
         v->device = e->mnt_fsname;
         v->mount_point = e->mnt_dir;
         v->filesystem = e->mnt_type;
@@ -61,15 +61,15 @@ bool scan_mounted_volumes() {
 }
 
 MountedVolume* find_mounted_volume_by_device(const char* device) {
-    for (size_t i = 0; i < g_mounts_state.size(); ++i) {
-        if (g_mounts_state[i]->device == device) return g_mounts_state[i];
+    for (auto & i : g_mounts_state) {
+        if (i->device == device) return i;
     }
     return nullptr;
 }
 
 MountedVolume* find_mounted_volume_by_mount_point(const char* mount_point) {
-    for (size_t i = 0; i < g_mounts_state.size(); ++i) {
-        if (g_mounts_state[i]->mount_point == mount_point) return g_mounts_state[i];
+    for (auto & i : g_mounts_state) {
+        if (i->mount_point == mount_point) return i;
     }
     return nullptr;
 }
@@ -85,5 +85,5 @@ int unmount_mounted_volume(MountedVolume* volume) {
 
 int remount_read_only(MountedVolume* volume) {
     return mount(volume->device.c_str(), volume->mount_point.c_str(), volume->filesystem.c_str(),
-                 MS_NOATIME | MS_NODEV | MS_NODIRATIME | MS_RDONLY | MS_REMOUNT, 0);
+                 MS_NOATIME | MS_NODEV | MS_NODIRATIME | MS_RDONLY | MS_REMOUNT, nullptr);
 }

@@ -33,7 +33,7 @@
  * A/B OTA package format in place.
  */
 
-#include <string.h>
+#include <cstring>
 
 #include <android-base/logging.h>
 #include <hardware/boot_control.h>

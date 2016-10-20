@@ -16,13 +16,13 @@
 
 #include <unistd.h>
 #include <dirent.h>
-#include <errno.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
-#include <signal.h>
+#include <csignal>
 #include <fcntl.h>
 
 #include "ui.h"

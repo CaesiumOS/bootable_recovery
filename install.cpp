@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-#include <ctype.h>
-#include <errno.h>
+#include <cctype>
+#include <cerrno>
+#include <climits>
+#include <cstring>
 #include <fcntl.h>
-#include <limits.h>
-#include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -208,8 +208,8 @@ try_update_binary(const char* path, ZipArchiveHandle zip, bool* wipe_cache,
     snprintf(temp, sizeof(temp), "%d", pipefd[1]);
     args[2] = temp;
     args[3] = path;
-    args[4] = retry_count > 0 ? "retry" : NULL;
-    args[5] = NULL;
+    args[4] = retry_count > 0 ? "retry" : nullptr;
+    args[5] = nullptr;
 
     pid_t pid = fork();
     if (pid == 0) {
@@ -226,24 +226,24 @@ try_update_binary(const char* path, ZipArchiveHandle zip, bool* wipe_cache,
 
     char buffer[1024];
     FILE* from_child = fdopen(pipefd[0], "r");
-    while (fgets(buffer, sizeof(buffer), from_child) != NULL) {
+    while (fgets(buffer, sizeof(buffer), from_child) != nullptr) {
         char* command = strtok(buffer, " \n");
-        if (command == NULL) {
+        if (command == nullptr) {
             continue;
         } else if (strcmp(command, "progress") == 0) {
-            char* fraction_s = strtok(NULL, " \n");
-            char* seconds_s = strtok(NULL, " \n");
+            char* fraction_s = strtok(nullptr, " \n");
+            char* seconds_s = strtok(nullptr, " \n");
 
-            float fraction = strtof(fraction_s, NULL);
-            int seconds = strtol(seconds_s, NULL, 10);
+            float fraction = strtof(fraction_s, nullptr);
+            int seconds = strtol(seconds_s, nullptr, 10);
 
             ui->ShowProgress(fraction * (1-VERIFICATION_PROGRESS_FRACTION), seconds);
         } else if (strcmp(command, "set_progress") == 0) {
-            char* fraction_s = strtok(NULL, " \n");
-            float fraction = strtof(fraction_s, NULL);
+            char* fraction_s = strtok(nullptr, " \n");
+            float fraction = strtof(fraction_s, nullptr);
             ui->SetProgress(fraction);
         } else if (strcmp(command, "ui_print") == 0) {
-            char* str = strtok(NULL, "\n");
+            char* str = strtok(nullptr, "\n");
             if (str) {
                 ui->PrintOnScreenOnly("%s", str);
             } else {
@@ -264,7 +264,7 @@ try_update_binary(const char* path, ZipArchiveHandle zip, bool* wipe_cache,
         } else if (strcmp(command, "log") == 0) {
             // Save the logging request from updater and write to
             // last_install later.
-            log_buffer.push_back(std::string(strtok(NULL, "\n")));
+            log_buffer.push_back(std::string(strtok(nullptr, "\n")));
         } else {
             LOG(ERROR) << "unknown command [" << command << "]";
         }

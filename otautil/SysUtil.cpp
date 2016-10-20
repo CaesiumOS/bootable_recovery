@@ -3,14 +3,14 @@
  *
  * System utilities.
  */
-#include <assert.h>
-#include <errno.h>
+#include <cassert>
+#include <cerrno>
+#include <climits>
+#include <cstdbool>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <fcntl.h>
-#include <limits.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -29,7 +29,7 @@ static bool sysMapFD(int fd, MemMapping* pMap) {
         return false;
     }
 
-    void* memPtr = mmap(NULL, sb.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+    void* memPtr = mmap(nullptr, sb.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
     if (memPtr == MAP_FAILED) {
         PLOG(ERROR) << "mmap(" << sb.st_size << ", R, PRIVATE, " << fd << ", 0) failed";
         return false;
@@ -39,7 +39,7 @@ static bool sysMapFD(int fd, MemMapping* pMap) {
     pMap->length = sb.st_size;
     pMap->range_count = 1;
     pMap->ranges = reinterpret_cast<MappedRange*>(malloc(sizeof(MappedRange)));
-    if (pMap->ranges == NULL) {
+    if (pMap->ranges == nullptr) {
         PLOG(ERROR) << "malloc failed";
         munmap(memPtr, sb.st_size);
         return false;
@@ -59,7 +59,7 @@ static int sysMapBlockFile(FILE* mapf, MemMapping* pMap)
     unsigned int range_count;
     unsigned int i;
 
-    if (fgets(block_dev, sizeof(block_dev), mapf) == NULL) {
+    if (fgets(block_dev, sizeof(block_dev), mapf) == nullptr) {
         PLOG(ERROR) << "failed to read block device from header";
         return -1;
     }
@@ -85,13 +85,13 @@ static int sysMapBlockFile(FILE* mapf, MemMapping* pMap)
 
     pMap->range_count = range_count;
     pMap->ranges = reinterpret_cast<MappedRange*>(calloc(range_count, sizeof(MappedRange)));
-    if (pMap->ranges == NULL) {
+    if (pMap->ranges == nullptr) {
         PLOG(ERROR) << "calloc(" << range_count << ", " << sizeof(MappedRange) << ") failed";
         return -1;
     }
 
     // Reserve enough contiguous address space for the whole file.
-    unsigned char* reserve = reinterpret_cast<unsigned char*>(mmap64(NULL, blocks * blksize,
+    unsigned char* reserve = reinterpret_cast<unsigned char*>(mmap64(nullptr, blocks * blksize,
             PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0));
     if (reserve == MAP_FAILED) {
         PLOG(ERROR) << "failed to reserve address space";
@@ -163,7 +163,7 @@ int sysMapFile(const char* fn, MemMapping* pMap)
     if (fn && fn[0] == '@') {
         // A map of blocks
         FILE* mapf = fopen(fn+1, "r");
-        if (mapf == NULL) {
+        if (mapf == nullptr) {
             PLOG(ERROR) << "Unable to open '" << (fn+1) << "'";
             return -1;
         }
@@ -207,6 +207,6 @@ void sysReleaseMap(MemMapping* pMap)
         }
     }
     free(pMap->ranges);
-    pMap->ranges = NULL;
+    pMap->ranges = nullptr;
     pMap->range_count = 0;
 }

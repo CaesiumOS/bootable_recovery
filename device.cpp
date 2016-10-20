@@ -50,7 +50,7 @@ static const char* MENU_ITEMS[] = {
     "View recovery logs",
     "Run graphics test",
     "Power off",
-    NULL,
+    nullptr,
 };
 
 static const Device::BuiltinAction MENU_ACTIONS[] = {

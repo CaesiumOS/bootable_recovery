@@ -39,7 +39,7 @@
 //                    exist, otherwise perform 1:1 refresh.
 //
 
-#include <string.h>
+#include <cstring>
 
 #include <string>
 
