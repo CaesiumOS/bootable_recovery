@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ca3ff16_08d47b04",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_dd6517cc",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ca3ff16_5d72c792",
         "filename": "updater/install.cpp",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-22T00:32:43Z",
       "side": 1,
       "message": "can use .c_str() now",
+      "range": {
+        "startLine": 695,
+        "startChar": 33,
+        "endLine": 695,
+        "endChar": 46
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_23a7d892",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_5d72c792",
       "range": {
         "startLine": 695,
         "startChar": 33,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3ca3ff16_43aae45c",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_3d925b71",
+      "range": {
+        "startLine": 980,
+        "startChar": 97,
+        "endLine": 980,
+        "endChar": 98
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ca3ff16_7d23436d",
         "filename": "updater/install.cpp",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2016-10-22T00:32:43Z",
       "side": 1,
       "message": "just say failed to parse the first arg?",
+      "range": {
+        "startLine": 1011,
+        "startChar": 70,
+        "endLine": 1011,
+        "endChar": 96
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_28997764",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_7d23436d",
       "range": {
         "startLine": 1011,
         "startChar": 70,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3ca3ff16_e394b01e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_5d20075f",
+      "range": {
+        "startLine": 1017,
+        "startChar": 70,
+        "endLine": 1017,
+        "endChar": 96
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ca3ff16_dd4a3720",
         "filename": "updater/install.cpp",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2016-10-22T00:32:43Z",
       "side": 1,
       "message": "let\u0027s kill the allocation and free. can just use \"char* args[argc+1]\" with C++14 (which we already have as the platform default)",
+      "range": {
+        "startLine": 1055,
+        "startChar": 4,
+        "endLine": 1055,
+        "endChar": 78
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_838dec16",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_dd4a3720",
       "range": {
         "startLine": 1055,
         "startChar": 4,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3ca3ff16_a39aa84a",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_48b68329",
+      "range": {
+        "startLine": 1306,
+        "startChar": 4,
+        "endLine": 1306,
+        "endChar": 80
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ca3ff16_c808b30d",
         "filename": "updater/install.cpp",
         "patchSetId": 6
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "3ca3ff16_638a80fe",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Then I need a const cast here..",
+      "parentUuid": "3ca3ff16_c808b30d",
+      "range": {
+        "startLine": 1311,
+        "startChar": 4,
+        "endLine": 1311,
+        "endChar": 28
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ca3ff16_e8a00fdd",
         "filename": "updater/install.cpp",
         "patchSetId": 6
@@ -197,6 +389,30 @@
       "writtenOn": "2016-10-22T00:32:43Z",
       "side": 1,
       "message": "can you add a comment here that explains the tune2fs_main() return value?",
+      "range": {
+        "startLine": 1319,
+        "startChar": 17,
+        "endLine": 1319,
+        "endChar": 29
+      },
+      "revId": "3334be759e17e9568e48fc15b5c3b86ab13459db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_0390dc28",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-22T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca3ff16_e8a00fdd",
       "range": {
         "startLine": 1319,
         "startChar": 17,
