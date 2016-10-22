@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca3ff16_15de53f7",
+        "filename": "updater/install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-22T05:31:06Z",
+      "side": 1,
+      "message": "sorry my bad. was actually looking for a comment for this function, because it returns 0 for failure :/",
+      "range": {
+        "startLine": 1273,
+        "startChar": 8,
+        "endLine": 1273,
+        "endChar": 15
+      },
+      "revId": "209c6597ffb1974093a495cd400a2e254798a09b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
