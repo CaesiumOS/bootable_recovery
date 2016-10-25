@@ -33,17 +33,22 @@
 #include <openssl/sha.h>
 
 #include "applypatch/applypatch.h"
+#include "applypatch/applypatch_modes.h"
 #include "common/test_constants.h"
 #include "print_sha1.h"
 
 static const std::string DATA_PATH = getenv("ANDROID_DATA");
 static const std::string TESTDATA_PATH = "/recovery/testdata";
 
-static void sha1sum(const std::string& fname, std::string* sha1) {
+static void sha1sum(const std::string& fname, std::string* sha1, size_t* fsize = nullptr) {
     ASSERT_NE(nullptr, sha1);
 
     std::string data;
     ASSERT_TRUE(android::base::ReadFileToString(fname, &data));
+
+    if (fsize != nullptr) {
+        *fsize = data.size();
+    }
 
     uint8_t digest[SHA_DIGEST_LENGTH];
     SHA1(reinterpret_cast<const uint8_t*>(data.c_str()), data.size(), digest);
@@ -87,7 +92,7 @@ class ApplyPatchTest : public ::testing::Test {
         // set up SHA constants
         sha1sum(old_file, &old_sha1);
         sha1sum(new_file, &new_sha1);
-        srand(time(NULL));
+        srand(time(nullptr));
         bad_sha1_a = android::base::StringPrintf("%040x", rand());
         bad_sha1_b = android::base::StringPrintf("%040x", rand());
 
@@ -115,7 +120,7 @@ std::string ApplyPatchTest::new_file;
 
 static void cp(const std::string& src, const std::string& tgt) {
     std::string cmd = "cp " + src + " " + tgt;
-    system(&cmd[0]);
+    system(cmd.c_str());
 }
 
 static void backup_old() {
@@ -158,6 +163,7 @@ class ApplyPatchFullTest : public ApplyPatchCacheTest {
 
     static void TearDownTestCase() {
         delete output_f;
+        patches.clear();
     }
 
     static std::vector<std::unique_ptr<Value>> patches;
@@ -392,4 +398,169 @@ TEST_F(ApplyPatchDoubleCacheTest, ApplyDoubleCorruptedInNewLocation) {
             nullptr);
     ASSERT_NE(0, ap_result);
     ASSERT_FALSE(file_cmp(output_loc, new_file));
+}
+
+TEST(ApplyPatchModes, InvalidArgs) {
+    // At least two args (including the filename).
+    ASSERT_EQ(2, applypatch_modes(1, (const char*[]){ "applypatch" }));
+
+    // Unrecognized args.
+    ASSERT_EQ(2, applypatch_modes(2, (const char*[]){ "applypatch", "-x" }));
+}
+
+TEST(ApplyPatchModes, PatchMode) {
+    std::string boot_img = from_testdata_base("boot.img");
+    size_t boot_img_size;
+    std::string boot_img_sha1;
+    sha1sum(boot_img, &boot_img_sha1, &boot_img_size);
+
+    std::string recovery_img = from_testdata_base("recovery.img");
+    size_t recovery_img_size;
+    std::string recovery_img_sha1;
+    sha1sum(recovery_img, &recovery_img_sha1, &recovery_img_size);
+
+    std::string bonus_file = from_testdata_base("bonus.file");
+
+    // applypatch -b <bonus-file> <src-file> <tgt-file> <tgt-sha1> <tgt-size> <src-sha1>:<patch>
+    TemporaryFile tmp1;
+    std::vector<const char*> args = {
+          "applypatch",
+          "-b",
+          bonus_file.c_str(),
+          boot_img.c_str(),
+          tmp1.path,
+          recovery_img_sha1.c_str(),
+          std::to_string(recovery_img_size).c_str(),
+          (boot_img_sha1 + ":" + from_testdata_base("recovery-from-boot.p")).c_str()};
+    ASSERT_EQ(0, applypatch_modes(args.size(), args.data()));
+
+    // applypatch <src-file> <tgt-file> <tgt-sha1> <tgt-size> <src-sha1>:<patch>
+    TemporaryFile tmp2;
+    std::vector<const char*> args2 = {
+          "applypatch",
+          boot_img.c_str(),
+          tmp2.path,
+          recovery_img_sha1.c_str(),
+          std::to_string(recovery_img_size).c_str(),
+          (boot_img_sha1 + ":" + from_testdata_base("recovery-from-boot-with-bonus.p")).c_str()};
+    ASSERT_EQ(0, applypatch_modes(args2.size(), args2.data()));
+
+    // applypatch -b <bonus-file> <src-file> <tgt-file> <tgt-sha1> <tgt-size> \
+    //               <src-sha1-fake>:<patch1> <src-sha1>:<patch2>
+    TemporaryFile tmp3;
+    std::string bad_sha1_a = android::base::StringPrintf("%040x", rand());
+    std::string bad_sha1_b = android::base::StringPrintf("%040x", rand());
+    std::vector<const char*> args3 = {
+          "applypatch",
+          "-b",
+          bonus_file.c_str(),
+          boot_img.c_str(),
+          tmp3.path,
+          recovery_img_sha1.c_str(),
+          std::to_string(recovery_img_size).c_str(),
+          (bad_sha1_a + ":" + from_testdata_base("recovery-from-boot.p")).c_str(),
+          (boot_img_sha1 + ":" + from_testdata_base("recovery-from-boot.p")).c_str(),
+          (bad_sha1_b + ":" + from_testdata_base("recovery-from-boot.p")).c_str(),
+    };
+    ASSERT_EQ(0, applypatch_modes(args3.size(), args3.data()));
+}
+
+TEST(ApplyPatchModes, PatchModeInvalidArgs) {
+    // Invalid bonus file.
+    ASSERT_NE(0, applypatch_modes(3, (const char*[]){
+          "applypatch",
+          "-b",
+          "/doesntexist"}));
+
+    std::string bonus_file = from_testdata_base("bonus.file");
+    // With bonus file, but missing args.
+    ASSERT_EQ(2, applypatch_modes(3, (const char*[]){
+          "applypatch",
+          "-b",
+          bonus_file.c_str()}));
+
+    std::string boot_img = from_testdata_base("boot.img");
+    size_t boot_img_size;
+    std::string boot_img_sha1;
+    sha1sum(boot_img, &boot_img_sha1, &boot_img_size);
+
+    std::string recovery_img = from_testdata_base("recovery.img");
+    size_t recovery_img_size;
+    std::string recovery_img_sha1;
+    sha1sum(recovery_img, &recovery_img_sha1, &recovery_img_size);
+
+    // Bonus file is not supported in flash mode.
+    // applypatch -b <bonus-file> <src-file> <tgt-file> <tgt-sha1> <tgt-size>
+    TemporaryFile tmp4;
+    std::vector<const char*> args4 = {
+          "applypatch",
+          "-b",
+          bonus_file.c_str(),
+          boot_img.c_str(),
+          tmp4.path,
+          recovery_img_sha1.c_str(),
+          std::to_string(recovery_img_size).c_str()
+    };
+    ASSERT_NE(0, applypatch_modes(args4.size(), args4.data()));
+
+    // Failed to parse patch args.
+    TemporaryFile tmp5;
+    std::vector<const char*> args5 = {
+          "applypatch",
+          boot_img.c_str(),
+          tmp5.path,
+          recovery_img_sha1.c_str(),
+          std::to_string(recovery_img_size).c_str(),
+          ("invalid-sha1:filename" + from_testdata_base("recovery-from-boot-with-bonus.p")).c_str(),
+    };
+    ASSERT_NE(0, applypatch_modes(args5.size(), args5.data()));
+
+    // Target size cannot be zero.
+    TemporaryFile tmp6;
+    std::vector<const char*> args6 = {
+          "applypatch",
+          boot_img.c_str(),
+          tmp6.path,
+          recovery_img_sha1.c_str(),
+          "0",  // target size
+          (boot_img_sha1 + ":" + from_testdata_base("recovery-from-boot-with-bonus.p")).c_str()};
+    ASSERT_NE(0, applypatch_modes(args6.size(), args6.data()));
+}
+
+TEST(ApplyPatchModes, CheckModeInvalidArgs) {
+    // Insufficient args.
+    ASSERT_EQ(2, applypatch_modes(2, (const char*[]){
+          "applypatch",
+          "-c"}));
+}
+
+TEST(ApplyPatchModes, SpaceModeInvalidArgs) {
+    // Insufficient args.
+    ASSERT_EQ(2, applypatch_modes(2, (const char*[]){
+          "applypatch",
+          "-s"}));
+
+    // Invalid bytes arg.
+    ASSERT_EQ(1, applypatch_modes(3, (const char*[]){
+          "applypatch",
+          "-s",
+          "x"}));
+
+    // 0 is invalid.
+    ASSERT_EQ(1, applypatch_modes(3, (const char*[]){
+          "applypatch",
+          "-s",
+          "0"}));
+
+    // 0x10 is fine.
+    ASSERT_EQ(0, applypatch_modes(3, (const char*[]){
+          "applypatch",
+          "-s",
+          "0x10"}));
+}
+
+TEST(ApplyPatchModes, ShowLicenses) {
+    ASSERT_EQ(0, applypatch_modes(2, (const char*[]){
+          "applypatch",
+          "-l"}));
 }
