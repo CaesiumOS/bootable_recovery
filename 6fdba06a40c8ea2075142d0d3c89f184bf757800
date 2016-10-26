@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e78b3_6610e4ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "insufficient. you also need to verify the logs written via pmsg are rotated properly.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_86389092",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "what is \"LALT\"?\n\n(it was using ALT for alternative)",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_860df0e4",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "can we factor this function out? it\u0027s confusing to have a dedicate rotate_logs.h/.cpp and another rotate_logs()",
+      "range": {
+        "startLine": 439,
+        "startChar": 12,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_c6f618bc",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "do we need anything from this header?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_0601e0b3",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "static_cast",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_2606dccb",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "this function does seem to belong here. it doesn\u0027t have a direct connection to \"rotate_log\".",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_a6f10cc7",
+        "filename": "rotate_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T20:02:02Z",
+      "side": 1,
+      "message": "these two parameters look weird. it seems you need them when comparing the filename against \"LAST_LOG\" and \"LAST_KMSG\"? can you find a better way?\n\n(even with the current code, they should be const std::string\u0026)",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
