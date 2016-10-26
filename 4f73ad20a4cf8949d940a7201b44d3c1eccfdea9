@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e78b3_26417c03",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-10-26T19:57:20Z",
+      "side": 1,
+      "message": "returning a pointer to a temporary. return std::string instead?",
+      "revId": "4f73ad20a4cf8949d940a7201b44d3c1eccfdea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
