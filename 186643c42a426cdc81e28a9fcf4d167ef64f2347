@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e78b3_71dfc04e",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-26T21:37:27Z",
+      "side": 1,
+      "message": "misaligned... PS4 fixed this.",
+      "range": {
+        "startLine": 527,
+        "startChar": 4,
+        "endLine": 533,
+        "endChar": 6
+      },
+      "revId": "186643c42a426cdc81e28a9fcf4d167ef64f2347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
