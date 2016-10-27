@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "218e78b3_f1611052",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-27T23:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218e78b3_86389092",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218e78b3_860df0e4",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2016-10-26T20:02:02Z",
       "side": 1,
       "message": "can we factor this function out? it\u0027s confusing to have a dedicate rotate_logs.h/.cpp and another rotate_logs()",
+      "range": {
+        "startLine": 439,
+        "startChar": 12,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_d10c141f",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-27T23:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218e78b3_860df0e4",
       "range": {
         "startLine": 439,
         "startChar": 12,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "218e78b3_11175c2b",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-27T23:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218e78b3_c6f618bc",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218e78b3_0601e0b3",
         "filename": "rotate_log.cpp",
         "patchSetId": 3
@@ -105,6 +177,30 @@
       "writtenOn": "2016-10-26T20:02:02Z",
       "side": 1,
       "message": "static_cast",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_31fc58c7",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-27T23:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218e78b3_0601e0b3",
       "range": {
         "startLine": 37,
         "startChar": 31,
@@ -151,6 +247,30 @@
       "writtenOn": "2016-10-26T20:02:02Z",
       "side": 1,
       "message": "these two parameters look weird. it seems you need them when comparing the filename against \"LAST_LOG\" and \"LAST_KMSG\"? can you find a better way?\n\n(even with the current code, they should be const std::string\u0026)",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "6fdba06a40c8ea2075142d0d3c89f184bf757800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_b10788fa",
+        "filename": "rotate_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-10-27T23:42:05Z",
+      "side": 1,
+      "message": "I thought about declare extern LAST_LOG as in rotate.cpp, but it looks too nasty to drop the \u0027static\u0027 in recovery.cpp?",
+      "parentUuid": "218e78b3_a6f10cc7",
       "range": {
         "startLine": 25,
         "startChar": 4,
