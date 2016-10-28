@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466e220f_792743cf",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-28T20:39:49Z",
+      "side": 1,
+      "message": "testcases that cover this function (and other *Mode functions) are WIP. they will come in follow-up CLs.",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "23ae056b5473f486ce416b083f069d563d083d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

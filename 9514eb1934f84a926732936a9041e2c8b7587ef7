@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466e220f_39faeb07",
+        "filename": "applypatch/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-28T20:39:49Z",
+      "side": 0,
+      "message": "This is the bug that I initially tried to fix in this CL.\n\npatches.push_back could reallocate new space for its elements. So patch_ptrs could have garbage pointers for patches[0]/[1]/... We need to set patch_ptrs by having a separate loop after pushing _all_ the elements into patches (or resize patches prior to this loop).",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "9514eb1934f84a926732936a9041e2c8b7587ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
