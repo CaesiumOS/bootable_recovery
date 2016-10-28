@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466e220f_5f27c7e5",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-10-28T23:47:22Z",
+      "side": 1,
+      "message": "ps2 changed the signature here to allow using ASSERT_NE inside the function.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "fada91ccf2b31d69d72899388b1833186d763d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
