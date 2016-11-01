@@ -22,6 +22,30 @@
       "revId": "209c6597ffb1974093a495cd400a2e254798a09b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_c5261ed2",
+        "filename": "updater/install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-01T22:04:07Z",
+      "side": 1,
+      "message": "Double checked the wipe_block_device in ext4_utils/wipe.c. It indeed returns 0 on success. Looks like the old code is wrong.",
+      "parentUuid": "3ca3ff16_15de53f7",
+      "range": {
+        "startLine": 1273,
+        "startChar": 8,
+        "endLine": 1273,
+        "endChar": 15
+      },
+      "revId": "209c6597ffb1974093a495cd400a2e254798a09b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
