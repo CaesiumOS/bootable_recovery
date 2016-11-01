@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6dd565f_9ff8630d",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-01T18:42:21Z",
+      "side": 1,
+      "message": "we may also move this const into rotate_logs",
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_5f52fb4e",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-01T18:42:21Z",
+      "side": 1,
+      "message": "it seems the reason of having \"param-\u003elast_kmsg_file\" and \"param-\u003elast_log_file\" is to filter out files like \".../recovery/last_log\" and \".../recovery/last_kmsg\"? They just differ a bit when coming from different callers (one needs /cache/recovery/...\" while the other wants \"/data/misc/recovery/...\")?\n\nIf that\u0027s the case, why don\u0027t we put the filter \"recovery/last_kmsg\" and \"recovery/last_log\" in rotate_log.cpp and stop passing them in \"RotateParameters\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 63
+      },
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_3409960b",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-01T18:42:21Z",
+      "side": 1,
+      "message": "this is just \"number[0]\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 21,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_df2cabcd",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-01T18:42:21Z",
+      "side": 1,
+      "message": "just a heads-up this is the other item to be addressed in b/32067516.",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_1fe59360",
+        "filename": "rotate_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-01T18:42:21Z",
+      "side": 1,
+      "message": "shall we use \"rotate_logs.cpp/.h\" instead?",
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
