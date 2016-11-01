@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6dd565f_9f9e239b",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-01T19:23:04Z",
+      "side": 1,
+      "message": "nit. the intent looks weird here",
+      "range": {
+        "startLine": 427,
+        "startChar": 6,
+        "endLine": 427,
+        "endChar": 23
+      },
+      "revId": "1f29d53875afd3da653703dfd06c892b7e2158c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
