@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "46cc62f9_46c032e5",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-02T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6dd565f_5f52fb4e",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 63
+      },
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6dd565f_3409960b",
         "filename": "rotate_log.cpp",
         "patchSetId": 4
@@ -53,6 +77,30 @@
       "writtenOn": "2016-11-01T18:42:21Z",
       "side": 1,
       "message": "this is just \"number[0]\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 21,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_66756ee7",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-02T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6dd565f_3409960b",
       "range": {
         "startLine": 68,
         "startChar": 21,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "46cc62f9_0668fa12",
+        "filename": "rotate_log.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-02T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6dd565f_df2cabcd",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6dd565f_1fe59360",
         "filename": "rotate_log.h",
         "patchSetId": 4
@@ -99,6 +171,24 @@
       "writtenOn": "2016-11-01T18:42:21Z",
       "side": 1,
       "message": "shall we use \"rotate_logs.cpp/.h\" instead?",
+      "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_a6a4865c",
+        "filename": "rotate_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-02T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6dd565f_1fe59360",
       "revId": "45585d959a9654326ef6f83dd5b4554f101c7066",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
