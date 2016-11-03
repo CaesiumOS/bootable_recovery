@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cc62f9_60954e22",
+        "filename": "tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-03T01:37:39Z",
+      "side": 1,
+      "message": "Will this directory push on the device when flashing.",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 84
+      },
+      "revId": "ba198bdb99bf0daa3d41f931322beb57eaee7a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
