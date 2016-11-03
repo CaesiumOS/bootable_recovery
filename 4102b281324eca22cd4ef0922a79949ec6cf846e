@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cc62f9_7b98635d",
+        "filename": "tests/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T06:31:41Z",
+      "side": 1,
+      "message": "PS2 fixed a minor issue here \"\u003d\" \u003d\u003e \":\u003d\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "4102b281324eca22cd4ef0922a79949ec6cf846e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
