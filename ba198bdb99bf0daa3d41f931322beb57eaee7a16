@@ -22,6 +22,30 @@
       "revId": "ba198bdb99bf0daa3d41f931322beb57eaee7a16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_cd6c3a7f",
+        "filename": "tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T06:31:41Z",
+      "side": 1,
+      "message": "not sure if i get the question. for \"flashing\", did you mean \"adb sync data\"? if so, no, the directory here won\u0027t be sync\u0027d (but the one above at $OUT/data/nativetest/recovery will be sync\u0027d for running tests). or did you mean \"fastboot flash\"? that won\u0027t flash anything related to data/ or DATA/.",
+      "parentUuid": "46cc62f9_60954e22",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 84
+      },
+      "revId": "ba198bdb99bf0daa3d41f931322beb57eaee7a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
