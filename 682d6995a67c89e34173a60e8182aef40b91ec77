@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cc62f9_cd939a35",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "seems we don\u0027t need this anymore?",
+      "range": {
+        "startLine": 1410,
+        "startChar": 4,
+        "endLine": 1410,
+        "endChar": 65
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_6d9f0635",
+        "filename": "rotate_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "not needed if you have stdio.h or sys/types.h for size_t.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_4da84a65",
+        "filename": "rotate_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_8da24281",
+        "filename": "rotate_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "you should have \u003cstdio.h\u003e for rename(2), \u003csys/types.h\u003e for ssize_t",
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_2d7eae1e",
+        "filename": "rotate_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "missing a space",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_6d88a606",
+        "filename": "rotate_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "android::base::ParseUint doesn\u0027t set errno",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_0d8e520f",
+        "filename": "rotate_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "i guess we don\u0027t need to provide this parameter anymore.",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_ad98de52",
+        "filename": "rotate_logs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "static constexpr\n\nand it could be moved into rotate_logs.cpp, if we remove the first parameter to rotate_logs().",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_ed92d62e",
+        "filename": "rotate_logs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-03T15:55:41Z",
+      "side": 1,
+      "message": "seems no longer needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "682d6995a67c89e34173a60e8182aef40b91ec77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
