@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ebf51f92_1f7b93e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-04T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_54cce21c",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "11ab3909bc56b84c2006c47d6528eb3121843256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_94b48a87",
         "filename": "updater/install.cpp",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2016-11-04T21:15:30Z",
       "side": 1,
       "message": "do we have to do this in a backward and recursive way?",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "11ab3909bc56b84c2006c47d6528eb3121843256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_3f764ffc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-04T22:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_f4c18eeb",
       "range": {
         "startLine": 106,
         "startChar": 12,
