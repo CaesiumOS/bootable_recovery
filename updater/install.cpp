@@ -96,23 +96,30 @@ void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...) {
 }
 
 // Create all parent directories of name, if necessary.
-static int make_parents(char* name) {
-    char* p;
-    for (p = name + (strlen(name)-1); p > name; --p) {
-        if (*p != '/') continue;
-        *p = '\0';
-        if (make_parents(name) < 0) return -1;
-        int result = mkdir(name, 0700);
-        if (result == 0) printf("created [%s]\n", name);
-        *p = '/';
-        if (result == 0 || errno == EEXIST) {
-            // successfully created or already existed; we're done
+static int make_parents(const std::string& name) {
+    for (size_t p = name.size() - 1; p > 0; --p) {
+        if (name[p] != '/') {
+            continue;
+        }
+
+        const std::string parent = name.substr(0, p);
+        if (make_parents(parent) < 0) {
+            return -1;
+        }
+
+        int result = mkdir(name.c_str(), 0700);
+        if (result == 0) {
+            printf("created [%s]\n", name.c_str());
+            return 0;
+        } else if (errno == EEXIST) {
+            // dir already exists
             return 0;
         } else {
-            printf("failed to mkdir %s: %s\n", name, strerror(errno));
+            printf("failed to mkdir %s: %s\n", name.c_str(), strerror(errno));
             return -1;
         }
     }
+
     return 0;
 }
 
@@ -349,7 +356,7 @@ Value* RenameFn(const char* name, State* state, int argc, Expr* argv[]) {
         return ErrorAbort(state, kArgsParsingFailure, "dst_name argument to %s() can't be empty",
                           name);
     }
-    if (make_parents(&dst_name[0]) != 0) {
+    if (make_parents(dst_name) != 0) {
         return ErrorAbort(state, kFileRenameFailure, "Creating parent of %s failed, error %s",
                           dst_name.c_str(), strerror(errno));
     } else if (access(dst_name.c_str(), F_OK) == 0 && access(src_name.c_str(), F_OK) != 0) {
@@ -580,7 +587,7 @@ Value* SymlinkFn(const char* name, State* state, int argc, Expr* argv[]) {
                 ++bad;
             }
         }
-        if (make_parents(&srcs[i][0])) {
+        if (make_parents(srcs[i])) {
             printf("%s: failed to symlink %s to %s: making parents failed\n",
                     name, srcs[i].c_str(), target.c_str());
             ++bad;
