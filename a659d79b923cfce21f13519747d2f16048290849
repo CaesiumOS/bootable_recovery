@@ -22,6 +22,30 @@
       "revId": "a659d79b923cfce21f13519747d2f16048290849",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_9133fc55",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-04T19:11:54Z",
+      "side": 1,
+      "message": "My bad, the code looks as expected.",
+      "parentUuid": "ebf51f92_71e130ba",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 55
+      },
+      "revId": "a659d79b923cfce21f13519747d2f16048290849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
