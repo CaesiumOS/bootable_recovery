@@ -17,9 +17,13 @@
 #ifndef _UPDATER_INSTALL_H_
 #define _UPDATER_INSTALL_H_
 
+#include <string>
+
 struct State;
 
 void RegisterInstallFunctions();
+
+bool make_parents(const std::string& name);
 
 // uiPrintf function prints msg to screen as well as logs
 void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...)

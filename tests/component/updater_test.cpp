@@ -14,11 +14,15 @@
  * limitations under the License.
  */
 
+#include <fcntl.h>
+
 #include <string>
 
 #include <android-base/file.h>
 #include <android-base/properties.h>
 #include <android-base/test_utils.h>
+#include <android-base/unique_fd.h>
+
 #include <gtest/gtest.h>
 
 #include "edify/expr.h"
@@ -179,6 +183,24 @@ TEST_F(UpdaterTest, delete) {
     std::string script3("delete(\"/doesntexist1\", \"" + std::string(temp_file4.path) +
                         "\", \"/doesntexist2\")");
     expect("1", script3.c_str(), kNoCause);
+}
+
+TEST_F(UpdaterTest, make_parent) {
+    // Should have no action on empty string
+    ASSERT_TRUE(make_parents(""));
+
+    // Not permitted under root
+    ASSERT_FALSE(make_parents("/dat/1"));
+
+    // Return true on existing dir
+    TemporaryDir td;
+    ASSERT_TRUE(make_parents(std::string(td.path) + "/"));
+
+    // Parents creates successfully
+    std::string temp_file = std::string(td.path) + "/aaa/bbb/a.txt";
+    ASSERT_TRUE(make_parents(temp_file));
+    android::base::unique_fd fd(open(temp_file.c_str(), O_RDONLY | O_CREAT));
+    ASSERT_NE(fd, -1);
 }
 
 TEST_F(UpdaterTest, rename) {
