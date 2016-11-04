@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_71e130ba",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-04T18:52:05Z",
+      "side": 1,
+      "message": "Do we need to call rename again here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 55
+      },
+      "revId": "a659d79b923cfce21f13519747d2f16048290849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
