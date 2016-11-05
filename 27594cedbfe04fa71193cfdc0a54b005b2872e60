@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_0085f456",
+        "filename": "otautil/SysUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-11-05T23:55:26Z",
+      "side": 1,
+      "message": "(remember assert doesn\u0027t actually do anything, so you probably want to delete this or switch to CHECK depending on whether or not you care.)",
+      "revId": "27594cedbfe04fa71193cfdc0a54b005b2872e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
