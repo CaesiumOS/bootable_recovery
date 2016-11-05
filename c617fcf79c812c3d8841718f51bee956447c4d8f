@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_2517626c",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "not always the case. you can use /proc instead",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 41
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_851c568d",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "this is a weird combination...",
+      "range": {
+        "startLine": 202,
+        "startChar": 56,
+        "endLine": 202,
+        "endChar": 74
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_65216ac9",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "expected, actual",
+      "range": {
+        "startLine": 203,
+        "startChar": 14,
+        "endLine": 203,
+        "endChar": 20
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_0510666b",
+        "filename": "updater/include/updater/install.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "prefer to not expose this function. can you put your tests as part of rename test?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_65fa0a05",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "is_dir",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_2500021b",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "nit: you can just combine into one line?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_a52cf2af",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "may be helpful to dump both of name and dir_path, so we know where it failed",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_45454e64",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-05T01:02:59Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 357,
+        "endChar": 36
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
