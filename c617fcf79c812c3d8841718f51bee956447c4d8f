@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "ebf51f92_050ea6e2",
+        "filename": "updater/include/updater/install.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-07T18:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_0510666b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_65fa0a05",
         "filename": "updater/install.cpp",
         "patchSetId": 2
@@ -105,6 +129,30 @@
       "writtenOn": "2016-11-05T01:02:59Z",
       "side": 1,
       "message": "is_dir",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_e50a7acc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-07T18:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_65fa0a05",
       "range": {
         "startLine": 98,
         "startChar": 12,
@@ -140,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "ebf51f92_45d9ce3c",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-07T18:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_2500021b",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_a52cf2af",
         "filename": "updater/install.cpp",
         "patchSetId": 2
@@ -151,6 +223,30 @@
       "writtenOn": "2016-11-05T01:02:59Z",
       "side": 1,
       "message": "may be helpful to dump both of name and dir_path, so we know where it failed",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 63
+      },
+      "revId": "c617fcf79c812c3d8841718f51bee956447c4d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_25de4226",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-07T18:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_a52cf2af",
       "range": {
         "startLine": 120,
         "startChar": 24,
