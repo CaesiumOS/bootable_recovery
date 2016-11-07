@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bde5729_9d2f83a4",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2016-11-07T18:58:20Z",
+      "side": 1,
+      "message": "rename checks if src is an empty string, but symlink doesn\u0027t. So i added a test for symlink.",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 29
+      },
+      "revId": "e9c15deee57d9b38cefdc76b3c5ef2d5f7391164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
