@@ -22,6 +22,30 @@
       "revId": "10d987fd5615421fd001e116464e1188b105c882",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bde5729_a34dfee1",
+        "filename": "tests/unit/sysutil_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-07T21:02:25Z",
+      "side": 1,
+      "message": "Done (here and below)",
+      "parentUuid": "2bde5729_a0b41420",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "10d987fd5615421fd001e116464e1188b105c882",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
