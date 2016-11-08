@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bde5729_f73980ec",
+        "filename": "tests/manual/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-08T02:08:06Z",
+      "side": 1,
+      "message": "just merge this file into bootable/recovery/README.md so that we can find all the test instructions at one place? could be something like \"Running the manual tests\".",
+      "revId": "78922c40253ba3416067138052f194baa43e730b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
