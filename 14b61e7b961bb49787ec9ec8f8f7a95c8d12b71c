@@ -22,6 +22,30 @@
       "revId": "14b61e7b961bb49787ec9ec8f8f7a95c8d12b71c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_2421f765",
+        "filename": "otautil/SysUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-08T22:36:40Z",
+      "side": 1,
+      "message": "to cover the SIZE_MAX at L100 and L137",
+      "parentUuid": "2bde5729_6b73c0ca",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "14b61e7b961bb49787ec9ec8f8f7a95c8d12b71c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
