@@ -1,0 +1,9 @@
+Autosubmit+1: Tianjie Xu <xunchang@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Tianjie Xu <xunchang@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Submitted-by: Tianjie Xu <xunchang@google.com>
+Submitted-at: Wed, 09 Nov 2016 23:52:52 +0000
+Reviewed-on: https://android-review.googlesource.com/301639
+Project: platform/bootable/recovery
+Branch: refs/heads/master
