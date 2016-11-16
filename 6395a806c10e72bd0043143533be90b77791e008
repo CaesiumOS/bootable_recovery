@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "503c1cf2_53c04d36",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-16T18:18:23Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 20
+      },
+      "revId": "6395a806c10e72bd0043143533be90b77791e008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "503c1cf2_b3ac3988",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-16T18:18:23Z",
+      "side": 1,
+      "message": "prefer static_cast\n\n(and the line should be wrapped)",
+      "range": {
+        "startLine": 158,
+        "startChar": 81,
+        "endLine": 158,
+        "endChar": 90
+      },
+      "revId": "6395a806c10e72bd0043143533be90b77791e008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
