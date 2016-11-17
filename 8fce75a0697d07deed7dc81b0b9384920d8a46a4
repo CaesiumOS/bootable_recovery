@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "503c1cf2_3d8e2650",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-11-17T16:12:14Z",
+      "side": 1,
+      "message": "lots of fd leaks in this function. unique_fd?\n\n(not new one though, so fine to punt to another CL.)",
+      "revId": "8fce75a0697d07deed7dc81b0b9384920d8a46a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
