@@ -26,7 +26,8 @@ LOCAL_SHARED_LIBRARIES := \
     libhardware \
     liblog \
     libutils \
-    libhidl \
+    libhidlbase \
+    libhidltransport \
     android.hardware.boot@1.0
 
 LOCAL_CFLAGS := -Werror
