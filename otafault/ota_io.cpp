@@ -74,6 +74,13 @@ int ota_close(int fd) {
     return close(fd);
 }
 
+int ota_close(unique_fd& fd) {
+    int fd_ = fd.release();
+    // descriptors can be reused, so make sure not to leave them in the cache
+    filename_cache.erase(fd_);
+    return close(fd_);
+}
+
 int ota_fclose(FILE* fh) {
     filename_cache.erase((intptr_t)fh);
     return fclose(fh);
