@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0d632b_b91ab22f",
+        "filename": "otafault/ota_io.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-11-28T20:20:49Z",
+      "side": 1,
+      "message": "the cache doesn\u0027t have a lock because recovery is all single-threaded?",
+      "revId": "358c2ec1dca24d48a503b441d38545ace021ea8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
