@@ -16,6 +16,24 @@
       "revId": "358c2ec1dca24d48a503b441d38545ace021ea8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0d632b_cfdfd850",
+        "filename": "otafault/ota_io.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-28T22:25:21Z",
+      "side": 1,
+      "message": "that looks like a bug: we do have multi-threaded codes in updater/blockimg.cpp. filed b/33173924 to track the issue.",
+      "parentUuid": "4d0d632b_b91ab22f",
+      "revId": "358c2ec1dca24d48a503b441d38545ace021ea8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
