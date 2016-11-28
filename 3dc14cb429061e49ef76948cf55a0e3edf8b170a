@@ -34,6 +34,24 @@
       "revId": "3dc14cb429061e49ef76948cf55a0e3edf8b170a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0d632b_56d92540",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-11-28T18:59:30Z",
+      "side": 1,
+      "message": "ah, i didn\u0027t notice that you\u0027d kept the non-unique variant. (do we need it, or should everything be unique?)",
+      "parentUuid": "4d0d632b_b685212a",
+      "revId": "3dc14cb429061e49ef76948cf55a0e3edf8b170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
