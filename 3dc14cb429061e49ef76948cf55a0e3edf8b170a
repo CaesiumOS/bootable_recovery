@@ -16,6 +16,24 @@
       "revId": "3dc14cb429061e49ef76948cf55a0e3edf8b170a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0d632b_b685212a",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-11-28T18:53:13Z",
+      "side": 1,
+      "message": "Because now we have two overloaded functions of ota_fclose: ota_fclose(FILE*) and ota_fclose(unique_ptr). I didn\u0027t find a clean way to specify the argument with decltype...\n\nbootable/recovery/applypatch/applypatch.cpp:122:34: error: reference to overloaded function could not be resolved; did you mean to call it?\n  std::unique_ptr\u003cFILE, decltype(\u0026ota_fclose)\u003e dev(ota_fopen(partition, \"rb\"), ota_fclose);\n                                 ^~~~~~~~~~~\nbootable/recovery/otafault/ota_io.h:67:5: note: possible target for call\nint ota_fclose(std::unique_ptr\u003cFILE, int (*)(FILE*)\u003e\u0026 fh);\n    ^\nbootable/recovery/otafault/ota_io.h:45:5: note: possible target for call\nint ota_fclose(FILE* fh);",
+      "parentUuid": "4d0d632b_b6d88181",
+      "revId": "3dc14cb429061e49ef76948cf55a0e3edf8b170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
