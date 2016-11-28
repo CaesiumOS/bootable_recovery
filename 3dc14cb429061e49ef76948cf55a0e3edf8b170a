@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0d632b_b6d88181",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-11-28T18:41:33Z",
+      "side": 1,
+      "message": "why change the decltype? (i personally like decltype because it means i don\u0027t have to think!)",
+      "revId": "3dc14cb429061e49ef76948cf55a0e3edf8b170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
