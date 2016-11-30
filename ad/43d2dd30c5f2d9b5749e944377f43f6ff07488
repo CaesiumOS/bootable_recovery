@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Alex Deymo <deymo@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Verified+1: Connor O'Brien <connoro@google.com>
+Submitted-by: Connor O'Brien <connoro@google.com>
+Submitted-at: Wed, 30 Nov 2016 18:58:53 +0000
+Reviewed-on: https://android-review.googlesource.com/305873
+Project: platform/bootable/recovery
+Branch: refs/heads/master
