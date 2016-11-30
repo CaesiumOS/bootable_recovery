@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f01d104e_a8d457d8",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-11-30T21:34:48Z",
+      "side": 1,
+      "message": "PLOG?",
+      "revId": "4a104d26e3679fd1cc1717641bfcb377f69a0873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
