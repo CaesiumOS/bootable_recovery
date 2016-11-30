@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f01d104e_a7b727b5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1087718
+      },
+      "writtenOn": "2016-11-30T19:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01d104e_50563221",
+      "range": {
+        "startLine": 453,
+        "startChar": 44,
+        "endLine": 453,
+        "endChar": 47
+      },
+      "revId": "725ab8a80218e97056d54db9b42f3faa63486e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f01d104e_70532e30",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f01d104e_c7b423b3",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1087718
+      },
+      "writtenOn": "2016-11-30T19:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01d104e_70532e30",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 1
+      },
+      "revId": "725ab8a80218e97056d54db9b42f3faa63486e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f01d104e_5084725d",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2016-11-30T01:56:16Z",
       "side": 1,
       "message": "let\u0027s also dump the ret value before returning -1.\n\n(same below at L571)",
+      "revId": "725ab8a80218e97056d54db9b42f3faa63486e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f01d104e_07147bb9",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1087718
+      },
+      "writtenOn": "2016-11-30T19:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01d104e_5084725d",
       "revId": "725ab8a80218e97056d54db9b42f3faa63486e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
