@@ -27,6 +27,7 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/types.h>
+#include <dirent.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -48,6 +49,8 @@
 static constexpr int UI_WAIT_KEY_TIMEOUT_SEC = 120;
 static constexpr const char* BRIGHTNESS_FILE = "/sys/class/leds/lcd-backlight/brightness";
 static constexpr const char* MAX_BRIGHTNESS_FILE = "/sys/class/leds/lcd-backlight/max_brightness";
+static constexpr const char* POWER_SUPPLY_SYSFS_PATH = "/sys/class/power_supply";
+static constexpr const char* ANDROID_USB_STATE_PATH = "/sys/class/android_usb/android0/state";
 
 RecoveryUI::RecoveryUI()
     : locale_(""),
@@ -329,22 +332,120 @@ int RecoveryUI::WaitKey() {
   return key;
 }
 
-bool RecoveryUI::IsUsbConnected() {
-    int fd = open("/sys/class/android_usb/android0/state", O_RDONLY);
-    if (fd < 0) {
-        printf("failed to open /sys/class/android_usb/android0/state: %s\n",
-               strerror(errno));
-        return 0;
+// Populate charger_names with all chargers found.
+void RecoveryUI::FindChargers() {
+    const char* name;
+    char buf[128], *cp;
+    ssize_t count;
+    int fd, i, err;
+    DIR* dir;
+    struct dirent* entry;
+    std::string path;
+
+    dir = opendir(POWER_SUPPLY_SYSFS_PATH);
+    if (dir == NULL) {
+        printf("failed to open \"%s\": %s\n", POWER_SUPPLY_SYSFS_PATH, strerror(errno));
+        return;
     }
 
-    char buf;
-    // USB is connected if android_usb state is CONNECTED or CONFIGURED.
-    int connected = (TEMP_FAILURE_RETRY(read(fd, &buf, 1)) == 1) && (buf == 'C');
-    if (close(fd) < 0) {
-        printf("failed to close /sys/class/android_usb/android0/state: %s\n",
-               strerror(errno));
+    while (entry = readdir(dir)) {
+        name = entry->d_name;
+
+        if (!strncmp(name, ".", NAME_MAX) || !strncmp(name, "..", NAME_MAX))
+            continue;
+
+        // Look for "type" file in each subdirectory
+        path = std::string(POWER_SUPPLY_SYSFS_PATH) + "/" + name + "/type";
+        fd = open(path.c_str(), O_RDONLY, 0);
+        if (fd < 0) {
+            printf("failed to open \"%s\": %s\n", path.c_str(), strerror(errno));
+            continue;
+        }
+
+        count = TEMP_FAILURE_RETRY(read(fd, buf, sizeof(buf)));
+        err = errno;
+
+        if (close(fd) < 0)
+            printf("failed to close \"%s\": %s\n", path.c_str(), strerror(errno));
+
+        if (count <= 0) {
+            printf("failed to read \"%s\": %s\n", path.c_str(), strerror(err));
+            continue;
+        }
+
+        if (count < sizeof(buf)) {
+            // Sysfs strings end with a newline
+            cp = (char*)memrchr(buf, '\n', count);
+            if (cp)
+                *cp = '\0';
+            else
+                continue;
+        }
+
+        // Check recognized charger types are accessible and add them to charger_names
+        for (i = 0; charger_types[i]; i++) {
+            if (!strncmp(buf, charger_types[i], sizeof(buf))) {
+                path = std::string(POWER_SUPPLY_SYSFS_PATH) + "/" + name + "/online";
+                if (access(path.c_str(), F_OK) == 0) {
+                    charger_names.push_back(std::string(name));
+                    break;
+                }
+            }
+        }
     }
-    return connected;
+
+    closedir(dir);
+}
+
+bool RecoveryUI::IsUsbConnected() {
+    size_t i;
+    int fd;
+    char buf;
+    bool connected;
+    static bool initialized = false;
+    std::string path;
+
+    // Init() is virtual, so we cannot call FindChargers() there.
+    if (!initialized) {
+        FindChargers();
+        initialized = true;
+    }
+
+    if (charger_names.size() > 0) {
+        // Look for any online charger in charger_names.
+        for (i = 0; i < charger_names.size(); i++) {
+            path = std::string(POWER_SUPPLY_SYSFS_PATH) + "/" + charger_names[i] + "/online";
+
+            fd = open(path.c_str(), O_RDONLY);
+            if (fd < 0) {
+                printf("failed to open \"%s\": %s\n", path.c_str(), strerror(errno));
+                continue;
+            }
+
+            connected = (TEMP_FAILURE_RETRY(read(fd, &buf, 1)) == 1) && (buf == '1');
+            if (close(fd) < 0)
+                printf("failed to close \"%s\": %s\n", path.c_str(), strerror(errno));
+
+            if (connected)
+                return true;
+        }
+    } else { // Not on a mobile device
+        fd = open(ANDROID_USB_STATE_PATH, O_RDONLY);
+        if (fd < 0) {
+            printf("failed to open \"%s\": %s\n", ANDROID_USB_STATE_PATH, strerror(errno));
+            return false;
+        }
+
+        // USB is connected if android_usb state is CONNECTED or CONFIGURED.
+        connected = (TEMP_FAILURE_RETRY(read(fd, &buf, 1)) == 1) && (buf == 'C');
+        if (close(fd) < 0)
+            printf("failed to close \"%s\": %s\n", ANDROID_USB_STATE_PATH, strerror(errno));
+
+        if (connected)
+            return true;
+    }
+
+    return false;
 }
 
 bool RecoveryUI::IsKeyPressed(int key) {

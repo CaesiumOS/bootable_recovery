@@ -22,6 +22,7 @@
 #include <time.h>
 
 #include <string>
+#include <vector>
 
 // Abstract class for controlling the user interface during recovery.
 class RecoveryUI {
@@ -149,6 +150,8 @@ class RecoveryUI {
     bool enable_reboot;                // under key_queue_mutex
     int rel_sum;
 
+    std::vector<std::string> charger_names;
+
     int consecutive_power_keys;
     int last_key;
 
@@ -168,6 +171,24 @@ class RecoveryUI {
     int OnInputEvent(int fd, uint32_t epevents);
     void ProcessKey(int key_code, int updown);
 
+    // Must match kernel *charger* types from power_supply_show_property() and
+    // recognized by healthd's BatteryMonitor.
+    const char* charger_types[12] = {
+        "UPS",
+        "Mains",
+        "USB",
+        "USB_DCP",
+        "USB_HVDCP",
+        "USB_CDP",
+        "USB_ACA",
+        "USB_C",
+        "USB_PD",
+        "USB_PD_DRP",
+        "Wireless",
+        NULL,
+    };
+
+    void FindChargers();
     bool IsUsbConnected();
 
     static void* time_key_helper(void* cookie);
