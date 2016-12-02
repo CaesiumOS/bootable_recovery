@@ -16,7 +16,7 @@
 
 #include "ui.h"
 
-#include <errno.h>
+#include <dirent.h>
 #include <fcntl.h>
 #include <linux/input.h>
 #include <pthread.h>
@@ -32,6 +32,7 @@
 
 #include <functional>
 #include <string>
+#include <unordered_set>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
@@ -48,6 +49,8 @@
 static constexpr int UI_WAIT_KEY_TIMEOUT_SEC = 120;
 static constexpr const char* BRIGHTNESS_FILE = "/sys/class/leds/lcd-backlight/brightness";
 static constexpr const char* MAX_BRIGHTNESS_FILE = "/sys/class/leds/lcd-backlight/max_brightness";
+static constexpr const char* POWER_SUPPLY_SYSFS_PATH = "/sys/class/power_supply";
+static constexpr const char* ANDROID_USB_STATE_PATH = "/sys/class/android_usb/android0/state";
 
 RecoveryUI::RecoveryUI()
     : brightness_normal_(50),
@@ -156,6 +159,8 @@ bool RecoveryUI::Init(const std::string& /* locale */) {
   if (!InitScreensaver()) {
     LOG(INFO) << "Screensaver disabled";
   }
+
+  FindChargers();
 
   pthread_create(&input_thread_, nullptr, InputThreadLoop, nullptr);
   return true;
@@ -469,20 +474,81 @@ int RecoveryUI::WaitKey() {
   return key;
 }
 
-bool RecoveryUI::IsUsbConnected() {
-  int fd = open("/sys/class/android_usb/android0/state", O_RDONLY);
-  if (fd < 0) {
-    printf("failed to open /sys/class/android_usb/android0/state: %s\n", strerror(errno));
-    return 0;
+// Populate chargers with all chargers found.
+void RecoveryUI::FindChargers() {
+  // Must match kernel *charger* types from power_supply_show_property() and recognized by healthd's
+  // BatteryMonitor.
+  static const std::unordered_set<std::string> kKnownChargerTypes = {
+    "UPS",
+    "Mains",
+    "USB",
+    "USB_DCP",
+    "USB_HVDCP",
+    "USB_CDP",
+    "USB_ACA",
+    "USB_C",
+    "USB_PD",
+    "USB_PD_DRP",
+    "Wireless",
+  };
+
+  chargers_.clear();
+
+  std::unique_ptr<DIR, decltype(&closedir)> dir(opendir(POWER_SUPPLY_SYSFS_PATH), closedir);
+  if (dir == nullptr) {
+    PLOG(ERROR) << "Failed to open \"" << POWER_SUPPLY_SYSFS_PATH << "\"";
+    return;
   }
 
-  char buf;
-  // USB is connected if android_usb state is CONNECTED or CONFIGURED.
-  int connected = (TEMP_FAILURE_RETRY(read(fd, &buf, 1)) == 1) && (buf == 'C');
-  if (close(fd) < 0) {
-    printf("failed to close /sys/class/android_usb/android0/state: %s\n", strerror(errno));
+  struct dirent* entry;
+  while ((entry = readdir(dir.get())) != nullptr) {
+    std::string name(entry->d_name);
+    if (name == "." || name == "..") continue;
+
+    // Look for "type" file in each subdirectory.
+    std::string type_path = std::string(POWER_SUPPLY_SYSFS_PATH) + "/" + name + "/type";
+    std::string type;
+    if (!android::base::ReadFileToString(type_path, &type)) {
+      PLOG(WARNING) << "Failed to read \"" << type_path << "\"";
+      continue;
+    }
+
+    // Check recognized charger types are accessible and add them to chargers.
+    if (kKnownChargerTypes.find(android::base::Trim(type)) != kKnownChargerTypes.end()) {
+      std::string online_path = std::string(POWER_SUPPLY_SYSFS_PATH) + "/" + name + "/online";
+      if (access(online_path.c_str(), F_OK) == 0) {
+        chargers_.push_back(name);
+      }
+    }
   }
-  return connected;
+}
+
+bool RecoveryUI::IsUsbConnected() {
+  if (!chargers_.empty()) {
+    // Look for any online charger in chargers.
+    for (const std::string& charger : chargers_) {
+      std::string path = std::string(POWER_SUPPLY_SYSFS_PATH) + "/" + charger + "/online";
+      std::string state;
+      if (!android::base::ReadFileToString(path, &state)) {
+        LOG(WARNING) << "Failed to open \"" << path << "\"";
+        continue;
+      }
+      if (!state.empty() && state[0] == '1') {
+        return true;
+      }
+    }
+  } else { // Not on a mobile device
+    std::string state;
+    if (!android::base::ReadFileToString(ANDROID_USB_STATE_PATH, &state)) {
+      PLOG(ERROR) << "Failed to open \"" << ANDROID_USB_STATE_PATH << "\"";
+      return false;
+    }
+    // USB is connected if android_usb state is CONNECTED or CONFIGURED.
+    if (!state.empty() && state[0] == 'C') {
+      return true;
+    }
+  }
+  return false;
 }
 
 bool RecoveryUI::IsKeyPressed(int key) {

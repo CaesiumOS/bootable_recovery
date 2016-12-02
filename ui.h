@@ -22,6 +22,7 @@
 #include <time.h>
 
 #include <string>
+#include <vector>
 
 // Abstract class for controlling the user interface during recovery.
 class RecoveryUI {
@@ -175,6 +176,7 @@ class RecoveryUI {
   int OnInputEvent(int fd, uint32_t epevents);
   void ProcessKey(int key_code, int updown);
 
+  void FindChargers();
   bool IsUsbConnected();
 
   static void* time_key_helper(void* cookie);
@@ -212,6 +214,8 @@ class RecoveryUI {
   bool is_bootreason_recovery_ui_;
 
   pthread_t input_thread_;
+
+  std::vector<std::string> chargers_;
 
   ScreensaverState screensaver_state_;
 
