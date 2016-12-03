@@ -22,6 +22,29 @@
       "revId": "5b230430eb91d8e4377a3bdc1a2f12ad9afb8968",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_77a71a90",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-03T02:01:28Z",
+      "side": 1,
+      "message": "seems i have overlooked an issue by doing this way. boot_recovery will be always sizeof(boot.recovery)-byte long, with potential non-zero bytes after \u0027\\0\u0027 (e.g. \"abc\\0def\"). \"def\" will be parsed as a valid token with android::base::Split(), which will be error-prone.\n\ni guess a better way is to set boot.recovery[sizeof(boot.recovery) - 1] \u003d \u0027\\0\u0027, and construct boot_recovery with std::string(boot.recovery) instead.",
+      "range": {
+        "startLine": 336,
+        "startChar": 32,
+        "endLine": 336,
+        "endChar": 82
+      },
+      "revId": "5b230430eb91d8e4377a3bdc1a2f12ad9afb8968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
