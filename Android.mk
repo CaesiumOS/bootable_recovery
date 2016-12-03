@@ -77,6 +77,9 @@ LOCAL_STATIC_LIBRARIES := \
     libbatterymonitor \
     libbootloader_message \
     libext4_utils_static \
+    libext2fs \
+    libext2_uuid_static \
+    libext2_com_err \
     libsparse_static \
     libziparchive \
     libotautil \
