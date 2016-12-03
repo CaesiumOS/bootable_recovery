@@ -45,6 +45,30 @@
       "revId": "5b230430eb91d8e4377a3bdc1a2f12ad9afb8968",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_179e9e3d",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-12-03T02:03:21Z",
+      "side": 1,
+      "message": "doesn\u0027t L313 ensure that it\u0027s zero-initialized?",
+      "parentUuid": "6d06a7a0_77a71a90",
+      "range": {
+        "startLine": 336,
+        "startChar": 32,
+        "endLine": 336,
+        "endChar": 82
+      },
+      "revId": "5b230430eb91d8e4377a3bdc1a2f12ad9afb8968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
