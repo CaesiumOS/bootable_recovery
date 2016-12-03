@@ -69,6 +69,30 @@
       "revId": "5b230430eb91d8e4377a3bdc1a2f12ad9afb8968",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_97c60e37",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-03T02:06:22Z",
+      "side": 1,
+      "message": "yes, it does. but L315 may populate all the bytes with the ones in BCB",
+      "parentUuid": "6d06a7a0_179e9e3d",
+      "range": {
+        "startLine": 336,
+        "startChar": 32,
+        "endLine": 336,
+        "endChar": 82
+      },
+      "revId": "5b230430eb91d8e4377a3bdc1a2f12ad9afb8968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
