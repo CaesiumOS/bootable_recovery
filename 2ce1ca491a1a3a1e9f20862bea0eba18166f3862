@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d06a7a0_e510f139",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-05T19:34:16Z",
+      "side": 1,
+      "message": "give it a sleep(1) between each retry?",
+      "revId": "2ce1ca491a1a3a1e9f20862bea0eba18166f3862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
