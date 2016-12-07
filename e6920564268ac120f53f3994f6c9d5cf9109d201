@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_2964b527",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2016-12-07T01:39:13Z",
+      "side": 1,
+      "message": "just lose all the fixed-length crap and use std::string instead?\n\n(android::base::StringPrintf and/or operator+\u003d.)",
+      "revId": "e6920564268ac120f53f3994f6c9d5cf9109d201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
