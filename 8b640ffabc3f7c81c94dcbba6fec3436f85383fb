@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_562145c4",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-09T21:37:47Z",
+      "side": 1,
+      "message": "on a second thought about this CL, places like here are still leaking \"img\". i\u0027ll upload a CL to switch the allocation of \"img\", and remove the return value of this ReadZip() function (since it\u0027s not really used).",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 15
+      },
+      "revId": "8b640ffabc3f7c81c94dcbba6fec3436f85383fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
