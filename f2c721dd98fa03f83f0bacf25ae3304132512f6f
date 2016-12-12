@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_c1c7a457",
+        "filename": "stub_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-12-12T21:45:33Z",
+      "side": 1,
+      "message": "I\u0027m using clang format, AllowShortFunctionsOnASingleLine is set to false for this repo, is this what you want?\nI would suggest to set it to \u0027Empty\u0027.\nhttp://clang.llvm.org/docs/ClangFormatStyleOptions.html",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "f2c721dd98fa03f83f0bacf25ae3304132512f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_8473ea53",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-12-12T21:45:33Z",
+      "side": 1,
+      "message": "Should I replace this class with StubRecoveryUI?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "f2c721dd98fa03f83f0bacf25ae3304132512f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
