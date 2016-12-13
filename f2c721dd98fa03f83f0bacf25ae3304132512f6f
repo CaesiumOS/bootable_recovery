@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba99b795_02a1aa47",
+        "filename": "stub_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-12-13T21:42:52Z",
+      "side": 1,
+      "message": "Reformatted with the updated .clang-format file.",
+      "parentUuid": "1a280382_c1c7a457",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "f2c721dd98fa03f83f0bacf25ae3304132512f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_8473ea53",
         "filename": "tests/component/verifier_test.cpp",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2016-12-13T21:22:34Z",
       "side": 1,
       "message": "Document return value.",
+      "range": {
+        "startLine": 31,
+        "startChar": 57,
+        "endLine": 31,
+        "endChar": 58
+      },
+      "revId": "f2c721dd98fa03f83f0bacf25ae3304132512f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba99b795_42021274",
+        "filename": "ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-12-13T21:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a280382_9369e938",
       "range": {
         "startLine": 31,
         "startChar": 57,
