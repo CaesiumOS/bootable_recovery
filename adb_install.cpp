@@ -35,17 +35,8 @@
 #include <android-base/properties.h>
 
 static void set_usb_driver(RecoveryUI* ui, bool enabled) {
-    int fd = open("/sys/class/android_usb/android0/enable", O_WRONLY);
-    if (fd < 0) {
-        ui->Print("failed to open driver control: %s\n", strerror(errno));
-        return;
-    }
-    if (TEMP_FAILURE_RETRY(write(fd, enabled ? "1" : "0", 1)) == -1) {
-        ui->Print("failed to set driver control: %s\n", strerror(errno));
-    }
-    if (close(fd) < 0) {
-        ui->Print("failed to close driver control: %s\n", strerror(errno));
-    }
+    property_set("sys.usb.config", enabled ? "adb" : "none");
+    ui->Print("Set USB Driver: %s\n", enabled ? "Enable" : "Disable");
 }
 
 static void stop_adbd(RecoveryUI* ui) {
