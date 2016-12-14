@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba99b795_563ad4f6",
+        "filename": "tests/component/uncrypt_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-14T01:50:07Z",
+      "side": 1,
+      "message": "seems we don\u0027t need this guard: \"std::string(0, \u0027\\0\u0027) \u003d\u003d std::string(\u003csome ptr\u003e, 0)\" should always hold.\n\nPS4 changed this part.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "6b2e478fc6349e8c4e2bb1a55f6975085704ac1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
