@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a3f8799_84378ff3",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-19T17:32:29Z",
+      "side": 1,
+      "message": "not moving these defines to constexpr. because i plan to move them to \"enum class ChunkType\".",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
