@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a3f8799_dfc7a1fe",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-19T21:44:34Z",
+      "side": 1,
+      "message": "makes sense to me. i\u0027m testing checkbuild locally after specifying -DZLIB_CONST. but will probably leave that change post the holiday break...",
+      "parentUuid": "3a3f8799_bffd78fc",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a3f8799_84378ff3",
         "filename": "applypatch/include/applypatch/imgdiff.h",
         "patchSetId": 5
@@ -59,6 +83,24 @@
       "writtenOn": "2016-12-19T19:21:36Z",
       "side": 1,
       "message": "Could you verify that the patch actually has a CHUNK_DEFLATE?",
+      "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a3f8799_bc990366",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-19T21:44:34Z",
+      "side": 1,
+      "message": "Added in PS6 (also added assertion for the number of CHUNK_NORMAL/RAW entries).",
+      "parentUuid": "3a3f8799_9f835c25",
       "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
