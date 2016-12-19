@@ -104,6 +104,24 @@
       "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a3f8799_3ffd05f8",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2016-12-19T22:46:09Z",
+      "side": 1,
+      "message": "Thanks. I was actually expecting imgdiff to generate a CHUNK_RAW in this case since the overhead of CHUNK_DEFLATE (60 bytes) will probably make the patch larger, but I checked the code and it seems that it will only convert small CHUNK_NORMAL to CHUNK_RAW but not CHUNK_DEFLATE.\nWhat do you think about also convert CHUNK_DEFLATE to CHUNK_RAW in this case?",
+      "parentUuid": "3a3f8799_bc990366",
+      "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
