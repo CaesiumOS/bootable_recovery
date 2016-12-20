@@ -122,6 +122,24 @@
       "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b731d218_084fcb83",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-20T00:54:10Z",
+      "side": 1,
+      "message": "Looks like always a win to have CHUNK_RAW over CHUNK_DEFLATE if \"tgt_size \u003c patch_size + 56\"? Filed b/33759013 to track that.",
+      "parentUuid": "3a3f8799_3ffd05f8",
+      "revId": "9e88fbd3d8dc3ef6cb50bec76af0e737f01d4a1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
