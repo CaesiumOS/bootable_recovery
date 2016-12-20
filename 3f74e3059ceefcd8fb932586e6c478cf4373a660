@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b731d218_a81cdfdd",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-20T00:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b731d218_82729a4f",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "3f74e3059ceefcd8fb932586e6c478cf4373a660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b731d218_e26446fc",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b731d218_082a2bee",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-20T00:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b731d218_e26446fc",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "3f74e3059ceefcd8fb932586e6c478cf4373a660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b731d218_429372ab",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2016-12-19T22:46:09Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "3f74e3059ceefcd8fb932586e6c478cf4373a660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b731d218_e826e729",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2016-12-20T00:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b731d218_429372ab",
       "range": {
         "startLine": 59,
         "startChar": 31,
