@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_de5bb59a",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-04T02:03:21Z",
+      "side": 1,
+      "message": "isn\u0027t RecoveryUI::Init doing this now?",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 20
+      },
+      "revId": "f8d0f18f20b12fbbf08331990b248c6ff9e97af1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_be37e13d",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-04T02:03:21Z",
+      "side": 1,
+      "message": "move this code into RecoveryUI, now it\u0027s an Init parameter?",
+      "revId": "f8d0f18f20b12fbbf08331990b248c6ff9e97af1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
