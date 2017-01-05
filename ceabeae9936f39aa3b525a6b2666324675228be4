@@ -22,6 +22,29 @@
       "revId": "ceabeae9936f39aa3b525a6b2666324675228be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_0a795d30",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-05T19:33:15Z",
+      "side": 1,
+      "message": "looks like commond \"progress 0.5 1 2\\n\" was executed in the past but will report an error now. Should be Ok since \"progress\" is passed by our code from updater.",
+      "range": {
+        "startLine": 410,
+        "startChar": 12,
+        "endLine": 410,
+        "endChar": 34
+      },
+      "revId": "ceabeae9936f39aa3b525a6b2666324675228be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
