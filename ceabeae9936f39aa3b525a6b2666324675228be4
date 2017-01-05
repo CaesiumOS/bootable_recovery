@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_75f9df0a",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-05T00:38:04Z",
+      "side": 1,
+      "message": "i\u0027m avoiding reformatting this function with clang-format for easier gerrit review (PS4 is the one after formatting, where most of the lines no longer align).\n\nplan to do a no-op reformat after review but before submission...",
+      "range": {
+        "startLine": 404,
+        "startChar": 100,
+        "endLine": 404,
+        "endChar": 101
+      },
+      "revId": "ceabeae9936f39aa3b525a6b2666324675228be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
