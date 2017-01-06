@@ -45,6 +45,30 @@
       "revId": "ceabeae9936f39aa3b525a6b2666324675228be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_b9c8c90d",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-06T01:52:34Z",
+      "side": 1,
+      "message": "yes exactly. i thought about using \"\u003d\u003d 2\" vs \"\u003e\u003d 2\" when getting this CL, but felt we should capture those (buggy) cases, if any, and blame the caller. because we have the exact protocol listed above (L327 and L333).\n\n(in the worst case, it would just log the line and move forward, instead of aborting the update.)\n\ni also uploaded https://android-review.googlesource.com/#/c/319488/ to get some coverage for the \"set_progress\" and \"progress\" commands.",
+      "parentUuid": "77acba9b_0a795d30",
+      "range": {
+        "startLine": 410,
+        "startChar": 12,
+        "endLine": 410,
+        "endChar": 34
+      },
+      "revId": "ceabeae9936f39aa3b525a6b2666324675228be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
