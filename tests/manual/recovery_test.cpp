@@ -19,14 +19,22 @@
 #include <unistd.h>
 
 #include <string>
+#include <vector>
 
 #include <android-base/file.h>
 #include <android/log.h>
 #include <gtest/gtest.h>
 #include <private/android_logger.h>
 
+#include "minui/minui.h"
+#include "minui/png_helper.h"
+
 static const std::string myFilename = "/data/misc/recovery/inject.txt";
 static const std::string myContent = "Hello World\nWelcome to my recovery\n";
+
+
+static const std::string mLocale = "zu";
+static const std::string mResourceFile = "/data/images/test.png";
 
 // Failure is expected on systems that do not deliver either the
 // recovery-persist or recovery-refresh executables. Tests also require
@@ -83,4 +91,49 @@ TEST(recovery, persist) {
         "check if reconstructed on reboot\n");
   }
   EXPECT_EQ(0, unlink(myFilename.c_str()));
+}
+
+//Parse a png file and test if it's qualified for the background text image
+//under recovery.
+TEST(recovery, resource) {
+    GRSurface* surface = nullptr;
+    int result = 0;
+    png_structp png_ptr = nullptr;
+    png_infop info_ptr = nullptr;
+    png_uint_32 width, height;
+    png_byte channels;
+    std::vector<unsigned char> row;
+
+    result = open_png(mResourceFile.c_str(), &png_ptr, &info_ptr, &width, &height, &channels);
+    ASSERT_LE(0, result) << "Failed to open " << mResourceFile;
+    ASSERT_EQ(1, channels) << "Recovery expects grayscale PNG file.";
+
+    ASSERT_LT(5, static_cast<int>(width));
+    ASSERT_LT(0, static_cast<int>(height));
+    row.resize(width);
+    for (png_uint_32 y = 0; y < height; ++y) {
+        png_read_row(png_ptr, row.data(), NULL);
+        int w = (row[1] << 8) | row[0];
+        int h = (row[3] << 8) | row[2];
+        int len = row[4];
+        EXPECT_LT(0, w);
+        EXPECT_LT(0, h);
+        EXPECT_LT(0, len);
+
+        char* loc = reinterpret_cast<char*>(&row[5]);
+        printf("loc: %s\n", loc);
+        EXPECT_NE(nullptr, loc) << "Locale string is missing.";
+
+        ASSERT_GT(height, y+1+h);
+        if (matches_locale(loc, mLocale.c_str())) {
+            for (int i = 0; i < h; ++i, ++y) {
+                png_read_row(png_ptr, row.data(), NULL);
+            }
+            break;
+        } else {
+            for (int i = 0; i < h; ++i, ++y) {
+                png_read_row(png_ptr, row.data(), NULL);
+            }
+        }
+    }
 }

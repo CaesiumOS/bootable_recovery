@@ -32,6 +32,7 @@
 #include <png.h>
 
 #include "minui.h"
+#include "png_helper.h"
 
 #define SURFACE_DATA_ALIGNMENT 8
 
@@ -45,17 +46,29 @@ static GRSurface* malloc_surface(size_t data_size) {
     return surface;
 }
 
-static int open_png(const char* name, png_structp* png_ptr, png_infop* info_ptr,
-                    png_uint_32* width, png_uint_32* height, png_byte* channels) {
+static int open_png_wrapper(const char* name, png_structp* png_ptr, png_infop* info_ptr,
+                            png_uint_32* width, png_uint_32* height, png_byte* channels) {
     char resPath[256];
+    snprintf(resPath, sizeof(resPath)-1, "/res/images/%s.png", name);
+    resPath[sizeof(resPath)-1] = '\0';
+    return open_png(resPath, png_ptr, info_ptr, width, height, channels);
+}
+
+
+int open_png(const char* path, png_structp* png_ptr, png_infop* info_ptr,
+             png_uint_32* width, png_uint_32* height, png_byte* channels) {
     unsigned char header[8];
     int result = 0;
     int color_type, bit_depth;
     size_t bytesRead;
+    FILE* fp = NULL;
 
-    snprintf(resPath, sizeof(resPath)-1, "/res/images/%s.png", name);
-    resPath[sizeof(resPath)-1] = '\0';
-    FILE* fp = fopen(resPath, "rb");
+    if (path == NULL) {
+        result = -1;
+        goto exit;
+    }
+
+    fp = fopen(path, "rb");
     if (fp == NULL) {
         result = -1;
         goto exit;
@@ -208,7 +221,7 @@ int res_create_display_surface(const char* name, GRSurface** pSurface) {
 
     *pSurface = NULL;
 
-    result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
+    result = open_png_wrapper(name, &png_ptr, &info_ptr, &width, &height, &channels);
     if (result < 0) return result;
 
     surface = init_display_surface(width, height);
@@ -252,7 +265,7 @@ int res_create_multi_display_surface(const char* name, int* frames, int* fps,
     *pSurface = NULL;
     *frames = -1;
 
-    result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
+    result = open_png_wrapper(name, &png_ptr, &info_ptr, &width, &height, &channels);
     if (result < 0) return result;
 
     *frames = 1;
@@ -334,7 +347,7 @@ int res_create_alpha_surface(const char* name, GRSurface** pSurface) {
 
     *pSurface = NULL;
 
-    result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
+    result = open_png_wrapper(name, &png_ptr, &info_ptr, &width, &height, &channels);
     if (result < 0) return result;
 
     if (channels != 1) {
@@ -374,7 +387,12 @@ int res_create_alpha_surface(const char* name, GRSurface** pSurface) {
 // This function tests if a locale string stored in PNG (prefix) matches
 // the locale string provided by the system (locale).
 bool matches_locale(const char* prefix, const char* locale) {
-    if (locale == NULL) return false;
+    if (prefix == nullptr) {
+        printf("Empty locale prefix found in PNG file\n");
+        return false;
+    } else if (locale == nullptr) {
+        return false;
+    }
 
     // Return true if the whole string of prefix matches the top part of
     // locale. For instance, prefix == "en" matches locale == "en_US";
@@ -401,7 +419,7 @@ int res_create_localized_alpha_surface(const char* name,
         return result;
     }
 
-    result = open_png(name, &png_ptr, &info_ptr, &width, &height, &channels);
+    result = open_png_wrapper(name, &png_ptr, &info_ptr, &width, &height, &channels);
     if (result < 0) return result;
 
     if (channels != 1) {
