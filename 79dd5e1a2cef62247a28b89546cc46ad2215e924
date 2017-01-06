@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_7b937eab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-06T23:58:26Z",
+      "side": 1,
+      "message": "seems most the image sizes have increased ~10%? just to confirm if you have applied any of the previously used image optimizers.\n\nif so, worth mentioning the name for future reference.",
+      "range": {
+        "startLine": 10,
+        "startChar": 57,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "79dd5e1a2cef62247a28b89546cc46ad2215e924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
