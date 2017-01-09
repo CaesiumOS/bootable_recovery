@@ -40,3 +40,14 @@ Running the manual tests
 - Reboot the device immediately and run the test again. The test should save the
   contents of pmsg buffer into /data/misc/recovery/inject.txt. Test will pass if
   this file has expected contents.
+
+`ResourceTest` validates whether the png files are qualified as background text
+image under recovery.
+
+- Before testing, we need to push `files-to-test` to `test_dir` manually.
+
+    1. Check that `/data/nativetest/recovery_manual_test/` (or `/data/nativetest64/
+       recovery_manual_test/` on a 64 bit device) exits. Create one if it doesn't.
+    2. `adb push bootable/recovery/res-* /data/nativetest/recovery_manual_test`
+    3. Then, the test will automatically pickup and verify all `_text.png` files in
+       the test dir.
