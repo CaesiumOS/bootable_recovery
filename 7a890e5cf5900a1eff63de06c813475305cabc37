@@ -22,6 +22,30 @@
       "revId": "7a890e5cf5900a1eff63de06c813475305cabc37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_51b84fa3",
+        "filename": "minadbd/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-09T22:29:40Z",
+      "side": 1,
+      "message": "oops. https://android-review.googlesource.com/320095",
+      "parentUuid": "77acba9b_1bf198b2",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "7a890e5cf5900a1eff63de06c813475305cabc37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
