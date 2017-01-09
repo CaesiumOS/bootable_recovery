@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_1bf198b2",
+        "filename": "minadbd/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1043845
+      },
+      "writtenOn": "2017-01-09T21:23:26Z",
+      "side": 1,
+      "message": "`sideload_service()`",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "7a890e5cf5900a1eff63de06c813475305cabc37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
