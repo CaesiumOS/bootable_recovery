@@ -295,6 +295,29 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_5db6ab23",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T06:34:22Z",
+      "side": 1,
+      "message": "since loc comes from \u0026row[5], it won\u0027t be nullptr",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_9b27727c",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
