@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_db4aca24",
+        "filename": "tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "LOCAL_STATIC_LIBRARIES :\u003d \\\n    libbase \\\n    libminui\n\nYou may want to switch the order of libbase and libminui.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_1d82739e",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "excess blank line",
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_3b6e66ab",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "not member function (and not Java). use normal name, or \"kName\" for const.",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_3b874635",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "need to push the png file to this location?\n\ncan you make it as a folder and find out all the png that to be checked automatically in this test? also /data/images/ doesn\u0027t look like a good location (the folder doesn\u0027t exist). either to specify the location as a gtest parameter, or to use something that already exists. add the pushing instructions to README.md (adb push bootable/recovery/res-* /path/to/folder).",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_7b50deee",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "insert a space",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_db5f2afa",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "use two-space indentation\n\n(you can use \"git clang-format --style\u003dfile HEAD~1\" after \u0027git commit\u0027 the CL)",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 4
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_3ddd77ca",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 99,
+        "startChar": 15,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_fb630ec3",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "move to L107",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_5dda2bd2",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "i check the code for open_png(), and it doesn\u0027t seem that useful to separate the open_png for this test. we can just call the png_ functions directly from here. and we don\u0027t need to make calls like png_sig_cmp and png_jmpbuf.",
+      "range": {
+        "startLine": 107,
+        "startChar": 13,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_7dd7efa9",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "seems 3 is also a possible value?",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_9dd4c3a5",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "static_cast\u003cpng_uint_32\u003e(5), width",
+      "range": {
+        "startLine": 111,
+        "startChar": 14,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_bd726701",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "i don\u0027t see this condition from the minui code (len being unused).",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_dd771bf1",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "debugging code?",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_9b27727c",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-09T02:39:44Z",
+      "side": 1,
+      "message": "this branch is same as L130?",
+      "range": {
+        "startLine": 135,
+        "startChar": 16,
+        "endLine": 135,
+        "endChar": 56
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
