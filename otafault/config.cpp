@@ -35,9 +35,11 @@ static std::string get_type_path(const char* io_type) {
     return android::base::StringPrintf("%s/%s", OTAIO_BASE_DIR, io_type);
 }
 
-void ota_io_init(ZipArchiveHandle za) {
+void ota_io_init(ZipArchiveHandle za, bool is_retry) {
     archive = za;
-    ota_set_fault_files();
+    if (!is_retry) {
+        ota_set_fault_files();
+    }
 }
 
 bool should_fault_inject(const char* io_type) {
