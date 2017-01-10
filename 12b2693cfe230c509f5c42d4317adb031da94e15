@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_6682f49f",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_a68a4c39",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "this will push the files to \"/data/ota/res-xxhdpi/images/xyz.png\". i don\u0027t think you handle the \"res-xxhdpi/images/\" path in your code.\n\nalso \"/data/ota/\" is not intended to hold these files. consider using \"/data/local/tmp\" or \"/data/nativetest/something\" instead.",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_e66d241e",
+        "filename": "tests/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "xxx :\u003d \\  (no lib name in this line)\n    liba \\\n    libb",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_c6ed8047",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "nit: add a full stop \".\" to the end of line",
+      "range": {
+        "startLine": 97,
+        "startChar": 49,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_66ff54f0",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "did you use \"git clang-format --style\u003dfile HEAD~1\" before uploading the change?\n\nseems missing \"--style\u003dfile\" part, which leads to using 80-char line limit (instead of the 100-char as in the local style file).",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 56
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_069cd8f8",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "nit: \"dirent* de\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_c6874032",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "will files like \"loop00001.png\" pass the test?",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_666034ba",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "these vars can be \"protected\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_866468ce",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "nit: add \"override\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_a6616cbd",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "doesn\u0027t seem to work\n\nfp will be closed as soon as finishing SetUp() function. png_read_row() would fail then?",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_c66e60aa",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "if you read the header, then call png_sig_cmp() to assert. otherwise just skip this \"header\" thing.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 41
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_e66b6497",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "these two values won\u0027t reach the actual test case function?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_067a1862",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "does it affect the png reading?",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_267f1c53",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "nit: add \u0027override\u0027",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_46741075",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T06:42:50Z",
+      "side": 1,
+      "message": "cbegin()",
+      "range": {
+        "startLine": 200,
+        "startChar": 67,
+        "endLine": 200,
+        "endChar": 74
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
