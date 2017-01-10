@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_cafca8bf",
+        "filename": "tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_db4aca24",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_1d82739e",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2017-01-09T02:39:44Z",
       "side": 1,
       "message": "not member function (and not Java). use normal name, or \"kName\" for const.",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_eaf16ce5",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_3b6e66ab",
       "range": {
         "startLine": 36,
         "startChar": 25,
@@ -157,6 +205,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_ea5a4c0b",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_3ddd77ca",
+      "range": {
+        "startLine": 99,
+        "startChar": 15,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_fb630ec3",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
@@ -168,6 +240,30 @@
       "writtenOn": "2017-01-09T02:39:44Z",
       "side": 1,
       "message": "move to L107",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_ca5588df",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_fb630ec3",
       "range": {
         "startLine": 100,
         "startChar": 4,
@@ -203,6 +299,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_0a6060b8",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_5dda2bd2",
+      "range": {
+        "startLine": 107,
+        "startChar": 13,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_7dd7efa9",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
@@ -214,6 +334,30 @@
       "writtenOn": "2017-01-09T02:39:44Z",
       "side": 1,
       "message": "seems 3 is also a possible value?",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_4a6178ba",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "For the background text, only 1-channel is allowed...",
+      "parentUuid": "77acba9b_7dd7efa9",
       "range": {
         "startLine": 109,
         "startChar": 14,
@@ -249,6 +393,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_2a6444cc",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_9dd4c3a5",
+      "range": {
+        "startLine": 111,
+        "startChar": 14,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_bd726701",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
@@ -260,6 +428,30 @@
       "writtenOn": "2017-01-09T02:39:44Z",
       "side": 1,
       "message": "i don\u0027t see this condition from the minui code (len being unused).",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_8a6b9098",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "It is the length of locale string, we expect it to be non-empty.",
+      "parentUuid": "77acba9b_bd726701",
       "range": {
         "startLine": 121,
         "startChar": 8,
@@ -295,6 +487,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_aa79346f",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_dd771bf1",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_5db6ab23",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
@@ -318,6 +534,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_2a8d2454",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_5db6ab23",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_9b27727c",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 1
@@ -329,6 +569,30 @@
       "writtenOn": "2017-01-09T02:39:44Z",
       "side": 1,
       "message": "this branch is same as L130?",
+      "range": {
+        "startLine": 135,
+        "startChar": 16,
+        "endLine": 135,
+        "endChar": 56
+      },
+      "revId": "03e290c2b876be950f8cb18fbe88761411badaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_4a8a583c",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T02:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_9b27727c",
       "range": {
         "startLine": 135,
         "startChar": 16,
