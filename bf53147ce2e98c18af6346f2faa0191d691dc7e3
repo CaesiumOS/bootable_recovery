@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_95e808f8",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_3ac48bfa",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_3a7d6bd0",
         "filename": "README.md",
         "patchSetId": 4
@@ -96,6 +120,54 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_a08cecc7",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T22:42:56Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll change the base dir to /data/nativetest/recovery_manual_test/ then.",
+      "parentUuid": "77acba9b_95a2c87e",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_d5e28015",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_3a7d6bd0",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_9a29179d",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 4
@@ -107,6 +179,30 @@
       "writtenOn": "2017-01-10T21:09:40Z",
       "side": 1,
       "message": "should be fatal if n equals -1 (dump errno) or 0 (\"didn\u0027t push?\").",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_404230b0",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_9a29179d",
       "range": {
         "startLine": 108,
         "startChar": 2,
@@ -142,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_7509b496",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_ba4fbb81",
+      "range": {
+        "startLine": 149,
+        "startChar": 51,
+        "endLine": 149,
+        "endChar": 87
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_1a70a7b8",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 4
@@ -153,6 +273,30 @@
       "writtenOn": "2017-01-10T21:09:40Z",
       "side": 1,
       "message": "seems this check can be moved into SetUp()?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 67
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_35f01c70",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-10T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_1a70a7b8",
       "range": {
         "startLine": 179,
         "startChar": 2,
