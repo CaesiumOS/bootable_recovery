@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_6c6e553f",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-10T17:17:59Z",
+      "side": 1,
+      "message": "google style typically doesn\u0027t use `else` after a block that returns, because you don\u0027t need to think about how the two `if`s are related (since they\u0027re not, because the first one returns).",
+      "range": {
+        "startLine": 380,
+        "startChar": 6,
+        "endLine": 380,
+        "endChar": 10
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_e66d241e",
         "filename": "tests/Android.mk",
         "patchSetId": 3
@@ -94,6 +117,23 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_cc35a136",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-10T17:17:59Z",
+      "side": 1,
+      "message": "given what you\u0027re trying to do here, scandir(3) might be more convenient. (we should probably have an equivalent that uses STL types in libbase.)\n\nexample use here: https://cs.corp.google.com/android/bionic/libc/bionic/icu.cpp?q\u003dscandir+file:bionic\u0026sq\u003dpackage:%5Eandroid$\u0026l\u003d60",
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_66ff54f0",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 3
@@ -128,6 +168,30 @@
       "writtenOn": "2017-01-10T06:42:50Z",
       "side": 1,
       "message": "nit: \"dirent* de\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "12b2693cfe230c509f5c42d4317adb031da94e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_4cab5126",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-10T17:17:59Z",
+      "side": 1,
+      "message": "(also no need for \"struct\" in C++ if there isn\u0027t a function of the same name [so \"struct stat\" is the most common case where you actually do need \"struct\", because of the stat(2) function].)",
+      "parentUuid": "77acba9b_069cd8f8",
       "range": {
         "startLine": 103,
         "startChar": 11,
