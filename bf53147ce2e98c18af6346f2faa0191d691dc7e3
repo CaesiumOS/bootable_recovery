@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_3ac48bfa",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T21:09:40Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_3a7d6bd0",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T21:09:40Z",
+      "side": 1,
+      "message": "to me, it looks much easier to have:\n\n1. adb push bootable/recovery/res-* /data/local/tmp\n2. change the filter function to check files ending with \"_text.png\"\n3. add a std::vector\u003cstd::string\u003e that lists all the paths: { \"res-hdpi/images\", \"res-mdpi/images\", ...}. construct the path in add_files().\n\nthen we don\u0027t need to repeat the push/run several times",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_9a29179d",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T21:09:40Z",
+      "side": 1,
+      "message": "should be fatal if n equals -1 (dump errno) or 0 (\"didn\u0027t push?\").",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_ba4fbb81",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T21:09:40Z",
+      "side": 1,
+      "message": "this claim should only apply to \"text images\"",
+      "range": {
+        "startLine": 149,
+        "startChar": 51,
+        "endLine": 149,
+        "endChar": 87
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_1a70a7b8",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T21:09:40Z",
+      "side": 1,
+      "message": "seems this check can be moved into SetUp()?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 67
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_bada5b76",
+        "filename": "tests/unit/locale_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-10T21:09:40Z",
+      "side": 1,
+      "message": "seems matches_locale() won\u0027t return false for this case\n\n(so you need to add \"recovery_unit_test\" to the \"Test:\" line)",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "bf53147ce2e98c18af6346f2faa0191d691dc7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
