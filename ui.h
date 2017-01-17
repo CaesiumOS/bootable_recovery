@@ -130,6 +130,11 @@ class RecoveryUI {
     std::string locale_;
     bool rtl_locale_;
 
+    // The normal and dimmed brightness levels (default: 100 and 30). Setting brightness_ to -1 to
+    // disable screensaver.
+    int brightness_;
+    int brightness_dimmed_;
+
   private:
     // Key event input queue
     pthread_mutex_t key_queue_mutex;
@@ -169,6 +174,9 @@ class RecoveryUI {
     void time_key(int key_code, int count);
 
     void SetLocale(const std::string&);
+
+    enum class Brightness { DISABLED, NORMAL, DIMMED, OFF };
+    Brightness brightness_state_;
 };
 
 #endif  // RECOVERY_UI_H
