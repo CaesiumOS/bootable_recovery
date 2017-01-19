@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_3c331165",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-19T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_f16f1211",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_91aa4614",
         "filename": "minui/resources.cpp",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-19T02:05:23Z",
       "side": 1,
       "message": "this won\u0027t be happening if there\u0027s empty locale prefix in the PNG file. because \u0027prefix\u0027 comes from the address of some local buffer (\u0026row[5]) at its callsite.",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_bcf88152",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-19T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_91aa4614",
       "range": {
         "startLine": 377,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_3ce551ad",
+        "filename": "tests/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-19T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_f15dd258",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_312d7acc",
         "filename": "tests/Android.mk",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_9cf01d71",
+        "filename": "tests/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-19T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_312d7acc",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 8
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_911d6695",
         "filename": "tests/manual/recovery_test.cpp",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2017-01-19T02:05:23Z",
       "side": 1,
       "message": "update",
+      "range": {
+        "startLine": 111,
+        "startChar": 57,
+        "endLine": 111,
+        "endChar": 77
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_5c1135cc",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-19T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_911d6695",
       "range": {
         "startLine": 111,
         "startChar": 57,
