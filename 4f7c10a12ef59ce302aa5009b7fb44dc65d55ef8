@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_f16f1211",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-19T02:05:23Z",
+      "side": 1,
+      "message": "update to `adb sync data`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_91aa4614",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-19T02:05:23Z",
+      "side": 1,
+      "message": "this won\u0027t be happening if there\u0027s empty locale prefix in the PNG file. because \u0027prefix\u0027 comes from the address of some local buffer (\u0026row[5]) at its callsite.",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_f15dd258",
+        "filename": "tests/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-19T02:05:23Z",
+      "side": 1,
+      "message": "nit: since i exported minui headers lately, this line won\u0027t be needed anymore.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_312d7acc",
+        "filename": "tests/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-19T02:05:23Z",
+      "side": 1,
+      "message": "this has to be a TAB to actually make it work. here it\u0027s following the Makefile syntax.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 8
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_911d6695",
+        "filename": "tests/manual/recovery_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-19T02:05:23Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 111,
+        "startChar": 57,
+        "endLine": 111,
+        "endChar": 77
+      },
+      "revId": "4f7c10a12ef59ce302aa5009b7fb44dc65d55ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
