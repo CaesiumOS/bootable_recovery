@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_88f2f422",
+        "filename": "tools/recovery_l10n/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-23T16:56:36Z",
+      "side": 1,
+      "message": "does it mean it\u0027s a manual process to change the android:maxWidth in res/layout/main.xml? and we did that each time before?",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "0f7031e2959a71f98d0295216c5e64fc6f33b445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
