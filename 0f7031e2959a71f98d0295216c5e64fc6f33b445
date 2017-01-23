@@ -22,6 +22,30 @@
       "revId": "0f7031e2959a71f98d0295216c5e64fc6f33b445",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_1b62b0e9",
+        "filename": "tools/recovery_l10n/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-01-23T18:57:03Z",
+      "side": 1,
+      "message": "Yes we did it manually last time also, and before that the width was fixed at 480px. Haven\u0027t figured out a way to automate this part.",
+      "parentUuid": "e8852ac9_88f2f422",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "0f7031e2959a71f98d0295216c5e64fc6f33b445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
