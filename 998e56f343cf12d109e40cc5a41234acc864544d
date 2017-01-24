@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5410cca0_57403a94",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-24T21:45:04Z",
+      "side": 1,
+      "message": "odd that these are protected but brightness_state_ is private?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
