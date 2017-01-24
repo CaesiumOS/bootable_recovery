@@ -616,7 +616,7 @@ int ReconstructDeflateChunk(ImageChunk* chunk) {
 
 /*
  * Given source and target chunks, compute a bsdiff patch between them.
- * Return the patch data, placing its length in *size. Return NULL on failure.
+ * Return the patch data, placing its length in *size. Return nullptr on failure.
  * |bsdiff_cache| can be used to cache the suffix array if the same |src| chunk
  * is used repeatedly, pass nullptr if not needed.
  */
@@ -639,7 +639,7 @@ unsigned char* MakePatch(ImageChunk* src, ImageChunk* tgt, size_t* size, saidx_t
   if (fd == -1) {
     printf("MakePatch failed to create a temporary file: %s\n",
            strerror(errno));
-    return NULL;
+    return nullptr;
   }
   close(fd); // temporary file is created and we don't need its file
              // descriptor
@@ -647,21 +647,32 @@ unsigned char* MakePatch(ImageChunk* src, ImageChunk* tgt, size_t* size, saidx_t
   int r = bsdiff::bsdiff(src->data, src->len, tgt->data, tgt->len, ptemp, bsdiff_cache);
   if (r != 0) {
     printf("bsdiff() failed: %d\n", r);
-    return NULL;
+    return nullptr;
   }
 
   struct stat st;
   if (stat(ptemp, &st) != 0) {
     printf("failed to stat patch file %s: %s\n",
             ptemp, strerror(errno));
-    return NULL;
+    return nullptr;
   }
 
   size_t sz = static_cast<size_t>(st.st_size);
-  // TODO: Memory leak on error return.
-  unsigned char* data = static_cast<unsigned char*>(malloc(sz));
 
-  if (tgt->type == CHUNK_NORMAL && tgt->len <= sz) {
+  // Convert CHUNK_NORMAL & CHUNK_DEFLATE to CHUNK_RAW if the terget size is
+  // smaller. Also take the header size into account during size comparison.
+  // Header size:
+  // CHUNK_NORMAL   24 bytes
+  // CHUNK_DEFLATE  60 bytes
+  // CHUNK_RAW      4 bytes
+  if (tgt->type == CHUNK_NORMAL && tgt->len <= sz + 20) {
+    unlink(ptemp);
+
+    tgt->type = CHUNK_RAW;
+    *size = tgt->len;
+    return tgt->data;
+  }
+  if (tgt->type == CHUNK_DEFLATE && tgt->len <= sz + 56) {
     unlink(ptemp);
 
     tgt->type = CHUNK_RAW;
@@ -669,18 +680,21 @@ unsigned char* MakePatch(ImageChunk* src, ImageChunk* tgt, size_t* size, saidx_t
     return tgt->data;
   }
 
-  *size = sz;
-
-  FILE* f = fopen(ptemp, "rb");
-  if (f == NULL) {
+  android::base::unique_fd patch_fd(open(ptemp, O_RDONLY));
+  if (patch_fd < 0) {
     printf("failed to open patch %s: %s\n", ptemp, strerror(errno));
-    return NULL;
+    return nullptr;
   }
-  if (fread(data, 1, sz, f) != sz) {
+
+  unsigned char* data = static_cast<unsigned char*>(malloc(sz));
+  *size = sz;
+  if (!android::base::ReadFully(patch_fd, data, sz)) {
     printf("failed to read patch %s: %s\n", ptemp, strerror(errno));
-    return NULL;
+    if (data != nullptr) {
+      free(data);
+    }
+    return nullptr;
   }
-  fclose(f);
 
   unlink(ptemp);
 
