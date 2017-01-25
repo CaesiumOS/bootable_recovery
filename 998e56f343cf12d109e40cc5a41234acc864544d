@@ -45,6 +45,23 @@
       "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "579b6efc_8958a6e0",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-25T17:47:15Z",
+      "side": 1,
+      "message": "PS3 also moved brightness_state_ to protected. Does it make more sense? (I was thinking to only expose the brightness values to get them configurable.)",
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
