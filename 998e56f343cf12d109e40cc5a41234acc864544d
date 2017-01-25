@@ -62,6 +62,23 @@
       "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac56ad2_b1a917c1",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-25T18:01:44Z",
+      "side": 1,
+      "message": "i\u0027d forgotten that we configure via subclassing. we really should try to come up with something better so we can cut down on the copy \u0026 paste, but for now this isn\u0027t making things worse.\n\n(presumably the locale fields can become private now you\u0027ve changed `Init`?)\n\nso i guess it was better how you had it before, since these two are reasonable to modify in a subclass, and the third one isn\u0027t. maybe add johan\u0027s comment as a code comment?\n\ni assume there\u0027s nowhere we can query the range and use a percentage instead?",
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
