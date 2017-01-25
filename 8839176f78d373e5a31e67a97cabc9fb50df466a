@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73fb5010_9e216d0a",
+        "filename": "ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-25T18:04:25Z",
+      "side": 1,
+      "message": "would Screensaver or ScreensaverState be a better name? i found Brightness::DISABLED a surprising default until i did the translation in my head.\n\nand maybe rename `brightness_` to `brightness_normal_` since it\u0027s actually just another constant like `brightness_dimmed_`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 15,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "8839176f78d373e5a31e67a97cabc9fb50df466a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
