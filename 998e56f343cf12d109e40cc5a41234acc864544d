@@ -22,6 +22,29 @@
       "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34387d68_c48af198",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2017-01-25T13:40:37Z",
+      "side": 1,
+      "message": "these need to be configurable per device and private would make that difficult. our devices brightness typically has a range of 0..4095 (so both 100 and 30 are really dim)",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
