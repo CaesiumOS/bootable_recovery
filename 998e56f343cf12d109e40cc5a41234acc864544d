@@ -79,6 +79,23 @@
       "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca51fff5_9354eff6",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-25T18:14:47Z",
+      "side": 1,
+      "message": "got it. i\u0027ll get a new PS. (for locale, will look into that in a separate CL.)\n\nthere\u0027s another file \"max_brightness\" on bullhead, which gives 255. so maybe we can use 50% as the \"normal\" brightness?\n\nthe part that annoys me is the default value (i.e. the one right after booting into recovery). at least bullhead lies about that: it says 255 in /sys/class/leds/lcd-backlight/brightness but the actual value looks around 100.",
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
