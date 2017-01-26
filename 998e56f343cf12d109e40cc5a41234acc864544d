@@ -113,6 +113,23 @@
       "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfcaca3f_04add08c",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-01-26T01:23:02Z",
+      "side": 1,
+      "message": "I don\u0027t think there is a workaround - if the kernel driver is not correctly reading the state of the backlight out of the hardware that was set by the bootloader, then there is nothing you can do.",
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
