@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dbefc7e_666c4b6b",
+        "filename": "ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-01-27T06:48:43Z",
+      "side": 1,
+      "message": "if you moved this into its own function, you could return early in all the error cases rather than keep nesting deeper and deeper.\n\n  if (!ReadFileToString(...)) {\n    PLOG(...) \u003c\u003c\n    return;\n  }\n  if (!ParseUint(...)) {\n    LOG\n    return;\n  }\n\nkind of thing.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 3
+      },
+      "revId": "b0f4ab6af9a80963dd9e500a8cf7fa274500d834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
