@@ -130,6 +130,23 @@
       "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbf05c09_477dc012",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-01-27T00:59:05Z",
+      "side": 1,
+      "message": "PS4 changed to read max_brightness and use that to compute the normal and dimmed values. It also changed the brightness values from int to unsigned int.",
+      "revId": "998e56f343cf12d109e40cc5a41234acc864544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
