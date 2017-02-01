@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a81b26a6_4ff3742e",
+        "filename": "applypatch/bspatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-01T23:49:11Z",
+      "side": 1,
+      "message": "looks like if we move this to std::function, the code would be cleaner?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "c580263946842c7e9f99101b0f96ed5044811943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
