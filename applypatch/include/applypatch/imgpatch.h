@@ -19,10 +19,11 @@
 
 #include <sys/types.h>
 
-using SinkFn = ssize_t (*)(const unsigned char*, ssize_t, void*);
+#include <functional>
+
+using SinkFn = std::function<ssize_t(const unsigned char*, ssize_t)>;
 
 int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size,
-                    const unsigned char* patch_data, ssize_t patch_size,
-                    SinkFn sink, void* token);
+                    const unsigned char* patch_data, ssize_t patch_size, SinkFn sink);
 
 #endif  // _APPLYPATCH_IMGPATCH_H

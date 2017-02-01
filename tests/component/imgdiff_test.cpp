@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <stdio.h>
+
 #include <string>
 #include <vector>
 
@@ -26,12 +28,6 @@
 #include <ziparchive/zip_writer.h>
 
 using android::base::get_unaligned;
-
-static ssize_t MemorySink(const unsigned char* data, ssize_t len, void* token) {
-  std::string* s = static_cast<std::string*>(token);
-  s->append(reinterpret_cast<const char*>(data), len);
-  return len;
-}
 
 // Sanity check for the given imgdiff patch header.
 static void verify_patch_header(const std::string& patch, size_t* num_normal, size_t* num_raw,
@@ -127,7 +123,10 @@ TEST(ImgdiffTest, image_mode_smoke) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -180,7 +179,10 @@ TEST(ImgdiffTest, zip_mode_smoke_store) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -233,7 +235,10 @@ TEST(ImgdiffTest, zip_mode_smoke_compressed) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -289,7 +294,10 @@ TEST(ImgdiffTest, zip_mode_smoke_trailer_zeros) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -336,7 +344,10 @@ TEST(ImgdiffTest, image_mode_simple) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -416,7 +427,10 @@ TEST(ImgdiffTest, image_mode_merge_chunks) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -457,7 +471,10 @@ TEST(ImgdiffTest, image_mode_spurious_magic) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -497,7 +514,10 @@ TEST(ImgdiffTest, image_mode_short_input1) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -537,7 +557,10 @@ TEST(ImgdiffTest, image_mode_short_input2) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
 
@@ -580,6 +603,9 @@ TEST(ImgdiffTest, image_mode_single_entry_long) {
   std::string patched;
   ASSERT_EQ(0, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
-                               MemorySink, &patched));
+                               [&](const unsigned char* data, ssize_t len) {
+                                 patched.append(reinterpret_cast<const char*>(data), len);
+                                 return len;
+                               }));
   ASSERT_EQ(tgt, patched);
 }
