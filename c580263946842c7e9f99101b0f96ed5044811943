@@ -46,6 +46,30 @@
       "revId": "c580263946842c7e9f99101b0f96ed5044811943",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c36cac_e984bf64",
+        "filename": "applypatch/bspatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-03T17:47:41Z",
+      "side": 1,
+      "message": "yes, that would be great :)",
+      "parentUuid": "613968a6_c2988c88",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "c580263946842c7e9f99101b0f96ed5044811943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
