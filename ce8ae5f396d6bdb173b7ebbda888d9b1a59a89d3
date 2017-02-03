@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d8e171_a6767fc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-03T19:20:31Z",
+      "side": 1,
+      "message": "this description is misleading. if it applies \"successfully\", it won\u0027t exercise the code path in this CL?",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "ce8ae5f396d6bdb173b7ebbda888d9b1a59a89d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "361d5b85_3afb6dcf",
+        "filename": "install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-03T19:20:31Z",
+      "side": 1,
+      "message": "put a comment here why we cannot LOG/PLOG?",
+      "revId": "ce8ae5f396d6bdb173b7ebbda888d9b1a59a89d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
