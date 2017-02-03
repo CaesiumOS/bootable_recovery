@@ -383,7 +383,7 @@ static int try_update_binary(const char* path, ZipArchiveHandle zip, bool* wipe_
     close(pipefd[0]);
     execv(chr_args[0], const_cast<char**>(chr_args));
     PLOG(ERROR) << "Can't run " << chr_args[0];
-    _exit(-1);
+    _exit(EXIT_FAILURE);
   }
   close(pipefd[1]);
 
