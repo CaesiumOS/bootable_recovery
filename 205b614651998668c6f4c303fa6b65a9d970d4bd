@@ -70,6 +70,30 @@
       "revId": "205b614651998668c6f4c303fa6b65a9d970d4bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6950eb0_93252181",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-02-10T23:35:07Z",
+      "side": 1,
+      "message": "ah, just moving the delete\u0027s into the next clause. yeah, though if you\u0027re going to do that, do you really want std::unique_ptr and then just assign to the globals with .release() at the end if you\u0027re successful?\n\nthe style guide doesn\u0027t care. just try to be consistent within your own code.",
+      "parentUuid": "35f7b575_c0e6aa4e",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 14
+      },
+      "revId": "205b614651998668c6f4c303fa6b65a9d970d4bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
