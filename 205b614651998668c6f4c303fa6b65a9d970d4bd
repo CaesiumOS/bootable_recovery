@@ -46,6 +46,30 @@
       "revId": "205b614651998668c6f4c303fa6b65a9d970d4bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35f7b575_c0e6aa4e",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-10T23:30:05Z",
+      "side": 1,
+      "message": "i guess Tianjie was thinking we could also move L323 here so we don\u0027t need two consecutive if (!gr_draw) here (same for moving L330 into L334). I will update this with a new PS.\n\n(enh@: do we have a preference between (!ptr) vs (ptr \u003d\u003d nullptr)? And similarly for int values. Don\u0027t see that in the style guide.)",
+      "parentUuid": "2e61a799_23ba534c",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 14
+      },
+      "revId": "205b614651998668c6f4c303fa6b65a9d970d4bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
