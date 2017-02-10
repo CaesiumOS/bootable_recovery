@@ -22,6 +22,30 @@
       "revId": "205b614651998668c6f4c303fa6b65a9d970d4bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e61a799_23ba534c",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-02-10T20:29:50Z",
+      "side": 1,
+      "message": "but see also L334.\n\nbasically, this code tries adf, then drm, then fbdev. doing it this way means less deeply-nested indentation.",
+      "parentUuid": "a3b7b04d_840f4c19",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 14
+      },
+      "revId": "205b614651998668c6f4c303fa6b65a9d970d4bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
