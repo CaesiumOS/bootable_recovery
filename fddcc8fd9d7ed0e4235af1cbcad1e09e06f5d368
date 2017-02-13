@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416ef463_633047f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "be",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f76bf8f_32210c83",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "const function?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdb49c4_7f3fbbc2",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 459,
+        "startChar": 54,
+        "endLine": 459,
+        "endChar": 63
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b16abe9_910bcf9a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "nit: comment should also use 100-char line limit",
+      "range": {
+        "startLine": 460,
+        "startChar": 3,
+        "endLine": 460,
+        "endChar": 38
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4420bfba_c6074b85",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "const \u0026",
+      "range": {
+        "startLine": 461,
+        "startChar": 46,
+        "endLine": 461,
+        "endChar": 64
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32facadd_8c43bc84",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "\" is\"",
+      "range": {
+        "startLine": 466,
+        "startChar": 60,
+        "endLine": 466,
+        "endChar": 62
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb193582_889aeae0",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "nit: indent",
+      "range": {
+        "startLine": 477,
+        "startChar": 5,
+        "endLine": 477,
+        "endChar": 38
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "450913dd_27fb2d86",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "should not continue?",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 79
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e43eb388_1691c72a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "don\u0027t quite understand these lines. Can you put an example?\n\ni think locs may not necessarily cover full range of src?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 58
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a7dbc8b_ad14b501",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "don\u0027t get the point of this example. also it\u0027s confusing to mix the comma and dash separated strings.\n\ni think at other places of this code, x,y means [x, y-1], while x-y means [x, y]?",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 45
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8687f812_22ef514c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "nit: put some indentation inside the message (\"  block number:\")?",
+      "range": {
+        "startLine": 528,
+        "startChar": 17,
+        "endLine": 528,
+        "endChar": 18
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "275d9eb6_724c23ef",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "should this go inside the loop?",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 36
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "930109ca_a91fb79e",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-13T22:58:19Z",
+      "side": 1,
+      "message": "i suspect this may spam the log when it\u0027s resuming. as the comment says, the following commands that need the stash may have finished. so it\u0027s benign to have unexpected data. can we just dump them while the actual command that uses the stash fails?",
+      "range": {
+        "startLine": 909,
+        "startChar": 8,
+        "endLine": 909,
+        "endChar": 63
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
