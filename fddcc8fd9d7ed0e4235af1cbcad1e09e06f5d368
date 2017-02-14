@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c3afa9ac_35165c9c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f76bf8f_32210c83",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fdb49c4_7f3fbbc2",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2017-02-13T22:58:19Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 459,
+        "startChar": 54,
+        "endLine": 459,
+        "endChar": 63
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f96fd9c5_39f7699d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdb49c4_7f3fbbc2",
       "range": {
         "startLine": 459,
         "startChar": 54,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "4ca6b43b_8bf57554",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b16abe9_910bcf9a",
+      "range": {
+        "startLine": 460,
+        "startChar": 3,
+        "endLine": 460,
+        "endChar": 38
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4420bfba_c6074b85",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -105,6 +177,30 @@
       "writtenOn": "2017-02-13T22:58:19Z",
       "side": 1,
       "message": "const \u0026",
+      "range": {
+        "startLine": 461,
+        "startChar": 46,
+        "endLine": 461,
+        "endChar": 64
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f88d00_ce97859a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4420bfba_c6074b85",
       "range": {
         "startLine": 461,
         "startChar": 46,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "60a30983_1ca437ef",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32facadd_8c43bc84",
+      "range": {
+        "startLine": 466,
+        "startChar": 60,
+        "endLine": 466,
+        "endChar": 62
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb193582_889aeae0",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -151,6 +271,30 @@
       "writtenOn": "2017-02-13T22:58:19Z",
       "side": 1,
       "message": "nit: indent",
+      "range": {
+        "startLine": 477,
+        "startChar": 5,
+        "endLine": 477,
+        "endChar": 38
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "058b97c9_e7548fb8",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb193582_889aeae0",
       "range": {
         "startLine": 477,
         "startChar": 5,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "bf7250c1_c22a8860",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450913dd_27fb2d86",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 79
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e43eb388_1691c72a",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -197,6 +365,30 @@
       "writtenOn": "2017-02-13T22:58:19Z",
       "side": 1,
       "message": "don\u0027t quite understand these lines. Can you put an example?\n\ni think locs may not necessarily cover full range of src?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 58
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "555eb2bd_bca88c05",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "The other part of the source is the stashed blocks, which should be handled when loading stash.",
+      "parentUuid": "e43eb388_1691c72a",
       "range": {
         "startLine": 507,
         "startChar": 0,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "ed3ff0cd_31d4c3c1",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "The comment was misleading...fixed.",
+      "parentUuid": "1a7dbc8b_ad14b501",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 45
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8687f812_22ef514c",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -243,6 +459,30 @@
       "writtenOn": "2017-02-13T22:58:19Z",
       "side": 1,
       "message": "nit: put some indentation inside the message (\"  block number:\")?",
+      "range": {
+        "startLine": 528,
+        "startChar": 17,
+        "endLine": 528,
+        "endChar": 18
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db4281d_29aa764a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8687f812_22ef514c",
       "range": {
         "startLine": 528,
         "startChar": 17,
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "d5b1ebd7_d4e2c283",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275d9eb6_724c23ef",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 36
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "930109ca_a91fb79e",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -289,6 +553,30 @@
       "writtenOn": "2017-02-13T22:58:19Z",
       "side": 1,
       "message": "i suspect this may spam the log when it\u0027s resuming. as the comment says, the following commands that need the stash may have finished. so it\u0027s benign to have unexpected data. can we just dump them while the actual command that uses the stash fails?",
+      "range": {
+        "startLine": 909,
+        "startChar": 8,
+        "endLine": 909,
+        "endChar": 63
+      },
+      "revId": "fddcc8fd9d7ed0e4235af1cbcad1e09e06f5d368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6a8339d_4e3edffe",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "we\u0027ll find the stash missing if we executes the cmd that uses this stash. So we can save the source block and print the sha1 for them. (though it\u0027s also likely that the src blocks are overwritten, and their sha1 may not be useful.)",
+      "parentUuid": "930109ca_a91fb79e",
       "range": {
         "startLine": 909,
         "startChar": 8,
