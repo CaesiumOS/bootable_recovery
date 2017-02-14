@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89f82003_d0569362",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-14T01:35:55Z",
+      "side": 1,
+      "message": "we\u0027ll save the id for explicit stash only.",
+      "range": {
+        "startLine": 931,
+        "startChar": 4,
+        "endLine": 931,
+        "endChar": 24
+      },
+      "revId": "f8889ba3c767e71f2b10c5ea250d8ab1329c6a85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
