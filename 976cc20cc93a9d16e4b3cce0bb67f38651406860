@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af6a180a_a9fc3670",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-25T01:20:47Z",
+      "side": 1,
+      "message": "considering remove write# functions in the follow up CL",
+      "range": {
+        "startLine": 353,
+        "startChar": 6,
+        "endLine": 353,
+        "endChar": 30
+      },
+      "revId": "976cc20cc93a9d16e4b3cce0bb67f38651406860",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

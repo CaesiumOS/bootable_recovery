@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "030bd494_ba4f903d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-25T01:20:47Z",
+      "side": 1,
+      "message": "open archive failed on some JAR/APK because of the zero padding in the end of the files. Will submit another CL for libziparchive to resolve this.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 43
+      },
+      "revId": "0f3e36ce7a830a97a781611276b556ff6581ddf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
