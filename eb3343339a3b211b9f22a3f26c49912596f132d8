@@ -16,6 +16,24 @@
       "revId": "eb3343339a3b211b9f22a3f26c49912596f132d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6856e99a_488900f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-28T19:50:52Z",
+      "side": 1,
+      "message": "hmm.. is there a way to know if the device has a /misc during precompile time, or maybe define the the whole checking function as a marco",
+      "parentUuid": "d351f9f5_51120ae2",
+      "revId": "eb3343339a3b211b9f22a3f26c49912596f132d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
