@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18e4483e_2e8b25b5",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-28T22:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d590e9_da1e59b6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "86891b491a4687aafaf14da9876c5252fb9fc33c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfff6d20_895425b6",
         "filename": "tests/component/bootloader_message_test.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-28T21:32:38Z",
       "side": 1,
       "message": "this function can be called only once in SetUp()?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "86891b491a4687aafaf14da9876c5252fb9fc33c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3d1f6b_699189e2",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-02-28T22:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfff6d20_895425b6",
       "range": {
         "startLine": 59,
         "startChar": 7,
