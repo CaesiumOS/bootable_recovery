@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8d590e9_da1e59b6",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-02-28T21:15:29Z",
+      "side": 1,
+      "message": "put this in a header file and share it rather than copy/paste it?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "86891b491a4687aafaf14da9876c5252fb9fc33c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
