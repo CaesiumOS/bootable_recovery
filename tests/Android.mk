@@ -92,7 +92,8 @@ LOCAL_SRC_FILES := \
     component/imgdiff_test.cpp \
     component/uncrypt_test.cpp \
     component/updater_test.cpp \
-    component/verifier_test.cpp
+    component/verifier_test.cpp \
+    component/component_gtest_main.cpp
 
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 
