@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8455ade3_e516e0ec",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-28T23:20:04Z",
+      "side": 1,
+      "message": "this can go under tests/common (similar to test_contants.h there)",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "9d32d0f9f4aef5a6f466043a48f09eff18f7b266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab76a373_45d748ab",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-28T23:20:04Z",
+      "side": 1,
+      "message": "put the function into the header file",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "9d32d0f9f4aef5a6f466043a48f09eff18f7b266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99961774_e855d785",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-02-28T23:20:04Z",
+      "side": 1,
+      "message": "might be better to say \"Skipping test.\" or \"Test skipped.\"? and also append something like \"due to ...\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "9d32d0f9f4aef5a6f466043a48f09eff18f7b266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
