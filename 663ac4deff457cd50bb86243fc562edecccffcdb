@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b961c3a4_0bf1a102",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-01T01:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ab0f04_f7ee2b10",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "663ac4deff457cd50bb86243fc562edecccffcdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f632b6d9_63370d70",
         "filename": "tests/component/uncrypt_test.cpp",
         "patchSetId": 5
