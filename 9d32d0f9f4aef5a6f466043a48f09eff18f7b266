@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6de0124c_2fdff0eb",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-01T00:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8455ade3_e516e0ec",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "9d32d0f9f4aef5a6f466043a48f09eff18f7b266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab76a373_45d748ab",
         "filename": "tests/component/bootloader_message_test.cpp",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d917e119_a3e0df7a",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-01T00:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab76a373_45d748ab",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "9d32d0f9f4aef5a6f466043a48f09eff18f7b266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99961774_e855d785",
         "filename": "tests/component/bootloader_message_test.cpp",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-28T23:20:04Z",
       "side": 1,
       "message": "might be better to say \"Skipping test.\" or \"Test skipped.\"? and also append something like \"due to ...\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "9d32d0f9f4aef5a6f466043a48f09eff18f7b266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ad69ca_7264ae94",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-01T00:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99961774_e855d785",
       "range": {
         "startLine": 70,
         "startChar": 25,
