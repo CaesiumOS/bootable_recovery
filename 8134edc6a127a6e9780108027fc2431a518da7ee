@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac1c2b0c_51596f0c",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-01T01:52:12Z",
+      "side": 1,
+      "message": "nit: specify \"override\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "8134edc6a127a6e9780108027fc2431a518da7ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
