@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27ab0f04_f7ee2b10",
+        "filename": "tests/component/bootloader_message_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-01T01:12:38Z",
+      "side": 1,
+      "message": "this along with L23 should be moved into component_test_util.h\n\n(as well as adding includes like \u003cstring\u003e there)",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "663ac4deff457cd50bb86243fc562edecccffcdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f632b6d9_63370d70",
+        "filename": "tests/component/uncrypt_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-01T01:12:38Z",
+      "side": 1,
+      "message": "same here can be moved into the header",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "663ac4deff457cd50bb86243fc562edecccffcdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
