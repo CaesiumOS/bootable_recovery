@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "183a2d73_b79585c4",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2017-03-02T23:38:56Z",
+      "side": 1,
+      "message": "\u003cunistd.h\u003e is automatically included, so I didn\u0027t add it.\nI will added explicitly.",
+      "parentUuid": "6ccf497b_9f3fc409",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ab1b591_8da50809",
         "filename": "tests/component/sideload_test.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-02T22:37:56Z",
       "side": 1,
       "message": "no need to have the empty stub here. replace the TEST_F with TEST in L24. then this line can be killed",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec94d56_a1e91bd7",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2017-03-02T23:38:56Z",
+      "side": 1,
+      "message": "Maybe we can have more tests in the future of real functionality. I am not in this component, so I am not sure. But I will remove.",
+      "parentUuid": "8ab1b591_8da50809",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -87,6 +135,54 @@
         "startChar": 14,
         "endLine": 25,
         "endChar": 50
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8ba379_be8e02bc",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2017-03-02T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4c4b0f4_57c90dbf",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609a9480_a173bd39",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2017-03-02T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f9fef2b_db95ea05",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
       },
       "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
