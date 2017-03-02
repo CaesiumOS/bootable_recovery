@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ccf497b_9f3fc409",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-02T22:37:56Z",
+      "side": 1,
+      "message": "you don\u0027t need this since you don\u0027t have std::string\n\nbut you need \u003cunistd.h\u003e for access(2)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab1b591_8da50809",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-02T22:37:56Z",
+      "side": 1,
+      "message": "no need to have the empty stub here. replace the TEST_F with TEST in L24. then this line can be killed",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9fef2b_db95ea05",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-02T22:37:56Z",
+      "side": 1,
+      "message": "nit: we switched to 2-space lately",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c4b0f4_57c90dbf",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-02T22:37:56Z",
+      "side": 1,
+      "message": "ASSERT_NE(expected, actual)\n\n(because gtest will dump a message like \"Expected: arg1, Actual: arg2\" on failure)",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "b713b9b92a8d505877861350fbb43aebd0675949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
