@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "434c74f7_a798d0bf",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "Move ImageChunk specific constants inside the class (and make them static)?",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10fc61d_c6a8098c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "We can explicitly mark \"static constexpr\".",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 9
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65be23ce_fb1f4b16",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "It seems these two vars are not saying the same thing (i.e. raw_data_len_ is not the length of raw_data_)? If that\u0027s the case, can you rename one of them to avoid confusion?",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 36
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0023490_796cce99",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "nit: This \"entryname_\" should be consistent with \"GetEntryName\", like \"entry_name_\" + \"GetEntryName\", or \"entryname_\" + \"GetEntryname\".",
+      "range": {
+        "startLine": 178,
+        "startChar": 11,
+        "endLine": 178,
+        "endChar": 21
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6933b2c7_502fe637",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "nit: source_start_ since you already have source_len_?",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a451f48e_7a958c35",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "I checked the code but this doesn\u0027t seem to be needed. And in your impl, it seems you\u0027re actually moving the \"other\" ImageChunk. It might be cleaner to express that at callsite (L832).",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 79
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0233280_cea3ec14",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "I think this should be expressed at callsite (i.e. allowing caller to decide). This function should accept regular std::string (by value), and have \"... \u003d std::move(entryname)\" in function body. Caller uses ....SetEntryName(std::move(something)) so the compiler handles the move.\n\nSame for L301.",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 1
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c9603a_29e03c6f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "nit: probably you don\u0027t want the suffix underscore here (which causes a mis-alignment).",
+      "range": {
+        "startLine": 332,
+        "startChar": 3,
+        "endLine": 332,
+        "endChar": 26
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797117bf_1367d7aa",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "This should be fatal, instead of returning 0.",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 15
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a60bd474_8d8d9807",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "fatal",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 380,
+        "endChar": 20
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a466fc_8cb33f74",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "Why non-fatal here, but fatal at L480/L484?",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 27
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb6ca41_ce1d1ad8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-03T18:44:24Z",
+      "side": 1,
+      "message": "\"auto\u0026\" will look cleaner (allowed since c++14).",
+      "range": {
+        "startLine": 552,
+        "startChar": 15,
+        "endLine": 552,
+        "endChar": 48
+      },
+      "revId": "0a7cab6eaffc94f85c2a785b13fa857118a43d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
