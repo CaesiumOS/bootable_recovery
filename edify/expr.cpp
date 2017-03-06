@@ -45,7 +45,7 @@ bool Evaluate(State* state, Expr* expr, std::string* result) {
         return false;
     }
 
-    std::unique_ptr<Value> v(expr->fn(expr->name, state, expr->argc, expr->argv));
+    std::unique_ptr<Value> v(expr->fn(expr->name.c_str(), state, expr->argv));
     if (!v) {
         return false;
     }
@@ -59,7 +59,8 @@ bool Evaluate(State* state, Expr* expr, std::string* result) {
 }
 
 Value* EvaluateValue(State* state, Expr* expr) {
-    return expr->fn(expr->name, state, expr->argc, expr->argv);
+
+    return expr->fn(expr->name.c_str(), state, expr->argv);
 }
 
 Value* StringValue(const char* str) {
@@ -73,14 +74,14 @@ Value* StringValue(const std::string& str) {
     return StringValue(str.c_str());
 }
 
-Value* ConcatFn(const char* name, State* state, int argc, Expr* argv[]) {
-    if (argc == 0) {
+Value* ConcatFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
+    if (argv.empty()) {
         return StringValue("");
     }
     std::string result;
-    for (int i = 0; i < argc; ++i) {
+    for (size_t i = 0; i < argv.size(); ++i) {
         std::string str;
-        if (!Evaluate(state, argv[i], &str)) {
+        if (!Evaluate(state, argv[i].get(), &str)) {
             return nullptr;
         }
         result += str;
@@ -89,29 +90,29 @@ Value* ConcatFn(const char* name, State* state, int argc, Expr* argv[]) {
     return StringValue(result);
 }
 
-Value* IfElseFn(const char* name, State* state, int argc, Expr* argv[]) {
-    if (argc != 2 && argc != 3) {
+Value* IfElseFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
+    if (argv.size() != 2 && argv.size() != 3) {
         state->errmsg = "ifelse expects 2 or 3 arguments";
         return nullptr;
     }
 
     std::string cond;
-    if (!Evaluate(state, argv[0], &cond)) {
+    if (!Evaluate(state, argv[0].get(), &cond)) {
         return nullptr;
     }
 
     if (!cond.empty()) {
-        return EvaluateValue(state, argv[1]);
-    } else if (argc == 3) {
-        return EvaluateValue(state, argv[2]);
+        return EvaluateValue(state, argv[1].get());
+    } else if (argv.size() == 3) {
+        return EvaluateValue(state, argv[2].get());
     }
 
     return StringValue("");
 }
 
-Value* AbortFn(const char* name, State* state, int argc, Expr* argv[]) {
+Value* AbortFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
     std::string msg;
-    if (argc > 0 && Evaluate(state, argv[0], &msg)) {
+    if (!argv.empty() && Evaluate(state, argv[0].get(), &msg)) {
         state->errmsg = msg;
     } else {
         state->errmsg = "called abort()";
@@ -119,24 +120,24 @@ Value* AbortFn(const char* name, State* state, int argc, Expr* argv[]) {
     return nullptr;
 }
 
-Value* AssertFn(const char* name, State* state, int argc, Expr* argv[]) {
-    for (int i = 0; i < argc; ++i) {
+Value* AssertFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
+    for (size_t i = 0; i < argv.size(); ++i) {
         std::string result;
-        if (!Evaluate(state, argv[i], &result)) {
+        if (!Evaluate(state, argv[i].get(), &result)) {
             return nullptr;
         }
         if (result.empty()) {
-            int len = argv[i]->end - argv[i]->start;
-            state->errmsg = "assert failed: " + state->script.substr(argv[i]->start, len);
+            int len = argv[i].get()->end - argv[i].get()->start;
+            state->errmsg = "assert failed: " + state->script.substr(argv[i].get()->start, len);
             return nullptr;
         }
     }
     return StringValue("");
 }
 
-Value* SleepFn(const char* name, State* state, int argc, Expr* argv[]) {
+Value* SleepFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
     std::string val;
-    if (!Evaluate(state, argv[0], &val)) {
+    if (!Evaluate(state, argv[0].get(), &val)) {
         return nullptr;
     }
 
@@ -149,10 +150,10 @@ Value* SleepFn(const char* name, State* state, int argc, Expr* argv[]) {
     return StringValue(val);
 }
 
-Value* StdoutFn(const char* name, State* state, int argc, Expr* argv[]) {
-    for (int i = 0; i < argc; ++i) {
+Value* StdoutFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
+    for (size_t i = 0; i < argv.size(); ++i) {
         std::string v;
-        if (!Evaluate(state, argv[i], &v)) {
+        if (!Evaluate(state, argv[i].get(), &v)) {
             return nullptr;
         }
         fputs(v.c_str(), stdout);
@@ -161,35 +162,35 @@ Value* StdoutFn(const char* name, State* state, int argc, Expr* argv[]) {
 }
 
 Value* LogicalAndFn(const char* name, State* state,
-                   int argc, Expr* argv[]) {
+                   std::vector<std::unique_ptr<Expr>>& argv) {
     std::string left;
-    if (!Evaluate(state, argv[0], &left)) {
+    if (!Evaluate(state, argv[0].get(), &left)) {
         return nullptr;
     }
     if (BooleanString(left)) {
-        return EvaluateValue(state, argv[1]);
+        return EvaluateValue(state, argv[1].get());
     } else {
         return StringValue("");
     }
 }
 
 Value* LogicalOrFn(const char* name, State* state,
-                   int argc, Expr* argv[]) {
+                   std::vector<std::unique_ptr<Expr>>& argv) {
     std::string left;
-    if (!Evaluate(state, argv[0], &left)) {
+    if (!Evaluate(state, argv[0].get(), &left)) {
         return nullptr;
     }
     if (!BooleanString(left)) {
-        return EvaluateValue(state, argv[1]);
+        return EvaluateValue(state, argv[1].get());
     } else {
         return StringValue(left);
     }
 }
 
 Value* LogicalNotFn(const char* name, State* state,
-                    int argc, Expr* argv[]) {
+                    std::vector<std::unique_ptr<Expr>>& argv) {
     std::string val;
-    if (!Evaluate(state, argv[0], &val)) {
+    if (!Evaluate(state, argv[0].get(), &val)) {
         return nullptr;
     }
 
@@ -197,14 +198,14 @@ Value* LogicalNotFn(const char* name, State* state,
 }
 
 Value* SubstringFn(const char* name, State* state,
-                   int argc, Expr* argv[]) {
+                   std::vector<std::unique_ptr<Expr>>& argv) {
     std::string needle;
-    if (!Evaluate(state, argv[0], &needle)) {
+    if (!Evaluate(state, argv[0].get(), &needle)) {
         return nullptr;
     }
 
     std::string haystack;
-    if (!Evaluate(state, argv[1], &haystack)) {
+    if (!Evaluate(state, argv[1].get(), &haystack)) {
         return nullptr;
     }
 
@@ -212,13 +213,13 @@ Value* SubstringFn(const char* name, State* state,
     return StringValue(result);
 }
 
-Value* EqualityFn(const char* name, State* state, int argc, Expr* argv[]) {
+Value* EqualityFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
     std::string left;
-    if (!Evaluate(state, argv[0], &left)) {
+    if (!Evaluate(state, argv[0].get(), &left)) {
         return nullptr;
     }
     std::string right;
-    if (!Evaluate(state, argv[1], &right)) {
+    if (!Evaluate(state, argv[1].get(), &right)) {
         return nullptr;
     }
 
@@ -226,13 +227,13 @@ Value* EqualityFn(const char* name, State* state, int argc, Expr* argv[]) {
     return StringValue(result);
 }
 
-Value* InequalityFn(const char* name, State* state, int argc, Expr* argv[]) {
+Value* InequalityFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
     std::string left;
-    if (!Evaluate(state, argv[0], &left)) {
+    if (!Evaluate(state, argv[0].get(), &left)) {
         return nullptr;
     }
     std::string right;
-    if (!Evaluate(state, argv[1], &right)) {
+    if (!Evaluate(state, argv[1].get(), &right)) {
         return nullptr;
     }
 
@@ -240,22 +241,22 @@ Value* InequalityFn(const char* name, State* state, int argc, Expr* argv[]) {
     return StringValue(result);
 }
 
-Value* SequenceFn(const char* name, State* state, int argc, Expr* argv[]) {
-    std::unique_ptr<Value> left(EvaluateValue(state, argv[0]));
+Value* SequenceFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
+    std::unique_ptr<Value> left(EvaluateValue(state, argv[0].get()));
     if (!left) {
         return nullptr;
     }
-    return EvaluateValue(state, argv[1]);
+    return EvaluateValue(state, argv[1].get());
 }
 
-Value* LessThanIntFn(const char* name, State* state, int argc, Expr* argv[]) {
-    if (argc != 2) {
+Value* LessThanIntFn(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
+    if (argv.size() != 2) {
         state->errmsg = "less_than_int expects 2 arguments";
         return nullptr;
     }
 
     std::vector<std::string> args;
-    if (!ReadArgs(state, 2, argv, &args)) {
+    if (!ReadArgs(state, argv, &args)) {
         return nullptr;
     }
 
@@ -276,20 +277,20 @@ Value* LessThanIntFn(const char* name, State* state, int argc, Expr* argv[]) {
 }
 
 Value* GreaterThanIntFn(const char* name, State* state,
-                        int argc, Expr* argv[]) {
-    if (argc != 2) {
+                        std::vector<std::unique_ptr<Expr>>& argv) {
+    if (argv.size() != 2) {
         state->errmsg = "greater_than_int expects 2 arguments";
         return nullptr;
     }
 
-    Expr* temp[2];
-    temp[0] = argv[1];
-    temp[1] = argv[0];
+    std::vector<std::unique_ptr<Expr>> temp;
+    temp.push_back(std::move(argv[1]));
+    temp.push_back(std::move(argv[0]));
 
-    return LessThanIntFn(name, state, 2, temp);
+    return LessThanIntFn(name, state, temp);
 }
 
-Value* Literal(const char* name, State* state, int argc, Expr* argv[]) {
+Value* Literal(const char* name, State* state, std::vector<std::unique_ptr<Expr>>& argv) {
     return StringValue(name);
 }
 
@@ -332,13 +333,21 @@ void RegisterBuiltins() {
 // Evaluate the expressions in argv, and put the results of strings in
 // args. If any expression evaluates to nullptr, free the rest and return
 // false. Return true on success.
-bool ReadArgs(State* state, int argc, Expr* argv[], std::vector<std::string>* args) {
+bool ReadArgs(State* state, std::vector<std::unique_ptr<Expr>>& argv,
+              std::vector<std::string>* args) {
+    return ReadArgs(state, argv, 0, argv.size(), args);
+}
+bool ReadArgs(State* state, std::vector<std::unique_ptr<Expr>>& argv, size_t start, size_t len,
+              std::vector<std::string>* args) {
     if (args == nullptr) {
         return false;
     }
-    for (int i = 0; i < argc; ++i) {
+    if (len == 0 || start + len > argv.size()) {
+        return false;
+    }
+    for (size_t i = start; i < start + len; ++i) {
         std::string var;
-        if (!Evaluate(state, argv[i], &var)) {
+        if (!Evaluate(state, argv[i].get(), &var)) {
             args->clear();
             return false;
         }
@@ -350,13 +359,21 @@ bool ReadArgs(State* state, int argc, Expr* argv[], std::vector<std::string>* ar
 // Evaluate the expressions in argv, and put the results of Value* in
 // args. If any expression evaluate to nullptr, free the rest and return
 // false. Return true on success.
-bool ReadValueArgs(State* state, int argc, Expr* argv[],
+bool ReadValueArgs(State* state, std::vector<std::unique_ptr<Expr>>& argv,
+                   std::vector<std::unique_ptr<Value>>* args) {
+    return ReadValueArgs(state, argv, 0, argv.size(), args);
+}
+
+bool ReadValueArgs(State* state, std::vector<std::unique_ptr<Expr>>& argv, size_t start, size_t len,
                    std::vector<std::unique_ptr<Value>>* args) {
     if (args == nullptr) {
         return false;
     }
-    for (int i = 0; i < argc; ++i) {
-        std::unique_ptr<Value> v(EvaluateValue(state, argv[i]));
+    if (len == 0 || start + len > argv.size()) {
+        return false;
+    }
+    for (size_t i = start; i < start + len; ++i) {
+        std::unique_ptr<Value> v(EvaluateValue(state, argv[i].get()));
         if (!v) {
             args->clear();
             return false;
