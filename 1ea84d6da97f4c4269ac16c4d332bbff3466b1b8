@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "09356253_ea24b200",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-07T05:58:56Z",
+      "side": 1,
+      "message": "Since we want to actually move the data, we have to pass by-value or to accept a rvalue? And I assume compiler will be smart enough to handle the current pattern with a move? (because we have caller passing rvalue, and inside this function it\u0027s doing std::move(data))",
+      "parentUuid": "e2707329_84ead433",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736512dc_6521c348",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
