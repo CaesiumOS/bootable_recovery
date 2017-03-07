@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6f83dee5_38fccc46",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1124313
+      },
+      "writtenOn": "2017-03-07T07:37:43Z",
+      "side": 1,
+      "message": "I wrote the input_file_ptr as reference, but then I realize  it needs to be a ptr for the class to use std::move (when merging normal chunks). So I keep the parameter as a ptr as well. Should probably add a checker.",
+      "parentUuid": "32220188_b50c8b76",
+      "range": {
+        "startLine": 161,
+        "startChar": 37,
+        "endLine": 161,
+        "endChar": 77
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9392901_64983b0e",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
@@ -355,6 +379,24 @@
       "writtenOn": "2017-03-07T06:56:09Z",
       "side": 1,
       "message": "Does this ever run on a user device?",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdb6862_b23f7761",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1124313
+      },
+      "writtenOn": "2017-03-07T07:37:43Z",
+      "side": 1,
+      "message": "yes this location has been used for a while",
+      "parentUuid": "bffdfa88_2f66f561",
       "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
