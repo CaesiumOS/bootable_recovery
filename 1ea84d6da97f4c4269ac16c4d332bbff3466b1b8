@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "26156148_cccd2352",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-07T06:13:27Z",
+      "side": 1,
+      "message": "hmm, i put it in my earlier comment, but seems it\u0027s not in the latest PS.\n\nhttps://android-review.googlesource.com/c/342640/8/applypatch/imgdiff.cpp#299\n\n\"I think this should be expressed at callsite (i.e. allowing caller to decide). This function should accept regular std::string (by value), and have \"... \u003d std::move(entryname)\" in function body. Caller uses ....SetEntryName(std::move(something)) so the compiler handles the move.\"\n\n\u003e would you want to move anyway? did you mean you wanted to swap to avoid the copy?\n\nThe goal is to move whenever possible: if the caller gives a rvalue, then we do a move (needs compiler to handle the pattern above); if the caller gives a lvalue, it will be made a copy, and that copy gets moved in this function body.",
+      "parentUuid": "2c0cf056_500da79c",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736512dc_6521c348",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
