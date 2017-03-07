@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2c0cf056_500da79c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-07T06:05:27Z",
+      "side": 1,
+      "message": "there\u0027s no std::move in the code i see...\n\nwould you want to move anyway? did you mean you wanted to swap to avoid the copy?",
+      "parentUuid": "09356253_ea24b200",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736512dc_6521c348",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
