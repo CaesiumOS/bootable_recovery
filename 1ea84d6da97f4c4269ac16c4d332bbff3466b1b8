@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "162eb1d8_fd32f2bf",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-07T05:54:43Z",
+      "side": 1,
+      "message": "const\u0026?",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2707329_84ead433",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-07T05:54:43Z",
+      "side": 1,
+      "message": "const\u0026?",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736512dc_6521c348",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-07T05:54:43Z",
+      "side": 1,
+      "message": "\u0026?",
+      "range": {
+        "startLine": 202,
+        "startChar": 61,
+        "endLine": 202,
+        "endChar": 62
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ed88091_cf064dcc",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-07T05:54:43Z",
+      "side": 1,
+      "message": "or\n\n  CHECK(false) \u003c\u003c \"unexpected chunk type: \" \u003c\u003c type_;",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
