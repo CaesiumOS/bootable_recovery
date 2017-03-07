@@ -31,10 +31,11 @@
 
 #include <applypatch/applypatch.h>
 #include <applypatch/imgdiff.h>
+#include <android-base/memory.h>
 #include <openssl/sha.h>
 #include <zlib.h>
 
-#include "utils.h"
+using android::base::get_unaligned;
 
 int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size,
                     const unsigned char* patch_data, ssize_t patch_size,
@@ -67,7 +68,7 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size, const Value
     return -1;
   }
 
-  int num_chunks = Read4(header + 8);
+  int32_t num_chunks = get_unaligned<int32_t>(header + 8);
 
   for (int i = 0; i < num_chunks; ++i) {
     // each chunk's header record starts with 4 bytes.
@@ -75,7 +76,7 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size, const Value
       printf("failed to read chunk %d record\n", i);
       return -1;
     }
-    int type = Read4(&patch->data[pos]);
+    int32_t type = get_unaligned<int32_t>(&patch->data[pos]);
     pos += 4;
 
     if (type == CHUNK_NORMAL) {
@@ -86,9 +87,9 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size, const Value
         return -1;
       }
 
-      size_t src_start = Read8(normal_header);
-      size_t src_len = Read8(normal_header + 8);
-      size_t patch_offset = Read8(normal_header + 16);
+      size_t src_start = static_cast<size_t>(get_unaligned<int64_t>(normal_header));
+      size_t src_len = static_cast<size_t>(get_unaligned<int64_t>(normal_header + 8));
+      size_t patch_offset = static_cast<size_t>(get_unaligned<int64_t>(normal_header + 16));
 
       if (src_start + src_len > static_cast<size_t>(old_size)) {
         printf("source data too short\n");
@@ -103,7 +104,7 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size, const Value
         return -1;
       }
 
-      ssize_t data_len = Read4(raw_header);
+      ssize_t data_len = get_unaligned<int32_t>(raw_header);
 
       if (pos + data_len > patch->data.size()) {
         printf("failed to read chunk %d raw data\n", i);
@@ -125,16 +126,16 @@ int ApplyImagePatch(const unsigned char* old_data, ssize_t old_size, const Value
         return -1;
       }
 
-      size_t src_start = Read8(deflate_header);
-      size_t src_len = Read8(deflate_header + 8);
-      size_t patch_offset = Read8(deflate_header + 16);
-      size_t expanded_len = Read8(deflate_header + 24);
-      size_t target_len = Read8(deflate_header + 32);
-      int level = Read4(deflate_header + 40);
-      int method = Read4(deflate_header + 44);
-      int windowBits = Read4(deflate_header + 48);
-      int memLevel = Read4(deflate_header + 52);
-      int strategy = Read4(deflate_header + 56);
+      size_t src_start = static_cast<size_t>(get_unaligned<int64_t>(deflate_header));
+      size_t src_len = static_cast<size_t>(get_unaligned<int64_t>(deflate_header + 8));
+      size_t patch_offset = static_cast<size_t>(get_unaligned<int64_t>(deflate_header + 16));
+      size_t expanded_len = static_cast<size_t>(get_unaligned<int64_t>(deflate_header + 24));
+      size_t target_len = static_cast<size_t>(get_unaligned<int64_t>(deflate_header + 32));
+      int level = get_unaligned<int32_t>(deflate_header + 40);
+      int method = get_unaligned<int32_t>(deflate_header + 44);
+      int windowBits = get_unaligned<int32_t>(deflate_header + 48);
+      int memLevel = get_unaligned<int32_t>(deflate_header + 52);
+      int strategy = get_unaligned<int32_t>(deflate_header + 56);
 
       if (src_start + src_len > static_cast<size_t>(old_size)) {
         printf("source data too short\n");
