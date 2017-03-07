@@ -403,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "7d566656_f5df77aa",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-07T07:41:23Z",
+      "side": 1,
+      "message": "To be precise, only during tests. imgdiff is a host tool that generates patches (and imgpatch to apply them on device). We compile imgdiff (as a lib) for targets for testing purpose (to ensure a happy marriage between diff/patch).",
+      "parentUuid": "6bdb6862_b23f7761",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0d8f296_e59d5316",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
