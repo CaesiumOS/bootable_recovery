@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "06fc9755_bd5a7701",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1124313
+      },
+      "writtenOn": "2017-03-07T07:01:03Z",
+      "side": 1,
+      "message": "the move happens in L582 and L684...But I forgot about the strings, will fix in the followup CL.",
+      "parentUuid": "2c0cf056_500da79c",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736512dc_6521c348",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
