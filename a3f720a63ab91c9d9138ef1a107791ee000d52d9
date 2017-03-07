@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b58a80_df6f6346",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-07T23:11:29Z",
+      "side": 1,
+      "message": "vector.resize() somehow asks for a default constructor for the class. So I leave the code unchanged, or is it better to create one.",
+      "range": {
+        "startLine": 822,
+        "startChar": 3,
+        "endLine": 823,
+        "endChar": 64
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
