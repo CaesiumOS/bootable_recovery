@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "481b4ea7_35d71ad5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "Refactor",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32220188_b50c8b76",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "Should this be a reference instead? file_content being null seems to immediately lead to explosions.",
+      "range": {
+        "startLine": 161,
+        "startChar": 37,
+        "endLine": 161,
+        "endChar": 77
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9392901_64983b0e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "entry_name_()\n\n(or just let it default construct)",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 24
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "162eb1d8_fd32f2bf",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
@@ -143,6 +212,74 @@
     },
     {
       "key": {
+        "uuid": "d8674810_05b652ee",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "This should be commented to say that it returns the next offset into data, not the number of bytes written.",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ed62b3_34068a79",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "target",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f44896_365a779f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "Should entry_name_ be cleared as well?",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1d8534_ba0e0dce",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "4 bytes + the payload, right?",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ed88091_cf064dcc",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 10
@@ -157,6 +294,86 @@
       "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6822e284_2bf286e5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "This should probably be written as:\n\n    unique_fd fd \u003d open(...);\n    if (fd \u003d\u003d -1) return false;\n    if (fstat(fd.get(), \u0026st) \u003d\u003d -1) return false;\n    img-\u003eresize(static_cast\u003csize_t\u003e(st.st_size));\n\nThere\u0027s still a race between the stat and the read, but at least you\u0027re guaranteed to be statting the same file.",
+      "range": {
+        "startLine": 600,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 56
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffdfa88_2f66f561",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "Does this ever run on a user device?",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d8f296_e59d5316",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "Write a test for this function? It seems correct to me, but I had to manually step through to code to convince myself.",
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d50adb5_5c627ceb",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-03-07T06:56:09Z",
+      "side": 1,
+      "message": "or chunks-\u003eresize(merged_last)",
+      "range": {
+        "startLine": 816,
+        "startChar": 0,
+        "endLine": 818,
+        "endChar": 3
+      },
+      "revId": "1ea84d6da97f4c4269ac16c4d332bbff3466b1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
