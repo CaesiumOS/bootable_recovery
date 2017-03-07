@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbbb02e_b95b9c9f",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-07T23:36:43Z",
+      "side": 1,
+      "message": "PS3 reformatted these lines, since it was wrongly indented in PS2.",
+      "range": {
+        "startLine": 765,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 9
+      },
+      "revId": "484fd7d09c1dc35536a5e2b8e9872f2ef1c5b2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
