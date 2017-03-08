@@ -110,14 +110,15 @@ expr:  STRING {
 |  IF expr THEN expr ENDIF           { $$ = Build(IfElseFn, @$, 2, $2, $4); }
 |  IF expr THEN expr ELSE expr ENDIF { $$ = Build(IfElseFn, @$, 3, $2, $4, $6); }
 | STRING '(' arglist ')' {
-    $$ = static_cast<Expr*>(malloc(sizeof(Expr)));
-    $$->fn = FindFunction($1);
-    if ($$->fn == nullptr) {
+    Function fn = FindFunction($1);
+    if (fn == nullptr) {
         char buffer[256];
         snprintf(buffer, sizeof(buffer), "unknown function \"%s\"", $1);
         yyerror(root, error_count, buffer);
         YYERROR;
     }
+    $$ = static_cast<Expr*>(malloc(sizeof(Expr)));
+    $$->fn = fn;
     $$->name = $1;
     $$->argc = $3.argc;
     $$->argv = $3.argv;
