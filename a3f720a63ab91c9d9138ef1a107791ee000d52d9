@@ -22,6 +22,29 @@
       "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29c95a47_6819067c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T01:47:37Z",
+      "side": 1,
+      "message": "this is the cause of the TH failure. O_CREAT | O_WRONLY",
+      "range": {
+        "startLine": 1040,
+        "startChar": 50,
+        "endLine": 1040,
+        "endChar": 58
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
