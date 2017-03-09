@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "5401ba50_499d798e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "\"\u0026 \"",
+      "range": {
+        "startLine": 207,
+        "startChar": 59,
+        "endLine": 207,
+        "endChar": 61
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db06c90e_098e980a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/342640/10/applypatch/imgdiff.cpp#193\n\nYou should also std::move() here (and L288), in addition to the std::move() at call stie.",
+      "range": {
+        "startLine": 292,
+        "startChar": 23,
+        "endLine": 292,
+        "endChar": 27
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67a09fc_a0e4cffb",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Implementation_Comments\n\n\"These end-of-line comments should be separated from the code by 2 spaces.\"",
+      "range": {
+        "startLine": 336,
+        "startChar": 57,
+        "endLine": 336,
+        "endChar": 60
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885a2767_b955cff7",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "\u0027S\u0027",
+      "range": {
+        "startLine": 336,
+        "startChar": 61,
+        "endLine": 336,
+        "endChar": 62
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a3b4491_0b719971",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "For me, these lines become harder to read...",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 68
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4b58a80_df6f6346",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2

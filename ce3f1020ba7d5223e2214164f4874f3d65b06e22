@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b13608d_e0a437bb",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "I don\u0027t know which way is better: passing a ptr then CHECK not null, or passing a ref and saving the address in input_file_ptr_. enh@ / jmgao@?",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 78
+      },
+      "revId": "ce3f1020ba7d5223e2214164f4874f3d65b06e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b2fbf01_a90c7df5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-09T18:35:49Z",
+      "side": 1,
+      "message": "| O_TRUNC",
+      "range": {
+        "startLine": 1040,
+        "startChar": 50,
+        "endLine": 1040,
+        "endChar": 68
+      },
+      "revId": "ce3f1020ba7d5223e2214164f4874f3d65b06e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
