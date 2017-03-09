@@ -45,6 +45,30 @@
       "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e24199_7453518d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-09T01:57:09Z",
+      "side": 1,
+      "message": "thanks for the help! It\u0027s weird that the recovery_from_boot generates from imgdiff in a local test...",
+      "parentUuid": "29c95a47_6819067c",
+      "range": {
+        "startLine": 1040,
+        "startChar": 50,
+        "endLine": 1040,
+        "endChar": 58
+      },
+      "revId": "a3f720a63ab91c9d9138ef1a107791ee000d52d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
