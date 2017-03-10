@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c820f9_34b74c96",
+        "filename": "edify/parser.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-10T01:16:41Z",
+      "side": 1,
+      "message": "I don\u0027t see the destructor of arglist called during the test, probably because of the std::move in L115. Only ptr is allowed in the union, sad....",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "9420842c79cd8e14deb699856d0c93586a6f9fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
