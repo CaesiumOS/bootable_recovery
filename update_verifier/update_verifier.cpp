@@ -218,8 +218,8 @@ int main(int argc, char** argv) {
     // The current slot has not booted successfully.
     std::string verity_mode = android::base::GetProperty("ro.boot.veritymode", "");
     if (verity_mode.empty()) {
-      LOG(ERROR) << "Failed to get dm-verity mode.";
-      return -1;
+      // Mark the slot as successfully booted if dm-verity is not available.
+      LOG(WARNING) << "Failed to get dm-verity mode or dm-verity not enabled.";
     } else if (android::base::EqualsIgnoreCase(verity_mode, "eio")) {
       // We shouldn't see verity in EIO mode if the current slot hasn't booted
       // successfully before. Therefore, fail the verification when veritymode=eio.
