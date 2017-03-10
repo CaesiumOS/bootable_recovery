@@ -30,16 +30,9 @@
 #include <fs_mgr.h>
 
 static struct fstab* read_fstab(std::string* err) {
-  std::string ro_hardware = android::base::GetProperty("ro.hardware", "");
-  if (ro_hardware.empty()) {
-    *err = "failed to get ro.hardware";
-    return nullptr;
-  }
-  // The fstab path is always "/fstab.${ro.hardware}".
-  std::string fstab_path = "/fstab." + ro_hardware;
-  struct fstab* fstab = fs_mgr_read_fstab(fstab_path.c_str());
+  struct fstab* fstab = fs_mgr_read_fstab_default();
   if (fstab == nullptr) {
-    *err = "failed to read " + fstab_path;
+    *err = "failed to read default fstab";
   }
   return fstab;
 }
