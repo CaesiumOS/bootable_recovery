@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "63a71ed7_bea6ad39",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-10T17:02:19Z",
+      "side": 1,
+      "message": "Why is it not const\u0026?  This makes the logic unclear: who actually owns those Exprs and the vector?  Are functions like ConcatFn allowed to modify the vector since it\u0027s non-const?",
+      "range": {
+        "startLine": 76,
+        "startChar": 48,
+        "endLine": 76,
+        "endChar": 88
+      },
+      "revId": "9420842c79cd8e14deb699856d0c93586a6f9fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c8660ac_b2ce2733",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-10T17:02:19Z",
+      "side": 1,
+      "message": "This offsets the benefits gained from unique_ptr, since the raw pointer might be modified by non-owner. Can we at least make Evaluate() to take const ptr? Or even better can that accept \"const std::unique_ptr\u003cExpr\u003e\u0026\"?",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "9420842c79cd8e14deb699856d0c93586a6f9fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e35fb76_19775a5a",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-10T17:02:19Z",
+      "side": 1,
+      "message": "indentation\n\n(L163 and L164 can be concatenated into one line?)",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 59
+      },
+      "revId": "9420842c79cd8e14deb699856d0c93586a6f9fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3a1e2b_7abdf501",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-10T17:02:19Z",
+      "side": 1,
+      "message": "So this seems to the place that prevents const\u0026 of argv? But these lines don\u0027t seem to be needed anyway?",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 0
+      },
+      "revId": "9420842c79cd8e14deb699856d0c93586a6f9fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71c820f9_34b74c96",
         "filename": "edify/parser.yy",
         "patchSetId": 2
