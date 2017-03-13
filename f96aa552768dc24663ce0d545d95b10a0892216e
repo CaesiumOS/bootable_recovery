@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6078a1b5_6b1faaf1",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-13T18:22:08Z",
+      "side": 1,
+      "message": "Seems we only write size_t in write8. Since the old code only did a implicit cast from size_t to int64_t, I didn\u0027t change that behavior. yeah it makes more sense to static_cast on the caller side (and use uint64_t plus change the read8, though that makes the code less clear).",
+      "parentUuid": "52a1a60c_11037e17",
+      "range": {
+        "startLine": 152,
+        "startChar": 19,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7eaee448_0ad75702",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 4
