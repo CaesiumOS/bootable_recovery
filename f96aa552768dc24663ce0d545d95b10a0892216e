@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aca3ba6_0b94e418",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-13T17:38:28Z",
+      "side": 1,
+      "message": "It doesn\u0027t affect the case in this file. But since size_t may not necessarily be a 8-byte value across platforms, it looks error-prone to accept size_t for Write8.",
+      "range": {
+        "startLine": 152,
+        "startChar": 19,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eaee448_0ad75702",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-13T17:38:28Z",
+      "side": 1,
+      "message": "\"\u0026 \"",
+      "range": {
+        "startLine": 211,
+        "startChar": 59,
+        "endLine": 211,
+        "endChar": 61
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0349460_742c7f02",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-13T17:38:28Z",
+      "side": 1,
+      "message": "Another item that\u0027s missed in the refactor CL. It\u0027s not checking the return value from MakePatch() after the refactoring.",
+      "range": {
+        "startLine": 1013,
+        "startChar": 8,
+        "endLine": 1013,
+        "endChar": 17
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
