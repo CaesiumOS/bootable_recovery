@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0d57ab8_a7958c81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-13T17:29:24Z",
+      "side": 1,
+      "message": "another nit: why only one of them carries std",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "b1ddc08027c94758582bba46435080028dc3fb28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eca75a9a_cacb4e31",
         "filename": "edify/edify_parser.cpp",
         "patchSetId": 4
