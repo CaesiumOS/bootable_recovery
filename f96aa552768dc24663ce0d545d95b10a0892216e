@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52a1a60c_11037e17",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-13T18:14:26Z",
+      "side": 1,
+      "message": "yeah, the cast on the next line seems like a sign that we got the function signature wrong :-)\n\n(note also that size_t is unsigned, whereas int64_t is signed. i don\u0027t know whether you meant these two functions to be dealing with signed or unsigned values.)",
+      "parentUuid": "4aca3ba6_0b94e418",
+      "range": {
+        "startLine": 152,
+        "startChar": 19,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7eaee448_0ad75702",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 4
