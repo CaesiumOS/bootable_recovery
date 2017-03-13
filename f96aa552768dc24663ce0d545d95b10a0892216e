@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9c4c82dc_68d4213f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-13T19:13:23Z",
+      "side": 1,
+      "message": "fixed in the editor setting..",
+      "parentUuid": "7eaee448_0ad75702",
+      "range": {
+        "startLine": 211,
+        "startChar": 59,
+        "endLine": 211,
+        "endChar": 61
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0349460_742c7f02",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 4
@@ -107,6 +131,30 @@
       "writtenOn": "2017-03-13T17:38:28Z",
       "side": 1,
       "message": "Another item that\u0027s missed in the refactor CL. It\u0027s not checking the return value from MakePatch() after the refactoring.",
+      "range": {
+        "startLine": 1013,
+        "startChar": 8,
+        "endLine": 1013,
+        "endChar": 17
+      },
+      "revId": "f96aa552768dc24663ce0d545d95b10a0892216e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3e58f2_4003370e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-13T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0349460_742c7f02",
       "range": {
         "startLine": 1013,
         "startChar": 8,
