@@ -49,6 +49,7 @@
 #include "error_code.h"
 #include "updater/install.h"
 #include "ota_io.h"
+#include "otautil/ThermalUtil.h"
 #include "print_sha1.h"
 #include "updater/updater.h"
 
@@ -1717,6 +1718,11 @@ pbiudone:
         state->cause_code = failure_type;
     }
 
+    int temperature = GetMaxCpuTemperature();
+    if (temperature > 0) {
+      fprintf(cmd_pipe, "log cpu_temperature: %d\n", temperature);
+      fflush(cmd_pipe);
+    }
     return StringValue(rc == 0 ? "t" : "");
 }
 
