@@ -1,0 +1,3 @@
+/usr/local/google/home/xunchang/AOSP/bootable/recovery/cmake-build-debug/CMakeFiles/edit_cache.dir
+/usr/local/google/home/xunchang/AOSP/bootable/recovery/cmake-build-debug/CMakeFiles/rebuild_cache.dir
+/usr/local/google/home/xunchang/AOSP/bootable/recovery/cmake-build-debug/CMakeFiles/recovery.dir

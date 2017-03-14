@@ -1,0 +1,15 @@
+/opt/clion-2016.3/bin/cmake/bin/cmake -DCMAKE_BUILD_TYPE=Debug -G "CodeBlocks - Unix Makefiles" /usr/local/google/home/xunchang/AOSP/bootable/recovery
+-- Configuring done
+CMake Error at CMakeLists.txt:135 (add_executable):
+  Cannot find source file:
+
+    applypatch/utils.cpp
+
+  Tried extensions .c .C .c++ .cc .cpp .cxx .m .M .mm .h .hh .h++ .hm .hpp
+  .hxx .in .txx
+
+
+CMake Error: CMake can not determine linker language for target: recovery
+CMake Error: Cannot determine link language for target "recovery".
+-- Generating done
+-- Build files have been written to: /usr/local/google/home/xunchang/AOSP/bootable/recovery/cmake-build-debug
