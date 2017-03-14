@@ -25,4 +25,6 @@ void RegisterInstallFunctions();
 void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...)
     __attribute__((__format__(printf, 2, 3)));
 
+void ReportTemperature(State* _Nonnull state);
+
 #endif

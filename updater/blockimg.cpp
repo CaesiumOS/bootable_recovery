@@ -1703,6 +1703,8 @@ pbiudone:
         state->cause_code = failure_type;
     }
 
+    ReportTemperature(state);
+
     return StringValue(rc == 0 ? "t" : "");
 }
 
@@ -1960,6 +1962,7 @@ Value* BlockImageRecoverFn(const char* name, State* state, int argc, Expr* argv[
             if (fh.pread(buffer, BLOCKSIZE, (off64_t)j * BLOCKSIZE) != BLOCKSIZE) {
                 ErrorAbort(state, kLibfecFailure, "failed to recover %s (block %zu): %s",
                            filename->data.c_str(), j, strerror(errno));
+                ReportTemperature(state);
                 return StringValue("");
             }
 
@@ -1976,6 +1979,7 @@ Value* BlockImageRecoverFn(const char* name, State* state, int argc, Expr* argv[
         }
     }
     LOG(INFO) << "..." << filename->data << " image recovered successfully.";
+    ReportTemperature(state);
     return StringValue("t");
 }
 

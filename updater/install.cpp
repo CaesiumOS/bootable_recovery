@@ -61,6 +61,7 @@
 #include "mounts.h"
 #include "ota_io.h"
 #include "otautil/DirUtil.h"
+#include "otautil/ThermalUtil.h"
 #include "otautil/ZipUtil.h"
 #include "print_sha1.h"
 #include "tune2fs.h"
@@ -94,6 +95,17 @@ void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...) {
   va_end(ap);
 
   uiPrint(state, error_msg);
+}
+
+void ReportTemperature(State* _Nonnull state) {
+  int temperature = GetMaxValueFromThermalZone();
+  if (temperature > 0) {
+    UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+    fprintf(ui->cmd_pipe, "log temperature: %d\n", temperature);
+    fflush(ui->cmd_pipe);
+
+    LOG(INFO) << "temperature: " << temperature;
+  }
 }
 
 static bool is_dir(const std::string& dirpath) {
@@ -655,6 +667,7 @@ Value* ApplyPatchFn(const char* name, State* state, int argc, Expr* argv[]) {
                             target_sha1.c_str(), target_size,
                             patch_sha_str, patches, nullptr);
 
+    ReportTemperature(state);
     return StringValue(result == 0 ? "t" : "");
 }
 
