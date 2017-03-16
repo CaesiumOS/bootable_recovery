@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d56411_fdc30abd",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-16T08:18:08Z",
+      "side": 0,
+      "message": "this was the offending line. We should free stashes in non-verification run.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 6,
+        "endLine": 1099,
+        "endChar": 17
+      },
+      "revId": "06f6227f1d01d3457dbe209bef559778d5c330a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
