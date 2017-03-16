@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7d81e7f_42e5b36d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:13:48Z",
+      "side": 1,
+      "message": "the signedness of the two should be consistent?",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 50
+      },
+      "revId": "1a43256bded33db42578c810793b2a3f0b3e958a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
