@@ -20,7 +20,7 @@
 #include <unistd.h>
 
 #include <string>
-
+#include <android-base/logging.h>
 #include <android-base/file.h>
 #include <android-base/properties.h>
 #include <android-base/stringprintf.h>
@@ -33,6 +33,9 @@
 #include "common/test_constants.h"
 #include "edify/expr.h"
 #include "error_code.h"
+#include "otautil/SysUtil.h"
+#include "print_sha1.h"
+#include "updater/blockimg.h"
 #include "updater/install.h"
 #include "updater/updater.h"
 
@@ -69,6 +72,7 @@ class UpdaterTest : public ::testing::Test {
     virtual void SetUp() {
         RegisterBuiltins();
         RegisterInstallFunctions();
+        RegisterBlockImageFunctions();
     }
 };
 
@@ -446,4 +450,56 @@ TEST_F(UpdaterTest, show_progress) {
   ASSERT_EQ(android::base::StringPrintf("progress %f %d\n", .52, 10), cmd);
   // recovery-updater protocol expects 3 tokens ("progress <frac> <secs>").
   ASSERT_EQ(3U, android::base::Split(cmd, " ").size());
+}
+
+
+TEST_F(UpdaterTest, block_image_update) {
+  if (access("/cache", F_OK) == -1) {
+    GTEST_LOG_(INFO) << "Test skipped due to no cache partition found on the device.";
+    return;
+  }
+
+  std::string zip_path = from_testdata_base("updatertest.zip");
+  MemMapping map;
+  ASSERT_EQ(0, sysMapFile(zip_path.c_str(), &map));
+  ZipArchiveHandle handle;
+  ASSERT_EQ(0, OpenArchiveFromMemory(map.addr, map.length, zip_path.c_str(), &handle));
+
+  // Set up the handler.
+  UpdaterInfo updater_info;
+  updater_info.package_zip = handle;
+
+  // Verify the src & tgt has the expected hash.
+  TemporaryFile temp_file1;
+  std::string script("package_extract_file(\"src\", \"" + std::string(temp_file1.path) + "\")");
+  expect("t", script.c_str(), kNoCause, &updater_info);
+  script = "range_sha1(\"" + std::string(temp_file1.path) + "\", \"2, 0, 592\")";
+  expect("7ce4cbbde716cad4669748892ab83e380f5615dd", script.c_str(), kNoCause);
+
+  script = "sha1_check(package_extract_file(\"tgt\"))";
+  expect("1acd14cb319e2f80b4cb19c241ce05e5a9b49c35", script.c_str(), kNoCause, &updater_info);
+
+  // Set up the patch offset & length.
+  TemporaryFile temp_pipe;
+  updater_info.cmd_pipe = fopen(temp_pipe.path, "wb");;
+  updater_info.package_zip_addr = map.addr;
+  updater_info.package_zip_len = map.length;
+
+  script = "block_image_update(\"" + std::string(temp_file1.path) +
+      R""(", package_extract_file("transfer_list"), "new_data", "patch_data"))"";
+  expect("t", script.c_str(), kNoCause, &updater_info);
+
+  // Fail the 2nd update intentionally, and expect the stashed blocks to be freed.
+  script = "block_image_update(\"" + std::string(temp_file1.path) +
+      R""(", package_extract_file("fail_transfer_list"), "new_data", "patch_data"))"";
+  expect("", script.c_str(), kNoCause, &updater_info);
+
+  // Updater generates the stash name based on the input file name.
+  uint8_t digest[SHA_DIGEST_LENGTH];
+  SHA1(reinterpret_cast<const uint8_t*>(temp_file1.path), strlen(temp_file1.path), digest);
+  std::string stash_base = "/cache/recovery/" + print_sha1(digest);
+  std::string stash_src = stash_base + "1acd14cb319e2f80b4cb19c241ce05e5a9b49c35";
+  ASSERT_EQ(0, access(stash_base.c_str(), F_OK));
+  ASSERT_EQ(-1, access(stash_src.c_str(), F_OK));
+  ASSERT_EQ(0, rmdir(stash_base.c_str()));
 }
