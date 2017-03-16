@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6473d48f_e64b07f0",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "\u0027\u0026 \u0027",
+      "range": {
+        "startLine": 164,
+        "startChar": 60,
+        "endLine": 164,
+        "endChar": 62
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44866b7a_c92ae5a3",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "insert a blank line (or remove one of them)",
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc2a6a7_3b406e89",
+        "filename": "edify/expr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "are this and L139 still needed?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ab778d_a6d47429",
+        "filename": "edify/parser.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "nit: insert a space before \u0027}\u0027 (same for L69, 71, 72)",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8dd8dc0_23ecefe2",
+        "filename": "edify/parser.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "use std::string since you are here...",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 72
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b608118_558b7805",
+        "filename": "edify/parser.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "This should not happen because the new at L120 won\u0027t give nullptr?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6758925_70209267",
+        "filename": "edify/parser.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "same reason",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 5
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd03c53_22e372ae",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1890,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T17:57:45Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 1890,
+        "startChar": 84,
+        "endLine": 1890,
+        "endChar": 85
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
