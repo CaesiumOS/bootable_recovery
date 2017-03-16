@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe0d4c3_2abe5ad4",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "We need this header for?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357e500d_8c345e2a",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "reformat and add override since you\u0027re here",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18ddc21_b9f5cdc3",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "Can we construct the zip on-the-fly with ZipWriter? It makes the testcase easier to read (and to modify).",
+      "range": {
+        "startLine": 462,
+        "startChar": 25,
+        "endLine": 462,
+        "endChar": 63
+      },
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73f1bdd_919afa75",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "OperArchive looks sufficient?",
+      "range": {
+        "startLine": 463,
+        "startChar": 2,
+        "endLine": 466,
+        "endChar": 87
+      },
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64f2731_f566fc36",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "a) This is not a format we generate. We have \"2,0,592\" only. It\u0027s okay to test the robustness of the parser, but shouldn\u0027t appear here.\nb) Do we have to test 592 blocks in a unit test (I\u0027m seeing a ~7MB testzip).",
+      "range": {
+        "startLine": 476,
+        "startChar": 67,
+        "endLine": 476,
+        "endChar": 76
+      },
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b753ca_b9a69f12",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "also assert the content in the updated temp_file1",
+      "range": {
+        "startLine": 490,
+        "startChar": 2,
+        "endLine": 491,
+        "endChar": 0
+      },
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6c8577_680b4b0b",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-16T18:05:30Z",
+      "side": 1,
+      "message": "CloseArchive",
+      "revId": "0f9444f1519d8c887ca384458004d8c4a7556dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
