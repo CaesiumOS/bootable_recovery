@@ -22,6 +22,30 @@
       "revId": "1a43256bded33db42578c810793b2a3f0b3e958a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583eefb6_7e318877",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-16T18:19:07Z",
+      "side": 1,
+      "message": "but the int32 version can have negative values, like WINDOWBITS \u003d -15. So I didn\u0027t change the old behavior.",
+      "parentUuid": "a7d81e7f_42e5b36d",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 50
+      },
+      "revId": "1a43256bded33db42578c810793b2a3f0b3e958a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
