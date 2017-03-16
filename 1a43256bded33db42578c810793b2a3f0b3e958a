@@ -70,6 +70,30 @@
       "revId": "1a43256bded33db42578c810793b2a3f0b3e958a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97b5069_bb62b262",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-16T18:33:35Z",
+      "side": 1,
+      "message": "But it\u0027s weird to write an uint and then read signed int in imgpatch...",
+      "parentUuid": "68901d84_daddc2a6",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 50
+      },
+      "revId": "1a43256bded33db42578c810793b2a3f0b3e958a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
