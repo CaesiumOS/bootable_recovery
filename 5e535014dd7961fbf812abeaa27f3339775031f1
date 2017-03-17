@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abfe32e_cfef4563",
+        "filename": "verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T21:10:46Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t like the indentation change. But this is the actually changed lines between L164 and L299. For other lines in this function, they\u0027re just reformatted (4-space \u003d\u003e 2-space).",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 5
+      },
+      "revId": "5e535014dd7961fbf812abeaa27f3339775031f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
