@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4948a774_a8b332f6",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-17T06:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d106a5_4699187a",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73bdf96f_0f771669",
         "filename": "tests/component/updater_test.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-17T04:19:53Z",
       "side": 1,
       "message": "For A/B devices that don\u0027t have /cache partition, we have /cache as a symlink to /data/cache. So it\u0027s not a real concern.",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 3
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2ee2aac_0f70c7d1",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-17T06:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73bdf96f_0f771669",
       "range": {
         "startLine": 465,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ccf457f4_584e8769",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-17T06:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c9cc914_b59f2ecc",
+      "range": {
+        "startLine": 476,
+        "startChar": 2,
+        "endLine": 476,
+        "endChar": 62
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ff73782_0b1dae63",
         "filename": "tests/component/updater_test.cpp",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-17T04:19:53Z",
       "side": 1,
       "message": "no need to write the src and tgt files into the zip",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 41
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a9f9f70_bed604aa",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-17T06:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff73782_0b1dae63",
       "range": {
         "startLine": 479,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f9e8be2f_969777cc",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-17T06:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f815a21b_e021b84c",
+      "range": {
+        "startLine": 494,
+        "startChar": 16,
+        "endLine": 494,
+        "endChar": 70
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d6905ac_c7efa210",
         "filename": "tests/component/updater_test.cpp",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-17T04:19:53Z",
       "side": 1,
       "message": "looks confusing to use \" as the delimiter. just use the empty delimiter version? since we won\u0027t have spurious )\" in the script",
+      "range": {
+        "startLine": 553,
+        "startChar": 6,
+        "endLine": 553,
+        "endChar": 10
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "479a5295_fafd2567",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-17T06:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6905ac_c7efa210",
       "range": {
         "startLine": 553,
         "startChar": 6,
