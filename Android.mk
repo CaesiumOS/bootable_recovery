@@ -49,7 +49,6 @@ LOCAL_SRC_FILES := \
     rotate_logs.cpp \
     screen_ui.cpp \
     ui.cpp \
-    verifier.cpp \
     wear_ui.cpp \
     wear_touch.cpp \
 
@@ -76,6 +75,7 @@ LOCAL_C_INCLUDES += \
 LOCAL_STATIC_LIBRARIES := \
     libbatterymonitor \
     libbootloader_message \
+    libverifier \
     libext4_utils \
     libsparse \
     libziparchive \
@@ -145,7 +145,6 @@ include $(BUILD_EXECUTABLE)
 # ===============================
 include $(CLEAR_VARS)
 LOCAL_MODULE := libverifier
-LOCAL_MODULE_TAGS := tests
 LOCAL_SRC_FILES := \
     asn1_decoder.cpp \
     verifier.cpp
@@ -154,6 +153,14 @@ LOCAL_STATIC_LIBRARIES := \
     libcrypto \
     libbase
 LOCAL_CFLAGS := -Werror
+
+# Disallow SHA-1 based keys for devices initially shipped with API 26.
+ifneq ($(PRODUCT_SHIPPING_API_LEVEL),)
+ifneq ($(call math_gt_or_eq,$(PRODUCT_SHIPPING_API_LEVEL),26),)
+  LOCAL_CFLAGS += -DSHA1_KEYS_DISALLOWED
+endif
+endif
+
 include $(BUILD_STATIC_LIBRARY)
 
 include \

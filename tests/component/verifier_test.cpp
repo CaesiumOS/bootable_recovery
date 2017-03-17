@@ -115,6 +115,42 @@ TEST(VerifierTest, load_keys_invalid_keys) {
   ASSERT_FALSE(load_keys(key_file5.path, certs));
 }
 
+TEST(VerifierTest, load_keys_sha1_disallowed) {
+#ifdef SHA1_KEYS_DISALLOWED
+  std::vector<Certificate> certs;
+
+  std::string testkey_v1;
+  ASSERT_TRUE(android::base::ReadFileToString(from_testdata_base("testkey_v1.txt"), &testkey_v1));
+  TemporaryFile key_file1;
+  ASSERT_TRUE(android::base::WriteStringToFile(testkey_v1, key_file1.path));
+  ASSERT_FALSE(load_keys(key_file1.path, certs));
+  ASSERT_EQ(static_cast<size_t>(0), certs.size());
+
+  std::string testkey_v2;
+  ASSERT_TRUE(android::base::ReadFileToString(from_testdata_base("testkey_v2.txt"), &testkey_v2));
+  TemporaryFile key_file2;
+  ASSERT_TRUE(android::base::WriteStringToFile(testkey_v2, key_file2.path));
+  ASSERT_FALSE(load_keys(key_file2.path, certs));
+  ASSERT_EQ(static_cast<size_t>(0), certs.size());
+
+  std::string keys3 = testkey_v1 + "," + testkey_v2;
+  TemporaryFile key_file3;
+  ASSERT_TRUE(android::base::WriteStringToFile(keys3, key_file3.path));
+  ASSERT_FALSE(load_keys(key_file3.path, certs));
+  ASSERT_EQ(static_cast<size_t>(0), certs.size());
+
+  std::string testkey_v4;
+  ASSERT_TRUE(android::base::ReadFileToString(from_testdata_base("testkey_v4.txt"), &testkey_v4));
+  std::string keys4 = testkey_v1 + "," + testkey_v4;
+  TemporaryFile key_file4;
+  ASSERT_TRUE(android::base::WriteStringToFile(keys4, key_file4.path));
+  ASSERT_TRUE(load_keys(key_file4.path, certs));
+  ASSERT_EQ(static_cast<size_t>(1), certs.size());
+#else
+  GTEST_LOG_(INFO) << "Test skipped since SHA-1 keys are not disallowed for this target.";
+#endif
+}
+
 TEST_P(VerifierSuccessTest, VerifySucceed) {
   ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs, nullptr), VERIFY_SUCCESS);
 }
@@ -125,38 +161,46 @@ TEST_P(VerifierFailureTest, VerifyFailure) {
 
 INSTANTIATE_TEST_CASE_P(SingleKeySuccess, VerifierSuccessTest,
     ::testing::Values(
+#ifndef SHA1_KEYS_DISALLOWED
       std::vector<std::string>({"otasigned_v1.zip", "v1"}),
       std::vector<std::string>({"otasigned_v2.zip", "v2"}),
+#endif
       std::vector<std::string>({"otasigned_v3.zip", "v3"}),
       std::vector<std::string>({"otasigned_v4.zip", "v4"}),
       std::vector<std::string>({"otasigned_v5.zip", "v5"})));
 
 INSTANTIATE_TEST_CASE_P(MultiKeySuccess, VerifierSuccessTest,
     ::testing::Values(
+#ifndef SHA1_KEYS_DISALLOWED
       std::vector<std::string>({"otasigned_v1.zip", "v1", "v2"}),
       std::vector<std::string>({"otasigned_v2.zip", "v5", "v2"}),
-      std::vector<std::string>({"otasigned_v3.zip", "v5", "v1", "v3"}),
-      std::vector<std::string>({"otasigned_v4.zip", "v5", "v1", "v4"}),
-      std::vector<std::string>({"otasigned_v5.zip", "v4", "v1", "v5"})));
+#endif
+      std::vector<std::string>({"otasigned_v3.zip", "v5", "v4", "v3"}),
+      std::vector<std::string>({"otasigned_v4.zip", "v5", "v3", "v4"}),
+      std::vector<std::string>({"otasigned_v5.zip", "v4", "v3", "v5"})));
 
 INSTANTIATE_TEST_CASE_P(WrongKey, VerifierFailureTest,
     ::testing::Values(
+#ifndef SHA1_KEYS_DISALLOWED
       std::vector<std::string>({"otasigned_v1.zip", "v2"}),
       std::vector<std::string>({"otasigned_v2.zip", "v1"}),
+#endif
       std::vector<std::string>({"otasigned_v3.zip", "v5"}),
       std::vector<std::string>({"otasigned_v4.zip", "v5"}),
       std::vector<std::string>({"otasigned_v5.zip", "v3"})));
 
 INSTANTIATE_TEST_CASE_P(WrongHash, VerifierFailureTest,
     ::testing::Values(
-      std::vector<std::string>({"otasigned_v1.zip", "v3"}),
-      std::vector<std::string>({"otasigned_v2.zip", "v4"}),
+#ifndef SHA1_KEYS_DISALLOWED
       std::vector<std::string>({"otasigned_v3.zip", "v1"}),
-      std::vector<std::string>({"otasigned_v4.zip", "v2"})));
+      std::vector<std::string>({"otasigned_v4.zip", "v2"}),
+#endif
+      std::vector<std::string>({"otasigned_v1.zip", "v3"}),
+      std::vector<std::string>({"otasigned_v2.zip", "v4"})));
 
 INSTANTIATE_TEST_CASE_P(BadPackage, VerifierFailureTest,
     ::testing::Values(
-      std::vector<std::string>({"random.zip", "v1"}),
-      std::vector<std::string>({"fake-eocd.zip", "v1"}),
-      std::vector<std::string>({"alter-metadata.zip", "v1"}),
-      std::vector<std::string>({"alter-footer.zip", "v1"})));
+      std::vector<std::string>({"random.zip", "v3"}),
+      std::vector<std::string>({"fake-eocd.zip", "v3"}),
+      std::vector<std::string>({"alter-metadata.zip", "v3"}),
+      std::vector<std::string>({"alter-footer.zip", "v3"})));
