@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67d106a5_4699187a",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T04:19:53Z",
+      "side": 1,
+      "message": "\u003cbsdiff.h\u003e",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73bdf96f_0f771669",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T04:19:53Z",
+      "side": 1,
+      "message": "For A/B devices that don\u0027t have /cache partition, we have /cache as a symlink to /data/cache. So it\u0027s not a real concern.",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 3
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c9cc914_b59f2ecc",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T04:19:53Z",
+      "side": 1,
+      "message": "this file (and tgt_file) can be further killed. just use something like:\n\nstd::string src_content \u003d std::string(4096, \u0027a\u0027) + std::string(4096, \u0027b\u0027)\nstd::string tgt_content \u003d std::string(4096, \u0027c\u0027) + std::string(4096, \u0027d\u0027)",
+      "range": {
+        "startLine": 476,
+        "startChar": 2,
+        "endLine": 476,
+        "endChar": 62
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ff73782_0b1dae63",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T04:19:53Z",
+      "side": 1,
+      "message": "no need to write the src and tgt files into the zip",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 41
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f815a21b_e021b84c",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T04:19:53Z",
+      "side": 1,
+      "message": "you can use the other API from bsdiff, which operates on in-memory buffers directly so don\u0027t need src_file / tgt_file",
+      "range": {
+        "startLine": 494,
+        "startChar": 16,
+        "endLine": 494,
+        "endChar": 70
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d6905ac_c7efa210",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-17T04:19:53Z",
+      "side": 1,
+      "message": "looks confusing to use \" as the delimiter. just use the empty delimiter version? since we won\u0027t have spurious )\" in the script",
+      "range": {
+        "startLine": 553,
+        "startChar": 6,
+        "endLine": 553,
+        "endChar": 10
+      },
+      "revId": "a7c3a712012ed176e2b710c75d1e133ed257af8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
