@@ -16,6 +16,24 @@
       "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a86461a4_bcaacc72",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-20T22:12:01Z",
+      "side": 1,
+      "message": "done. Trying to match sr_BA_#Latn, sr_XK_#Latn and some other sr-Latn to sr__#Latn (the locale created by java app). Otherwise they will fall back to sr.",
+      "parentUuid": "141a8826_a34ac38e",
+      "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
