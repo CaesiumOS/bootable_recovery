@@ -25,6 +25,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include <regex>
 #include <vector>
 
 #include <png.h>
@@ -374,6 +375,13 @@ int res_create_alpha_surface(const char* name, GRSurface** pSurface) {
 bool matches_locale(const char* prefix, const char* locale) {
     if (locale == nullptr) {
         return false;
+    }
+
+    // Special case for sr-Latn, so locales like "sr_BA_#Latn" and "sr_XK_#Latn" will
+    // match the prefix "sr__#Latn".
+    std::regex sr_Latn_regex("sr_[A-Z]*_#Latn");
+    if (std::regex_match(prefix, sr_Latn_regex) && std::regex_match(locale, sr_Latn_regex)) {
+        return true;
     }
 
     // Return true if the whole string of prefix matches the top part of
