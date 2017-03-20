@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cfea96_00de0b8a",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-20T23:20:46Z",
+      "side": 1,
+      "message": "maybe flip this so it fails safe? so you have to correctly #define something to _enable_ sha-1.",
+      "revId": "fc25183c0f8cb6f67dec837148a2504fd8682a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
