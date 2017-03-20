@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141a8826_a34ac38e",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-20T21:39:49Z",
+      "side": 1,
+      "message": "set a maximum field width rather than overrun the buffer if given bad data?\n\n\u0026\u0026\n\ncan we not hard-code the \"sr\" part of this? what\u0027s the actual matching rule we\u0027re trying to implement here?\n\nhttp://en.cppreference.com/w/cpp/regex/regex_match might help?",
+      "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
