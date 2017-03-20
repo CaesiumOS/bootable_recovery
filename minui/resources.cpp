@@ -376,6 +376,13 @@ bool matches_locale(const char* prefix, const char* locale) {
         return false;
     }
 
+    // Special case for sr-Latn, so locales like "sr_BA_#Latn" and "sr_XK_#Latn" will
+    // match the prefix "sr__#Latn".
+    char str[20];
+    if (sscanf(prefix, "sr%s#Latn", str) == 1 and sscanf(locale, "sr%s#Latn", str) == 1) {
+        return true;
+    }
+
     // Return true if the whole string of prefix matches the top part of
     // locale. For instance, prefix == "en" matches locale == "en_US";
     // and prefix == "zh_CN" matches locale == "zh_CN_#Hans".
