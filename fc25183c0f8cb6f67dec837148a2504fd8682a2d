@@ -16,6 +16,24 @@
       "revId": "fc25183c0f8cb6f67dec837148a2504fd8682a2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aff1c30b_9cd9916a",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-21T01:19:56Z",
+      "side": 1,
+      "message": "something like below?\n\nif !defined(PRODUCT_SHIPPING_API_LEVEL) || PRODUCT_SHIPPING_API_LEVEL \u003c\u003d 25 || TARGET_USES_SHA1_KEYS\n  ... \u003d -DSHA1_KEYS_ALLOWED\nendif\n\nThen for all the occurrences of SHA-1 related codes, they need to be wrapped with SHA1_KEYS_ALLOWED?",
+      "parentUuid": "46cfea96_00de0b8a",
+      "revId": "fc25183c0f8cb6f67dec837148a2504fd8682a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
