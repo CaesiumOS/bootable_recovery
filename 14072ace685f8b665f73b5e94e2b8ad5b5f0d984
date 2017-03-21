@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adeda4ed_c42ee24e",
+        "filename": "verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-21T18:51:39Z",
+      "side": 1,
+      "message": "by looking at the asn1_sequence_get() and other *_get() functions, are we just update the length_ and abandon the previous decoder? Seems we don\u0027t actually need to create a new asn1_context....",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 66
+      },
+      "revId": "14072ace685f8b665f73b5e94e2b8ad5b5f0d984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
