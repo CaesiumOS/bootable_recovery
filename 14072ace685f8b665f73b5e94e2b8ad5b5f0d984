@@ -22,6 +22,30 @@
       "revId": "14072ace685f8b665f73b5e94e2b8ad5b5f0d984",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cba095d_9cd75cde",
+        "filename": "verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-21T22:03:33Z",
+      "side": 1,
+      "message": "Technically we can do that. But it feels to me that way we\u0027re hijacking the initial asn1_context to a different one (e.g. it becomes a subset of the initial context, with a possible different type). Something like \"new_ctx \u003d ctx.asn1_sequence_get()\" might make more sense. But we can\u0027t indicate the _get() result with this form, unless it returns the pointer to the new context (which is what we have currently), or takes a pointer as the arg.",
+      "parentUuid": "adeda4ed_c42ee24e",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 66
+      },
+      "revId": "14072ace685f8b665f73b5e94e2b8ad5b5f0d984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
