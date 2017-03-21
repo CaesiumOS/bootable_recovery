@@ -34,6 +34,24 @@
       "revId": "fc25183c0f8cb6f67dec837148a2504fd8682a2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "946f99a4_701232b8",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-21T01:22:21Z",
+      "side": 1,
+      "message": "yeah, it\u0027s a pain but nnk convinced me a while back, i think after we did screw up the makefile and no-one noticed.\n\non the bright side, it\u0027ll make it easier to find the code and remove it when the last SHA-1 device is dead.",
+      "parentUuid": "aff1c30b_9cd9916a",
+      "revId": "fc25183c0f8cb6f67dec837148a2504fd8682a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
