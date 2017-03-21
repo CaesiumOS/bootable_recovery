@@ -34,6 +34,24 @@
       "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a18c635_ccbe920c",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2017-03-21T10:43:37Z",
+      "side": 1,
+      "message": "Also, why are we using the output of Locale.toString() instead of Locale.toLanguageTag ? That would give us nice strings like sr-Latn-BA, sr-Latn etc, and not the toString kludge.",
+      "parentUuid": "a86461a4_bcaacc72",
+      "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
