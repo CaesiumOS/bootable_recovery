@@ -52,6 +52,24 @@
       "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "598bd841_43413e5b",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-21T19:08:40Z",
+      "side": 1,
+      "message": "The sr-Latn translation also missed in the png files; So I regenerate them by adding the missing resource.\n\nhmm, looks like the recovery take locale as an argument, which is already in the locale.toString() format. So we need to change in the framework side also if we want this change.",
+      "parentUuid": "1a18c635_ccbe920c",
+      "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
