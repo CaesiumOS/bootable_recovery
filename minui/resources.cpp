@@ -377,8 +377,8 @@ bool matches_locale(const char* prefix, const char* locale) {
     }
 
     // Return true if the whole string of prefix matches the top part of
-    // locale. For instance, prefix == "en" matches locale == "en_US";
-    // and prefix == "zh_CN" matches locale == "zh_CN_#Hans".
+    // locale. For instance, prefix == "en" matches locale == "en-US";
+    // and prefix == "zh-CN" matches locale == "zh-CN-#Hans".
 
     return (strncmp(prefix, locale, strlen(prefix)) == 0);
 }
