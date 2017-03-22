@@ -88,6 +88,24 @@
       "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31830eb_9ccc4846",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-22T16:30:56Z",
+      "side": 1,
+      "message": "yeah, if we\u0027re going to do that in a separate pass, i\u0027m happy to ignore the \"sr\"-specific hack here for now.",
+      "parentUuid": "017d5fbe_819367c5",
+      "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
