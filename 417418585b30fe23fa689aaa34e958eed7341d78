@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025a1a6d_a51cb098",
+        "filename": "updater/install.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-22T17:39:45Z",
+      "side": 1,
+      "message": "!argv.empty()",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 716,
+        "endChar": 22
+      },
+      "revId": "417418585b30fe23fa689aaa34e958eed7341d78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2e75e8_b5b5e1f1",
+        "filename": "updater/install.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-22T17:39:45Z",
+      "side": 1,
+      "message": "same (and L1000)",
+      "range": {
+        "startLine": 990,
+        "startChar": 6,
+        "endLine": 990,
+        "endChar": 22
+      },
+      "revId": "417418585b30fe23fa689aaa34e958eed7341d78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
