@@ -70,6 +70,24 @@
       "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "017d5fbe_819367c5",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2017-03-22T09:22:22Z",
+      "side": 1,
+      "message": "I believe that\u0027s a better long term strategy. Doesn\u0027t block this change though.",
+      "parentUuid": "598bd841_43413e5b",
+      "revId": "d93346c2887612f848581ffe14a5c6de98eb2aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
