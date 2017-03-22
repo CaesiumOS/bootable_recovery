@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "7dab5cdc_5834bf5f",
+        "filename": "edify/expr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-22T21:25:22Z",
+      "side": 1,
+      "message": "Done. they\u0027re needed mainly for the ApplyPatchFn. We read the first 4 arguments for sha1s and then continue to read for patch values.",
+      "parentUuid": "1c5ac3df_e5922993",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "6bc087e719fcf4b656f6717309564f9207442ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48ab778d_a6d47429",
         "filename": "edify/parser.yy",
         "patchSetId": 7
