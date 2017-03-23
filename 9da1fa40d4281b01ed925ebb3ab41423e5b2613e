@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c82135a_f952c4a7",
+        "filename": "ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-23T20:45:54Z",
+      "side": 1,
+      "message": "static_cast would be sufficient since it\u0027s casting from void*",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 40
+      },
+      "revId": "9da1fa40d4281b01ed925ebb3ab41423e5b2613e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
