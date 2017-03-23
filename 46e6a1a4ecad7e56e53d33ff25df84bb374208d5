@@ -22,6 +22,30 @@
       "revId": "46e6a1a4ecad7e56e53d33ff25df84bb374208d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c98e80d_fdf5dec7",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-23T21:52:15Z",
+      "side": 1,
+      "message": "Thanks for the catch, you\u0027re right. The toLanguageTag() returns zh-CN on my emulator (that used to generate the png); while it returns zh-Hans-CN on my bullhead.\n\nThe emulator also returns sr-Latn, so according to https://tools.ietf.org/html/bcp47#section-2.2.2, the locale string may consists of: language-{extlang}-{script}-{region}-{variant}.  \n\nSo, I am trying to drop the {script} part upon a mismatch since I never found a case for extlang in android. Hopefully that doesn\u0027t make the comparison logic too complicated.",
+      "parentUuid": "f3b7ac5c_c66b0227",
+      "range": {
+        "startLine": 381,
+        "startChar": 48,
+        "endLine": 381,
+        "endChar": 59
+      },
+      "revId": "46e6a1a4ecad7e56e53d33ff25df84bb374208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
