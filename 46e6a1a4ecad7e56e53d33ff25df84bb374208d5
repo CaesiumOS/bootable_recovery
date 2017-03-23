@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b7ac5c_c66b0227",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2017-03-23T09:08:29Z",
+      "side": 1,
+      "message": "will this work ? toLanguageTag will return zh-Hans-CN",
+      "range": {
+        "startLine": 381,
+        "startChar": 48,
+        "endLine": 381,
+        "endChar": 59
+      },
+      "revId": "46e6a1a4ecad7e56e53d33ff25df84bb374208d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
