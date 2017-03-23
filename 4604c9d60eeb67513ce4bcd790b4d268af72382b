@@ -45,6 +45,98 @@
       "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38121b24_113a57fc",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-23T16:46:26Z",
+      "side": 1,
+      "message": "WARNING",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea13fe33_17567d7f",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-23T16:46:26Z",
+      "side": 1,
+      "message": "WARNING",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f66b198_96bdb0e4",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-23T16:46:26Z",
+      "side": 1,
+      "message": "include \u003calgorithm\u003e for this",
+      "range": {
+        "startLine": 76,
+        "startChar": 22,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f53d9e_8e649221",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-23T16:46:26Z",
+      "side": 1,
+      "message": "I\u0027m still not convinced that calling ReportTemperature() a number of times in the updater would tell all the truth. Why do we have to collect the data from the updater process and pipe it back? This is not something that\u0027s proprietary to the updater (unless we want to correlate the data with specific operations, which we\u0027re not doing anyway). Can we just read the data from the recovery process? Maybe start a separate thread (within try_update_binary()) that polls the temperatures at some interval (e.g. every 15s)?",
+      "range": {
+        "startLine": 1706,
+        "startChar": 4,
+        "endLine": 1707,
+        "endChar": 0
+      },
+      "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
