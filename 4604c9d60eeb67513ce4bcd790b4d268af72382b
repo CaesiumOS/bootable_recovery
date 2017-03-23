@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f5b8e5_6b3efa48",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-23T16:20:28Z",
+      "side": 1,
+      "message": "you can avoid the bool by writing \n\n  static std::vector\u003cstd::string\u003e thermal_paths \u003d InitThermalPaths();\n\nand have the compiler basically insert a hidden bool (and a lock for thread-safety).\n\n(also, collections are usually better named with plurals. so \"paths\" rather than \"path\" here, since the whole point of the vector is because you\u0027re expecting more than one path :-) .)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a63d287_232881f1",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-23T16:20:28Z",
+      "side": 1,
+      "message": "const\u0026?",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "4604c9d60eeb67513ce4bcd790b4d268af72382b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
