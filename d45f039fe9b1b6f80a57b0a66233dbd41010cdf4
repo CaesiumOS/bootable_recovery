@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cb327763_6d5a4fde",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-24T23:28:09Z",
+      "side": 1,
+      "message": "add the libbase dependency.",
+      "parentUuid": "708971f6_f9603a63",
+      "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe467a0_5c3e18d2",
         "filename": "minui/resources.cpp",
         "patchSetId": 2
