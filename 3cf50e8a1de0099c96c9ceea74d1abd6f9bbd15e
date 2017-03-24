@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32483e7a_00dd0aa9",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-24T15:54:21Z",
+      "side": 1,
+      "message": "explicitly include \u003cunistd.h\u003e for access?\n\n(I don\u0027t know if there\u0027s any better way to tell the code is running under recovery. ro.bootmode\u003drecovery is not reliable (e.g. fastboot boot boot.img); init.svc.recovery\u003drunning works only if the code is called after recovery service is up. +enh in case he knows.)",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "3cf50e8a1de0099c96c9ceea74d1abd6f9bbd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
