@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eca3fc7b_f2a9bc67",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-24T00:30:34Z",
+      "side": 1,
+      "message": "here is one in the comment..",
+      "range": {
+        "startLine": 1669,
+        "startChar": 18,
+        "endLine": 1669,
+        "endChar": 40
+      },
+      "revId": "06ad271189821c95bf48424853dcb13bec89969f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
