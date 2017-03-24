@@ -22,6 +22,30 @@
       "revId": "d19c27bf3a9e7da55fb8d0cc6e0ba776b9918beb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b62f23_a4a9238b",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-24T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0adbc5d1_61de1078",
+      "range": {
+        "startLine": 550,
+        "startChar": 8,
+        "endLine": 550,
+        "endChar": 17
+      },
+      "revId": "d19c27bf3a9e7da55fb8d0cc6e0ba776b9918beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
