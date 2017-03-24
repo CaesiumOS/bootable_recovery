@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "708971f6_f9603a63",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-24T23:22:37Z",
+      "side": 1,
+      "message": "Trying to avoid libbase for this simple function since I notice some /system/sideshow and device side code includes libminui without libbase.....\nany suggestions",
+      "parentUuid": "33d0ad1c_b7cbde3c",
+      "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe467a0_5c3e18d2",
         "filename": "minui/resources.cpp",
         "patchSetId": 2
@@ -53,6 +71,24 @@
       "writtenOn": "2017-03-24T23:10:21Z",
       "side": 1,
       "message": "forgot to update the right hand side here?",
+      "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3eee1ba_8b13058e",
+        "filename": "tests/unit/locale_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-24T23:22:37Z",
+      "side": 1,
+      "message": "Added this one on purpose, seems not needed...",
+      "parentUuid": "0b16902e_ceabb82d",
       "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
