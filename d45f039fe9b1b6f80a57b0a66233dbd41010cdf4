@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33d0ad1c_b7cbde3c",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-24T23:10:21Z",
+      "side": 1,
+      "message": "isn\u0027t strlen(x.c_str()) \u003d\u003d x.size() for all x?\n\nyou could also use std::string\u0027s compare member function.\n\nbut, wait, isn\u0027t this android::base::StartsWith(locale, prefix)?",
+      "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe467a0_5c3e18d2",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-24T23:10:21Z",
+      "side": 1,
+      "message": "no need for `else` after `return`.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 12
+      },
+      "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b16902e_ceabb82d",
+        "filename": "tests/unit/locale_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-24T23:10:21Z",
+      "side": 1,
+      "message": "forgot to update the right hand side here?",
+      "revId": "d45f039fe9b1b6f80a57b0a66233dbd41010cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
