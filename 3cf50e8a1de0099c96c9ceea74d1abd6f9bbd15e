@@ -22,6 +22,30 @@
       "revId": "3cf50e8a1de0099c96c9ceea74d1abd6f9bbd15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a349c04_6b307f07",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2017-03-25T03:37:17Z",
+      "side": 1,
+      "message": "OK, will add unistd.h.\n\nYes, LMK if there is a better way to tell the code is running under recovery. Both bootmode and svc.recovery seems not perfect.",
+      "parentUuid": "32483e7a_00dd0aa9",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "3cf50e8a1de0099c96c9ceea74d1abd6f9bbd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
