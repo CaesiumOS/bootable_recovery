@@ -46,6 +46,30 @@
       "revId": "3cf50e8a1de0099c96c9ceea74d1abd6f9bbd15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647c68ff_bddee6d8",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-25T06:59:48Z",
+      "side": 1,
+      "message": "yeah, this seems fine to me. i don\u0027t have a better idea.",
+      "parentUuid": "2a349c04_6b307f07",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "3cf50e8a1de0099c96c9ceea74d1abd6f9bbd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
