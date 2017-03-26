@@ -231,67 +231,68 @@ static void allocate(size_t size, std::vector<uint8_t>& buffer) {
     buffer.resize(size);
 }
 
-struct RangeSinkState {
-    explicit RangeSinkState(RangeSet& rs) : tgt(rs) { };
+class RangeSinkState {
+ public:
+  RangeSinkState(const RangeSet& tgt, int fd) : tgt(tgt), fd_(fd) {
+    CHECK_GT(tgt.count, static_cast<size_t>(0));
+    p_block = 0;
+    p_remain = (tgt.pos[1] - tgt.pos[0]) * BLOCKSIZE;
+  };
 
-    int fd;
-    const RangeSet& tgt;
-    size_t p_block;
-    size_t p_remain;
-};
-
-static ssize_t RangeSinkWrite(const uint8_t* data, ssize_t size, void* token) {
-    RangeSinkState* rss = reinterpret_cast<RangeSinkState*>(token);
-
-    if (rss->p_remain == 0) {
-        LOG(ERROR) << "range sink write overrun";
-        return 0;
+  ssize_t RangeSinkWrite(const uint8_t* data, ssize_t size) {
+    if (p_remain == 0) {
+      LOG(ERROR) << "range sink write overrun";
+      return 0;
     }
 
     ssize_t written = 0;
     while (size > 0) {
-        size_t write_now = size;
+      size_t write_now = size;
 
-        if (rss->p_remain < write_now) {
-            write_now = rss->p_remain;
-        }
+      if (p_remain < write_now) {
+        write_now = p_remain;
+      }
 
-        if (write_all(rss->fd, data, write_now) == -1) {
+      if (write_all(fd_, data, write_now) == -1) {
+        break;
+      }
+
+      data += write_now;
+      size -= write_now;
+
+      p_remain -= write_now;
+      written += write_now;
+
+      if (p_remain == 0) {
+        // Move to the next block.
+        ++p_block;
+        if (p_block < tgt.count) {
+          p_remain = (tgt.pos[p_block * 2 + 1] - tgt.pos[p_block * 2]) * BLOCKSIZE;
+          off64_t offset = static_cast<off64_t>(tgt.pos[p_block * 2]) * BLOCKSIZE;
+          if (!discard_blocks(fd_, offset, p_remain)) {
             break;
+          }
+
+          if (!check_lseek(fd_, offset, SEEK_SET)) {
+            break;
+          }
+        } else {
+          // We can't write any more; return how many bytes have been written so far.
+          break;
         }
-
-        data += write_now;
-        size -= write_now;
-
-        rss->p_remain -= write_now;
-        written += write_now;
-
-        if (rss->p_remain == 0) {
-            // move to the next block
-            ++rss->p_block;
-            if (rss->p_block < rss->tgt.count) {
-                rss->p_remain = (rss->tgt.pos[rss->p_block * 2 + 1] -
-                                 rss->tgt.pos[rss->p_block * 2]) * BLOCKSIZE;
-
-                off64_t offset = static_cast<off64_t>(rss->tgt.pos[rss->p_block*2]) * BLOCKSIZE;
-                if (!discard_blocks(rss->fd, offset, rss->p_remain)) {
-                    break;
-                }
-
-                if (!check_lseek(rss->fd, offset, SEEK_SET)) {
-                    break;
-                }
-
-            } else {
-                // we can't write any more; return how many bytes have
-                // been written so far.
-                break;
-            }
-        }
+      }
     }
 
     return written;
-}
+  }
+
+  const RangeSet& tgt;
+  size_t p_block;
+  size_t p_remain;
+
+ private:
+  int fd_;
+};
 
 // All of the data for all the 'new' transfers is contained in one
 // file in the update package, concatenated together in the order in
@@ -315,44 +316,43 @@ static ssize_t RangeSinkWrite(const uint8_t* data, ssize_t size, void* token) {
 // rss and signals the condition again.
 
 struct NewThreadInfo {
-    ZipArchiveHandle za;
-    ZipEntry entry;
+  ZipArchiveHandle za;
+  ZipEntry entry;
 
-    RangeSinkState* rss;
+  RangeSinkState* rss;
 
-    pthread_mutex_t mu;
-    pthread_cond_t cv;
+  pthread_mutex_t mu;
+  pthread_cond_t cv;
 };
 
 static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
-    NewThreadInfo* nti = reinterpret_cast<NewThreadInfo*>(cookie);
+  NewThreadInfo* nti = static_cast<NewThreadInfo*>(cookie);
 
-    while (size > 0) {
-        // Wait for nti->rss to be non-null, indicating some of this
-        // data is wanted.
-        pthread_mutex_lock(&nti->mu);
-        while (nti->rss == nullptr) {
-            pthread_cond_wait(&nti->cv, &nti->mu);
-        }
-        pthread_mutex_unlock(&nti->mu);
-
-        // At this point nti->rss is set, and we own it.  The main
-        // thread is waiting for it to disappear from nti.
-        ssize_t written = RangeSinkWrite(data, size, nti->rss);
-        data += written;
-        size -= written;
-
-        if (nti->rss->p_block == nti->rss->tgt.count) {
-            // we have written all the bytes desired by this rss.
-
-            pthread_mutex_lock(&nti->mu);
-            nti->rss = nullptr;
-            pthread_cond_broadcast(&nti->cv);
-            pthread_mutex_unlock(&nti->mu);
-        }
+  while (size > 0) {
+    // Wait for nti->rss to be non-null, indicating some of this data is wanted.
+    pthread_mutex_lock(&nti->mu);
+    while (nti->rss == nullptr) {
+      pthread_cond_wait(&nti->cv, &nti->mu);
     }
+    pthread_mutex_unlock(&nti->mu);
 
-    return true;
+    // At this point nti->rss is set, and we own it. The main thread is waiting for it to disappear
+    // from nti.
+    ssize_t written = nti->rss->RangeSinkWrite(data, size);
+    data += written;
+    size -= written;
+
+    if (nti->rss->p_block == nti->rss->tgt.count) {
+      // We have written all the bytes desired by this rss.
+
+      pthread_mutex_lock(&nti->mu);
+      nti->rss = nullptr;
+      pthread_cond_broadcast(&nti->cv);
+      pthread_mutex_unlock(&nti->mu);
+    }
+  }
+
+  return true;
 }
 
 static void* unzip_new_data(void* cookie) {
@@ -1231,10 +1231,7 @@ static int PerformCommandNew(CommandParameters& params) {
     if (params.canwrite) {
         LOG(INFO) << " writing " << tgt.size << " blocks of new data";
 
-        RangeSinkState rss(tgt);
-        rss.fd = params.fd;
-        rss.p_block = 0;
-        rss.p_remain = (tgt.pos[1] - tgt.pos[0]) * BLOCKSIZE;
+        RangeSinkState rss(tgt, params.fd);
 
         off64_t offset = static_cast<off64_t>(tgt.pos[0]) * BLOCKSIZE;
         if (!discard_blocks(params.fd, offset, tgt.size * BLOCKSIZE)) {
@@ -1285,11 +1282,6 @@ static int PerformCommandDiff(CommandParameters& params) {
   bool overlap = false;
   int status = LoadSrcTgtVersion3(params, tgt, blocks, false, overlap);
 
-  if (status == -1) {
-    LOG(ERROR) << "failed to read blocks for diff";
-    return -1;
-  }
-
   if (status == 0) {
     params.foundwrites = true;
   } else if (params.foundwrites) {
@@ -1301,10 +1293,8 @@ static int PerformCommandDiff(CommandParameters& params) {
       LOG(INFO) << "patching " << blocks << " blocks to " << tgt.size;
       Value patch_value(
           VAL_BLOB, std::string(reinterpret_cast<const char*>(params.patch_start + offset), len));
-      RangeSinkState rss(tgt);
-      rss.fd = params.fd;
-      rss.p_block = 0;
-      rss.p_remain = (tgt.pos[1] - tgt.pos[0]) * BLOCKSIZE;
+
+      RangeSinkState rss(tgt, params.fd);
 
       off64_t offset = static_cast<off64_t>(tgt.pos[0]) * BLOCKSIZE;
       if (!discard_blocks(params.fd, offset, rss.p_remain)) {
@@ -1316,18 +1306,18 @@ static int PerformCommandDiff(CommandParameters& params) {
       }
 
       if (params.cmdname[0] == 'i') {  // imgdiff
-        if (ApplyImagePatch(
-                params.buffer.data(), blocks * BLOCKSIZE, &patch_value,
-                std::bind(&RangeSinkWrite, std::placeholders::_1, std::placeholders::_2, &rss),
-                nullptr, nullptr) != 0) {
+        if (ApplyImagePatch(params.buffer.data(), blocks * BLOCKSIZE, &patch_value,
+                            std::bind(&RangeSinkState::RangeSinkWrite, &rss, std::placeholders::_1,
+                                      std::placeholders::_2),
+                            nullptr, nullptr) != 0) {
           LOG(ERROR) << "Failed to apply image patch.";
           return -1;
         }
       } else {
-        if (ApplyBSDiffPatch(
-                params.buffer.data(), blocks * BLOCKSIZE, &patch_value, 0,
-                std::bind(&RangeSinkWrite, std::placeholders::_1, std::placeholders::_2, &rss),
-                nullptr) != 0) {
+        if (ApplyBSDiffPatch(params.buffer.data(), blocks * BLOCKSIZE, &patch_value, 0,
+                             std::bind(&RangeSinkState::RangeSinkWrite, &rss, std::placeholders::_1,
+                                       std::placeholders::_2),
+                             nullptr) != 0) {
           LOG(ERROR) << "Failed to apply bsdiff patch.";
           return -1;
         }
