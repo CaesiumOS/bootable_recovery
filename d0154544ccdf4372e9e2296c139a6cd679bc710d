@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "15472418_39945a77",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T23:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f0270f_15025e62",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ac3673_a8a3a4da",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 2
@@ -65,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1d668026_be589c55",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T23:45:33Z",
+      "side": 1,
+      "message": "Done\n\nAdded a separate function verify_patched_image() that takes src, patch and tgt. It has to return void, other gtest is not happy with asserts.",
+      "parentUuid": "f0ac3673_a8a3a4da",
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8245656_cd6e56e7",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 2
@@ -76,6 +118,30 @@
       "writtenOn": "2017-03-27T20:42:50Z",
       "side": 1,
       "message": "This can be RangeSinkState* now, no longer needed to cast.",
+      "range": {
+        "startLine": 243,
+        "startChar": 65,
+        "endLine": 243,
+        "endChar": 69
+      },
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0383e74f_ddfa74bc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T23:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8245656_cd6e56e7",
       "range": {
         "startLine": 243,
         "startChar": 65,
