@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddb1cbf_89779799",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T17:33:06Z",
+      "side": 1,
+      "message": "uint is not a standard type (although bionic defines that). just use \"unsigned int\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e0962f_1821fd4b",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T17:33:06Z",
+      "side": 1,
+      "message": "maybe only report non-negative values? (same for L599 and L600)",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 24
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e03122_4e56b768",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T17:33:06Z",
+      "side": 1,
+      "message": "temperature_{start,end,max}?",
+      "range": {
+        "startLine": 598,
+        "startChar": 26,
+        "endLine": 598,
+        "endChar": 43
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad35d27_6fca0b4e",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T17:33:06Z",
+      "side": 1,
+      "message": "\u003cvector\u003e",
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caae0dfa_81a18815",
+        "filename": "otautil/ThermalUtil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T17:33:06Z",
+      "side": 1,
+      "message": "millidegree Celsius (or milliC)",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3548f134_98755324",
+        "filename": "otautil/ThermalUtil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T17:33:06Z",
+      "side": 1,
+      "message": "\"// \"",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
