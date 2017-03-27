@@ -22,6 +22,69 @@
       "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39f0270f_15025e62",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-03-27T20:42:50Z",
+      "side": 1,
+      "message": "Does this need to be ssize_t? What\u0027s the use case for an input with negative size? The same for return code, should the sink function return negative for failure? If so please document otherwise I think size_t is enough.\n(The sink function in bsdiff is just size_t)",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ac3673_a8a3a4da",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-03-27T20:42:50Z",
+      "side": 1,
+      "message": "I felt that this lambda is repeated too many times, how about write a function that wraps ApplyImagePatch and just take two string src and patch and return the patched string?",
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8245656_cd6e56e7",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-03-27T20:42:50Z",
+      "side": 1,
+      "message": "This can be RangeSinkState* now, no longer needed to cast.",
+      "range": {
+        "startLine": 243,
+        "startChar": 65,
+        "endLine": 243,
+        "endChar": 69
+      },
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
