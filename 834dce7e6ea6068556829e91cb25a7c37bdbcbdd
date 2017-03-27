@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5713deff_1f64eba8",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-27T18:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c62a61_5f06aa60",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05e0962f_1821fd4b",
         "filename": "install.cpp",
         "patchSetId": 4
@@ -95,6 +119,54 @@
     },
     {
       "key": {
+        "uuid": "a766ae45_864a079c",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-27T18:41:45Z",
+      "side": 1,
+      "message": "I consider we need to create a default value if we need to report the temperature someday... So we will create that default value anyway if we didn\u0027t get from install_status",
+      "parentUuid": "05e0962f_1821fd4b",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 24
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41eb9a3a_48ba385f",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-27T18:41:45Z",
+      "side": 1,
+      "message": "hmm, we might want three different categories for the report, so maybe it\u0027s easier to parse by leaving them separate.",
+      "parentUuid": "c0e03122_4e56b768",
+      "range": {
+        "startLine": 598,
+        "startChar": 26,
+        "endLine": 598,
+        "endChar": 43
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aad35d27_6fca0b4e",
         "filename": "otautil/ThermalUtil.cpp",
         "patchSetId": 4
@@ -106,6 +178,24 @@
       "writtenOn": "2017-03-27T17:33:06Z",
       "side": 1,
       "message": "\u003cvector\u003e",
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd2f929_96199de1",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-27T18:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad35d27_6fca0b4e",
       "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -135,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "54f75ff0_dbd9608b",
+        "filename": "otautil/ThermalUtil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-27T18:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caae0dfa_81a18815",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3548f134_98755324",
         "filename": "otautil/ThermalUtil.h",
         "patchSetId": 4
@@ -146,6 +260,30 @@
       "writtenOn": "2017-03-27T17:33:06Z",
       "side": 1,
       "message": "\"// \"",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "834dce7e6ea6068556829e91cb25a7c37bdbcbdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed235dc_0c2823e1",
+        "filename": "otautil/ThermalUtil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-27T18:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3548f134_98755324",
       "range": {
         "startLine": 24,
         "startChar": 8,
