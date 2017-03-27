@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e43c119_f6ddf3ec",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T18:45:14Z",
+      "side": 1,
+      "message": "PS2 updated a few [\u0026] to [\u0026var] per https://google.github.io/styleguide/cppguide.html#Lambda_expressions",
+      "range": {
+        "startLine": 645,
+        "startChar": 18,
+        "endLine": 645,
+        "endChar": 33
+      },
+      "revId": "d0154544ccdf4372e9e2296c139a6cd679bc710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
