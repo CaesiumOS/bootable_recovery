@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c50a9fc1_b364b669",
+        "filename": "install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-27T18:45:33Z",
+      "side": 1,
+      "message": "since this is only used in one place, just inline it.\n\nsee also chrono_literals which lets you just say\n\n  std::this_thread::sleep_for(20s);",
+      "revId": "9ded0296f2c9778f761d09e2ecd0227b2977ca93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
