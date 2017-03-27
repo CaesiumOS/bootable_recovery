@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78a0701f_393c1115",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-27T16:07:33Z",
+      "side": 1,
+      "message": "These are the major changes. Gerrit is not smart enough.",
+      "range": {
+        "startLine": 1016,
+        "startChar": 0,
+        "endLine": 1032,
+        "endChar": 3
+      },
+      "revId": "7d856ca984445a4d3e9bcd830fde8a7edc6e0749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
