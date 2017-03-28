@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82422661_1213b230",
+        "filename": "edify/parser.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-28T18:55:48Z",
+      "side": 1,
+      "message": "there\u0027s an UNUSED macro in \u003candroid-base/macros.h\u003e.",
+      "revId": "7a9698e9363087fa072033698dfdb911f11ec561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
