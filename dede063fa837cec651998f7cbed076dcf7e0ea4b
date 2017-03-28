@@ -70,6 +70,40 @@
       "revId": "dede063fa837cec651998f7cbed076dcf7e0ea4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19aaed1f_75e087f9",
+        "filename": "install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-28T02:14:16Z",
+      "side": 1,
+      "message": "doesn\u0027t this mean we\u0027ll wait up to 20s?\n\nuse a condition variable so you can wake the other thread up so it can exit immediately?",
+      "revId": "dede063fa837cec651998f7cbed076dcf7e0ea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8756cc3_b533c34a",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-28T02:14:16Z",
+      "side": 1,
+      "message": "intentionally left in?",
+      "revId": "dede063fa837cec651998f7cbed076dcf7e0ea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
