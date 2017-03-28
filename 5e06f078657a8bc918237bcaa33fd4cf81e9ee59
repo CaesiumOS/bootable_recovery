@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6d85274_fe30b20d",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-03-28T00:04:13Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 644,
+        "startChar": 62,
+        "endLine": 644,
+        "endChar": 69
+      },
+      "revId": "5e06f078657a8bc918237bcaa33fd4cf81e9ee59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
