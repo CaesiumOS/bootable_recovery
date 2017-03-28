@@ -121,6 +121,7 @@ arglist:    /* empty */ {
     $$->emplace_back($1);
 }
 | arglist ',' expr {
+    void($1);
     $$->push_back(std::unique_ptr<Expr>($3));
 }
 ;
