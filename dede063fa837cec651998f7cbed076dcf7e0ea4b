@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "b2c7b19c_dd8cb9f8",
+        "filename": "install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-28T18:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19aaed1f_75e087f9",
+      "revId": "dede063fa837cec651998f7cbed076dcf7e0ea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8756cc3_b533c34a",
         "filename": "otautil/ThermalUtil.cpp",
         "patchSetId": 7
@@ -101,6 +119,24 @@
       "writtenOn": "2017-03-28T02:14:16Z",
       "side": 1,
       "message": "intentionally left in?",
+      "revId": "dede063fa837cec651998f7cbed076dcf7e0ea4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "551e75d8_665a00c0",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-28T18:30:43Z",
+      "side": 1,
+      "message": "deleted, the sensor info may not be very useful.",
+      "parentUuid": "b8756cc3_b533c34a",
       "revId": "dede063fa837cec651998f7cbed076dcf7e0ea4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
