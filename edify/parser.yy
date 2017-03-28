@@ -27,6 +27,8 @@
 #include "yydefs.h"
 #include "parser.h"
 
+#include <android-base/macros.h>
+
 extern int gLine;
 extern int gColumn;
 
@@ -121,6 +123,7 @@ arglist:    /* empty */ {
     $$->emplace_back($1);
 }
 | arglist ',' expr {
+    UNUSED($1);
     $$->push_back(std::unique_ptr<Expr>($3));
 }
 ;
