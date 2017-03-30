@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d53e2805_77e67ebe",
+        "filename": "update_verifier/update_verifier.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2017-03-30T21:08:22Z",
+      "side": 1,
+      "message": "Note: per my experiments we might not need as hight as -20 but ioprio is indeed playing the major role here.\nbut I didn\u0027t see any negative impact of having -20 here.\nsee: https://android-review.googlesource.com/#/c/356337/",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 16
+      },
+      "revId": "545317f4fb99efd4d2c32187328e617ad6f69980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
