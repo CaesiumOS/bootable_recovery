@@ -46,6 +46,30 @@
       "revId": "9bce4cbea89ff0526a2262fd32b1f9547a2efb18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dca4275_298d66d6",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-30T23:08:15Z",
+      "side": 1,
+      "message": "And android_reboot.h says ANDROID_RB_RESTART is replaced by ANDROID_RB_RESTART2",
+      "parentUuid": "0faded31_973c64ae",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 1
+      },
+      "revId": "9bce4cbea89ff0526a2262fd32b1f9547a2efb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
