@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e968999_0eb779ea",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-30T23:16:33Z",
+      "side": 1,
+      "message": "you don\u0027t really want to return, do you?\n\nso maybe\n\n  static void reboot() {\n    android_reboot(ANDROID_RB_RESTART2, 0, 0);\n    while (true) pause();\n  }\n\n?",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "932a98fe7bdfcdf41fbf283fa9a0e97e402acc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
