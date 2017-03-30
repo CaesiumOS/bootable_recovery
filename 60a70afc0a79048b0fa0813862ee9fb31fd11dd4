@@ -22,6 +22,30 @@
       "revId": "60a70afc0a79048b0fa0813862ee9fb31fd11dd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a92ddb3a_d38727f9",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-30T20:53:39Z",
+      "side": 1,
+      "message": "Do you mean it must fill up the entire RangeSet with a single call to Write()? That means bspatch won\u0027t be able to stream the outputs by putting multiple calls to Write(). It seems an over restriction to this Writer.\n\nI guess it should be caller\u0027s responsibility to ensure there\u0027s no underrun when using RangeSinkWriter. Currently Apply{Image,BSDiff}Patch has the check. But it seems PerformCommandNew/receive_data_new are not handling that case well. And it seems they may stuck there when the input data (system.new.dat) is insufficient. I\u0027ll check that behavior later since it\u0027s beyond the change in this CL.",
+      "parentUuid": "16d07642_0ac43d8d",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "60a70afc0a79048b0fa0813862ee9fb31fd11dd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
