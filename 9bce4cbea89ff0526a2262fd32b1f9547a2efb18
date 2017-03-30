@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f33c97dc_cdfcc837",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-30T21:50:30Z",
+      "side": 1,
+      "message": "why not use android_reboot?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 1
+      },
+      "revId": "9bce4cbea89ff0526a2262fd32b1f9547a2efb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
