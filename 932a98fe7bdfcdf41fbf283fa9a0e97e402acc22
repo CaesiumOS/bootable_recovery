@@ -46,6 +46,30 @@
       "revId": "932a98fe7bdfcdf41fbf283fa9a0e97e402acc22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31eedde_0e6c61b5",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-03-30T23:28:51Z",
+      "side": 1,
+      "message": "+tomcherry: doesn\u0027t that seem like a bug? should we move the \"while (true) pause();\" into android_reboot?",
+      "parentUuid": "0266e62c_c3756133",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "932a98fe7bdfcdf41fbf283fa9a0e97e402acc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
