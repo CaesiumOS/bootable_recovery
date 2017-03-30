@@ -22,6 +22,30 @@
       "revId": "9bce4cbea89ff0526a2262fd32b1f9547a2efb18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0faded31_973c64ae",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-30T22:24:13Z",
+      "side": 1,
+      "message": "Done, there\u0027s another place in recovery",
+      "parentUuid": "f33c97dc_cdfcc837",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 1
+      },
+      "revId": "9bce4cbea89ff0526a2262fd32b1f9547a2efb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
