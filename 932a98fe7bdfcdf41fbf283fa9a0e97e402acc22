@@ -22,6 +22,30 @@
       "revId": "932a98fe7bdfcdf41fbf283fa9a0e97e402acc22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0266e62c_c3756133",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-30T23:27:48Z",
+      "side": 1,
+      "message": "No, I just realize android_reboot doesn\u0027t wait for rebooting. And there\u0027s no point to check the return value anyway since we don\u0027t want the boot to succeed.",
+      "parentUuid": "8e968999_0eb779ea",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "932a98fe7bdfcdf41fbf283fa9a0e97e402acc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
