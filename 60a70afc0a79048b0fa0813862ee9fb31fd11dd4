@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16d07642_0ac43d8d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-30T18:24:52Z",
+      "side": 1,
+      "message": "In our block based case, it seems we will always write all the current_range_left, shall we add a checker on the size?",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "60a70afc0a79048b0fa0813862ee9fb31fd11dd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
