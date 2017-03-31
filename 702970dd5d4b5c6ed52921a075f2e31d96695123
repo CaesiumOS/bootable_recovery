@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db12d1f3_fb2fec7a",
+        "filename": "boot_control/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "no need to specify this anymore (unless we explicitly want to turn it off)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5211db14_39bb50e1",
+        "filename": "boot_control/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "nit: tab \u003d\u003e space",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d57254f_728b50e5",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "Is this boot_control impl moved from elsewhere? \n\n(The question comes from this year number, and also the different wording of the license below... It seems from MIT License?)",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cb5a04_b2324774",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "just \"struct boot_control_private_t\"?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00d0be6_02091dd9",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "It looks a bit easier to use std::string directly here and in LoadBootloaderControl() / UpdateAndSaveBootloaderControl() functions.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7090db8_5608cf01",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "constexpr (here and below)?\n\nAlso add static_assert that kDefaultBootAttempts \u003c\u003d 8? (Because recovery_tries_remaining has three bits.)\n\nAnd similarly for kMaxNumSlots \u003c\u003d 4 because of slot_info[4]?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a75b64_b73af36c",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "nit: Unless there\u0027re some other style guidance for the boot_control ref impl, we\u0027re using 100-char limit in bootable/recovery.",
+      "range": {
+        "startLine": 70,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eefdac3_5a8e0506",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "no-op for O_RDONLY?",
+      "range": {
+        "startLine": 105,
+        "startChar": 59,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca75acc0_03379fcf",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "nit: android::base::unique_fd has implemented operator int(). No need to make explicit casts.",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e3b82b_75d343d7",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "Since we have current_slot in unsigned int, shall we define kMaxNumSlots as unsigned int as well?",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c78d3d3_9ad64c1b",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "\"slot_metadata entry \u003d {}\" directly?",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 37
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39db0615_139d25da",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "Also mention that the successful bit will only be unset with setSlotAsUnbootable()?",
+      "range": {
+        "startLine": 322,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 74
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f76e09_7073af6e",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "verity_corrupted bit logic looks unclear to me.\n\nThis flag will be set by bootloader, after seeing the reboot due to verity corruption (right?). For Android, bootloader will only attempt a different slot (after a few retries) if the current active slot doesn\u0027t have successful bit set. Otherwise if the successful bit has been set, it will boot with verity EIO mode into the _current_ slot (I guess that\u0027s the verity_corrupted\u003d\u003d1 in this impl?). But in this case, the caller to boot control will see isSlotMarkedSuccessful() returning false, so it will call markBootSuccessful() which just resets the verity_corrupted flag.",
+      "range": {
+        "startLine": 388,
+        "startChar": 32,
+        "endLine": 388,
+        "endChar": 48
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1dca2f6_062a4b18",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "nit: also unused?",
+      "range": {
+        "startLine": 401,
+        "startChar": 47,
+        "endLine": 401,
+        "endChar": 53
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495a1d31_bd0b43af",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T17:34:59Z",
+      "side": 1,
+      "message": "Prefer to wrap with braces if in multiple lines; or to have them in a single line.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 14
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
