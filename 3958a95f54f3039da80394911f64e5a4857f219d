@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e63fb221_481de0d7",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T23:03:11Z",
+      "side": 1,
+      "message": "on a second thought, this might be a bad choice of using CHECK here (sorry, it came up to me just now...)\n\nWith an invalid care_map.txt, this would abort update_verifier, but device continues to boot w/ successful bit unset. Better to use regular check and return false in such a case?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 66
+      },
+      "revId": "3958a95f54f3039da80394911f64e5a4857f219d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
