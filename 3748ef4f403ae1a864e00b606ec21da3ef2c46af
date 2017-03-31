@@ -22,6 +22,30 @@
       "revId": "3748ef4f403ae1a864e00b606ec21da3ef2c46af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff45650e_e4c556d8",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-03-31T06:38:38Z",
+      "side": 1,
+      "message": "For the \"sorted\" property: we currently don\u0027t have this guarantee. It\u0027s possible to have a RangeSet of \"4,10,15,1,5\" for some file, which depends on system.map (e.g. b/28053885). We may optimize a bit by keeping a monotonicity flag (similar to what we have in rangelib.py), and apply the linear search when feasible.",
+      "parentUuid": "86121eff_fc313776",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "3748ef4f403ae1a864e00b606ec21da3ef2c46af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
