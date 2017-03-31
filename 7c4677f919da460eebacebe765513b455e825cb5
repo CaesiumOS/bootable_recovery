@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c05e74fd_770394aa",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d474ea_c1ecd119",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "7c4677f919da460eebacebe765513b455e825cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc84a9c3_f4234482",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-31T01:03:58Z",
       "side": 1,
       "message": "nit: break the line from here, by keeping the message in one line",
+      "range": {
+        "startLine": 71,
+        "startChar": 56,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "7c4677f919da460eebacebe765513b455e825cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2c2766_7c50f4ee",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc84a9c3_f4234482",
       "range": {
         "startLine": 71,
         "startChar": 56,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e50214ee_6cc81f8c",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c745a14b_5a92fda2",
+      "range": {
+        "startLine": 194,
+        "startChar": 45,
+        "endLine": 194,
+        "endChar": 46
+      },
+      "revId": "7c4677f919da460eebacebe765513b455e825cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34a893a8_f50afb27",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-31T01:03:58Z",
       "side": 1,
       "message": "\u0027F\u0027",
+      "range": {
+        "startLine": 195,
+        "startChar": 19,
+        "endLine": 195,
+        "endChar": 20
+      },
+      "revId": "7c4677f919da460eebacebe765513b455e825cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983a5a1e_2890bf38",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a893a8_f50afb27",
       "range": {
         "startLine": 195,
         "startChar": 19,
@@ -128,6 +224,54 @@
       "writtenOn": "2017-03-31T01:03:58Z",
       "side": 1,
       "message": "space",
+      "range": {
+        "startLine": 198,
+        "startChar": 7,
+        "endLine": 198,
+        "endChar": 8
+      },
+      "revId": "7c4677f919da460eebacebe765513b455e825cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "749e2f99_2b171b33",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e4fd51_44d63250",
+      "range": {
+        "startLine": 198,
+        "startChar": 14,
+        "endLine": 198,
+        "endChar": 19
+      },
+      "revId": "7c4677f919da460eebacebe765513b455e825cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccc0326_d0183947",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T05:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ac2e02_e305844d",
       "range": {
         "startLine": 198,
         "startChar": 7,
