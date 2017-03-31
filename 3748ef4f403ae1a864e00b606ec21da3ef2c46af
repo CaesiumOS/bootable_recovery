@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86121eff_fc313776",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-03-31T04:27:50Z",
+      "side": 1,
+      "message": "since both set are valid and sorted, we can use a merge like algorithm,\ni. keep a current_end,\nii. find the smaller start of the two sets and check if it\u0027s greater than the current_end, pop that smaller start and update the current_end\niii. repeat until one set runs out\n\nBut since the rangeset is usually not too big, the current one looks simpler.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "3748ef4f403ae1a864e00b606ec21da3ef2c46af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
