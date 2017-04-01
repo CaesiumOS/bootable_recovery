@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ad8046e_7b96ff63",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-01T00:37:58Z",
+      "side": 1,
+      "message": "you\u0027ll want to lose the \u0027.\u0027 because PLOG will add \": blah\" after it.",
+      "range": {
+        "startLine": 171,
+        "startChar": 77,
+        "endLine": 171,
+        "endChar": 78
+      },
+      "revId": "cd1f832d957e2468d68313fc5beed59d29ae0b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
