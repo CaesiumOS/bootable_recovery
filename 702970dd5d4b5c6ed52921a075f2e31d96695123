@@ -613,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "c7ff27e8_1fa910ca",
+        "filename": "boot_control/boot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2017-04-03T21:57:36Z",
+      "side": 1,
+      "message": "Revisited this point in PS3. Now the only time we touch verity_corrupted is to set it to 0 when marking another slot as active.",
+      "parentUuid": "3d35caee_b43b23b4",
+      "range": {
+        "startLine": 388,
+        "startChar": 32,
+        "endLine": 388,
+        "endChar": 48
+      },
+      "revId": "702970dd5d4b5c6ed52921a075f2e31d96695123",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1dca2f6_062a4b18",
         "filename": "boot_control/boot_control.cpp",
         "patchSetId": 1
