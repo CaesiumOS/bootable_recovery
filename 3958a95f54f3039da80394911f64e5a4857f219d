@@ -22,6 +22,23 @@
       "revId": "3958a95f54f3039da80394911f64e5a4857f219d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "386a48fe_4fcfea6e",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2017-04-03T23:27:49Z",
+      "side": 1,
+      "message": "Is this missing SELinux permissions?  I see:\n\n11-02 10:07:56.640   647   647 W update_verifier: type\u003d1400 audit(0.0:18): avc: denied { write } for name\u003d\"property_service\" dev\u003d\"tmpfs\" ino\u003d14678 scontext\u003du:r:update_verifier:s0 tcontext\u003du:object_r:property_socket:s0 tclass\u003dsock_file permissive\u003d0\n11-02 10:07:56.643   647   647 E /system/bin/update_verifier: Failed to reboot.",
+      "revId": "3958a95f54f3039da80394911f64e5a4857f219d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
