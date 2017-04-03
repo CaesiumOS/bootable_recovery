@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0759397e_97286118",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-03T23:01:43Z",
+      "side": 1,
+      "message": "nit: update the message a bit as well? something like \"Failed to open \u003c\u003c care_map_name\" to match the fact? (The \"Warning:\" can also be dropped now.)",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 171,
+        "endChar": 78
+      },
+      "revId": "cc101b7b59dba5311f74cca33947f751bdd8937d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
