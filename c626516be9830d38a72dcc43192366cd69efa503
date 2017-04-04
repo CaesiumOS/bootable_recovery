@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f8dad8e0_5ea5ffb9",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "seems this case will never happen?",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 5
+      },
+      "revId": "c626516be9830d38a72dcc43192366cd69efa503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54cc6fc8_6c2849ae",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2017-04-04T03:30:14Z",
       "side": 1,
       "message": "trying to find special case where input data size is zero. And receive_new_data is never called",
+      "range": {
+        "startLine": 1403,
+        "startChar": 3,
+        "endLine": 1403,
+        "endChar": 34
+      },
+      "revId": "c626516be9830d38a72dcc43192366cd69efa503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d827a6f5_d577e26f",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-04T21:34:19Z",
+      "side": 1,
+      "message": "That seems easily broken by libziparchive changes. Instead of using a \"short_write\" check, shall we just have a bool that indicates receive_new_data has done its work? That way we can handle the zero size case.",
+      "parentUuid": "54cc6fc8_6c2849ae",
       "range": {
         "startLine": 1403,
         "startChar": 3,
