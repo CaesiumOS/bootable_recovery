@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f8a7b9d7_a004d9e4",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-04T22:32:49Z",
+      "side": 1,
+      "message": "can we do that once before pthread_cond_wait()?",
+      "parentUuid": "96d1dc51_1eeb839a",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 5
+      },
+      "revId": "c626516be9830d38a72dcc43192366cd69efa503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54cc6fc8_6c2849ae",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
