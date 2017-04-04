@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "ba33953d_891389f5",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-04T22:45:57Z",
+      "side": 1,
+      "message": "don\u0027t need the size?\n\nreceive_new_data sets something like exited\u003dtrue and pthread_cond_broadcast() upon finishing, but keeps params.nti.writer as is. then we check exited prior to the call at L1169?",
+      "parentUuid": "efd85d78_fd761c1d",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 5
+      },
+      "revId": "c626516be9830d38a72dcc43192366cd69efa503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54cc6fc8_6c2849ae",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
