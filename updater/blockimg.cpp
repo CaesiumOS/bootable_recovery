@@ -239,6 +239,7 @@ struct NewThreadInfo {
   ZipEntry entry;
 
   RangeSinkWriter* writer;
+  bool short_write;
 
   pthread_mutex_t mu;
   pthread_cond_t cv;
@@ -246,6 +247,10 @@ struct NewThreadInfo {
 
 static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
   NewThreadInfo* nti = static_cast<NewThreadInfo*>(cookie);
+
+  pthread_mutex_lock(&nti->mu);
+  nti->short_write = false;
+  pthread_mutex_unlock(&nti->mu);
 
   while (size > 0) {
     // Wait for nti->writer to be non-null, indicating some of this data is wanted.
@@ -271,6 +276,13 @@ static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
     }
   }
 
+  if (!nti->writer->Finished()) {
+    pthread_mutex_lock(&nti->mu);
+    nti->writer = nullptr;
+    nti->short_write = true;
+    pthread_cond_broadcast(&nti->cv);
+    pthread_mutex_unlock(&nti->mu);
+  }
   return true;
 }
 
@@ -1143,11 +1155,24 @@ static int PerformCommandNew(CommandParameters& params) {
 
     RangeSinkWriter writer(params.fd, tgt);
     pthread_mutex_lock(&params.nti.mu);
+    // Abort the update if the size of new data is zero.
+    if (params.nti.short_write) {
+      LOG(ERROR) << "not enough new data to write " << tgt.size << " blocks";
+      pthread_mutex_unlock(&params.nti.mu);
+      return -1;
+    }
+
     params.nti.writer = &writer;
     pthread_cond_broadcast(&params.nti.cv);
 
     while (params.nti.writer != nullptr) {
       pthread_cond_wait(&params.nti.cv, &params.nti.mu);
+    }
+
+    if (params.nti.short_write) {
+      LOG(ERROR) << "not enough new data to write " << tgt.size << " blocks";
+      pthread_mutex_unlock(&params.nti.mu);
+      return -1;
     }
 
     pthread_mutex_unlock(&params.nti.mu);
@@ -1375,6 +1400,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   if (params.canwrite) {
     params.nti.za = za;
     params.nti.entry = new_entry;
+    params.nti.short_write = true;
 
     pthread_mutex_init(&params.nti.mu, nullptr);
     pthread_cond_init(&params.nti.cv, nullptr);
