@@ -239,6 +239,7 @@ struct NewThreadInfo {
   ZipEntry entry;
 
   RangeSinkWriter* writer;
+  bool receiver_awake;
 
   pthread_mutex_t mu;
   pthread_cond_t cv;
@@ -247,6 +248,9 @@ struct NewThreadInfo {
 static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
   NewThreadInfo* nti = static_cast<NewThreadInfo*>(cookie);
 
+  pthread_mutex_lock(&nti->mu);
+  nti->receiver_awake = true;
+  pthread_mutex_unlock(&nti->mu);
   while (size > 0) {
     // Wait for nti->writer to be non-null, indicating some of this data is wanted.
     pthread_mutex_lock(&nti->mu);
@@ -270,6 +274,14 @@ static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
       pthread_mutex_unlock(&nti->mu);
     }
   }
+
+  pthread_mutex_lock(&nti->mu);
+  nti->receiver_awake = false;
+  if (!nti->writer->Finished()) {
+    nti->writer = nullptr;
+    pthread_cond_broadcast(&nti->cv);
+  }
+  pthread_mutex_unlock(&nti->mu);
 
   return true;
 }
@@ -1146,7 +1158,12 @@ static int PerformCommandNew(CommandParameters& params) {
     params.nti.writer = &writer;
     pthread_cond_broadcast(&params.nti.cv);
 
-    while (params.nti.writer != nullptr) {
+    while (params.nti.writer != nullptr || !params.nti.receiver_awake) {
+      if (!params.nti.receiver_awake) {
+        LOG(ERROR) << "not enough new data to write " << tgt.size << " blocks";
+        pthread_mutex_unlock(&params.nti.mu);
+        return -1;
+      }
       pthread_cond_wait(&params.nti.cv, &params.nti.mu);
     }
 
@@ -1375,6 +1392,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   if (params.canwrite) {
     params.nti.za = za;
     params.nti.entry = new_entry;
+    params.nti.receiver_awake = false;
 
     pthread_mutex_init(&params.nti.mu, nullptr);
     pthread_cond_init(&params.nti.cv, nullptr);
