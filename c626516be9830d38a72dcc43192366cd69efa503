@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96d1dc51_1eeb839a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-04T22:21:42Z",
+      "side": 1,
+      "message": "This handles the common case when new data\u0027s size is not zero. If we expects 4096 bytes and there\u0027s only 1 byte in new data, we should set short_write, wake up the main thread and abort.\nThe checker catches the the current broken \u0027new\u0027 command.",
+      "parentUuid": "f8dad8e0_5ea5ffb9",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 5
+      },
+      "revId": "c626516be9830d38a72dcc43192366cd69efa503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54cc6fc8_6c2849ae",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 1
