@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fdddbd2_c4c3bc84",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-05T17:51:47Z",
+      "side": 1,
+      "message": "no need to reset the writer? so the caller can even query the remaining bytes",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 26
+      },
+      "revId": "9f421bd8dc0eaa571f916e58caa10a655123cc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5b0a05_b4da2696",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-05T17:51:47Z",
+      "side": 1,
+      "message": "need to rebase your CL. it should be \"tgt.blocks()\" now",
+      "range": {
+        "startLine": 1160,
+        "startChar": 61,
+        "endLine": 1160,
+        "endChar": 65
+      },
+      "revId": "9f421bd8dc0eaa571f916e58caa10a655123cc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
