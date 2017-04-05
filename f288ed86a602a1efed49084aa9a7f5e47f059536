@@ -46,6 +46,29 @@
       "revId": "f288ed86a602a1efed49084aa9a7f5e47f059536",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9973a42_9ad67607",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-05T04:14:45Z",
+      "side": 1,
+      "message": "this would cause a race condition (between here and L1161). there\u0027s no guarantee that this assignment happens before PerformCommandNew(). I think you need to make this assignment to L1395 so it goes before any commands.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 29
+      },
+      "revId": "f288ed86a602a1efed49084aa9a7f5e47f059536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
