@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa44d355_dc0fd205",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-07T07:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2fbcb18_b237f102",
+      "range": {
+        "startLine": 282,
+        "startChar": 16,
+        "endLine": 282,
+        "endChar": 21
+      },
+      "revId": "6afd7e9947b66199e8a0e05e22fe4e78eccea52f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9af20c23_7a99689e",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-06T17:06:48Z",
       "side": 1,
       "message": "This would also fail valid cases that write the exact amount of data. Remove the check for receiver_awake from the while condition?\n\nAlso add a testcase for this case to cover this?",
+      "range": {
+        "startLine": 1143,
+        "startChar": 0,
+        "endLine": 1148,
+        "endChar": 7
+      },
+      "revId": "6afd7e9947b66199e8a0e05e22fe4e78eccea52f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111c976a_84a7bb33",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-07T07:32:55Z",
+      "side": 1,
+      "message": "If there\u0027s exact amount of data, the main thread is waken up at the end of receive_new_data.  Will there be a race condition between the set of receiver_available and the checker of awake? \nI think main thread holds the lock when it\u0027s check the value of receiver_available; and we will exit the waiting loop before setting the available flag.\nIf I remove the check in the while loop, I need to set \u0027write\u003dnullptr\u0027 in L284, and it\u0027s basically the same case....  test added.",
+      "parentUuid": "9af20c23_7a99689e",
       "range": {
         "startLine": 1143,
         "startChar": 0,
