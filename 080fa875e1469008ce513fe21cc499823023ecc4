@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351f6aba_c0c8020c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-07T23:55:51Z",
+      "side": 1,
+      "message": "This is changing the behavior (and may fail updates).\n\nWrite() returns the bytes written in this particular call only, while written_ records all the bytes written by this RangeSinkWriter().",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "080fa875e1469008ce513fe21cc499823023ecc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
