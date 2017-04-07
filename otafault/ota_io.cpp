@@ -24,6 +24,7 @@
 
 #include <map>
 #include <memory>
+#include <mutex>
 
 #include "config.h"
 
@@ -31,6 +32,8 @@ static std::map<intptr_t, const char*> filename_cache;
 static std::string read_fault_file_name = "";
 static std::string write_fault_file_name = "";
 static std::string fsync_fault_file_name = "";
+
+static std::mutex filename_mutex;
 
 static bool get_hit_file(const char* cached_path, const std::string& ffn) {
     return should_hit_cache()
@@ -55,24 +58,32 @@ bool have_eio_error = false;
 int ota_open(const char* path, int oflags) {
     // Let the caller handle errors; we do not care if open succeeds or fails
     int fd = open(path, oflags);
+    std::unique_lock<std::mutex> lock(filename_mutex);
     filename_cache[fd] = path;
+    lock.unlock();
     return fd;
 }
 
 int ota_open(const char* path, int oflags, mode_t mode) {
     int fd = open(path, oflags, mode);
+    std::unique_lock<std::mutex> lock(filename_mutex);
     filename_cache[fd] = path;
+    lock.unlock();
     return fd; }
 
 FILE* ota_fopen(const char* path, const char* mode) {
     FILE* fh = fopen(path, mode);
+    std::unique_lock<std::mutex> lock(filename_mutex);
     filename_cache[(intptr_t)fh] = path;
+    lock.unlock();
     return fh;
 }
 
 static int __ota_close(int fd) {
     // descriptors can be reused, so make sure not to leave them in the cache
+    std::unique_lock<std::mutex> lock(filename_mutex);
     filename_cache.erase(fd);
+    lock.unlock();
     return close(fd);
 }
 
@@ -85,7 +96,9 @@ int ota_close(unique_fd& fd) {
 }
 
 static int __ota_fclose(FILE* fh) {
+    std::unique_lock<std::mutex> lock(filename_mutex);
     filename_cache.erase(reinterpret_cast<intptr_t>(fh));
+    lock.unlock();
     return fclose(fh);
 }
 
@@ -99,6 +112,7 @@ int ota_fclose(unique_file& fh) {
 
 size_t ota_fread(void* ptr, size_t size, size_t nitems, FILE* stream) {
     if (should_fault_inject(OTAIO_READ)) {
+        std::unique_lock<std::mutex> lock(filename_mutex);
         auto cached = filename_cache.find((intptr_t)stream);
         const char* cached_path = cached->second;
         if (cached != filename_cache.end() &&
@@ -106,8 +120,10 @@ size_t ota_fread(void* ptr, size_t size, size_t nitems, FILE* stream) {
             read_fault_file_name = "";
             errno = EIO;
             have_eio_error = true;
+            lock.unlock();
             return 0;
         }
+        lock.unlock();
     }
     size_t status = fread(ptr, size, nitems, stream);
     // If I/O error occurs, set the retry-update flag.
@@ -119,6 +135,7 @@ size_t ota_fread(void* ptr, size_t size, size_t nitems, FILE* stream) {
 
 ssize_t ota_read(int fd, void* buf, size_t nbyte) {
     if (should_fault_inject(OTAIO_READ)) {
+        std::unique_lock<std::mutex> lock(filename_mutex);
         auto cached = filename_cache.find(fd);
         const char* cached_path = cached->second;
         if (cached != filename_cache.end()
@@ -126,8 +143,10 @@ ssize_t ota_read(int fd, void* buf, size_t nbyte) {
             read_fault_file_name = "";
             errno = EIO;
             have_eio_error = true;
+            lock.unlock();
             return -1;
         }
+        lock.unlock();
     }
     ssize_t status = read(fd, buf, nbyte);
     if (status == -1 && errno == EIO) {
@@ -138,6 +157,7 @@ ssize_t ota_read(int fd, void* buf, size_t nbyte) {
 
 size_t ota_fwrite(const void* ptr, size_t size, size_t count, FILE* stream) {
     if (should_fault_inject(OTAIO_WRITE)) {
+        std::unique_lock<std::mutex> lock(filename_mutex);
         auto cached = filename_cache.find((intptr_t)stream);
         const char* cached_path = cached->second;
         if (cached != filename_cache.end() &&
@@ -145,8 +165,10 @@ size_t ota_fwrite(const void* ptr, size_t size, size_t count, FILE* stream) {
             write_fault_file_name = "";
             errno = EIO;
             have_eio_error = true;
+            lock.unlock();
             return 0;
         }
+        lock.unlock();
     }
     size_t status = fwrite(ptr, size, count, stream);
     if (status != count && errno == EIO) {
@@ -157,6 +179,7 @@ size_t ota_fwrite(const void* ptr, size_t size, size_t count, FILE* stream) {
 
 ssize_t ota_write(int fd, const void* buf, size_t nbyte) {
     if (should_fault_inject(OTAIO_WRITE)) {
+        std::unique_lock<std::mutex> lock(filename_mutex);
         auto cached = filename_cache.find(fd);
         const char* cached_path = cached->second;
         if (cached != filename_cache.end() &&
@@ -164,8 +187,10 @@ ssize_t ota_write(int fd, const void* buf, size_t nbyte) {
             write_fault_file_name = "";
             errno = EIO;
             have_eio_error = true;
+            lock.unlock();
             return -1;
         }
+        lock.unlock();
     }
     ssize_t status = write(fd, buf, nbyte);
     if (status == -1 && errno == EIO) {
@@ -176,6 +201,7 @@ ssize_t ota_write(int fd, const void* buf, size_t nbyte) {
 
 int ota_fsync(int fd) {
     if (should_fault_inject(OTAIO_FSYNC)) {
+        std::unique_lock<std::mutex> lock(filename_mutex);
         auto cached = filename_cache.find(fd);
         const char* cached_path = cached->second;
         if (cached != filename_cache.end() &&
@@ -183,8 +209,10 @@ int ota_fsync(int fd) {
             fsync_fault_file_name = "";
             errno = EIO;
             have_eio_error = true;
+            lock.unlock();
             return -1;
         }
+        lock.unlock();
     }
     int status = fsync(fd);
     if (status == -1 && errno == EIO) {
