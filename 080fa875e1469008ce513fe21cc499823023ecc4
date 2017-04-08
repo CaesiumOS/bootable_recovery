@@ -22,6 +22,30 @@
       "revId": "080fa875e1469008ce513fe21cc499823023ecc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9565dbcc_b4a43f79",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-08T00:10:38Z",
+      "side": 1,
+      "message": "Done. Don\u0027t realize bspatch may call write several times.",
+      "parentUuid": "351f6aba_c0c8020c",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "080fa875e1469008ce513fe21cc499823023ecc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
