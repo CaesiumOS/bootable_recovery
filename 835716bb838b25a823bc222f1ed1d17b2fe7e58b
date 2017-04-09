@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cefb0388_15604acd",
+        "filename": "otafault/ota_io.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-09T18:08:28Z",
+      "side": 1,
+      "message": "put this with filename_cache? use \u003candroid-base/thread_annotations.h\u003e to enforce correctness?\n\n(we should probably put a link to https://clang.llvm.org/docs/ThreadSafetyAnalysis.html in thread_annotations.h too, since there\u0027s no documentation in the header file currently.)",
+      "revId": "835716bb838b25a823bc222f1ed1d17b2fe7e58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a17a0ccf_3732ce19",
+        "filename": "otafault/ota_io.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-09T18:08:28Z",
+      "side": 1,
+      "message": "neither of these should be necessary, given the scope of the unique_lock?",
+      "revId": "835716bb838b25a823bc222f1ed1d17b2fe7e58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
