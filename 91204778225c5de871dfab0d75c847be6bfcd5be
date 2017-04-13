@@ -22,6 +22,30 @@
       "revId": "91204778225c5de871dfab0d75c847be6bfcd5be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a739e22_974a7cad",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2017-04-13T20:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25f51f78_d5b2a37e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "91204778225c5de871dfab0d75c847be6bfcd5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
