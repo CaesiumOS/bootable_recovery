@@ -202,7 +202,7 @@ static int reboot_device() {
     LOG(ERROR) << "Failed to reboot.";
     return -1;
   }
-  while (true) pause();
+  exit(0);
 }
 
 int main(int argc, char** argv) {
