@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb86c248_e1335f13",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-17T22:27:16Z",
+      "side": 1,
+      "message": "This should be non-zero (EXIT_FAILURE)?",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 8
+      },
+      "revId": "728019a90e07f459858a5bd2f3ab12ad2e9c5139",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
