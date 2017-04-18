@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a984596_a5fd119a",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2017-04-18T23:17:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c16eaeb_9da67ff7",
+      "range": {
+        "startLine": 212,
+        "startChar": 12,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "67356eb7c1c6dfbc7123f38199a815eb8c14b957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2686369f_314124e1",
         "filename": "updater/install.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-18T18:12:57Z",
       "side": 1,
       "message": "reboot(\"reboot,\" + property); assuming the other change to conts std::string\u0026 for the parameter?",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 62
+      },
+      "revId": "67356eb7c1c6dfbc7123f38199a815eb8c14b957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f017b67_b8338708",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2017-04-18T23:17:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2686369f_314124e1",
       "range": {
         "startLine": 893,
         "startChar": 0,
