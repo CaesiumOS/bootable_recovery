@@ -43,4 +43,6 @@ void ui_print(const char* format, ...);
 
 bool is_ro_debuggable();
 
+bool reboot(const char* command);
+
 #endif  // RECOVERY_COMMON_H
