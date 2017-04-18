@@ -1,0 +1,9 @@
+Code-Review+1: Jeffrey Vander Stoep <jeffv@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Tianjie Xu <xunchang@google.com>
+Submitted-by: Tianjie Xu <xunchang@google.com>
+Submitted-at: Tue, 18 Apr 2017 20:30:02 +0000
+Reviewed-on: https://android-review.googlesource.com/374974
+Project: platform/bootable/recovery
+Branch: refs/heads/master
