@@ -56,6 +56,7 @@
 #include <selinux/selinux.h>
 #include <ziparchive/zip_archive.h>
 
+#include "common.h"
 #include "edify/expr.h"
 #include "error_code.h"
 #include "mounts.h"
@@ -890,8 +891,7 @@ Value* RebootNowFn(const char* name, State* state, const std::vector<std::unique
     return StringValue("");
   }
 
-  const std::string reboot_cmd = "reboot," + property;
-  android::base::SetProperty(ANDROID_RB_PROPERTY, reboot_cmd);
+  reboot("reboot," + property);
 
   sleep(5);
   return ErrorAbort(state, kRebootFailure, "%s() failed to reboot", name);
