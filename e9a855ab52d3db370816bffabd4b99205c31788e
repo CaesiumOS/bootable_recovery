@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "20c252a1_215d19a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2017-04-19T21:44:48Z",
+      "side": 1,
+      "message": "Ok to reference buganizer bugs in AOSP?",
+      "parentUuid": "691967ed_7d00405c",
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bd15761_686457c4",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-18T23:21:20Z",
       "side": 1,
       "message": "This line isn\u0027t needed anymore.",
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a70d0e_6a994d26",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2017-04-19T21:44:48Z",
+      "side": 1,
+      "message": "I need to append something to it. If we worry about the extra copy, I can redo the logic.",
+      "parentUuid": "3bd15761_686457c4",
       "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -70,6 +106,30 @@
       "writtenOn": "2017-04-19T05:58:18Z",
       "side": 1,
       "message": "Files under \"updater/\" will be built as a separate module, which will not be linking against recovery.cpp (the implementation for the functions in common.h). So you will see some linking errors if you run \"mmma bootable/recovery\". I think we can drop the dependency on \"common.h\" and add the actual codes into RebootNowFn() directly?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d61179_1837b33e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003473
+      },
+      "writtenOn": "2017-04-19T21:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59441c4b_401e3ffc",
       "range": {
         "startLine": 59,
         "startChar": 0,
