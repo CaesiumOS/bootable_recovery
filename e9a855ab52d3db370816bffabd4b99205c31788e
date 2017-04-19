@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "691967ed_7d00405c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-19T05:58:18Z",
+      "side": 1,
+      "message": "nit: missing the bug id \"Bug: 37401320\"? (Since I saw that from the earlier CL)",
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bd15761_686457c4",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -16,6 +33,52 @@
       "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0df06ee2_7b4ea44a",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-19T05:58:18Z",
+      "side": 1,
+      "message": "not sure about the expected behavior for this case: will it reboot into bootloader in quiescent mode (i.e. with screen off)?",
+      "range": {
+        "startLine": 1635,
+        "startChar": 12,
+        "endLine": 1635,
+        "endChar": 40
+      },
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59441c4b_401e3ffc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-19T05:58:18Z",
+      "side": 1,
+      "message": "Files under \"updater/\" will be built as a separate module, which will not be linking against recovery.cpp (the implementation for the functions in common.h). So you will see some linking errors if you run \"mmma bootable/recovery\". I think we can drop the dependency on \"common.h\" and add the actual codes into RebootNowFn() directly?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
