@@ -16,6 +16,24 @@
       "revId": "b2ee4ddb34f493f323514a796ccd81c1bf366482",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "167b382e_944c3d34",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-19T21:56:19Z",
+      "side": 1,
+      "message": "I looked through the code and don\u0027t find the sleep useful.. Removed and verified on angler also.",
+      "parentUuid": "efb1a43f_b79c54c3",
+      "revId": "b2ee4ddb34f493f323514a796ccd81c1bf366482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
