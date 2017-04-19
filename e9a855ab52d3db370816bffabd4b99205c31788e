@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5f1ee0f7_1ffb0796",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-19T22:06:46Z",
+      "side": 1,
+      "message": "we do so all the time.\n\nall your checkin comments with these lines end up in AOSP eventually anyway :-)\n\njust try not to mention the new starfish device in a checkin comment...",
+      "parentUuid": "20c252a1_215d19a9",
+      "revId": "e9a855ab52d3db370816bffabd4b99205c31788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bd15761_686457c4",
         "filename": "recovery.cpp",
         "patchSetId": 4
