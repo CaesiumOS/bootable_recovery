@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a91c0bed_e784a540",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-04-20T14:41:28Z",
+      "side": 1,
+      "message": "Possible SELinux patch available in the same topic (https://android-review.googlesource.com/376832).",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "8aecb10144f76cf605e87a9233fb30454c9e743c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
