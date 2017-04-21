@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dde9105b_bc060b3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-21T22:28:27Z",
+      "side": 1,
+      "message": "Done. I observe a timeout reboot on user build with usb connected. Checking if there\u0027s a denial to sys/class....",
+      "parentUuid": "f2b8bee5_9065867e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "7b3e969c73b95e2c3dacaf468444a14a09cc710e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcea668b_a7834ba3",
         "filename": "recovery.cpp",
         "patchSetId": 2
