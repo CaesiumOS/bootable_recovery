@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "4c667df4_2d25fe98",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-21T05:24:39Z",
+      "side": 1,
+      "message": "10s is a long time though: that\u0027s our whole boot time goal :-)",
+      "parentUuid": "5a408c77_d423c3f8",
+      "range": {
+        "startLine": 1598,
+        "startChar": 7,
+        "endLine": 1598,
+        "endChar": 18
+      },
+      "revId": "f9c09f0c9bb47bbe6fa1b5f203e4cc4bebbd6d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f00b10_7d024fe0",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-21T05:24:39Z",
+      "side": 1,
+      "message": "\"For a normal user\"?\n\nthis doesn\u0027t actually check for a user build, but i think \"are they looking at the text screen?\" seems like a better heuristic than \"is this a user build?\" anyway.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 7,
+        "endLine": 1602,
+        "endChar": 21
+      },
+      "revId": "f9c09f0c9bb47bbe6fa1b5f203e4cc4bebbd6d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bee5350_e232381e",
         "filename": "recovery.cpp",
         "patchSetId": 1
