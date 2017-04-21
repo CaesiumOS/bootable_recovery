@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a408c77_d423c3f8",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-21T01:47:05Z",
+      "side": 1,
+      "message": "maybe we should at least notify the failure to the user (or sideload_auto_reboot user).",
+      "range": {
+        "startLine": 1598,
+        "startChar": 7,
+        "endLine": 1598,
+        "endChar": 18
+      },
+      "revId": "f9c09f0c9bb47bbe6fa1b5f203e4cc4bebbd6d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bee5350_e232381e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-21T01:47:05Z",
+      "side": 1,
+      "message": "Don\u0027t reboot if the user explicitly reboot into recovery for the first time.",
+      "range": {
+        "startLine": 1603,
+        "startChar": 6,
+        "endLine": 1603,
+        "endChar": 31
+      },
+      "revId": "f9c09f0c9bb47bbe6fa1b5f203e4cc4bebbd6d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
