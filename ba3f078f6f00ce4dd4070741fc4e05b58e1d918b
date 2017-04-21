@@ -22,6 +22,30 @@
       "revId": "ba3f078f6f00ce4dd4070741fc4e05b58e1d918b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b5c30e_1f8fd483",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-21T20:13:04Z",
+      "side": 0,
+      "message": "Checked we have copy the logs in L1099",
+      "parentUuid": "3c89ef7e_dcc93fdf",
+      "range": {
+        "startLine": 1597,
+        "startChar": 8,
+        "endLine": 1597,
+        "endChar": 20
+      },
+      "revId": "ba3f078f6f00ce4dd4070741fc4e05b58e1d918b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
