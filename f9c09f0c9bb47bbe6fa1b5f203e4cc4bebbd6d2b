@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "01278632_faf711e3",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-21T19:57:23Z",
+      "side": 1,
+      "message": "Decrease the wait time to 5s. (users may even not look at the phone during an update).",
+      "parentUuid": "4c667df4_2d25fe98",
+      "range": {
+        "startLine": 1598,
+        "startChar": 7,
+        "endLine": 1598,
+        "endChar": 18
+      },
+      "revId": "f9c09f0c9bb47bbe6fa1b5f203e4cc4bebbd6d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70f00b10_7d024fe0",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2017-04-21T05:24:39Z",
       "side": 1,
       "message": "\"For a normal user\"?\n\nthis doesn\u0027t actually check for a user build, but i think \"are they looking at the text screen?\" seems like a better heuristic than \"is this a user build?\" anyway.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 7,
+        "endLine": 1602,
+        "endChar": 21
+      },
+      "revId": "f9c09f0c9bb47bbe6fa1b5f203e4cc4bebbd6d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c16150d6_abf6a540",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-21T19:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70f00b10_7d024fe0",
       "range": {
         "startLine": 1602,
         "startChar": 7,
