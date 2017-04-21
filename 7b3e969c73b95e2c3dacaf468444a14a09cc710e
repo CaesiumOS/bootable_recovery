@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f2b8bee5_9065867e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-21T20:40:02Z",
+      "side": 1,
+      "message": "The claim here is not clear to me. We do reboot the device automatically after hitting install failures, with a few conditions: recovery menu not enabled; device not connected to charger; it times out after 120s. I think we should mention the exactly expected change from this CL (and document the expected behaviors in comments). For example, this shortens the timeout time for user builds after seeing errors, w/ and w/o being on charger?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "7b3e969c73b95e2c3dacaf468444a14a09cc710e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcea668b_a7834ba3",
         "filename": "recovery.cpp",
         "patchSetId": 2
