@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c89ef7e_dcc93fdf",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-21T20:07:00Z",
+      "side": 0,
+      "message": "why removing this line? it means we can no longer view the logs from recovery menu right after having the failure - until device reboots through recovery.",
+      "range": {
+        "startLine": 1597,
+        "startChar": 8,
+        "endLine": 1597,
+        "endChar": 20
+      },
+      "revId": "ba3f078f6f00ce4dd4070741fc4e05b58e1d918b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

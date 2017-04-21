@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcea668b_a7834ba3",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-21T20:07:00Z",
+      "side": 1,
+      "message": "also why adding this condition here?",
+      "range": {
+        "startLine": 1596,
+        "startChar": 63,
+        "endLine": 1596,
+        "endChar": 86
+      },
+      "revId": "7b3e969c73b95e2c3dacaf468444a14a09cc710e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2919a0da_3f1258e7",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-21T20:07:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment matches the codes below.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 4,
+        "endLine": 1602,
+        "endChar": 79
+      },
+      "revId": "7b3e969c73b95e2c3dacaf468444a14a09cc710e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
