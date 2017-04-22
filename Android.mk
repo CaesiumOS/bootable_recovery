@@ -117,6 +117,8 @@ LOCAL_STATIC_LIBRARIES := \
     libcrypto \
     libvintf_recovery \
     libvintf \
+    libvintf_protos \
+    libprotobuf-cpp-lite \
     libtinyxml2 \
     libbase \
     libcutils \
