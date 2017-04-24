@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d49ec58_9fa17802",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-24T15:54:25Z",
+      "side": 1,
+      "message": "(or just /*retry_count*/ in C++.)",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 41
+      },
+      "revId": "34d3fa8a19ae321ef3eb0766e8c01127945a162a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
