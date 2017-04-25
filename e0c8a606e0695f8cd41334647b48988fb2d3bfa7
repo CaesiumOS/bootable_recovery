@@ -46,6 +46,29 @@
       "revId": "e0c8a606e0695f8cd41334647b48988fb2d3bfa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a66fedb2_6a03144e",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-04-25T18:55:45Z",
+      "side": 1,
+      "message": "need to add similar dependencies to recovery_component_test module (bootable/recovery/tests/Android.mk)",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 24
+      },
+      "revId": "e0c8a606e0695f8cd41334647b48988fb2d3bfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
