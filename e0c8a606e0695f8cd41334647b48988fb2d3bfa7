@@ -22,6 +22,30 @@
       "revId": "e0c8a606e0695f8cd41334647b48988fb2d3bfa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4169831_35a315e3",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-04-25T18:15:46Z",
+      "side": 1,
+      "message": "Not really, it could include them with whole_static_libs, but that doesn\u0027t have the correct semantics. Eventually we want to do transitive static library deps properly (taking care of ordering and dups)",
+      "parentUuid": "ceb8cc79_ecd92430",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "e0c8a606e0695f8cd41334647b48988fb2d3bfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
