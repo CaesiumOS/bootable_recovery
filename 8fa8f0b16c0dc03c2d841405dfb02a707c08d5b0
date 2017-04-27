@@ -16,6 +16,24 @@
       "revId": "8fa8f0b16c0dc03c2d841405dfb02a707c08d5b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "442e1f28_b82e3676",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-27T23:01:29Z",
+      "side": 1,
+      "message": "ha, it should correspond to the block size used in the care_map, which gets from the sparse img. https://cs.corp.google.com/android/build/make/tools/releasetools/sparse_img.py?l\u003d46\n\nCurrently we seem to assume it to be 4096 everywhere. Maybe we should drop the assumption and write the size explicitly in the care map.",
+      "parentUuid": "e59ab5c1_494a0ef4",
+      "revId": "8fa8f0b16c0dc03c2d841405dfb02a707c08d5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
