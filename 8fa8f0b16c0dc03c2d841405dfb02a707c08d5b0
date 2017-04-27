@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e59ab5c1_494a0ef4",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-04-27T22:28:51Z",
+      "side": 1,
+      "message": "this \"block\" size doesn\u0027t correspond to actual file system block sizes? it\u0027s just the size of chunks we use?\n\n(should it correspond to the underlying device?)",
+      "revId": "8fa8f0b16c0dc03c2d841405dfb02a707c08d5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
