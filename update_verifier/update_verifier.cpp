@@ -42,6 +42,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -63,7 +64,7 @@ constexpr auto CARE_MAP_FILE = "/data/ota_package/care_map.txt";
 constexpr auto DM_PATH_PREFIX = "/sys/block/";
 constexpr auto DM_PATH_SUFFIX = "/dm/name";
 constexpr auto DEV_PATH = "/dev/block/";
-constexpr int BLOCKSIZE = 4096;
+constexpr size_t BLOCKSIZE = 4096;
 
 // Find directories in format of "/sys/block/dm-X".
 static int dm_name_filter(const dirent* de) {
@@ -148,11 +149,16 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
       return false;
     }
 
-    size_t size = (range_end - range_start) * BLOCKSIZE;
-    std::vector<uint8_t> buf(size);
-    if (!android::base::ReadFully(fd.get(), buf.data(), size)) {
-      PLOG(ERROR) << "Failed to read blocks " << range_start << " to " << range_end;
-      return false;
+    size_t remain = (range_end - range_start) * BLOCKSIZE;
+    while (remain > 0) {
+      size_t to_read = std::min(remain, 1024 * BLOCKSIZE);
+      std::vector<uint8_t> buf(to_read);
+      if (!android::base::ReadFully(fd.get(), buf.data(), to_read)) {
+        PLOG(ERROR) << "Failed to read blocks " << range_start << " to "
+                    << range_end;
+        return false;
+      }
+      remain -= to_read;
     }
     blk_count += (range_end - range_start);
   }
