@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7ca431d_1109beb2",
+        "filename": "minui/graphics_adf.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-04-28T22:15:58Z",
+      "side": 1,
+      "message": "nit, line too long...",
+      "range": {
+        "startLine": 31,
+        "startChar": 90,
+        "endLine": 31,
+        "endChar": 105
+      },
+      "revId": "8e56f8824f5bb53b472c933370bc52c062deb549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
