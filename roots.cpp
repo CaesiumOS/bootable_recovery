@@ -239,7 +239,10 @@ int format_volume(const char* volume, const char* directory) {
                 return -1;
             }
             const char *f2fs_path = "/sbin/mkfs.f2fs";
-            const char* const f2fs_argv[] = {"mkfs.f2fs", "-t", "-d1", v->blk_device, num_sectors, NULL};
+            const char* f2fs_argv[] = {"mkfs.f2fs", "-t", "-d1", v->blk_device, NULL, NULL};
+            if (length >= 512) {
+                f2fs_argv[4] = num_sectors;
+            }
 
             result = exec_cmd(f2fs_path, (char* const*)f2fs_argv);
             free(num_sectors);
