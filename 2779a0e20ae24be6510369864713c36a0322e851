@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cabfcf17_63593d1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-03T01:26:48Z",
+      "side": 1,
+      "message": "nit: didn\u0027t",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "2779a0e20ae24be6510369864713c36a0322e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c37c429_28d58379",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-03T01:26:48Z",
+      "side": 1,
+      "message": "The \"default\" here sounds misleading to me. It\u0027s also not necessarily a \"parsing\" failure? How about something like \"Installation has been aborted. Set the error code to kScriptExecutionFailure unless a more specific code has been set.\"",
+      "range": {
+        "startLine": 196,
+        "startChar": 7,
+        "endLine": 196,
+        "endChar": 63
+      },
+      "revId": "2779a0e20ae24be6510369864713c36a0322e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
