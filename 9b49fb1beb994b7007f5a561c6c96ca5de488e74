@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c13f70fc_50f4e859",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-05-05T15:08:36Z",
+      "side": 1,
+      "message": "Why tempt fate? Since free can be handed NULL, do not allocate num_sectors, risking failure, in the first place and leave the following alone preserving const where due.\n\nchar* num_sectors \u003d nullptr;  // num_sectors is last argument in f2fs_argv[]\nif ((length \u003e\u003d 512) \u0026\u0026 asprintf(\u0026num_sectors, \"%zd\", length / 512) \u003c\u003d 0)) {\n    LOG(ERROR) \u003c\u003c \"format_volume: failed to create \" \u003c\u003c v-\u003efs_type\n               \u003c\u003c \" command for \" \u003c\u003c v-\u003eblk_device;\n    return -1;\n}",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 13
+      },
+      "revId": "9b49fb1beb994b7007f5a561c6c96ca5de488e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b86dee5_637d2693",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-05-05T15:08:36Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 242,
+        "startChar": 80,
+        "endLine": 242,
+        "endChar": 90
+      },
+      "revId": "9b49fb1beb994b7007f5a561c6c96ca5de488e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f46833cb_209fd00a",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-05-05T15:08:36Z",
+      "side": 1,
+      "message": "This fragment is not necessary if num_sectors is NULL as per my suggestion above.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 13
+      },
+      "revId": "9b49fb1beb994b7007f5a561c6c96ca5de488e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
