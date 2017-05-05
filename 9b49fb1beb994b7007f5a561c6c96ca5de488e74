@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a3dc72b_94a04765",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-05-05T18:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c13f70fc_50f4e859",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 13
+      },
+      "revId": "9b49fb1beb994b7007f5a561c6c96ca5de488e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b86dee5_637d2693",
         "filename": "roots.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a62f0c8b_3fe9a5c4",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-05-05T18:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b86dee5_637d2693",
+      "range": {
+        "startLine": 242,
+        "startChar": 80,
+        "endLine": 242,
+        "endChar": 90
+      },
+      "revId": "9b49fb1beb994b7007f5a561c6c96ca5de488e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f46833cb_209fd00a",
         "filename": "roots.cpp",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-05T15:08:36Z",
       "side": 1,
       "message": "This fragment is not necessary if num_sectors is NULL as per my suggestion above.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 13
+      },
+      "revId": "9b49fb1beb994b7007f5a561c6c96ca5de488e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf328546_6ceb9a43",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-05-05T18:05:00Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "f46833cb_209fd00a",
       "range": {
         "startLine": 243,
         "startChar": 0,
