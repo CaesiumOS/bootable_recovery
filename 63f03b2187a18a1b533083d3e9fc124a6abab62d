@@ -22,6 +22,30 @@
       "revId": "63f03b2187a18a1b533083d3e9fc124a6abab62d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bd1aa4_e87fae91",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2017-05-08T18:34:18Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "b2f4f023_7b754596",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 22
+      },
+      "revId": "63f03b2187a18a1b533083d3e9fc124a6abab62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
