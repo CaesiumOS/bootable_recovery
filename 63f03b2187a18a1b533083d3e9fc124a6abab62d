@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2f4f023_7b754596",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-08T18:23:50Z",
+      "side": 1,
+      "message": "This check is slightly different from other occurrences. Change to \"#elif defined(BOARD_AVB_ENABLE)\" to be consistent?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 22
+      },
+      "revId": "63f03b2187a18a1b533083d3e9fc124a6abab62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
