@@ -26,6 +26,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <android-base/file.h>
+#include <android-base/logging.h>
 #include <android-base/properties.h>
 
 #include "common.h"
@@ -34,16 +36,9 @@
 #include "ui.h"
 
 static void set_usb_driver(bool enabled) {
-  int fd = open("/sys/class/android_usb/android0/enable", O_WRONLY);
-  if (fd < 0) {
-    ui->Print("failed to open driver control: %s\n", strerror(errno));
-    return;
-  }
-  if (TEMP_FAILURE_RETRY(write(fd, enabled ? "1" : "0", 1)) == -1) {
-    ui->Print("failed to set driver control: %s\n", strerror(errno));
-  }
-  if (close(fd) < 0) {
-    ui->Print("failed to close driver control: %s\n", strerror(errno));
+  static constexpr const char* USB_DRIVER_CONTROL = "/sys/class/android_usb/android0/enable";
+  if (!android::base::WriteStringToFile(enabled ? "1" : "0", USB_DRIVER_CONTROL)) {
+    PLOG(ERROR) << "Failed to set driver control";
   }
 }
 
