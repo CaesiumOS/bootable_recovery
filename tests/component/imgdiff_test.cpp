@@ -326,6 +326,16 @@ TEST(ImgdiffTest, image_mode_simple) {
   ASSERT_EQ(2U, num_raw);
 
   verify_patched_image(src, patch, tgt);
+
+  // Corrupt the end of the patch and expect the imgdiff to fail.
+  patch.insert(patch.end() - 10, 10, '0');
+  std::string patched;
+  ASSERT_EQ(-1, ApplyImagePatch(reinterpret_cast<const unsigned char*>(src.data()), src.size(),
+                                reinterpret_cast<const unsigned char*>(patch.data()), patch.size(),
+                                [&patched](const unsigned char* data, size_t len) {
+                                  patched.append(reinterpret_cast<const char*>(data), len);
+                                  return len;
+                                }));
 }
 
 TEST(ImgdiffTest, image_mode_different_num_chunks) {
