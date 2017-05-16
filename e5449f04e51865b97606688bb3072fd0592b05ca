@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27a403e9_bebda5c1",
+        "filename": "applypatch/bspatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-16T06:49:38Z",
+      "side": 1,
+      "message": "Is it fixing a separate bug?",
+      "range": {
+        "startLine": 80,
+        "startChar": 49,
+        "endLine": 80,
+        "endChar": 64
+      },
+      "revId": "e5449f04e51865b97606688bb3072fd0592b05ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b68d872_e599729d",
+        "filename": "applypatch/bspatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-16T06:49:38Z",
+      "side": 1,
+      "message": "It\u0027s bspatch failing.\n\nUse libbase logging directly?",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 18
+      },
+      "revId": "e5449f04e51865b97606688bb3072fd0592b05ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36cbc4eb_978990f6",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-16T06:49:38Z",
+      "side": 1,
+      "message": "It\u0027s ApplyImagePatch to fail.\n\nMove this into a separate testcase?",
+      "range": {
+        "startLine": 330,
+        "startChar": 49,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "e5449f04e51865b97606688bb3072fd0592b05ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ebef56c_6f7b0396",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-16T06:49:38Z",
+      "side": 1,
+      "message": "Since we don\u0027t care about the patched data here, no need to save it?",
+      "range": {
+        "startLine": 336,
+        "startChar": 34,
+        "endLine": 336,
+        "endChar": 91
+      },
+      "revId": "e5449f04e51865b97606688bb3072fd0592b05ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
