@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c3c5766_2bbe68a6",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-16T22:07:26Z",
+      "side": 1,
+      "message": "nit: this is append()?",
+      "range": {
+        "startLine": 208,
+        "startChar": 35,
+        "endLine": 208,
+        "endChar": 72
+      },
+      "revId": "ce5fa5e5384508655c804519d428a402bb3df1d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
