@@ -22,6 +22,30 @@
       "revId": "7cb1b796731fa35a6556263876648746710f003b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa26e17_38bfdfab",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-05-16T17:54:57Z",
+      "side": 0,
+      "message": "Yeah, actually I meant to do compression and call sink as soon as part of the uncompressed_target_data is available, this way we don\u0027t need to keep all the data in memory.",
+      "parentUuid": "4bec23e0_94225055",
+      "range": {
+        "startLine": 204,
+        "startChar": 9,
+        "endLine": 204,
+        "endChar": 19
+      },
+      "revId": "7cb1b796731fa35a6556263876648746710f003b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
