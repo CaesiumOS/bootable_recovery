@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d15d0088_10a54081",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-17T17:22:44Z",
+      "side": 1,
+      "message": "const auto\u0026",
+      "range": {
+        "startLine": 1309,
+        "startChar": 7,
+        "endLine": 1309,
+        "endChar": 12
+      },
+      "revId": "00f8b3d7a03be8aec9eaed91340ed5845bb5589c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca67902_504b1bab",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-17T17:22:44Z",
+      "side": 1,
+      "message": "Shall we just use android::base::StartsWith(\"--retry_count\") to make the code clearer? Or is there indeed a different case here?",
+      "range": {
+        "startLine": 1310,
+        "startChar": 8,
+        "endLine": 1310,
+        "endChar": 31
+      },
+      "revId": "00f8b3d7a03be8aec9eaed91340ed5845bb5589c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97214f5_d27995b2",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-17T17:22:44Z",
+      "side": 1,
+      "message": "nit: run clang-format? This should be formatted as \" + \".",
+      "range": {
+        "startLine": 1316,
+        "startChar": 79,
+        "endLine": 1316,
+        "endChar": 80
+      },
+      "revId": "00f8b3d7a03be8aec9eaed91340ed5845bb5589c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
