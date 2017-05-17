@@ -22,6 +22,30 @@
       "revId": "728137656ddf5399030787e07487ffbda2c619f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fcfc0c_ef255f45",
+        "filename": "bootloader_message/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2017-05-17T18:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef520f7_28619f65",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "728137656ddf5399030787e07487ffbda2c619f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
