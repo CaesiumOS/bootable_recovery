@@ -43,6 +43,73 @@ static inline int32_t Read4(const void *address) {
   return android::base::get_unaligned<int32_t>(address);
 }
 
+static bool ApplyStreamBSDiffPatch(const uint8_t* src_data, size_t src_len, const Value* patch,
+                                   size_t patch_offset, const char* deflate_header, SinkFn sink,
+                                   SHA_CTX* ctx) {
+
+  size_t target_len = static_cast<size_t>(Read8(deflate_header + 32));
+  int level = Read4(deflate_header + 40);
+  int method = Read4(deflate_header + 44);
+  int windowBits = Read4(deflate_header + 48);
+  int memLevel = Read4(deflate_header + 52);
+  int strategy = Read4(deflate_header + 56);
+
+  size_t total_input_length = 0;
+  z_stream strm;
+  strm.zalloc = Z_NULL;
+  strm.zfree = Z_NULL;
+  strm.opaque = Z_NULL;
+  strm.avail_in = 0;
+  strm.next_in = nullptr;
+  int ret = deflateInit2(&strm, level, method, windowBits, memLevel, strategy);
+  if (ret != Z_OK) {
+    printf("failed to init uncompressed data deflation: %d\n", ret);
+    return false;
+  }
+
+  auto compressionSink = [&](const uint8_t* data, size_t len) -> size_t {
+    std::vector<uint8_t> temp_data(0x8000u);
+
+    strm.avail_in = len;
+    strm.next_in = const_cast<uint8_t*>(data);
+
+    do {
+      strm.avail_out = temp_data.size();
+      strm.next_out = temp_data.data();
+      if (total_input_length + len == target_len) {
+        ret = deflate(&strm, Z_FINISH);
+      } else {
+        ret = deflate(&strm, Z_NO_FLUSH);
+      }
+      size_t have = temp_data.size() - strm.avail_out;
+      printf("have %zu\n", have);
+      if (sink(temp_data.data(), have) != have) {
+        printf("failed to write %zd compressed bytes to output\n", have);
+        return 0;
+      }
+    } while ((strm.avail_in != 0 || strm.avail_out == 0) && ret == Z_OK);
+
+    total_input_length += len;
+    return len;
+  };
+
+  if (ApplyBSDiffPatch(src_data, src_len, patch, patch_offset, compressionSink, ctx) != 0) {
+    return false;
+  }
+
+  if (ret != Z_STREAM_END) {
+    printf("ret not stream end %d\n", ret);
+    return false;
+  }
+
+  deflateEnd(&strm);
+  if (total_input_length != target_len) {
+    printf("expected target len to be %zu, but it's %zu\n", target_len, total_input_length);
+    return false;
+  }
+  return true;
+}
+
 int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const unsigned char* patch_data,
                     size_t patch_size, SinkFn sink) {
   Value patch(VAL_BLOB, std::string(reinterpret_cast<const char*>(patch_data), patch_size));
@@ -125,6 +192,7 @@ int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const Value*
       }
       pos += data_len;
     } else if (type == CHUNK_DEFLATE) {
+      printf("deflate\n");
       // deflate chunks have an additional 60 bytes in their chunk header.
       const char* deflate_header = &patch->data[pos];
       pos += 60;
@@ -137,12 +205,7 @@ int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const Value*
       size_t src_len = static_cast<size_t>(Read8(deflate_header + 8));
       size_t patch_offset = static_cast<size_t>(Read8(deflate_header + 16));
       size_t expanded_len = static_cast<size_t>(Read8(deflate_header + 24));
-      size_t target_len = static_cast<size_t>(Read8(deflate_header + 32));
-      int level = Read4(deflate_header + 40);
-      int method = Read4(deflate_header + 44);
-      int windowBits = Read4(deflate_header + 48);
-      int memLevel = Read4(deflate_header + 52);
-      int strategy = Read4(deflate_header + 56);
+
 
       if (src_start + src_len > old_size) {
         printf("source data too short\n");
@@ -199,58 +262,12 @@ int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const Value*
         }
       }
 
-      // Next, apply the bsdiff patch (in memory) to the uncompressed data.
-      std::vector<unsigned char> uncompressed_target_data;
-      // TODO(senj): Remove the only usage of ApplyBSDiffPatchMem here,
-      // replace it with ApplyBSDiffPatch with a custom sink function that
-      // wraps the given sink function to stream output to save memory.
-      if (ApplyBSDiffPatchMem(expanded_source.data(), expanded_len, patch, patch_offset,
-                              &uncompressed_target_data) != 0) {
-        return -1;
-      }
-      if (uncompressed_target_data.size() != target_len) {
-        printf("expected target len to be %zu, but it's %zu\n", target_len,
-               uncompressed_target_data.size());
+      if (!ApplyStreamBSDiffPatch(expanded_source.data(), expanded_len, patch, patch_offset,
+                             deflate_header, sink, ctx)){
+        printf("stream diff failed\n");
         return -1;
       }
 
-      // Now compress the target data and append it to the output.
-
-      // we're done with the expanded_source data buffer, so we'll
-      // reuse that memory to receive the output of deflate.
-      if (expanded_source.size() < 32768U) {
-        expanded_source.resize(32768U);
-      }
-
-      {
-        std::vector<unsigned char>& temp_data = expanded_source;
-
-        // now the deflate stream
-        z_stream strm;
-        strm.zalloc = Z_NULL;
-        strm.zfree = Z_NULL;
-        strm.opaque = Z_NULL;
-        strm.avail_in = uncompressed_target_data.size();
-        strm.next_in = uncompressed_target_data.data();
-        int ret = deflateInit2(&strm, level, method, windowBits, memLevel, strategy);
-        if (ret != Z_OK) {
-          printf("failed to init uncompressed data deflation: %d\n", ret);
-          return -1;
-        }
-        do {
-          strm.avail_out = temp_data.size();
-          strm.next_out = temp_data.data();
-          ret = deflate(&strm, Z_FINISH);
-          size_t have = temp_data.size() - strm.avail_out;
-
-          if (sink(temp_data.data(), have) != have) {
-            printf("failed to write %zd compressed bytes to output\n", have);
-            return -1;
-          }
-          if (ctx) SHA1_Update(ctx, temp_data.data(), have);
-        } while (ret != Z_STREAM_END);
-        deflateEnd(&strm);
-      }
     } else {
       printf("patch chunk %d is unknown type %d\n", i, type);
       return -1;
