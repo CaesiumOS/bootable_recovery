@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee26ce95_524e47bf",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-24T17:34:54Z",
+      "side": 0,
+      "message": "this line should not be deleted",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 5
+      },
+      "revId": "1f9808bd4856122924c9453d871d34fd777d5389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
