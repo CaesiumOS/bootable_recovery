@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "776cb83b_d8bb64f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-24T00:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930692bb_29a18481",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "0c7eee7c8f6e5c9ca3bd3ca4716853e9913b8c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8dee0ed6_1eee1b58",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-24T00:28:37Z",
       "side": 1,
       "message": "nit: delete s",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "0c7eee7c8f6e5c9ca3bd3ca4716853e9913b8c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed88e498_eb8e06b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-24T00:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dee0ed6_1eee1b58",
       "range": {
         "startLine": 12,
         "startChar": 11,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b02928c4_81a21ae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-24T00:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c96d0b30_f8ab1874",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "0c7eee7c8f6e5c9ca3bd3ca4716853e9913b8c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb54cafd_cc2aaa7b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -134,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "ba18d7ba_5d6e9bf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-24T00:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6314dc57_d2acd72f",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "0c7eee7c8f6e5c9ca3bd3ca4716853e9913b8c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "519753ad_f53ec591",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -151,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "af7439e9_45ce5404",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-24T00:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "519753ad_f53ec591",
+      "revId": "0c7eee7c8f6e5c9ca3bd3ca4716853e9913b8c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2bfd5ac_76356c9c",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -162,6 +276,30 @@
       "writtenOn": "2017-05-24T00:28:37Z",
       "side": 1,
       "message": "or ... error",
+      "range": {
+        "startLine": 115,
+        "startChar": 70,
+        "endLine": 115,
+        "endChar": 82
+      },
+      "revId": "0c7eee7c8f6e5c9ca3bd3ca4716853e9913b8c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946d390c_d771be3c",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-24T00:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2bfd5ac_76356c9c",
       "range": {
         "startLine": 115,
         "startChar": 70,
