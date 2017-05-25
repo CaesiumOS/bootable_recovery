@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97b50d32_03fa8b44",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-05-25T00:31:07Z",
+      "side": 1,
+      "message": "Is this still needed? We are defining ZLIB_CONST now, right?",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "e596a356caa9450bec42512eb53250595513b392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e9ff40f_ae07ff7d",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-05-25T00:31:07Z",
+      "side": 1,
+      "message": "Doesn\u0027t seems like a fatal error, better return false instead of abort.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "e596a356caa9450bec42512eb53250595513b392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
