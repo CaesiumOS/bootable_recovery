@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec036238_0f5c919d",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-25T01:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b50d32_03fa8b44",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "e596a356caa9450bec42512eb53250595513b392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e9ff40f_ae07ff7d",
         "filename": "applypatch/imgpatch.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-25T00:31:07Z",
       "side": 1,
       "message": "Doesn\u0027t seems like a fatal error, better return false instead of abort.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "e596a356caa9450bec42512eb53250595513b392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5a0941_8bcff1d2",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-25T01:15:30Z",
+      "side": 1,
+      "message": "On a second thought, I should change all the check to return false and let the caller decide to abort or not.",
+      "parentUuid": "9e9ff40f_ae07ff7d",
       "range": {
         "startLine": 104,
         "startChar": 2,
