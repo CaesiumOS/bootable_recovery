@@ -22,6 +22,29 @@
       "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f27f26b_60440465",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-05-26T18:07:02Z",
+      "side": 1,
+      "message": "32KiB is quite a large on-stack buffer though. i\u0027m not sure how deep on your stack calls to this function occur?\n\n(and is there a reason this constant is in hex?)",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
