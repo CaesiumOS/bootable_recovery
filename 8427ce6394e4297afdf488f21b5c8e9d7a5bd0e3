@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "9a4ec824_f0ab2a11",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-26T21:07:13Z",
+      "side": 1,
+      "message": "switch back to vector in case of a stack overflow.",
+      "parentUuid": "fd821eaa_6699d5f1",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e342d8f_f83cbeae",
         "filename": "applypatch/imgpatch.cpp",
         "patchSetId": 5
