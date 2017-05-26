@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "fd821eaa_6699d5f1",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-26T20:45:03Z",
+      "side": 1,
+      "message": "So, actually it\u0027s delta_performer in\n https://cs.corp.google.com/android/system/update_engine/payload_consumer/delta_performer.cc?l\u003d1300",
+      "parentUuid": "e7456470_9fc5f8d4",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e342d8f_f83cbeae",
         "filename": "applypatch/imgpatch.cpp",
         "patchSetId": 5
@@ -131,6 +155,24 @@
       "writtenOn": "2017-05-26T20:28:57Z",
       "side": 1,
       "message": "I think the return value is defined as how many bytes you actually wrote.\nSomething like len - strm-\u003eavail_in(before calling deflate()) might be more accurate.",
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eeb563d_1fe4625b",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-26T20:45:03Z",
+      "side": 1,
+      "message": "But should we say explicitly that the sink function fails.( instead of abort or return some short-written length)",
+      "parentUuid": "7e342d8f_f83cbeae",
       "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
