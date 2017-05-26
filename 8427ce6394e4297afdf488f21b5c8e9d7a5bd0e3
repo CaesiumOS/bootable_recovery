@@ -45,6 +45,54 @@
       "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f6efaa4_8fd99926",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-26T18:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f57eeb_e3935d06",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884dd310_18779806",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-05-26T18:37:47Z",
+      "side": 1,
+      "message": "For the recovery mode, it\u0027s just the updater main, then (applypatch or blockimgdiff). For the update_engine, there\u0027s a payload_consumer and delta_generator (not sure about the outsider functions). \nThis should be an improvement since the old code allocates larger buffer that equals to the target patch size.",
+      "parentUuid": "4f27f26b_60440465",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
