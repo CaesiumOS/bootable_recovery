@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f57eeb_e3935d06",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T17:59:18Z",
+      "side": 1,
+      "message": "It looks easier to go with fixed size buffer.\n\nstatic constexpr size_t buffer_size \u003d xxx;\nuint8_t buffer[buffer_size];\n\nThen all the subsequent calls to buffer.size() use this compile-time constant.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "8427ce6394e4297afdf488f21b5c8e9d7a5bd0e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
