@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb709df5_3a1e365e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d01f3e_0a352686",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "of?",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4aa7754_3c5238a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "you need a spell-checker...",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb98711_bc96d4fc",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "(unrelated to this CL: we should switch these size_t to int64_t/uint64_t in a separate CL? This is not 32-bit friendly.)",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe59d13_62dd2bbf",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Variable_Names\n\nTake the chance to make the trivial change?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4061c76a_d23cfe85",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "Failed",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d03e1d_e1d2cb48",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "A fixed size buffer like \"uint8_t temp_data[0x8000]\" suffices? It was using std::vector because it was resizing at some point. Also it could be moved inside the do loop?\n\nnit: temp_data \u003d\u003e buffer?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd5dddc_7a4020f3",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "This is actually returning static_cast\u003csize_t\u003e(false)?",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 90,
+        "endChar": 20
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d50691f_94adfaf3",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887084a6_a32935d0",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "If it has done the work (Z_STREAM_END), and strm-\u003eavail_out happens to be zero, this will keep iterating? And in that case, it would hit an infinite loop (if deflate() keeps returning Z_STREAM_END), or error out.",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4cbe5e5_0a3a9bd9",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "\"Expect ..., it\u0027s ...\": Not a sentence.",
+      "range": {
+        "startLine": 111,
+        "startChar": 19,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713c063b_5c6354e3",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "It\u0027s less obvious to connect these two variables together based on their names. Can you rename one or both?",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe447804_b32fff77",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "Does it help to have this line in log?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 92
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a210f5_f2176274",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-05-26T06:57:54Z",
+      "side": 1,
+      "message": "It sounds to me like a special bsdiff patch type (\"streaming patch\"). It\u0027s also less obvious to tell what\u0027s happening with this function. Name it something like \"ApplyBSDiffPatchAndWriteOutput\" (or ...StreamOutput) and put one line or two to explain the expected behavior?",
+      "range": {
+        "startLine": 274,
+        "startChar": 11,
+        "endLine": 274,
+        "endChar": 36
+      },
+      "revId": "a65e478fd15625ae3a922cfe6af5da762fdce6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
