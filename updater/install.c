@@ -301,11 +301,9 @@ Value* DeleteFn(const char* name, State* state, int argc, Expr* argv[]) {
         }
     }
 
-    bool recursive = (strcmp(name, "delete_recursive") == 0);
-
     int success = 0;
     for (i = 0; i < argc; ++i) {
-        if ((recursive ? dirUnlinkHierarchy(paths[i]) : unlink(paths[i])) == 0)
+        if (dirUnlinkHierarchy(paths[i]) == 0)
             ++success;
         free(paths[i]);
     }
