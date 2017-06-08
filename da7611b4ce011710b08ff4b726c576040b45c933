@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4be0e86_0ab8912a",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-06-08T19:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69316df_a8094939",
+      "range": {
+        "startLine": 298,
+        "startChar": 54,
+        "endLine": 298,
+        "endChar": 72
+      },
+      "revId": "da7611b4ce011710b08ff4b726c576040b45c933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b28ab718_7ca80ce1",
         "filename": "install.cpp",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-08T17:20:04Z",
       "side": 1,
       "message": "Do we need the check here? It will exit the loop on next iteration anyway?",
+      "range": {
+        "startLine": 302,
+        "startChar": 79,
+        "endLine": 302,
+        "endChar": 97
+      },
+      "revId": "da7611b4ce011710b08ff4b726c576040b45c933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb00c757_437d560f",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-06-08T19:17:11Z",
+      "side": 1,
+      "message": "maybe I can also put the wait inside the loop body.",
+      "parentUuid": "b28ab718_7ca80ce1",
       "range": {
         "startLine": 302,
         "startChar": 79,
