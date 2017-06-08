@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1cecdb8_d3832e07",
+        "filename": "install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-08T05:26:20Z",
+      "side": 1,
+      "message": "any specific reason to use \"and\"? (I didn\u0027t even know it\u0027s valid)",
+      "range": {
+        "startLine": 299,
+        "startChar": 35,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "8c5a08f3621f5b59c5fe2562fa5314a2b2bd8170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
