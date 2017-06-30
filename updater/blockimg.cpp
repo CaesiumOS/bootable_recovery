@@ -44,6 +44,7 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 #include <applypatch/applypatch.h>
+#include <brotli/decode.h>
 #include <openssl/sha.h>
 #include <private/android_filesystem_config.h>
 #include <ziparchive/zip_archive.h>
@@ -149,15 +150,23 @@ static void allocate(size_t size, std::vector<uint8_t>& buffer) {
 class RangeSinkWriter {
  public:
   RangeSinkWriter(int fd, const RangeSet& tgt)
-      : fd_(fd), tgt_(tgt), next_range_(0), current_range_left_(0), bytes_written_(0) {
+      : fd_(fd),
+        tgt_(tgt),
+        next_range_(0),
+        current_range_left_(0),
+        bytes_written_(0),
+        last_consumed_input_(0) {
     CHECK_NE(tgt.size(), static_cast<size_t>(0));
   };
+
+  virtual ~RangeSinkWriter(){};
 
   bool Finished() const {
     return next_range_ == tgt_.size() && current_range_left_ == 0;
   }
 
-  size_t Write(const uint8_t* data, size_t size) {
+  // Return number of bytes written; and 0 indicates a writing failure.
+  virtual size_t Write(const uint8_t* data, size_t size) {
     if (Finished()) {
       LOG(ERROR) << "range sink write overrun; can't write " << size << " bytes";
       return 0;
@@ -166,23 +175,8 @@ class RangeSinkWriter {
     size_t written = 0;
     while (size > 0) {
       // Move to the next range as needed.
-      if (current_range_left_ == 0) {
-        if (next_range_ < tgt_.size()) {
-          const Range& range = tgt_[next_range_];
-          off64_t offset = static_cast<off64_t>(range.first) * BLOCKSIZE;
-          current_range_left_ = (range.second - range.first) * BLOCKSIZE;
-          next_range_++;
-          if (!discard_blocks(fd_, offset, current_range_left_)) {
-            break;
-          }
-
-          if (!check_lseek(fd_, offset, SEEK_SET)) {
-            break;
-          }
-        } else {
-          // We can't write any more; return how many bytes have been written so far.
-          break;
-        }
+      if (!SetUpOutputRange()) {
+        break;
       }
 
       size_t write_now = size;
@@ -199,6 +193,9 @@ class RangeSinkWriter {
 
       current_range_left_ -= write_now;
       written += write_now;
+
+      // Input consumed equals the bytes written.
+      last_consumed_input_ = written;
     }
 
     bytes_written_ += written;
@@ -209,10 +206,14 @@ class RangeSinkWriter {
     return bytes_written_;
   }
 
- private:
-  // The input data.
+  size_t BytesConsumedLastWrite() const {
+    return last_consumed_input_;
+  }
+
+ protected:
+  // The output file descriptor.
   int fd_;
-  // The destination for the data.
+  // The destination ranges for the data.
   const RangeSet& tgt_;
   // The next range that we should write to.
   size_t next_range_;
@@ -220,7 +221,113 @@ class RangeSinkWriter {
   size_t current_range_left_;
   // Total bytes written by the writer.
   size_t bytes_written_;
+  // Input consumed in bytes by the last write operation.
+  size_t last_consumed_input_;
+
+  bool SetUpOutputRange() {
+    // We haven't finished the current range yet.
+    if (current_range_left_ != 0) {
+      return true;
+    }
+    // We can't write any more; let the write function return how many bytes have been written
+    // so far.
+    if (next_range_ >= tgt_.size()) {
+      return false;
+    }
+
+    const Range& range = tgt_[next_range_];
+    off64_t offset = static_cast<off64_t>(range.first) * BLOCKSIZE;
+    current_range_left_ = (range.second - range.first) * BLOCKSIZE;
+    next_range_++;
+
+    if (!discard_blocks(fd_, offset, current_range_left_)) {
+      return false;
+    }
+    if (!check_lseek(fd_, offset, SEEK_SET)) {
+      return false;
+    }
+    return true;
+  }
 };
+
+class BrotliNewDataWriter : public RangeSinkWriter {
+ public:
+  BrotliNewDataWriter(int fd, const RangeSet& tgt) : RangeSinkWriter(fd, tgt) {}
+
+  size_t Write(const uint8_t* data, size_t size) override {
+    if (Finished()) {
+      LOG(ERROR) << "range sink write overrun; can't write " << size << " bytes";
+      return 0;
+    }
+    CHECK(state != nullptr);
+
+    last_consumed_input_ = 0;
+    size_t written = 0;
+    while (true) {
+      // Move to the next range as needed.
+      if (!SetUpOutputRange()) {
+        break;
+      }
+
+      size_t available_in = size;
+      size_t write_now = std::min<size_t>(32768, current_range_left_);
+      uint8_t buffer[write_now];
+
+      size_t available_out = write_now;
+      uint8_t* next_out = buffer;
+
+      BrotliDecoderResult result = BrotliDecoderDecompressStream(
+          state, &available_in, &data, &available_out, &next_out, &total_written);
+
+      // We don't have a way to recover from the decode error; report the failure.
+      if (result == BROTLI_DECODER_RESULT_ERROR) {
+        LOG(ERROR) << "Decompression failed with "
+                   << BrotliDecoderErrorString(BrotliDecoderGetErrorCode(state));
+        return 0;
+      }
+
+      if (write_all(fd_, buffer, write_now - available_out) == -1) {
+        return 0;
+      }
+
+      written += (write_now - available_out);
+      current_range_left_ -= (write_now - available_out);
+
+      last_consumed_input_ += (size - available_in);
+      size = available_in;
+
+      LOG(DEBUG) << "bytes written: " << written << ", bytes consumed " << last_consumed_input_
+                 << ", decoder status " << result;
+
+      // Continue if we have more output to write, or more input to consume.
+      if (result == BROTLI_DECODER_RESULT_SUCCESS ||
+          (result == BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT && size == 0)) {
+        break;
+      }
+    }
+
+    return written;
+  }
+
+  // Start brotli decoding.
+  static void InitializeState() {
+    state = BrotliDecoderCreateInstance(nullptr, nullptr, nullptr);
+  }
+
+  static void DestoryState() {
+    CHECK(state != nullptr);
+    BrotliDecoderDestroyInstance(state);
+  }
+
+ private:
+  // Decoder state shared between all writers. (One for each brotli compressed file.)
+  static BrotliDecoderState* state;
+  // Total bytes written by the brotli decoder since last initialization.
+  static size_t total_written;
+};
+
+BrotliDecoderState* BrotliNewDataWriter::state = nullptr;
+size_t BrotliNewDataWriter::total_written = 0;
 
 /**
  * All of the data for all the 'new' transfers is contained in one file in the update package,
@@ -243,6 +350,7 @@ class RangeSinkWriter {
 struct NewThreadInfo {
   ZipArchiveHandle za;
   ZipEntry entry;
+  bool brotli_compressed_entry;
 
   RangeSinkWriter* writer;
   bool receiver_available;
@@ -265,13 +373,16 @@ static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
     // At this point nti->writer is set, and we own it. The main thread is waiting for it to
     // disappear from nti.
     size_t written = nti->writer->Write(data, size);
-    data += written;
-    size -= written;
+    data += nti->writer->BytesConsumedLastWrite();
+    size -= nti->writer->BytesConsumedLastWrite();
 
-    if (nti->writer->Finished()) {
+    if (nti->writer->Finished() || written == 0) {
       // We have written all the bytes desired by this writer.
 
       pthread_mutex_lock(&nti->mu);
+      if (written == 0) {
+        nti->receiver_available = false;
+      }
       nti->writer = nullptr;
       pthread_cond_broadcast(&nti->cv);
       pthread_mutex_unlock(&nti->mu);
@@ -283,7 +394,14 @@ static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
 
 static void* unzip_new_data(void* cookie) {
   NewThreadInfo* nti = static_cast<NewThreadInfo*>(cookie);
+  if (nti->brotli_compressed_entry) {
+    BrotliNewDataWriter::InitializeState();
+  }
+
   ProcessZipEntryContents(nti->za, &nti->entry, receive_new_data, nti);
+  if (nti->brotli_compressed_entry) {
+    BrotliNewDataWriter::DestoryState();
+  }
 
   pthread_mutex_lock(&nti->mu);
   nti->receiver_available = false;
@@ -1142,11 +1260,16 @@ static int PerformCommandNew(CommandParameters& params) {
   if (params.canwrite) {
     LOG(INFO) << " writing " << tgt.blocks() << " blocks of new data";
 
-    RangeSinkWriter writer(params.fd, tgt);
-    pthread_mutex_lock(&params.nti.mu);
-    params.nti.writer = &writer;
-    pthread_cond_broadcast(&params.nti.cv);
+    std::unique_ptr<RangeSinkWriter> writer;
+    if (params.nti.brotli_compressed_entry) {
+      writer = std::unique_ptr<RangeSinkWriter>(new BrotliNewDataWriter(params.fd, tgt));
+    } else {
+      writer = std::unique_ptr<RangeSinkWriter>(new RangeSinkWriter(params.fd, tgt));
+    }
 
+    pthread_mutex_lock(&params.nti.mu);
+    params.nti.writer = writer.get();
+    pthread_cond_broadcast(&params.nti.cv);
     while (params.nti.writer != nullptr) {
       if (!params.nti.receiver_available) {
         LOG(ERROR) << "missing " << (tgt.blocks() * BLOCKSIZE - params.nti.writer->BytesWritten())
@@ -1384,6 +1507,9 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   if (params.canwrite) {
     params.nti.za = za;
     params.nti.entry = new_entry;
+    // The entry is compressed by brotli if its filename starts with "brotli".
+    params.nti.brotli_compressed_entry =
+        android::base::StartsWith(new_data_fn->data.c_str(), "brotli");
     params.nti.receiver_available = true;
 
     pthread_mutex_init(&params.nti.mu, nullptr);
