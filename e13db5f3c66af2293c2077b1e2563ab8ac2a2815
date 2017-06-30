@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bcc089a_0c85a2af",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-06-30T05:35:36Z",
+      "side": 1,
+      "message": "bad news is, we don\u0027t have a way to recover from a decoding error as a regular rangesinkwriter.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 7
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "538d8918_9eff086d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-06-30T05:35:36Z",
+      "side": 1,
+      "message": "we should have one BrotliDecoderState for each unzip new data. Hope to find a better way to initialize them.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 43
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa8d97b_5ad018f4",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-06-30T05:35:36Z",
+      "side": 1,
+      "message": "plan to name the brotli compressed file \"brotli*.new.dat\", so we can choose to compress them with brotli if there\u0027s a benefit. like 5% saving.",
+      "range": {
+        "startLine": 1510,
+        "startChar": 4,
+        "endLine": 1510,
+        "endChar": 78
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
