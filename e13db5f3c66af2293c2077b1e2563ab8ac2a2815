@@ -2,6 +2,207 @@
   "comments": [
     {
       "key": {
+        "uuid": "48502c5d_22c5b08b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 12,
+        "startChar": 47,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a46b11a_302249eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "Is it an increase or decrease?\n\nAlso is it for compression or decompression?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0afd02_b757e2c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52ff8b5e_be8cceeb",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "CloseArchive",
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e7cb72c_275cae71",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "nit: This seems to be a bug in clang-format. I just manually insert a space before the curly (don\u0027t know how to fix clang-format).",
+      "range": {
+        "startLine": 162,
+        "startChar": 28,
+        "endLine": 162,
+        "endChar": 30
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d1fd64_63756fb7",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "Should reset the value at beginning in case it errors out? Since we\u0027ll be reading at L376.",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 26
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed37df4_3d329277",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "nit: insert a \"By\" or \"In\" to the name?",
+      "range": {
+        "startLine": 209,
+        "startChar": 9,
+        "endLine": 209,
+        "endChar": 31
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ac1337_5d0e0589",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "prefer putting methods before data members",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 27
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a5bb6e_95f059ab",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "Make it more verbose by mentioning Brotli writer?",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 31
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bcc089a_0c85a2af",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -22,6 +223,52 @@
       "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aac4343d_2e13ca45",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "is this one needed anywhere?",
+      "range": {
+        "startLine": 326,
+        "startChar": 16,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a96e32db_15b43793",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "nit: just brotli_compressed or use_brotli?",
+      "range": {
+        "startLine": 353,
+        "startChar": 7,
+        "endLine": 353,
+        "endChar": 30
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -48,6 +295,99 @@
     },
     {
       "key": {
+        "uuid": "ca1895d7_822e442d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "They don\u0027t look like static functions to me. The \u0027state\u0027 should be owned by the caller to Brotli writer. Make \u0027state\u0027 as a member to nti and pass \u0027state\u0027 through the constructor? This way it allows different callers to operator on multiple entries.",
+      "parentUuid": "538d8918_9eff086d",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 43
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9c77d82_28239b6a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "std::make_unique\u003cBroltiNewDataWriter\u003e(params.fd, tgt)",
+      "range": {
+        "startLine": 1265,
+        "startChar": 48,
+        "endLine": 1265,
+        "endChar": 87
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4bb1eb_1a46fa82",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "a single std::make_unique suffices",
+      "range": {
+        "startLine": 1267,
+        "startChar": 15,
+        "endLine": 1267,
+        "endChar": 84
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4520d55_170e3c08",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "Looks bad to pass around the raw pointer. In an error-out case (L1278), params.nti.writer will become a dangling pointer.\n\nCan we just make params.nti.writer to be std::unique_ptr?",
+      "range": {
+        "startLine": 1271,
+        "startChar": 24,
+        "endLine": 1271,
+        "endChar": 36
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fa8d97b_5ad018f4",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 3
@@ -68,6 +408,53 @@
       "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab9a7a8d_4193b9a6",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "Is that just a standard brotli compressed entry? If so, how about appending .br suffix?",
+      "parentUuid": "3fa8d97b_5ad018f4",
+      "range": {
+        "startLine": 1510,
+        "startChar": 4,
+        "endLine": 1510,
+        "endChar": 78
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fec93f5_6ffd868c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-06-30T17:46:58Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 1512,
+        "startChar": 52,
+        "endLine": 1512,
+        "endChar": 59
+      },
+      "revId": "e13db5f3c66af2293c2077b1e2563ab8ac2a2815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
