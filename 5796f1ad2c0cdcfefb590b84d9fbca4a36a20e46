@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41869bad_f6d4a3af",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-01T05:08:45Z",
+      "side": 1,
+      "message": "I image this would be the fix for https://partner-android-review.googlesource.com/#/c/854452/?",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 7
+      },
+      "revId": "5796f1ad2c0cdcfefb590b84d9fbca4a36a20e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79b00246_9d23260e",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-01T05:08:45Z",
+      "side": 1,
+      "message": "This test runs into a very rare case and fail. One image happens to be gzipped while another isn\u0027t.",
+      "range": {
+        "startLine": 337,
+        "startChar": 87,
+        "endLine": 337,
+        "endChar": 94
+      },
+      "revId": "5796f1ad2c0cdcfefb590b84d9fbca4a36a20e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
