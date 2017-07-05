@@ -22,6 +22,30 @@
       "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8fa7edf_fae2adfd",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-05T23:22:19Z",
+      "side": 1,
+      "message": "The main reason is we\u0027re using writer for bspatch/imgpatch also. https://cs.corp.google.com/android/bootable/recovery/updater/blockimg.cpp?l\u003d1221\nSeems they\u0027re expecting the written out size",
+      "parentUuid": "97d01910_05ad2e6c",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
