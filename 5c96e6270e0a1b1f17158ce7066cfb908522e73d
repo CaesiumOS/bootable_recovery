@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97d01910_05ad2e6c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-05T22:56:16Z",
+      "side": 1,
+      "message": "I think the definition of the return value of this Write function should be number of bytes of |data| written out of |size|, not the number of bytes written after decompression, so the range of the return value should always be 0 \u003c\u003d return value \u003c\u003d |size|, if everything passed was written, this should return |size|, otherwise the return value is useless for caller. The caller usually don\u0027t care about how the data was actually written, caller only need to know how much of |data| was consumed.\ntldr, no need to create a BytesConsumedByLastWrite(), just return that value in Write().",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
