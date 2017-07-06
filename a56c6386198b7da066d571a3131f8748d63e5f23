@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a77e2567_a433a4e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-07-06T22:43:09Z",
+      "side": 1,
+      "message": "these numbers seem the wrong way round? (or it\u0027s a decrease?)",
+      "revId": "a56c6386198b7da066d571a3131f8748d63e5f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
