@@ -46,6 +46,30 @@
       "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4320ac36_9f9aa910",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-06T01:08:25Z",
+      "side": 1,
+      "message": "No, the returned size should be relative to the passed size in bspatch sink function.\nhttps://cs.corp.google.com/android/external/bsdiff/bspatch.cc?sq\u003dpackage:%5Eandroid$\u0026l\u003d133\nhttps://cs.corp.google.com/android/external/bsdiff/sink_file.cc?sq\u003dpackage:%5Eandroid$\u0026l\u003d16",
+      "parentUuid": "d8fa7edf_fae2adfd",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
