@@ -70,6 +70,30 @@
       "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec95ebd_6b80bae7",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-06T05:52:49Z",
+      "side": 1,
+      "message": "But in https://cs.corp.google.com/android/external/bsdiff/bspatch.cc?l\u003d428\nWe are actually returning the patched(written) data and not the source data?\nAnd in https://cs.corp.google.com/android/bootable/recovery/applypatch/bspatch.cpp?l\u003d70\nWe are using the written data to calculate the SHA1 also.",
+      "parentUuid": "4320ac36_9f9aa910",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
