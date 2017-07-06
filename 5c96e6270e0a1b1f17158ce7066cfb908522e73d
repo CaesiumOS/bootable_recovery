@@ -94,6 +94,30 @@
       "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f8d4801_86ef7b8d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-06T22:30:46Z",
+      "side": 1,
+      "message": "Done, Senj convinced me the \"written\" is not needed for the write function; and we can replace it with consumed.",
+      "parentUuid": "4320ac36_9f9aa910",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "5c96e6270e0a1b1f17158ce7066cfb908522e73d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
