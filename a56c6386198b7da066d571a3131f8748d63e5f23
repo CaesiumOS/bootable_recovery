@@ -16,6 +16,24 @@
       "revId": "a56c6386198b7da066d571a3131f8748d63e5f23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d604a3e_b811522b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-06T22:47:30Z",
+      "side": 1,
+      "message": "oops, the commit message flips back in the new patch.",
+      "parentUuid": "a77e2567_a433a4e3",
+      "revId": "a56c6386198b7da066d571a3131f8748d63e5f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
