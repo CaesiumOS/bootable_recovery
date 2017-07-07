@@ -1,0 +1,9 @@
+Code-Review+2: Sen Jiang <senj@google.com>
+Code-Review+1: CHEN GUOYIN <guoyin.chen@nxp.com>
+Verified+1: Tianjie Xu <xunchang@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Tianjie Xu <xunchang@google.com>
+Submitted-at: Fri, 07 Jul 2017 17:42:11 +0000
+Reviewed-on: https://android-review.googlesource.com/429102
+Project: platform/bootable/recovery
+Branch: refs/heads/master
