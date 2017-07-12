@@ -196,7 +196,8 @@ class ImageChunk {
   size_t DataLengthForPatch() const;
 
   void Dump() const {
-    printf("type %d start %zu len %zu\n", type_, start_, DataLengthForPatch());
+    printf("type %d start %zu len %zu name %s\n", type_, start_, DataLengthForPatch(),
+           entry_name_.c_str());
   }
 
   void SetSourceInfo(const ImageChunk& other);
@@ -836,7 +837,7 @@ static void MergeAdjacentNormalChunks(std::vector<ImageChunk>* chunks) {
 
 static ImageChunk* FindChunkByName(const std::string& name, std::vector<ImageChunk>& chunks) {
   for (size_t i = 0; i < chunks.size(); ++i) {
-    if (chunks[i].GetType() == CHUNK_DEFLATE && chunks[i].GetEntryName() == name) {
+    if (chunks[i].GetType() == CHUNK_DEFLATE && !name.empty() && chunks[i].GetEntryName() == name) {
       return &chunks[i];
     }
   }
@@ -844,11 +845,185 @@ static ImageChunk* FindChunkByName(const std::string& name, std::vector<ImageChu
 }
 
 static void DumpChunks(const std::vector<ImageChunk>& chunks) {
+  printf("dumping chunks\n");
   for (size_t i = 0; i < chunks.size(); ++i) {
     printf("chunk %zu: ", i);
     chunks[i].Dump();
   }
 }
+
+bool imagediff_zipmode(const std::string& src_name, const std::string& tgt_name,
+                       std::vector<ImageChunk>* src_chunks, std::vector<ImageChunk>* tgt_chunks,
+                       std::vector<uint8_t>* src_file, std::vector<uint8_t>* tgt_file,
+                       std::vector<std::vector<uint8_t>>* patch_data) {
+  if (!ReadZip(src_name.c_str(), src_chunks, src_file, true)) {
+    printf("failed to break apart source zip file\n");
+    return false;
+  }
+  if (!ReadZip(tgt_name.c_str(), tgt_chunks, tgt_file, false)) {
+    printf("failed to break apart target zip file\n");
+    return false;
+  }
+
+  for (auto& tgt_chunk : *tgt_chunks) {
+    if (tgt_chunk.GetType() != CHUNK_DEFLATE) {
+      continue;
+    }
+
+    // Confirm that given the uncompressed chunk data in the target, we can recompress it and get
+    // exactly the same bits as are in the input target image.  If this fails, treat the chunk
+    // as a normal non-deflated chunk.
+    if (!tgt_chunk.ReconstructDeflateChunk()) {
+      printf("failed to reconstruct target deflate chunk [%s]; treating as normal\n",
+             tgt_chunk.GetEntryName().c_str());
+      tgt_chunk.ChangeDeflateChunkToNormal();
+
+      ImageChunk* src = FindChunkByName(tgt_chunk.GetEntryName(), *src_chunks);
+      if (src != nullptr) {
+        src->ChangeDeflateChunkToNormal();
+      }
+      continue;
+    }
+
+    // If two deflate chunks are identical (eg, the kernel has not changed between two builds),
+    // treat them as normal chunks. This makes applypatch much faster -- it can apply a trivial
+    // patch to the compressed data, rather than uncompressing and recompressing to apply the
+    // trivial patch to the uncompressed data.
+    ImageChunk* src = FindChunkByName(tgt_chunk.GetEntryName(), *src_chunks);
+    if (src == nullptr) {
+      tgt_chunk.ChangeDeflateChunkToNormal();
+    } else if (tgt_chunk == *src) {
+      tgt_chunk.ChangeDeflateChunkToNormal();
+      src->ChangeDeflateChunkToNormal();
+    }
+  }
+
+  // For zips, we only need to do this to the target:  deflated chunks are matched via filename,
+  // and normal chunks are patched using the entire source file as the source.
+  MergeAdjacentNormalChunks(tgt_chunks);
+
+  // Compute bsdiff patches for each chunk's data (the uncompressed data, in the case of
+  // deflate chunks).
+  DumpChunks(*src_chunks);
+
+  printf("Construct patches for %zu chunks...\n", tgt_chunks->size());
+  patch_data->resize(tgt_chunks->size());
+  saidx_t* bsdiff_cache = nullptr;
+  for (size_t i = 0; i < tgt_chunks->size(); ++i) {
+    saidx_t** cache_ptr = nullptr;
+    ImageChunk* src = (tgt_chunk.GetType() != CHUNK_DEFLATE) ? nullptr :
+                       FindChunkByName(tgt_chunks->at(i).GetEntryName(), *src_chunks);
+    if (src == nullptr) {
+      src = &src_chunks->at(0);
+      cache_ptr = (bsdiff_cache != nullptr) ? &bsdiff_cache : nullptr;
+    }
+
+    if (!MakePatch(src, &tgt_chunks->at(i), &patch_data->at(i), cache_ptr)) {
+      printf("Failed to generate patch for target chunk %zu: ", i);
+      return false;
+    }
+    printf("patch %3zu is %zu bytes (of %zu)\n", i, patch_data->at(i).size(),
+           tgt_chunks->at(i).GetRawDataLength());
+  }
+
+  if (bsdiff_cache != nullptr) {
+    free(bsdiff_cache);
+  }
+  return true;
+}
+
+bool imagediff_imagemode(const std::string& src_name, const std::string& tgt_name,
+                         std::vector<ImageChunk>* src_chunks, std::vector<ImageChunk>* tgt_chunks,
+                         std::vector<uint8_t>* src_file, std::vector<uint8_t>* tgt_file,
+                         const std::vector<uint8_t>& bonus_data,
+                         std::vector<std::vector<uint8_t>>* patch_data) {
+  if (!ReadImage(src_name.c_str(), src_chunks, src_file)) {
+    printf("failed to break apart source image\n");
+    return false;
+  }
+  if (!ReadImage(tgt_name.c_str(), tgt_chunks, tgt_file)) {
+    printf("failed to break apart target image\n");
+    return false;
+  }
+
+  // Merge the gzip header and footer in with any adjacent normal chunks.
+  MergeAdjacentNormalChunks(tgt_chunks);
+  MergeAdjacentNormalChunks(src_chunks);
+
+  // Verify that the source and target images have the same chunk structure (ie, the same
+  // sequence of deflate and normal chunks).
+  if (src_chunks->size() != tgt_chunks->size()) {
+    printf("source and target don't have same number of chunks!\n");
+    printf("source chunks:\n");
+    DumpChunks(*src_chunks);
+    printf("target chunks:\n");
+    DumpChunks(*tgt_chunks);
+    return false;
+  }
+  for (size_t i = 0; i < src_chunks->size(); ++i) {
+    if (src_chunks->at(i).GetType() != tgt_chunks->at(i).GetType()) {
+      printf("source and target don't have same chunk structure! (chunk %zu)\n", i);
+      printf("source chunks:\n");
+      DumpChunks(*src_chunks);
+      printf("target chunks:\n");
+      DumpChunks(*tgt_chunks);
+      return false;
+    }
+  }
+
+  for (size_t i = 0; i < tgt_chunks->size(); ++i) {
+    if (tgt_chunks->at(i).GetType() != CHUNK_DEFLATE) {
+      continue;
+    }
+
+    // Confirm that we can recompress the data and get exactly the same bits as are in the
+    // input target image.
+    if (!tgt_chunks->at(i).ReconstructDeflateChunk()) {
+      printf("failed to reconstruct target deflate chunk %zu [%s]; treating as normal\n", i,
+             tgt_chunks->at(i).GetEntryName().c_str());
+      tgt_chunks->at(i).ChangeDeflateChunkToNormal();
+      src_chunks->at(i).ChangeDeflateChunkToNormal();
+      continue;
+    }
+
+    // If two deflate chunks are identical treat them as normal chunks.
+    if (tgt_chunks->at(i) == src_chunks->at(i)) {
+      tgt_chunks->at(i).ChangeDeflateChunkToNormal();
+      src_chunks->at(i).ChangeDeflateChunkToNormal();
+    }
+  }
+
+  // For images, we need to maintain the parallel structure of the chunk lists, so do the merging
+  // in both the source and target lists.
+  MergeAdjacentNormalChunks(tgt_chunks);
+  MergeAdjacentNormalChunks(src_chunks);
+  if (src_chunks->size() != tgt_chunks->size()) {
+    // This shouldn't happen.
+    printf("merging normal chunks went awry\n");
+    return false;
+  }
+
+  DumpChunks(*src_chunks);
+
+  printf("Construct patches for %zu chunks...\n", tgt_chunks->size());
+  patch_data->resize(tgt_chunks->size());
+  for (size_t i = 0; i < tgt_chunks->size(); ++i) {
+    if (i == 1 && !bonus_data.empty()) {
+      printf("  using %zu bytes of bonus data for chunk %zu\n", bonus_data.size(), i);
+      src_chunks->at(i).SetBonusData(bonus_data);
+    }
+
+    if (!MakePatch(&src_chunks->at(i), &tgt_chunks->at(i), &patch_data->at(i), nullptr)) {
+      printf("Failed to generate patch for target chunk %zu: ", i);
+      return false;
+    }
+    printf("patch %3zu is %zu bytes (of %zu)\n", i, patch_data[i].size(),
+           tgt_chunks->at(i).GetRawDataLength());
+  }
+
+  return true;
+}
+
 
 int imgdiff(int argc, const char** argv) {
   bool zip_mode = false;
@@ -893,161 +1068,21 @@ int imgdiff(int argc, const char** argv) {
   std::vector<ImageChunk> tgt_chunks;
   std::vector<uint8_t> src_file;
   std::vector<uint8_t> tgt_file;
-
+  std::vector<std::vector<uint8_t>> patch_data;
   if (zip_mode) {
-    if (!ReadZip(argv[1], &src_chunks, &src_file, true)) {
-      printf("failed to break apart source zip file\n");
+    if(!imagediff_zipmode(argv[1], argv[2], &src_chunks, &tgt_chunks, &src_file,
+                          &tgt_file, &patch_data)) {
+      printf("Fail to execute imagediff in zip mode\n");
       return 1;
     }
-    if (!ReadZip(argv[2], &tgt_chunks, &tgt_file, false)) {
-      printf("failed to break apart target zip file\n");
-      return 1;
-    }
-  } else {
-    if (!ReadImage(argv[1], &src_chunks, &src_file)) {
-      printf("failed to break apart source image\n");
-      return 1;
-    }
-    if (!ReadImage(argv[2], &tgt_chunks, &tgt_file)) {
-      printf("failed to break apart target image\n");
-      return 1;
-    }
-
-    // Verify that the source and target images have the same chunk
-    // structure (ie, the same sequence of deflate and normal chunks).
-
-    // Merge the gzip header and footer in with any adjacent normal chunks.
-    MergeAdjacentNormalChunks(&tgt_chunks);
-    MergeAdjacentNormalChunks(&src_chunks);
-
-    if (src_chunks.size() != tgt_chunks.size()) {
-      printf("source and target don't have same number of chunks!\n");
-      printf("source chunks:\n");
-      DumpChunks(src_chunks);
-      printf("target chunks:\n");
-      DumpChunks(tgt_chunks);
-      return 1;
-    }
-    for (size_t i = 0; i < src_chunks.size(); ++i) {
-      if (src_chunks[i].GetType() != tgt_chunks[i].GetType()) {
-        printf("source and target don't have same chunk structure! (chunk %zu)\n", i);
-        printf("source chunks:\n");
-        DumpChunks(src_chunks);
-        printf("target chunks:\n");
-        DumpChunks(tgt_chunks);
-        return 1;
-      }
-    }
+  } else if (!imagediff_imagemode(argv[1], argv[2], &src_chunks, &tgt_chunks, &src_file,
+                                  &tgt_file, bonus_data, &patch_data)) {
+    printf("Fail to execute imagediff in image mode\n");
+    return 1;
   }
 
-  for (size_t i = 0; i < tgt_chunks.size(); ++i) {
-    if (tgt_chunks[i].GetType() == CHUNK_DEFLATE) {
-      // Confirm that given the uncompressed chunk data in the target, we
-      // can recompress it and get exactly the same bits as are in the
-      // input target image.  If this fails, treat the chunk as a normal
-      // non-deflated chunk.
-      if (!tgt_chunks[i].ReconstructDeflateChunk()) {
-        printf("failed to reconstruct target deflate chunk %zu [%s]; treating as normal\n", i,
-               tgt_chunks[i].GetEntryName().c_str());
-        tgt_chunks[i].ChangeDeflateChunkToNormal();
-        if (zip_mode) {
-          ImageChunk* src = FindChunkByName(tgt_chunks[i].GetEntryName(), src_chunks);
-          if (src != nullptr) {
-            src->ChangeDeflateChunkToNormal();
-          }
-        } else {
-          src_chunks[i].ChangeDeflateChunkToNormal();
-        }
-        continue;
-      }
-
-      // If two deflate chunks are identical (eg, the kernel has not
-      // changed between two builds), treat them as normal chunks.
-      // This makes applypatch much faster -- it can apply a trivial
-      // patch to the compressed data, rather than uncompressing and
-      // recompressing to apply the trivial patch to the uncompressed
-      // data.
-      ImageChunk* src;
-      if (zip_mode) {
-        src = FindChunkByName(tgt_chunks[i].GetEntryName(), src_chunks);
-      } else {
-        src = &src_chunks[i];
-      }
-
-      if (src == nullptr) {
-        tgt_chunks[i].ChangeDeflateChunkToNormal();
-      } else if (tgt_chunks[i] == *src) {
-        tgt_chunks[i].ChangeDeflateChunkToNormal();
-        src->ChangeDeflateChunkToNormal();
-      }
-    }
-  }
-
-  // Merging neighboring normal chunks.
-  if (zip_mode) {
-    // For zips, we only need to do this to the target:  deflated
-    // chunks are matched via filename, and normal chunks are patched
-    // using the entire source file as the source.
-    MergeAdjacentNormalChunks(&tgt_chunks);
-
-  } else {
-    // For images, we need to maintain the parallel structure of the
-    // chunk lists, so do the merging in both the source and target
-    // lists.
-    MergeAdjacentNormalChunks(&tgt_chunks);
-    MergeAdjacentNormalChunks(&src_chunks);
-    if (src_chunks.size() != tgt_chunks.size()) {
-      // This shouldn't happen.
-      printf("merging normal chunks went awry\n");
-      return 1;
-    }
-  }
-
-  // Compute bsdiff patches for each chunk's data (the uncompressed
-  // data, in the case of deflate chunks).
-
-  DumpChunks(src_chunks);
-
-  printf("Construct patches for %zu chunks...\n", tgt_chunks.size());
-  std::vector<std::vector<uint8_t>> patch_data(tgt_chunks.size());
-  saidx_t* bsdiff_cache = nullptr;
-  for (size_t i = 0; i < tgt_chunks.size(); ++i) {
-    if (zip_mode) {
-      ImageChunk* src;
-      if (tgt_chunks[i].GetType() == CHUNK_DEFLATE &&
-          (src = FindChunkByName(tgt_chunks[i].GetEntryName(), src_chunks))) {
-        if (!MakePatch(src, &tgt_chunks[i], &patch_data[i], nullptr)) {
-          printf("Failed to generate patch for target chunk %zu: ", i);
-          return 1;
-        }
-      } else {
-        if (!MakePatch(&src_chunks[0], &tgt_chunks[i], &patch_data[i], &bsdiff_cache)) {
-          printf("Failed to generate patch for target chunk %zu: ", i);
-          return 1;
-        }
-      }
-    } else {
-      if (i == 1 && !bonus_data.empty()) {
-        printf("  using %zu bytes of bonus data for chunk %zu\n", bonus_data.size(), i);
-        src_chunks[i].SetBonusData(bonus_data);
-      }
-
-      if (!MakePatch(&src_chunks[i], &tgt_chunks[i], &patch_data[i], nullptr)) {
-        printf("Failed to generate patch for target chunk %zu: ", i);
-        return 1;
-      }
-    }
-    printf("patch %3zu is %zu bytes (of %zu)\n", i, patch_data[i].size(),
-           src_chunks[i].GetRawDataLength());
-  }
-
-  if (bsdiff_cache != nullptr) {
-    free(bsdiff_cache);
-  }
-
-  // Figure out how big the imgdiff file header is going to be, so
-  // that we can correctly compute the offset of each bsdiff patch
-  // within the file.
+  // Figure out how big the imgdiff file header is going to be, so that we can correctly compute
+  // the offset of each bsdiff patch within the file.
 
   size_t total_header_size = 12;
   for (size_t i = 0; i < tgt_chunks.size(); ++i) {
