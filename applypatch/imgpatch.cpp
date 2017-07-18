@@ -221,7 +221,7 @@ int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const Value*
       size_t expanded_len = static_cast<size_t>(Read8(deflate_header + 24));
 
       if (src_start + src_len > old_size) {
-        printf("source data too short\n");
+        printf("source data too short, start: %zu, len: %zu\n", src_start, src_len);
         return -1;
       }
 

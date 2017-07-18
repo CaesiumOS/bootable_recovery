@@ -157,8 +157,71 @@ class RangeSet {
     return ranges_ != other.ranges_;
   }
 
- private:
+ protected:
   // Actual limit for each value and the total number are both INT_MAX.
   std::vector<Range> ranges_;
   size_t blocks_;
+};
+
+class SortedRangeSet : public RangeSet {
+ public:
+  SortedRangeSet() {}
+
+  explicit SortedRangeSet(std::vector<Range>&& pairs) : RangeSet(std::move(pairs)) {
+    auto cmp = [](const Range& left, const Range& right) {
+      return (left.first < right.first) ? true : false;
+    };
+
+    std::sort(ranges_.begin(), ranges_.end(), cmp);
+  }
+
+  void InsertRange(Range to_insert) {
+    std::vector<Range> temp;
+    bool inserted = false;
+    size_t blocks = 0;
+    for (const auto& range : ranges_) {
+      if (inserted) {
+        temp.push_back(range);
+        blocks += range.second - range.first;
+      } else if (std::min(range.second, to_insert.second) >= std::max(range.first, to_insert.first)) {
+        to_insert =
+            Range(std::min(range.first, to_insert.first), std::max(range.second, to_insert.second));
+      } else if (range.first < to_insert.first) {
+        temp.push_back(range);
+        blocks += range.second - range.first;
+      } else {
+        temp.push_back(to_insert);
+        temp.push_back(range);
+        blocks += (range.second - range.first) + (to_insert.second - to_insert.first);
+        inserted = true;
+      }
+    }
+    if (!inserted) {
+      temp.push_back(to_insert);
+      blocks += to_insert.second - to_insert.first;
+    }
+    ranges_ = std::move(temp);
+    blocks_ = blocks;
+  }
+
+  void InsertFromOffset(size_t start, size_t len, size_t block_size = 4096) {
+    Range to_insert{ start / block_size, (start + len) / block_size + 1 };
+    InsertRange(to_insert);
+  }
+
+  void Clear() {
+    blocks_ = 0;
+    ranges_.clear();
+  }
+
+  size_t GetOffset(size_t offset, size_t block_size = 4096) const {
+    size_t block_start = offset / block_size;
+    size_t i = 0;
+    while (GetBlockNumber(i) < block_start) {
+      i++;
+    }
+    CHECK_EQ(block_start, GetBlockNumber(i));
+
+    return (i * block_size + offset % block_size);
+  }
 };
