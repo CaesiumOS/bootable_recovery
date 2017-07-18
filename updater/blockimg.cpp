@@ -202,6 +202,10 @@ class RangeSinkWriter {
     return bytes_written_;
   }
 
+  virtual bool needs_more_output() const {
+    return false;
+  }
+
  protected:
   // Set up the output cursor, move to next range if needed.
   bool SeekToOutputRange() {
@@ -244,7 +248,9 @@ class RangeSinkWriter {
 class BrotliNewDataWriter : public RangeSinkWriter {
  public:
   BrotliNewDataWriter(int fd, const RangeSet& tgt, BrotliDecoderState* state)
-      : RangeSinkWriter(fd, tgt), state_(state) {}
+      : RangeSinkWriter(fd, tgt),
+        state_(state),
+        last_result_(BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT) {}
 
   size_t Write(const uint8_t* data, size_t size) override {
     if (Finished()) {
@@ -268,11 +274,11 @@ class BrotliNewDataWriter : public RangeSinkWriter {
       uint8_t* next_out = buffer;
 
       // The brotli decoder will update |data|, |available_in|, |next_out| and |available_out|.
-      BrotliDecoderResult result = BrotliDecoderDecompressStream(
+      last_result_ = BrotliDecoderDecompressStream(
           state_, &available_in, &data, &available_out, &next_out, nullptr);
 
       // We don't have a way to recover from the decode error; report the failure.
-      if (result == BROTLI_DECODER_RESULT_ERROR) {
+      if (last_result_ == BROTLI_DECODER_RESULT_ERROR) {
         LOG(ERROR) << "Decompression failed with "
                    << BrotliDecoderErrorString(BrotliDecoderGetErrorCode(state_));
         return 0;
@@ -283,7 +289,7 @@ class BrotliNewDataWriter : public RangeSinkWriter {
       }
 
       LOG(DEBUG) << "bytes written: " << write_now - available_out << ", bytes consumed "
-                 << size - available_in << ", decoder status " << result;
+                 << size - available_in << ", decoder status " << last_result_;
 
       // Update the total bytes written to output by the current writer; this is different from the
       // consumed input bytes.
@@ -296,8 +302,8 @@ class BrotliNewDataWriter : public RangeSinkWriter {
       size = available_in;
 
       // Continue if we have more output to write, or more input to consume.
-      if (result == BROTLI_DECODER_RESULT_SUCCESS ||
-          (result == BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT && size == 0)) {
+      if (last_result_ == BROTLI_DECODER_RESULT_SUCCESS ||
+          (last_result_ == BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT && size == 0)) {
         break;
       }
     }
@@ -305,9 +311,20 @@ class BrotliNewDataWriter : public RangeSinkWriter {
     return consumed;
   }
 
+  // Return true if the decoder needs more output to continue the decompression; false otherwise.
+  bool needs_more_output() const override {
+    if (last_result_ != BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT) {
+      return false;
+    }
+    CHECK(BrotliDecoderHasMoreOutput(state_));
+    return true;
+  }
+
  private:
   // Pointer to the decoder state. (initialized by PerformBlockImageUpdate)
   BrotliDecoderState* state_;
+  // The last decoder result.
+  BrotliDecoderResult last_result_;
 };
 
 /**
@@ -344,7 +361,9 @@ struct NewThreadInfo {
 static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
   NewThreadInfo* nti = static_cast<NewThreadInfo*>(cookie);
 
-  while (size > 0) {
+  // We should not exit the loop if the decoder needs more output for decompression.
+  bool needs_more_output = false;
+  while (size > 0 || needs_more_output) {
     // Wait for nti->writer to be non-null, indicating some of this data is wanted.
     pthread_mutex_lock(&nti->mu);
     while (nti->writer == nullptr) {
@@ -355,10 +374,11 @@ static bool receive_new_data(const uint8_t* data, size_t size, void* cookie) {
     // At this point nti->writer is set, and we own it. The main thread is waiting for it to
     // disappear from nti.
     size_t consumed = nti->writer->Write(data, size);
+    needs_more_output = nti->writer->needs_more_output();
 
     // We encounter a fatal error if we fail to consume any input bytes. If this happens, abort the
     // extraction.
-    if (consumed == 0) {
+    if (consumed == 0 && size != 0) {
       LOG(ERROR) << "Failed to process " << size << " input bytes.";
       return false;
     }
