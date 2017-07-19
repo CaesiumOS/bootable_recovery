@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83c42fec_20ce1908",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-19T06:20:10Z",
+      "side": 1,
+      "message": "I was wondering if using 1024 gave any extra benefit over smaller numbers (say 10). Because if not, we should just go with smaller numbers to keep the tests fast.\n\nThen I tried 10 on angler to see the cost: {\"4\", \"10\", \"0\", \"0\", \"new 4,0,4,4,8\", \"new 2,8,10\"}, with the above 1024s being replaced with 10s. But found the update failed on device. Something may go wrong with smaller ranges? The logcat error said \"missing 8192 bytes of new data\".",
+      "range": {
+        "startLine": 613,
+        "startChar": 4,
+        "endLine": 613,
+        "endChar": 66
+      },
+      "revId": "a6fe2a658b1d8a0b9f46e16bbec73c0e840e3a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
