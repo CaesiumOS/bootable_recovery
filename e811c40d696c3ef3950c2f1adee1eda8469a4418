@@ -22,6 +22,30 @@
       "revId": "e811c40d696c3ef3950c2f1adee1eda8469a4418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04abc493_497b8756",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-19T19:19:55Z",
+      "side": 1,
+      "message": "Done. Fixed other fopen_path() where the compiler doesn\u0027t report.",
+      "parentUuid": "d2dce286_072b0eac",
+      "range": {
+        "startLine": 421,
+        "startChar": 51,
+        "endLine": 421,
+        "endChar": 60
+      },
+      "revId": "e811c40d696c3ef3950c2f1adee1eda8469a4418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
