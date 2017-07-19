@@ -22,6 +22,30 @@
       "revId": "a6fe2a658b1d8a0b9f46e16bbec73c0e840e3a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90b2a9b_687772a9",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-19T17:37:05Z",
+      "side": 1,
+      "message": "Glad to catch the bug. It happens when the zip processor send all its content but the brotli writer still has some uncompressed data in its buffer. Then the last new command fails because unzip_new_data already exists. CLs coming.",
+      "parentUuid": "83c42fec_20ce1908",
+      "range": {
+        "startLine": 613,
+        "startChar": 4,
+        "endLine": 613,
+        "endChar": 66
+      },
+      "revId": "a6fe2a658b1d8a0b9f46e16bbec73c0e840e3a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
