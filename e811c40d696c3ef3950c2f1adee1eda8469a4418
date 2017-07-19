@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2dce286_072b0eac",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-19T18:40:06Z",
+      "side": 1,
+      "message": "Do we need the same thing here?",
+      "range": {
+        "startLine": 421,
+        "startChar": 51,
+        "endLine": 421,
+        "endChar": 60
+      },
+      "revId": "e811c40d696c3ef3950c2f1adee1eda8469a4418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
