@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4ab32f2_fb69426e",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-19T20:50:12Z",
+      "side": 1,
+      "message": "I think you shouldn\u0027t exit this while loop if the result is BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT in the first place.",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
