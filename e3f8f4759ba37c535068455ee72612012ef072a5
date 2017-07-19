@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ff1f2cd_d62f0870",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-19T04:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53e6cc3_75e95364",
+      "revId": "e3f8f4759ba37c535068455ee72612012ef072a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e047224_151b637c",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7db1d783_240f1245",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-19T04:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e047224_151b637c",
+      "range": {
+        "startLine": 439,
+        "startChar": 8,
+        "endLine": 439,
+        "endChar": 9
+      },
+      "revId": "e3f8f4759ba37c535068455ee72612012ef072a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f03019ea_605ea49b",
         "filename": "verifier.cpp",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2017-07-19T01:46:50Z",
       "side": 1,
       "message": "indentation (maybe clang-format is not good at handling such cases?)",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 5
+      },
+      "revId": "e3f8f4759ba37c535068455ee72612012ef072a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59952d4_226a523c",
+        "filename": "verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-19T04:38:27Z",
+      "side": 1,
+      "message": "Done, change the function to 2 space indent.",
+      "parentUuid": "f03019ea_605ea49b",
       "range": {
         "startLine": 478,
         "startChar": 0,
