@@ -22,6 +22,30 @@
       "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c16cb45_23b68dfc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-19T20:58:41Z",
+      "side": 1,
+      "message": "I understand the suggestion, but here\u0027s the concern. Every writer corresponds to a \u0027new\u0027 command. We need to destroy the current writer (set to nullptr) if it finishes writing all the target ranges.\n\nThen we\u0027ll proceed to the next \u0027new\u0027 command, create a new writer, and use the buffer maintained by |state_|. If we don\u0027t exit the loop in L263, we\u0027ll fail to seek to output in L265 and exit anyway. \n\nSo looks like receive_new_data is the place to check if decoder itself has more output and call the next writer with 0 input.",
+      "parentUuid": "a4ab32f2_fb69426e",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
