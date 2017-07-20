@@ -46,6 +46,30 @@
       "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "705a8163_06cf421e",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-20T17:12:16Z",
+      "side": 1,
+      "message": "Agreed with your concerns, but I think we should restruct the current code. This BrotliNewDataWriter has some logic to bundle the decoding and writing together - it\u0027s maintaining brotli state across instances. As you said, receive_new_data looks like a better place to handle the decoding logic.\n- nti solely owns the brotli decoder, managed by receive_new_data;\n- RangeSinkWriter should only do its \"sink\" job, by writing the exact data to the destination RangeSet.\n\nin receive_new_data() {\n  while (size \u003e 0 || brotli_has_more_outputs) {\n    if (brotli_has_empty_buffer) {\n      // Reload the brotli buffer, by decoding more data.\n    }\n\n    size_t write_now \u003d std::min(nti-\u003ewriter-\u003eAvailableSpace(), brotli_buffer_size);\n    size_t written \u003d nti-\u003ewriter-\u003eWrite(data, write_now);\n\n    if (write_now !\u003d written) {\n      // Error out;\n    }\n\n    if (nti-\u003ewriter-\u003eFinished()) {\n      nti-\u003ewriter \u003d nullptr;\n    }\n  }\n}\n\nWe will always use RangeSinkWriter as nti-\u003ewriter.",
+      "parentUuid": "4c16cb45_23b68dfc",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
