@@ -70,6 +70,30 @@
       "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3999a44f_60141c2a",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-20T21:28:10Z",
+      "side": 1,
+      "message": "Done. I renamed receive_new_data to receive_brotli_new_data since we\u0027re always compressing *.new.dat with brotli? We can add the old function back if we want to deal with the deflated data.",
+      "parentUuid": "705a8163_06cf421e",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
