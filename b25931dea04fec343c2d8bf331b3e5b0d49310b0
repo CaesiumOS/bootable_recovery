@@ -94,6 +94,30 @@
       "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "404eaedb_b3d8d138",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-21T05:37:56Z",
+      "side": 1,
+      "message": "Not yet? I think we\u0027ve only switched full OTAs.",
+      "parentUuid": "3999a44f_60141c2a",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "b25931dea04fec343c2d8bf331b3e5b0d49310b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
