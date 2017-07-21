@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec077b42_456fb281",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-21T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da12387_947873d2",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "7b775e1d307405a65efb1a1434aa5e2923baae90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e54f588_5b0491cf",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8ccf532a_57943f13",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-21T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e54f588_5b0491cf",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 31
+      },
+      "revId": "7b775e1d307405a65efb1a1434aa5e2923baae90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf791c58_6515c395",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2017-07-21T05:37:56Z",
       "side": 1,
       "message": "not error",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 313,
+        "endChar": 13
+      },
+      "revId": "7b775e1d307405a65efb1a1434aa5e2923baae90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c224eb7e_95dccaa6",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-21T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf791c58_6515c395",
       "range": {
         "startLine": 313,
         "startChar": 8,
