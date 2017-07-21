@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bfc2a40_64ea0a33",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-07-21T19:55:02Z",
+      "side": 1,
+      "message": "is errno actually meaningful if ensure_path_mounted rather than WriteStringToFile fails?",
+      "revId": "138c466a7f3d286a44fa7b953f996b75f5966483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
