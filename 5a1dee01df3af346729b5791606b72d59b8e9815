@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b0dfb53_59f2a8bf",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-22T00:31:17Z",
+      "side": 1,
+      "message": "This is the actual change, in addition to the comments above function def.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 5
+      },
+      "revId": "5a1dee01df3af346729b5791606b72d59b8e9815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
