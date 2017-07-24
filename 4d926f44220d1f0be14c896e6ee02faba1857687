@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79291c1b_b829e3ce",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T22:30:03Z",
+      "side": 1,
+      "message": "nit: merge into one line",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25cde22_5f16388e",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T22:30:03Z",
+      "side": 1,
+      "message": "So now we\u0027re actively rejecting all the non-positive length, right? If so, proceed to the comments below...",
+      "range": {
+        "startLine": 240,
+        "startChar": 13,
+        "endLine": 240,
+        "endChar": 26
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4442fb8a_1e00f688",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T22:30:03Z",
+      "side": 1,
+      "message": "then this if can go away...",
+      "range": {
+        "startLine": 283,
+        "startChar": 10,
+        "endLine": 283,
+        "endChar": 28
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97331825_c3f3a8fa",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T22:30:03Z",
+      "side": 1,
+      "message": "same for these two conditions (it seems we don\u0027t really need the first one even prior to this CL...)",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 13
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
