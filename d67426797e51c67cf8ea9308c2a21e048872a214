@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a187f65_89c319e7",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-24T23:41:46Z",
+      "side": 1,
+      "message": "nit: we only return -1 here. https://cs.corp.google.com/android/system/core/fs_mgr/fs_mgr_fstab.cpp?l\u003d743",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "d67426797e51c67cf8ea9308c2a21e048872a214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
