@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c89092_acd5e5ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a049f4_1c78bc59",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "nit: enum class",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 4
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b2ec7f_f86d2ac0",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Update the comment (since \"this\" is the target chunk now).",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3724561e_bf52aeeb",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Can you add some comments for this class (e.g. what\u0027s the relation between this and an image, and how about ImageChunk vs ImageChunksList)? And more ideally, update the file comments to help connect the pieces in this file?\n\nThe logic of this ImageChunksList looks unclear to me. Along with the comment at L1215, ImageChunksList looks like \u0027Image\u0027 to me (if it also contains the actual data for an image). Also regarding the \u0027-ZipMode\u0027 and \u0027-ImageMode\u0027 functions in this class and the \u0027imagediff_zipmode\u0027 and \u0027imagediff_imagemode\u0027 outside this class: Should they be expressed as derived classes, as opposed to duplicating the logic into two sets of functions? Something like ZipModeImage and ImageModeImage that are both based on Image? The top-level functions should then follow the generic structure, such as ReadFile / ProcessChunks / GeneratePatches / WriteBack, as they did prior to this CL.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 21
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b9b17f_6b033972",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "It looks weird to have this constructor taking \u0027mode\u0027, while having another two factory functions below to actually init different modes. Should this \u0027mode\u0027 be private instead and set via the functions below? What does \u0027limit\u0027 mean here?",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 71
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d71e0c1_388ff68f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Does it need to be pointer? Make filename taking std::string?",
+      "range": {
+        "startLine": 539,
+        "startChar": 55,
+        "endLine": 539,
+        "endChar": 56
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6204a5f7_9f29cfe7",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "nit: an",
+      "range": {
+        "startLine": 541,
+        "startChar": 72,
+        "endLine": 541,
+        "endChar": 73
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a72595_b118dc39",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Swap the two, to be consistent with \"write patch data to fd\" (think about android::base::WriteStringToFile).",
+      "range": {
+        "startLine": 576,
+        "startChar": 26,
+        "endLine": 576,
+        "endChar": 91
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e20856c_a5d753ab",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "const",
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43c87f3_d6594fc0",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Don\u0027t think this is needed in this CL.",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 84
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6399dcc_62ce4c15",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Irrelevant to this \"refactoring\"?",
+      "range": {
+        "startLine": 605,
+        "startChar": 38,
+        "endLine": 605,
+        "endChar": 91
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9516842_32cb28c5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "split the \u0026\u0026 and use CHECK_EQ (so we know the exact values when any of them doesn\u0027t hold)",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 60
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2be684_0319658a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "This is another place that makes \u0027ImageChunksList\u0027 look weird. So src_file + src_chunks \u003d source image? Why don\u0027t we make them a single piece?",
+      "range": {
+        "startLine": 1215,
+        "startChar": 23,
+        "endLine": 1215,
+        "endChar": 31
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767f83ba_84d0f339",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "this is essentially optind?",
+      "range": {
+        "startLine": 1260,
+        "startChar": 6,
+        "endLine": 1260,
+        "endChar": 11
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1efe0af_59b09246",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:12:50Z",
+      "side": 1,
+      "message": "Be consistent with the filename?\n\nnit: Failed",
+      "range": {
+        "startLine": 1304,
+        "startChar": 30,
+        "endLine": 1304,
+        "endChar": 39
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
