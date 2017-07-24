@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55bc5759_5441feaa",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-07-24T22:42:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79291c1b_b829e3ce",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d25cde22_5f16388e",
         "filename": "roots.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-24T22:30:03Z",
       "side": 1,
       "message": "So now we\u0027re actively rejecting all the non-positive length, right? If so, proceed to the comments below...",
+      "range": {
+        "startLine": 240,
+        "startChar": 13,
+        "endLine": 240,
+        "endChar": 26
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e04a3a73_e4e4e909",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-07-24T22:42:53Z",
+      "side": 1,
+      "message": "Not always, we can still have length \u003d\u003d 0 when neither if condition (line 231, 233) is true. In that case, we let mke2fs/make_ext4fs to figure out the size from target device.",
+      "parentUuid": "d25cde22_5f16388e",
       "range": {
         "startLine": 240,
         "startChar": 13,
@@ -82,6 +130,30 @@
       "writtenOn": "2017-07-24T22:30:03Z",
       "side": 1,
       "message": "same for these two conditions (it seems we don\u0027t really need the first one even prior to this CL...)",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 13
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126cb8d3_e558d369",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-07-24T22:42:53Z",
+      "side": 1,
+      "message": "303 can be removed. not sure about 308. length can be from v-\u003elength, which is long long. could be an error from fstab?",
+      "parentUuid": "97331825_c3f3a8fa",
       "range": {
         "startLine": 303,
         "startChar": 0,
