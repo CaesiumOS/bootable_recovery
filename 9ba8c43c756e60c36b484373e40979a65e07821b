@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b8d95e3_f1563add",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T18:25:52Z",
+      "side": 1,
+      "message": "prefer using types from \u003cstdint.h\u003e: uint64_t (and same for the s64 below)",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 10
+      },
+      "revId": "9ba8c43c756e60c36b484373e40979a65e07821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4322807_03ee5e31",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T18:25:52Z",
+      "side": 1,
+      "message": "I happen to be cleaning up the formatting style in this file (https://android-review.googlesource.com/c/441861/). Could you run \u0027git clang-format --style\u003dfile HEAD~1\u0027 to reformat this CL? It should handle the left brace like this automatically (by merging it into the last line).",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 1
+      },
+      "revId": "9ba8c43c756e60c36b484373e40979a65e07821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c580d3e_7403c9a1",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T18:25:52Z",
+      "side": 1,
+      "message": "same here: prefer C++/C99 way to keep declarations close to the definition...",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "9ba8c43c756e60c36b484373e40979a65e07821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e850a733_5150c629",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T18:25:52Z",
+      "side": 1,
+      "message": "prefer using explicit curly braces",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "9ba8c43c756e60c36b484373e40979a65e07821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f54d181_d90146fa",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T18:25:52Z",
+      "side": 1,
+      "message": "don\u0027t need mode_t with O_RDONLY",
+      "range": {
+        "startLine": 241,
+        "startChar": 70,
+        "endLine": 241,
+        "endChar": 74
+      },
+      "revId": "9ba8c43c756e60c36b484373e40979a65e07821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabc4045_2df9eda1",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T18:25:52Z",
+      "side": 1,
+      "message": "Should we add a check before returning the value in get_file_size? It could be downcast from uint64_t to ssize_t.",
+      "range": {
+        "startLine": 246,
+        "startChar": 12,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "9ba8c43c756e60c36b484373e40979a65e07821b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
