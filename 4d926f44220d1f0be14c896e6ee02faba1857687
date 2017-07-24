@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "1a61184a_fd048a80",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T23:02:27Z",
+      "side": 1,
+      "message": "you\u0027re right. i thought v-\u003elength was unsigned... but it\u0027s long long.\n\nIn that case, I wonder if we need to handle the negative size case from fstab. Based on my understanding, it seems that could be handled prior to mke2fs change, but not right now. Should that be handled in a similar manner? Maybe we can ask in the bug to confirm the cause.",
+      "parentUuid": "48cad705_88a5776d",
+      "range": {
+        "startLine": 240,
+        "startChar": 13,
+        "endLine": 240,
+        "endChar": 26
+      },
+      "revId": "4d926f44220d1f0be14c896e6ee02faba1857687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4442fb8a_1e00f688",
         "filename": "roots.cpp",
         "patchSetId": 3
