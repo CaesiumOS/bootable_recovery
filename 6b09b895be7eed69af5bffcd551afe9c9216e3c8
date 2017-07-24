@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ed973fa_3945a601",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-24T16:40:07Z",
+      "side": 0,
+      "message": "This is the change that removes errno, which is also the only real change in this function other than indentation reformatting.",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "6b09b895be7eed69af5bffcd551afe9c9216e3c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
