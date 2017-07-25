@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "b4a85f94_3f5bc473",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-25T01:45:08Z",
+      "side": 1,
+      "message": "unlink(ptemp);?",
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3724561e_bf52aeeb",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -249,6 +266,52 @@
     },
     {
       "key": {
+        "uuid": "461a8348_e6f7c00f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-25T01:45:08Z",
+      "side": 1,
+      "message": "Hmm this comment is different from implementation, I don\u0027t see any check if the data past EOCD is actually zero.",
+      "range": {
+        "startLine": 609,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 43
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df786cfd_b91b4757",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-25T01:45:08Z",
+      "side": 1,
+      "message": "Do you need this? We are compiling with ZLIB_CONST",
+      "range": {
+        "startLine": 672,
+        "startChar": 21,
+        "endLine": 672,
+        "endChar": 41
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9516842_32cb28c5",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -269,6 +332,75 @@
       "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103d7970_111fe0f5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-25T01:45:08Z",
+      "side": 1,
+      "message": "How about don\u0027t duplicate this code? Note that FindChunkByName() is guaranteed to find the chunk because if not it will be changed to normal chunk in CheckDeflateChunksZipMode().\n\nImageChunk* src \u003d src_chunks-\u003epseudo_source_;\nsaidx_t** bsdiff_cache_ptr \u003d \u0026bsdiff_cache;\nif (chunks_[i].GetType() \u003d\u003d CHUNK_DEFLATE) {\n  src \u003d src_chunks-\u003eFindChunkByName(chunks_[i].GetEntryName());\n  bsdiff_cache_ptr \u003d nullptr;\n}\nif (!chunks_[i].MakePatch(*src, \u0026patch_data-\u003eat(i), bsdiff_cache_ptr)) {\n  printf(\"Failed to generate patch, name: %s\\n\", chunks_[i].GetEntryName().c_str());\n  return false;\n}",
+      "range": {
+        "startLine": 896,
+        "startChar": 4,
+        "endLine": 905,
+        "endChar": 5
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a396ba6_765dd6d8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-25T01:45:08Z",
+      "side": 1,
+      "message": "no need to check nullptr, free(nullptr) is no op.",
+      "range": {
+        "startLine": 911,
+        "startChar": 2,
+        "endLine": 911,
+        "endChar": 32
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c7acaf_aa5aef01",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-25T01:45:08Z",
+      "side": 1,
+      "message": "Can you merge this with InitializeTargetChunksForZipMode?\nJust check is_source_ inside.",
+      "range": {
+        "startLine": 977,
+        "startChar": 22,
+        "endLine": 977,
+        "endChar": 54
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
