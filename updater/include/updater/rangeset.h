@@ -74,6 +74,18 @@ class RangeSet {
     return RangeSet(std::move(pairs));
   }
 
+  std::string ToString() const {
+    if (ranges_.empty()) {
+      return "";
+    }
+    std::string result = std::to_string(ranges_.size() * 2);
+    for (const auto& r : ranges_) {
+      result += ',' + std::to_string(r.first) + ',' + std::to_string(r.second);
+    }
+
+    return result;
+  }
+
   // Get the block number for the i-th (starting from 0) block in the RangeSet.
   size_t GetBlockNumber(size_t idx) const {
     CHECK_LT(idx, blocks_) << "Out of bound index " << idx << " (total blocks: " << blocks_ << ")";
@@ -157,8 +169,105 @@ class RangeSet {
     return ranges_ != other.ranges_;
   }
 
- private:
+ protected:
   // Actual limit for each value and the total number are both INT_MAX.
   std::vector<Range> ranges_;
   size_t blocks_;
+};
+
+// The class is a sorted version of a RangeSet; and it's useful in imgdiff to split the input
+// files when we're handling large zip files. Specifically, We can treat the input file as a
+// continuous RangeSet (i.e. RangeSet(0-99) for a 100 blocks file); and break it down into
+// several smaller chunks based on the zip entry_name.
+
+// For example, source: 0-99 => split_src1: 10-29; split_src2: 40-49, 60-69, etc. Here 10-29
+// simply means block 10th to block 29th with respect to the original input file.
+class SortedRangeSet : public RangeSet {
+ public:
+  SortedRangeSet() {}
+
+  // Ranges in the the set should be mutually exclusive; and they're sorted by the start block.
+  explicit SortedRangeSet(std::vector<Range>&& pairs) : RangeSet(std::move(pairs)) {
+    SortRange(&ranges_);
+  }
+
+  void InsertRange(const Range& to_insert) {
+    RangeSet rs({ { to_insert.first, to_insert.second } });
+    InsertRanges(rs);
+  }
+
+  // Insert the input RangeSet; keep the ranges sorted and merge the overlap ranges.
+  void InsertRanges(const RangeSet& rs) {
+    if (rs.size() == 0) {
+      return;
+    }
+    // Merge and sort the two RangeSets.
+    std::vector<Range> temp = std::move(ranges_);
+    std::copy(rs.begin(), rs.end(), std::back_inserter(temp));
+    SortRange(&temp);
+    CHECK(!temp.empty());
+
+    Clear();
+    // Trim overlaps and insert the result back to ranges_.
+    Range to_insert = *temp.begin();
+    for (auto it = temp.begin() + 1; it != temp.end(); it++) {
+      if (it->first <= to_insert.second) {
+        to_insert = Range(to_insert.first, std::max(to_insert.second, it->second));
+      } else {
+        ranges_.push_back(to_insert);
+        blocks_ += (to_insert.second - to_insert.first);
+        to_insert = *it;
+      }
+    }
+    ranges_.push_back(to_insert);
+    blocks_ += (to_insert.second - to_insert.first);
+  }
+
+  void Clear() {
+    blocks_ = 0;
+    ranges_.clear();
+  }
+
+  bool OverlapsFileRange(size_t start, size_t len, size_t block_size = 4096) const {
+    RangeSet rs({ { start / block_size, (start + len - 1) / block_size + 1 } });
+    return Overlaps(rs);
+  }
+
+  // Compute the block range the file occupies, and insert that range.
+  void InsertFileRange(size_t start, size_t len, size_t block_size = 4096) {
+    Range to_insert{ start / block_size, (start + len - 1) / block_size + 1 };
+    InsertRange(to_insert);
+  }
+
+  // Given the old offset of a file with respect to a continuous block ranges starting from 0;
+  // Find its position(new offset from 0) within a subset of the old ranges.
+  // For example:
+  // block_size = 4096;
+  // old_offset: 4096+10 -> old_block_start = 1;
+  // new_range: ([1,10), [15-20)) -> block#1 is 0th in range -> new_offset: 10
+  // old_offset: 4096*16+10 -> old_block_start = 16;
+  // new_range: ([1,10), [15-20)) -> block#16 is 10th in range -> new_offset: 4096*10+10
+
+  bool GetOffsetInRange(size_t old_offset, size_t* new_offset, size_t block_size = 4096) const {
+    size_t block_start = old_offset / block_size;
+    for (size_t i = 0; i < blocks_; i++) {
+      // Find the index of block_start.
+      if (GetBlockNumber(i) == block_start) {
+        *new_offset = (i * block_size + old_offset % block_size);
+        return true;
+      }
+    }
+
+    // block_start not found the current range.
+    return false;
+  }
+
+ private:
+  void SortRange(std::vector<Range>* pairs) {
+    auto cmp = [](const Range& left, const Range& right) {
+      return (left.first < right.first) ? true : false;
+    };
+
+    std::sort(pairs->begin(), pairs->end(), cmp);
+  }
 };
