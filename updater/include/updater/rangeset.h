@@ -24,6 +24,7 @@
 
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
+#include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 
 using Range = std::pair<size_t, size_t>;
@@ -72,6 +73,18 @@ class RangeSet {
     }
 
     return RangeSet(std::move(pairs));
+  }
+
+  std::string ToString() const {
+    if (ranges_.empty()) {
+      return "";
+    }
+    std::string result = std::to_string(ranges_.size() * 2);
+    for (const auto& r : ranges_) {
+      result += android::base::StringPrintf(",%zu,%zu", r.first, r.second);
+    }
+
+    return result;
   }
 
   // Get the block number for the i-th (starting from 0) block in the RangeSet.
@@ -157,8 +170,106 @@ class RangeSet {
     return ranges_ != other.ranges_;
   }
 
- private:
+ protected:
   // Actual limit for each value and the total number are both INT_MAX.
   std::vector<Range> ranges_;
   size_t blocks_;
+};
+
+static constexpr size_t kBlockSize = 4096;
+
+// The class is a sorted version of a RangeSet; and it's useful in imgdiff to split the input
+// files when we're handling large zip files. Specifically, we can treat the input file as a
+// continuous RangeSet (i.e. RangeSet("0-99") for a 100 blocks file); and break it down into
+// several smaller chunks based on the zip entries.
+
+// For example, [source: 0-99] can be splitted into
+// [split_src1: 10-29]; [split_src2: 40-49, 60-69]; [split_sr3: 70-89]
+// Here "10-29" simply means block 10th to block 29th with respect to the original input file.
+// Also, Note that the splitted sources should be mutual exclusive, but they don't need to cover
+// every block in the original source.
+class SortedRangeSet : public RangeSet {
+ public:
+  SortedRangeSet() {}
+
+  // Ranges in the the set should be mutually exclusive; and they're sorted by the start block.
+  explicit SortedRangeSet(std::vector<Range>&& pairs) : RangeSet(std::move(pairs)) {
+    std::sort(ranges_.begin(), ranges_.end());
+  }
+
+  void InsertRange(const Range& to_insert) {
+    SortedRangeSet rs({ { to_insert.first, to_insert.second } });
+    InsertRanges(rs);
+  }
+
+  // Insert the input SortedRangeSet; keep the ranges sorted and merge the overlap ranges.
+  void InsertRanges(const SortedRangeSet& rs) {
+    if (rs.size() == 0) {
+      return;
+    }
+    // Merge and sort the two RangeSets.
+    std::vector<Range> temp = std::move(ranges_);
+    std::copy(rs.begin(), rs.end(), std::back_inserter(temp));
+    std::sort(temp.begin(), temp.end());
+
+    Clear();
+    // Trim overlaps and insert the result back to ranges_.
+    Range to_insert = *temp.begin();
+    for (auto it = temp.begin() + 1; it != temp.end(); it++) {
+      if (it->first <= to_insert.second) {
+        to_insert.second = std::max(to_insert.second, it->second);
+      } else {
+        ranges_.push_back(to_insert);
+        blocks_ += (to_insert.second - to_insert.first);
+        to_insert = *it;
+      }
+    }
+    ranges_.push_back(to_insert);
+    blocks_ += (to_insert.second - to_insert.first);
+  }
+
+  void Clear() {
+    blocks_ = 0;
+    ranges_.clear();
+  }
+
+  bool OverlapsFileRange(size_t start, size_t len) const {
+    RangeSet rs({ { start / kBlockSize, (start + len - 1) / kBlockSize + 1 } });
+    return Overlaps(rs);
+  }
+
+  // Compute the block range the file occupies, and insert that range.
+  void InsertFileRange(size_t start, size_t len, size_t kBlockSize = 4096) {
+    Range to_insert{ start / kBlockSize, (start + len - 1) / kBlockSize + 1 };
+    InsertRange(to_insert);
+  }
+
+  // Given the old offset of a file with respect to a continuous block ranges starting from 0;
+  // Find its position(new offset from 0) within a subset of the old ranges.
+  // For example:
+  // block_size = 4096;
+  // old_offset: 4106 -> old_block_start = 1;
+  // new_range: (1-9, 15-19) -> old block#1 is 0th in new range -> new_offset: 10
+  // old_offset: 65546 -> old_block_start = 16;
+  // new_range: (1-9, 15-19) -> old block#16 is 10th in new range -> new_offset: 40970 (4096*10+10)
+  bool GetOffsetInRange(size_t old_offset, size_t* new_offset) const {
+    size_t old_block_start = old_offset / kBlockSize;
+    size_t new_block_start = 0;
+    for (size_t i = 0; i < ranges_.size(); i++) {
+      // Find the index of old_block_start.
+      if (old_block_start >= ranges_[i].second) {
+        new_block_start += (ranges_[i].second - ranges_[i].first);
+      } else if (old_block_start >= ranges_[i].first) {
+        new_block_start += (old_block_start - ranges_[i].first);
+        *new_offset = (new_block_start * kBlockSize + old_offset % kBlockSize);
+        return true;
+      } else {
+        // block_start is missing between two ranges.
+        return false;
+      }
+    }
+
+    // block_start exceeds the limit of current range.
+    return false;
+  }
 };
