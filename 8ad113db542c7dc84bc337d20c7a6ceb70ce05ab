@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86803453_7d9e4d8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c89092_acd5e5ed",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96a049f4_1c78bc59",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "314c33e6_fea73e62",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b2ec7f_f86d2ac0",
+      "range": {
+        "startLine": 240,
+        "startChar": 5,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4a85f94_3f5bc473",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -82,6 +130,24 @@
       "writtenOn": "2017-07-25T01:45:08Z",
       "side": 1,
       "message": "unlink(ptemp);?",
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06b061e6_4ab214a4",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a85f94_3f5bc473",
       "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -157,6 +223,30 @@
     },
     {
       "key": {
+        "uuid": "4e7ac067_c33721dd",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d71e0c1_388ff68f",
+      "range": {
+        "startLine": 539,
+        "startChar": 55,
+        "endLine": 539,
+        "endChar": 56
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6204a5f7_9f29cfe7",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -168,6 +258,30 @@
       "writtenOn": "2017-07-24T16:12:50Z",
       "side": 1,
       "message": "nit: an",
+      "range": {
+        "startLine": 541,
+        "startChar": 72,
+        "endLine": 541,
+        "endChar": 73
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a4fe64_d2bbbad2",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6204a5f7_9f29cfe7",
       "range": {
         "startLine": 541,
         "startChar": 72,
@@ -203,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "3d8dd025_0815f8ca",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a72595_b118dc39",
+      "range": {
+        "startLine": 576,
+        "startChar": 26,
+        "endLine": 576,
+        "endChar": 91
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e20856c_a5d753ab",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -220,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "0e0a3d71_b979eaaf",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e20856c_a5d753ab",
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a43c87f3_d6594fc0",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -231,6 +387,30 @@
       "writtenOn": "2017-07-24T16:12:50Z",
       "side": 1,
       "message": "Don\u0027t think this is needed in this CL.",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 84
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86e3a9e_7b9874ad",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43c87f3_d6594fc0",
       "range": {
         "startLine": 590,
         "startChar": 2,
@@ -266,6 +446,30 @@
     },
     {
       "key": {
+        "uuid": "721f0132_ef890d08",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6399dcc_62ce4c15",
+      "range": {
+        "startLine": 605,
+        "startChar": 38,
+        "endLine": 605,
+        "endChar": 91
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "461a8348_e6f7c00f",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -289,6 +493,30 @@
     },
     {
       "key": {
+        "uuid": "57817e8b_5ca77433",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done; the context is, we\u0027re diffing two files from system.map, which appending zeros to align the file. So we need to figure out the real size first.",
+      "parentUuid": "461a8348_e6f7c00f",
+      "range": {
+        "startLine": 609,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 43
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df786cfd_b91b4757",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -300,6 +528,30 @@
       "writtenOn": "2017-07-25T01:45:08Z",
       "side": 1,
       "message": "Do you need this? We are compiling with ZLIB_CONST",
+      "range": {
+        "startLine": 672,
+        "startChar": 21,
+        "endLine": 672,
+        "endChar": 41
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55403e86_868e4591",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done. I was looking for the flag",
+      "parentUuid": "df786cfd_b91b4757",
       "range": {
         "startLine": 672,
         "startChar": 21,
@@ -358,6 +610,30 @@
     },
     {
       "key": {
+        "uuid": "2be60022_275343b0",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "done, add a reference since pseudo_source_ is unique ptr.",
+      "parentUuid": "103d7970_111fe0f5",
+      "range": {
+        "startLine": 896,
+        "startChar": 4,
+        "endLine": 905,
+        "endChar": 5
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a396ba6_765dd6d8",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -381,6 +657,30 @@
     },
     {
       "key": {
+        "uuid": "1c0be1a9_f1bce109",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a396ba6_765dd6d8",
+      "range": {
+        "startLine": 911,
+        "startChar": 2,
+        "endLine": 911,
+        "endChar": 32
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c7acaf_aa5aef01",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -392,6 +692,30 @@
       "writtenOn": "2017-07-25T01:45:08Z",
       "side": 1,
       "message": "Can you merge this with InitializeTargetChunksForZipMode?\nJust check is_source_ inside.",
+      "range": {
+        "startLine": 977,
+        "startChar": 22,
+        "endLine": 977,
+        "endChar": 54
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0587c87_6358f68b",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c7acaf_aa5aef01",
       "range": {
         "startLine": 977,
         "startChar": 22,
@@ -450,6 +774,30 @@
     },
     {
       "key": {
+        "uuid": "76a60a36_805bb85d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767f83ba_84d0f339",
+      "range": {
+        "startLine": 1260,
+        "startChar": 6,
+        "endLine": 1260,
+        "endChar": 11
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1efe0af_59b09246",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -461,6 +809,30 @@
       "writtenOn": "2017-07-24T16:12:50Z",
       "side": 1,
       "message": "Be consistent with the filename?\n\nnit: Failed",
+      "range": {
+        "startLine": 1304,
+        "startChar": 30,
+        "endLine": 1304,
+        "endChar": 39
+      },
+      "revId": "8ad113db542c7dc84bc337d20c7a6ceb70ce05ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe31dcb_7936cb2b",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-26T01:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1efe0af_59b09246",
       "range": {
         "startLine": 1304,
         "startChar": 30,
