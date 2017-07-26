@@ -110,3 +110,53 @@ TEST(RangeSetTest, iterators) {
   }
   ASSERT_EQ((std::vector<Range>{ Range{ 8, 10 }, Range{ 1, 5 } }), ranges);
 }
+
+TEST(RangeSetTest, tostring) {
+  ASSERT_EQ("2,1,6", RangeSet::Parse("2,1,6").ToString());
+  ASSERT_EQ("4,1,5,8,10", RangeSet::Parse("4,1,5,8,10").ToString());
+  ASSERT_EQ("6,1,3,4,6,15,22", RangeSet::Parse("6,1,3,4,6,15,22").ToString());
+}
+
+TEST(SortedRangeSetTest, insertion) {
+  SortedRangeSet rs({ { 2, 3 }, { 4, 6 }, { 8, 14 } });
+  rs.InsertRange({ 1, 2 });
+  ASSERT_EQ(SortedRangeSet({ { 1, 3 }, { 4, 6 }, { 8, 14 } }), rs);
+  ASSERT_EQ(10ull, rs.blocks());
+  rs.InsertRange({ 3, 5 });
+  ASSERT_EQ(SortedRangeSet({ { 1, 6 }, { 8, 14 } }), rs);
+  ASSERT_EQ(11ull, rs.blocks());
+
+  RangeSet r1({ { 20, 22 }, { 15, 18 } });
+  rs.InsertRanges(r1);
+  ASSERT_EQ(SortedRangeSet({ { 1, 6 }, { 8, 14 }, { 15, 18 }, { 20, 22 } }), rs);
+  ASSERT_EQ(16ull, rs.blocks());
+
+  RangeSet r2({ { 2, 7 }, { 15, 21 }, { 20, 25 } });
+  rs.InsertRanges(r2);
+  ASSERT_EQ(SortedRangeSet({ { 1, 7 }, { 8, 14 }, { 15, 25 } }), rs);
+  ASSERT_EQ(22ull, rs.blocks());
+}
+
+TEST(SortedRangeSetTest, file_range) {
+  SortedRangeSet rs;
+  rs.InsertFileRange(4096, 4096);
+  ASSERT_EQ(SortedRangeSet({ { 1, 2 } }), rs);
+  // insert block [2,9]
+  rs.InsertFileRange(4096 * 3 - 1, 4096 * 7);
+  ASSERT_EQ(SortedRangeSet({ { 1, 10 } }), rs);
+  // insert block [15, 19]
+  rs.InsertFileRange(4096 * 15 + 1, 4096 * 4);
+  ASSERT_EQ(SortedRangeSet({ { 1, 10 }, { 15, 20 } }), rs);
+
+  ASSERT_TRUE(rs.OverlapsFileRange(4096 * 2 - 1, 10));
+  ASSERT_FALSE(rs.OverlapsFileRange(4096 * 10, 4096 * 5));
+
+  size_t offset;
+  ASSERT_TRUE(rs.GetOffsetInRange(4096 + 10, &offset));
+  ASSERT_EQ(10ull, offset);
+
+  ASSERT_TRUE(rs.GetOffsetInRange(4096 * 16 + 10, &offset));
+  ASSERT_EQ(4096 * 10 + 10ull, offset);
+  // block#10 not in range.
+  ASSERT_FALSE(rs.GetOffsetInRange(4096 * 10 + 10, &offset));
+}
