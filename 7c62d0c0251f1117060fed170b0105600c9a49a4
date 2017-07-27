@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfe435d9_d62c724c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-27T21:24:52Z",
+      "side": 1,
+      "message": "nit: what are these?",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "7c62d0c0251f1117060fed170b0105600c9a49a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
