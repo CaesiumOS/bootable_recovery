@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1975b7c3_134e6397",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-27T07:14:19Z",
+      "side": 1,
+      "message": "not clear...\n\nA RangeSet that\u0027s sorted by the start block?",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 41
+      },
+      "revId": "122ed3657e673521e6fa4c1301d90dc86293838b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
