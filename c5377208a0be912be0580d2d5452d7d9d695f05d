@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f469fc1_6b768834",
+        "filename": "tests/unit/rangeset_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7ac5b0_88c3b5ef",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 17
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e7bb8b7_22efa508",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-28T17:05:28Z",
       "side": 1,
       "message": "nit: we",
+      "range": {
+        "startLine": 179,
+        "startChar": 60,
+        "endLine": 179,
+        "endChar": 62
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3968dd18_4ed3d67a",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7bb8b7_22efa508",
       "range": {
         "startLine": 179,
         "startChar": 60,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ee249889_384d8705",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e6d59f_0b202ad6",
+      "range": {
+        "startLine": 180,
+        "startChar": 29,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bab27913_140094b7",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-28T17:05:28Z",
       "side": 1,
       "message": "nit: base on the zip entries?",
+      "range": {
+        "startLine": 181,
+        "startChar": 26,
+        "endLine": 181,
+        "endChar": 54
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc63e497_120ed20a",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab27913_140094b7",
       "range": {
         "startLine": 181,
         "startChar": 26,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5b593cd7_d4e22255",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done. I wonder should I move the detailed comments into imgdiff..",
+      "parentUuid": "d1382c92_53010cf5",
+      "range": {
+        "startLine": 183,
+        "startChar": 16,
+        "endLine": 183,
+        "endChar": 75
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07337f2a_1962732f",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2017-07-28T17:05:28Z",
       "side": 1,
       "message": "This is the thing I mentioned in my earlier comment. Do we expect a case to mix random RangeSet into SortedRangeSet? If not, why don\u0027t we accept SortedRangeSet directly, and avoid the adding/sorting/merging process?",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 41
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a1bfba_aa0c17b3",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Changed to SortedRangeSet, and we still need to do a merge. We can improve the complexity a bit at the cost of maintaining two pointers while iterating the two RangeSets separately. So I keep the algorithm unchanged for simplicity.",
+      "parentUuid": "07337f2a_1962732f",
       "range": {
         "startLine": 200,
         "startChar": 2,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fa1a9cb1_e848ec77",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done. I tried to avoid an invalid dereference in l212",
+      "parentUuid": "595187c3_ace51218",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 0
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c4417be_3229fc51",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "789efb40_6ce38b8f",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4417be_3229fc51",
+      "range": {
+        "startLine": 231,
+        "startChar": 51,
+        "endLine": 231,
+        "endChar": 75
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "987634eb_c97a6f9e",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3
@@ -197,6 +389,30 @@
       "writtenOn": "2017-07-28T17:05:28Z",
       "side": 1,
       "message": "The description and the different symbols in the example make it hard to follow. For example, I don\u0027t get the meaning of \"4096+10\", or \"([1,10), [15-20))\".",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 88
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd55e85_dbbf0b4e",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987634eb_c97a6f9e",
       "range": {
         "startLine": 242,
         "startChar": 0,
@@ -255,6 +471,54 @@
     },
     {
       "key": {
+        "uuid": "e268015c_cca95b82",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be a missing block when we use it. But if there\u0027s one we would know? The alternative is to add a CHECK and return size_t",
+      "parentUuid": "3d2bf7b5_ecfd4a62",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 6
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2454791d_ba1b2673",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a558abe1_3cafe16f",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 1
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73f636fe_99eca6d8",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3
@@ -266,6 +530,30 @@
       "writtenOn": "2017-07-28T17:05:28Z",
       "side": 1,
       "message": "(not your first time of using this pattern...)",
+      "range": {
+        "startLine": 268,
+        "startChar": 13,
+        "endLine": 268,
+        "endChar": 54
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297fee4a_14ce59d4",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T19:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f636fe_99eca6d8",
       "range": {
         "startLine": 268,
         "startChar": 13,
