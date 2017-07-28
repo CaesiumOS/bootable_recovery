@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a8a2e0_c63bedc2",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T23:03:37Z",
+      "side": 1,
+      "message": "temp.front()",
+      "range": {
+        "startLine": 217,
+        "startChar": 22,
+        "endLine": 217,
+        "endChar": 35
+      },
+      "revId": "4d00bee8c05bb209976ae09797dec7ee8a87f545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acaedf1e_4a00d7e1",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T23:03:37Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 242,
+        "startChar": 47,
+        "endLine": 242,
+        "endChar": 73
+      },
+      "revId": "4d00bee8c05bb209976ae09797dec7ee8a87f545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "228352a9_d75eee04",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T23:03:37Z",
+      "side": 1,
+      "message": "for (const Range\u0026 range : ranges)?",
+      "range": {
+        "startLine": 258,
+        "startChar": 9,
+        "endLine": 258,
+        "endChar": 46
+      },
+      "revId": "4d00bee8c05bb209976ae09797dec7ee8a87f545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
