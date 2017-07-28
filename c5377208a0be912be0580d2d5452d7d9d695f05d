@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f7ac5b0_88c3b5ef",
+        "filename": "tests/unit/rangeset_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "size_t is not necessarily ull",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 17
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7bb8b7_22efa508",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "nit: we",
+      "range": {
+        "startLine": 179,
+        "startChar": 60,
+        "endLine": 179,
+        "endChar": 62
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0e6d59f_0b202ad6",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "nit: This is not consistent with the rest of code. Do you mean RangeSet(\"0-99\")?",
+      "range": {
+        "startLine": 180,
+        "startChar": 29,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab27913_140094b7",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "nit: base on the zip entries?",
+      "range": {
+        "startLine": 181,
+        "startChar": 26,
+        "endLine": 181,
+        "endChar": 54
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1382c92_53010cf5",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "It\u0027s not obvious to understand all the magic symbols here (\"\u003d\u003e\", \";\", \":\"). How should I interpret this sentence?\n- source: \u003ceverything else\u003e\n- source: 0-99 \u003d\u003e \u003ceverything else\u003e\n- \u003csomething\u003e; \u003csomething else\u003e",
+      "range": {
+        "startLine": 183,
+        "startChar": 16,
+        "endLine": 183,
+        "endChar": 75
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07337f2a_1962732f",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "This is the thing I mentioned in my earlier comment. Do we expect a case to mix random RangeSet into SortedRangeSet? If not, why don\u0027t we accept SortedRangeSet directly, and avoid the adding/sorting/merging process?",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 41
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "595187c3_ace51218",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "Don\u0027t see a reason to assert this local variable",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 0
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4417be_3229fc51",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a parameter to each individual function. Do we really need different block sizes? If not, make it a global static constexpr?",
+      "range": {
+        "startLine": 231,
+        "startChar": 51,
+        "endLine": 231,
+        "endChar": 75
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987634eb_c97a6f9e",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "The description and the different symbols in the example make it hard to follow. For example, I don\u0027t get the meaning of \"4096+10\", or \"([1,10), [15-20))\".",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 88
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2bf7b5_ecfd4a62",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "Do we want to allow this function to handle invalid inputs?",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 6
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a558abe1_3cafe16f",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "why having a blank line above?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 1
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f636fe_99eca6d8",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-28T17:05:28Z",
+      "side": 1,
+      "message": "(not your first time of using this pattern...)",
+      "range": {
+        "startLine": 268,
+        "startChar": 13,
+        "endLine": 268,
+        "endChar": 54
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
