@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4508d8b6_a7d38dad",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T20:01:09Z",
+      "side": 1,
+      "message": "might be better to use StringPrintf",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 79
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba4d1df7_ffdf6f26",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T20:01:09Z",
+      "side": 1,
+      "message": "You are not changing to_insert.first, so just do:\nto_insert.second \u003d std::max(to_insert.second, it-\u003esecond);",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 17
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97d80bfe_7e9d86f8",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T20:01:09Z",
+      "side": 1,
+      "message": "This seems quite inefficient, GetBlockNumber() is O(ranges_.size()) and you are calling it O(blocks_) times, can\u0027t you just loop over ranges_ once here?",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d3a38a_248f40c7",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-07-28T20:01:09Z",
+      "side": 1,
+      "message": "I think you can just use the default compare function for pair.",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 270,
+        "endChar": 12
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
