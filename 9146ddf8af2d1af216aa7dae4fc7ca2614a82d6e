@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8719b0ee_0eac49c4",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T21:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4508d8b6_a7d38dad",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 79
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba4d1df7_ffdf6f26",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-28T20:01:09Z",
       "side": 1,
       "message": "You are not changing to_insert.first, so just do:\nto_insert.second \u003d std::max(to_insert.second, it-\u003esecond);",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 17
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51551b0a_8f92f13d",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T21:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4d1df7_ffdf6f26",
       "range": {
         "startLine": 219,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "be110903_aefdf7a7",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T21:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d80bfe_7e9d86f8",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1d3a38a_248f40c7",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-28T20:01:09Z",
       "side": 1,
       "message": "I think you can just use the default compare function for pair.",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 270,
+        "endChar": 12
+      },
+      "revId": "9146ddf8af2d1af216aa7dae4fc7ca2614a82d6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531e5f9c_0d210a66",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T21:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d3a38a_248f40c7",
       "range": {
         "startLine": 270,
         "startChar": 9,
