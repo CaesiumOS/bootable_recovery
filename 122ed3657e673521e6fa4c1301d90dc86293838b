@@ -22,6 +22,30 @@
       "revId": "122ed3657e673521e6fa4c1301d90dc86293838b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed697c47_a6d03ddd",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-28T06:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1975b7c3_134e6397",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 41
+      },
+      "revId": "122ed3657e673521e6fa4c1301d90dc86293838b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
