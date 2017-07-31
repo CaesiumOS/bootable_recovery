@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2649ebcc_442eddba",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286d4764_373f866e",
+      "range": {
+        "startLine": 186,
+        "startChar": 38,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2529696a_7692a02f",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-31T19:54:50Z",
       "side": 1,
       "message": "src3",
+      "range": {
+        "startLine": 187,
+        "startChar": 59,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3f7034_c9a327c6",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2529696a_7692a02f",
       "range": {
         "startLine": 187,
         "startChar": 59,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8e528e66_76ea99f7",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb745c3_8b0eb766",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 13
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "beda0c50_7a62db9b",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-31T19:54:50Z",
       "side": 1,
       "message": "why not using to_insert directly?",
+      "range": {
+        "startLine": 201,
+        "startChar": 24,
+        "endLine": 201,
+        "endChar": 61
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3688a28e_60e2f161",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beda0c50_7a62db9b",
       "range": {
         "startLine": 201,
         "startChar": 24,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e4292b11_f2989959",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe98979e_3c260452",
+      "range": {
+        "startLine": 206,
+        "startChar": 7,
+        "endLine": 206,
+        "endChar": 19
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4500797d_ca3eb319",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2017-07-31T19:54:50Z",
       "side": 1,
       "message": "cbegin",
+      "range": {
+        "startLine": 218,
+        "startChar": 24,
+        "endLine": 218,
+        "endChar": 29
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b045c0a_606b2c85",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4500797d_ca3eb319",
       "range": {
         "startLine": 218,
         "startChar": 24,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0e463c40_df8735e5",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ce0918_2321815b",
+      "range": {
+        "startLine": 248,
+        "startChar": 42,
+        "endLine": 248,
+        "endChar": 75
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3376b0ef_e1b38f3d",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 6
@@ -174,6 +342,30 @@
       "writtenOn": "2017-07-31T19:54:50Z",
       "side": 1,
       "message": "GetOffsetInRangeSet()?",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 23
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e928416b_e69a593c",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-07-31T21:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3376b0ef_e1b38f3d",
       "range": {
         "startLine": 255,
         "startChar": 7,
