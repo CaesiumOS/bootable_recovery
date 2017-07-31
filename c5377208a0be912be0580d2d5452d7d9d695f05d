@@ -519,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "8848fce3_689647ad",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "Using CHECK and returning size_t look cleaner to me, since invalid input is not an intended behavior. But we can revisit after having your other changes.",
+      "parentUuid": "e268015c_cca95b82",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 6
+      },
+      "revId": "c5377208a0be912be0580d2d5452d7d9d695f05d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73f636fe_99eca6d8",
         "filename": "updater/include/updater/rangeset.h",
         "patchSetId": 3

@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "286d4764_373f866e",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "split\n\n(and below)",
+      "range": {
+        "startLine": 186,
+        "startChar": 38,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2529696a_7692a02f",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "src3",
+      "range": {
+        "startLine": 187,
+        "startChar": 59,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb745c3_8b0eb766",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "note",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 13
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beda0c50_7a62db9b",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "why not using to_insert directly?",
+      "range": {
+        "startLine": 201,
+        "startChar": 24,
+        "endLine": 201,
+        "endChar": 61
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe98979e_3c260452",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "Shall we name all these variants as Insert()? Or if not, this should be InsertRangeSet().",
+      "range": {
+        "startLine": 206,
+        "startChar": 7,
+        "endLine": 206,
+        "endChar": 19
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4500797d_ca3eb319",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "cbegin",
+      "range": {
+        "startLine": 218,
+        "startChar": 24,
+        "endLine": 218,
+        "endChar": 29
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ce0918_2321815b",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "This is still confusing. Why \"within the old ranges\"?\n\nHow about:\n  // Given an offset of the file, returns if the corresponding block (by considering the file as\n  // 0-based continuous block ranges) is covered by the SortedRangeSet. If so, additionally sets\n  // |new_offset| to the offset within this SortedRangeSet.\n  //\n  // For example, the 4106-th byte of a file is from block 1, assuming a block size of 4096-byte.\n  // The mapped offset within a SortedRangeSet(\"1-9 15-19\") is 10.\n  //\n  // An offset of 65546 falls into the 16-th block in a file. Block 16 is contained as the 10-th\n  // item in SortedRangeSet(\"1-9 15-19\"). So its data can be found at offset 40970 (i.e. 4096 * 10\n  // + 10) in a range represented by this SortedRangeSet.",
+      "range": {
+        "startLine": 248,
+        "startChar": 42,
+        "endLine": 248,
+        "endChar": 75
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3376b0ef_e1b38f3d",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T19:54:50Z",
+      "side": 1,
+      "message": "GetOffsetInRangeSet()?",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 23
+      },
+      "revId": "95f0c0255058fdf123e531edb9968b5c34572242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
