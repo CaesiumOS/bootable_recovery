@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5639a564_1f8611e0",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T21:51:51Z",
+      "side": 1,
+      "message": "Insert(rs)?",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "e9b0fa255ca66ee0e861800dd282ed90a754e56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9417c8b0_186733a1",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T21:51:51Z",
+      "side": 1,
+      "message": "Make this Insert() as well?\n\nAlso the above OverlapsFileRange() can be renamed to Overlaps()",
+      "range": {
+        "startLine": 242,
+        "startChar": 7,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "e9b0fa255ca66ee0e861800dd282ed90a754e56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57aef98_9e1bc51c",
+        "filename": "updater/include/updater/rangeset.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-07-31T21:51:51Z",
+      "side": 1,
+      "message": "nit: \"Returns the offset within this SortedRangeSet.\", since you\u0027ve updated the signature",
+      "range": {
+        "startLine": 248,
+        "startChar": 72,
+        "endLine": 249,
+        "endChar": 59
+      },
+      "revId": "e9b0fa255ca66ee0e861800dd282ed90a754e56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
