@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6c634e0_238e5513",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-02T21:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a034fc35_afef5141",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 536,
+        "endChar": 3
+      },
+      "revId": "bddecb63968e77141f0eb1841e9a4e95c418470a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "576c6c1b_8a74b04e",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-02T21:12:40Z",
       "side": 1,
       "message": "emplace_back(entry_name, entry)",
+      "range": {
+        "startLine": 758,
+        "startChar": 19,
+        "endLine": 758,
+        "endChar": 63
+      },
+      "revId": "bddecb63968e77141f0eb1841e9a4e95c418470a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90df3cbf_bb8ab857",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-02T21:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "576c6c1b_8a74b04e",
       "range": {
         "startLine": 758,
         "startChar": 19,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "9b696400_1bc2566a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-02T21:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f70b1b31_69b72c2f",
+      "revId": "bddecb63968e77141f0eb1841e9a4e95c418470a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0c0ae96_1777a707",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 9
@@ -76,6 +142,30 @@
       "writtenOn": "2017-08-02T21:12:40Z",
       "side": 1,
       "message": "I think it\u0027s better to do this before trying to reconstruct, because if the chunks are identical or source chunk can\u0027t be found, there\u0027s no need to even try to reconstruct.",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1030,
+        "endChar": 5
+      },
+      "revId": "bddecb63968e77141f0eb1841e9a4e95c418470a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "469007a6_348d384d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-02T21:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c0ae96_1777a707",
       "range": {
         "startLine": 1024,
         "startChar": 0,
