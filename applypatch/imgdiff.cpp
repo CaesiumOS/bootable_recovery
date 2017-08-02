@@ -139,14 +139,18 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/memory.h>
+#include <android-base/parseint.h>
 #include <android-base/unique_fd.h>
 #include <ziparchive/zip_archive.h>
 
 #include <bsdiff.h>
 #include <zlib.h>
 
+#include "rangeset.h"
+
 using android::base::get_unaligned;
 
+static constexpr auto BLOCK_SIZE = 4096;
 static constexpr auto BUFFER_SIZE = 0x8000;
 
 // If we use this function to write the offset and length (type size_t), their values should not
@@ -188,6 +192,9 @@ class ImageChunk {
   }
   const std::string& GetEntryName() const {
     return entry_name_;
+  }
+  size_t GetStartOffset() const {
+    return start_;
   }
 
   // CHUNK_DEFLATE will return the uncompressed data for diff, while other types will simply return
@@ -233,6 +240,15 @@ class ImageChunk {
   bool ReconstructDeflateChunk();
   bool IsAdjacentNormal(const ImageChunk& other) const;
   void MergeAdjacentNormal(const ImageChunk& other);
+
+  // Trim the head or tail to align with the block size. Return false if the
+  // chunk has nothing left after alignment.
+  bool AlignHead();
+  bool AlignTail();
+  // Remove the used blocks from the source chunk to make sure the source ranges
+  // are mutually exclusive after split. Return false if we fail to get the
+  // non-overlapped blocks. In such case, we'll skip the entire source chunk.
+  bool RemoveUsedBlocks(const SortedRangeSet& used_ranges);
 
   /*
    * Compute a bsdiff patch between |this| and the input source chunks.
@@ -333,6 +349,61 @@ void ImageChunk::ChangeDeflateChunkToNormal() {
   type_ = CHUNK_NORMAL;
   // No need to clear the entry name.
   uncompressed_data_.clear();
+}
+
+bool ImageChunk::AlignHead() {
+  if (type_ == CHUNK_DEFLATE) {
+    ChangeDeflateChunkToNormal();
+  }
+  size_t residual = BLOCK_SIZE - start_ % BLOCK_SIZE;
+  if (raw_data_len_ <= residual) {
+    raw_data_len_ = 0;
+    return false;
+  } else {
+    start_ += residual;
+    raw_data_len_ -= residual;
+    return true;
+  }
+}
+
+bool ImageChunk::AlignTail() {
+  if (type_ == CHUNK_DEFLATE) {
+    ChangeDeflateChunkToNormal();
+  }
+
+  size_t residual = (start_ + raw_data_len_) % BLOCK_SIZE;
+  if (raw_data_len_ <= residual) {
+    raw_data_len_ = 0;
+    return false;
+  } else {
+    raw_data_len_ -= residual;
+    return true;
+  }
+}
+
+bool ImageChunk::RemoveUsedBlocks(const SortedRangeSet& used_ranges) {
+  if (raw_data_len_ == 0) {
+    return false;
+  }
+
+  if (!used_ranges.Overlaps(start_, raw_data_len_)) {
+    return true;
+  }
+
+  // TODO find the largest non-overlap chunk.
+  printf("Removing block %s from %zu - %zu\n", used_ranges.ToString().c_str(), start_,
+         start_ + raw_data_len_ - 1);
+  // If there's no duplicate entry name, we should only overlap in the head or tail block. After
+  // trimming both blocks, skip the source chunk in case it still overlaps with the used ranges.
+  if (AlignHead() && !used_ranges.Overlaps(start_, raw_data_len_)) {
+    return true;
+  }
+  if (AlignTail() && !used_ranges.Overlaps(start_, raw_data_len_)) {
+    return true;
+  }
+
+  printf("Failed to remove the overlapped block ranges; skip the source");
+  return false;
 }
 
 // Header size:
@@ -685,9 +756,13 @@ bool Image::ReadFile(const std::string& filename, std::vector<uint8_t>* file_con
 
 class ZipModeImage : public Image {
  public:
-  explicit ZipModeImage(bool is_source) : Image(is_source) {}
+  explicit ZipModeImage(bool is_source, size_t limit = 0) : Image(is_source), limit_(limit) {}
 
   bool Initialize(const std::string& filename) override;
+
+  void Initialize(std::vector<ImageChunk> chunks) {
+    chunks_ = std::move(chunks);
+  }
 
   const ImageChunk& PseudoSource() const {
     CHECK(is_source_);
@@ -701,7 +776,7 @@ class ZipModeImage : public Image {
 
   // Compute the patches against the input image, and write the data into |patch_name|.
   static bool GeneratePatches(ZipModeImage* tgt_image, ZipModeImage* src_image,
-                              const std::string& patch_name);
+                              const std::string& patch_name, const std::string& debug_dir);
 
  private:
   // Initialize image chunks based on the zip entries.
@@ -711,9 +786,27 @@ class ZipModeImage : public Image {
   // Return the real size of the zip file. (omit the trailing zeros that used for alignment)
   bool GetZipFileSize(size_t* input_file_size);
 
+  // Split the tgt chunks and src chunks based on the size limit; generate patches for every split
+  // tgt and write the data to |patch_fd|. If |debug_dir| is specified, write each split src and
+  // the corresponding patch into that directory.
+  static bool GeneratePatchesWithLimit(ZipModeImage* tgt_image, ZipModeImage* src_image,
+                                       int patch_fd, const std::string& debug_dir);
+
+  // Create the dummy split tgt_image and split src_image based on the input ranges; and generate
+  // patches between these two images.
+  static bool GeneratePatchesForSplitImage(std::vector<ImageChunk> split_tgt_chunks,
+                                           ZipModeImage* src_image, const SortedRangeSet& src_ranges,
+                                           int patch_fd, const std::string& debug_dir);
+
+  // Function that actually iterates the tgt_chunks and makes patches.
+  static bool GeneratePatchesInternal(ZipModeImage* tgt_image, ZipModeImage* src_image,
+                                      int patch_fd, const std::string& debug_dir);
+
   // The pesudo source chunk for bsdiff if there's no match for the given target chunk. It's in
   // fact the whole source file.
   std::unique_ptr<ImageChunk> pseudo_source_;
+
+  size_t limit_;
 };
 
 bool ZipModeImage::Initialize(const std::string& filename) {
@@ -762,7 +855,7 @@ bool ZipModeImage::InitializeChunks(const std::string& filename, ZipArchiveHandl
   ZipString name;
   ZipEntry entry;
   while ((ret = Next(cookie, &entry, &name)) == 0) {
-    if (entry.method == kCompressDeflated) {
+    if (entry.method == kCompressDeflated || limit_ > 0) {
       std::string entry_name(name.name, name.name + name.name_length);
       temp_entries.emplace_back(entry_name, entry);
     }
@@ -825,7 +918,18 @@ bool ZipModeImage::InitializeChunks(const std::string& filename, ZipArchiveHandl
 bool ZipModeImage::AddZipEntryToChunks(ZipArchiveHandle handle, const std::string& entry_name,
                                        ZipEntry* entry) {
   size_t compressed_len = entry->compressed_length;
-  if (entry->method == kCompressDeflated) {
+  if (limit_ > 0 && compressed_len > limit_) {
+    int count = 0;
+    while (compressed_len > 0) {
+      size_t length = std::min(limit_, compressed_len);
+      ImageChunk curr(CHUNK_NORMAL, entry->offset + limit_ * count, &file_content_, length);
+      curr.SetEntryName(entry_name + "-" + std::to_string(count));
+      chunks_.push_back(curr);
+
+      count++;
+      compressed_len -= length;
+    }
+  } else if (entry->method == kCompressDeflated) {
     size_t uncompressed_len = entry->uncompressed_length;
     std::vector<uint8_t> uncompressed_data(uncompressed_len);
     int ret = ExtractToMemory(handle, entry, uncompressed_data.data(), uncompressed_len);
@@ -838,7 +942,7 @@ bool ZipModeImage::AddZipEntryToChunks(ZipArchiveHandle handle, const std::strin
     curr.SetEntryName(entry_name);
     curr.SetUncompressedData(std::move(uncompressed_data));
     chunks_.push_back(curr);
-  } else {
+  } else if (compressed_len > 0) {
     ImageChunk curr(CHUNK_NORMAL, entry->offset, &file_content_, compressed_len);
     curr.SetEntryName(entry_name);
     chunks_.push_back(curr);
@@ -911,7 +1015,154 @@ bool ZipModeImage::CheckAndProcessChunks(ZipModeImage* tgt_image, ZipModeImage* 
 }
 
 bool ZipModeImage::GeneratePatches(ZipModeImage* tgt_image, ZipModeImage* src_image,
-                                   const std::string& patch_name) {
+                                   const std::string& patch_name, const std::string& debug_dir) {
+  android::base::unique_fd patch_fd(
+      open(patch_name.c_str(), O_CREAT | O_WRONLY | O_TRUNC, S_IRUSR | S_IWUSR));
+  if (patch_fd == -1) {
+    printf("failed to open \"%s\": %s\n", patch_name.c_str(), strerror(errno));
+    return false;
+  }
+
+  if (tgt_image->limit_ > 0) {
+    return GeneratePatchesWithLimit(tgt_image, src_image, patch_fd, debug_dir);
+  } else {
+    return GeneratePatchesInternal(tgt_image, src_image, patch_fd, debug_dir);
+  }
+}
+
+// For each tgt_chunk, look for the corresponding src_chunk by zip entry_name. If found, add the
+// block ranges of the src_chunk into the range_set until we reach the size limit.
+// While the split target images won't overlap each other naturally, we need to maintain a
+// used_source_range to ensure the mutual exclusiveness of split source images.
+bool ZipModeImage::GeneratePatchesWithLimit(ZipModeImage* tgt_image, ZipModeImage* src_image,
+                                            int patch_fd, const std::string& debug_dir) {
+  src_image->DumpChunks();
+  printf("Splitting %zu tgt chunks...\n", tgt_image->NumOfChunks());
+
+  SortedRangeSet used_src_ranges;  // ranges used for previous split source images.
+
+  SortedRangeSet src_ranges;
+  std::vector<ImageChunk> split_tgt_chunks;
+
+  size_t residual = 0;
+  for (auto tgt = tgt_image->begin(); tgt != tgt_image->end(); tgt++) {
+    // Trim the left overs of the head block to align with block size.
+    if (residual > 0) {
+      CHECK(src_ranges.blocks() == 0);
+      if (!tgt->AlignHead()) {
+        // These chunks occupies only one block. We have added these chunks in the previous split
+        // target already; skip them.
+        continue;
+      }
+
+      residual = 0;
+    }
+
+    ImageChunk* src = src_image->FindChunkByName(tgt->GetEntryName(), true);
+    if (src == nullptr) {
+      split_tgt_chunks.push_back(*tgt);
+      continue;
+    }
+
+    CHECK(src->GetRawDataLength() <= tgt_image->limit_);
+    // Remove the used blocks to ensure the block ranges of source images are mutual exclusive to
+    // each other.
+    if (!src->RemoveUsedBlocks(used_src_ranges)) {
+      split_tgt_chunks.push_back(*tgt);
+      continue;
+    }
+
+    // Make sure src & tgt has the same type in case one is shifted.
+    if (tgt->GetType() == CHUNK_NORMAL && src->GetType() == CHUNK_DEFLATE) {
+      src->ChangeDeflateChunkToNormal();
+    } else if (src->GetType() == CHUNK_NORMAL && tgt->GetType() == CHUNK_DEFLATE) {
+      tgt->ChangeDeflateChunkToNormal();
+    }
+
+    if (src_ranges.blocks() * BLOCK_SIZE + src->GetRawDataLength() <= tgt_image->limit_) {
+      split_tgt_chunks.push_back(*tgt);
+      src_ranges.Insert(src->GetStartOffset(), src->GetRawDataLength());
+    } else {
+      CHECK(!split_tgt_chunks.empty());
+
+      // Add a dummy chunk to align the tgt content in the end.
+      size_t offset =
+          split_tgt_chunks.back().GetStartOffset() + split_tgt_chunks.back().GetRawDataLength();
+      if (offset % BLOCK_SIZE != 0) {
+        residual = BLOCK_SIZE - (offset % BLOCK_SIZE);
+        split_tgt_chunks.emplace_back(CHUNK_NORMAL, offset, &tgt_image->file_content_, residual);
+      }
+
+      // Done with the split, construct two dummy split images and generate patches between them.
+      if (!GeneratePatchesForSplitImage(std::move(split_tgt_chunks), src_image, src_ranges,
+                                        patch_fd, debug_dir)) {
+        return false;
+      }
+
+      split_tgt_chunks.clear();
+      used_src_ranges.Insert(src_ranges);
+      src_ranges.Clear();
+
+      // We don't have enough space for the current chunk; start a new split image and handle
+      // this chunk there.
+      tgt--;
+    }
+  }
+
+  // TODO insert the CD into source image to save up to 100k extra space.
+  return GeneratePatchesForSplitImage(std::move(split_tgt_chunks), src_image, src_ranges, patch_fd,
+                                      debug_dir);
+}
+
+bool ZipModeImage::GeneratePatchesForSplitImage(std::vector<ImageChunk> split_tgt_chunks,
+                                                ZipModeImage* src_image,
+                                                const SortedRangeSet& src_ranges, int patch_fd,
+                                                const std::string& debug_dir) {
+  ZipModeImage split_tgt_image(false);
+  split_tgt_image.Initialize(std::move(split_tgt_chunks));
+  split_tgt_image.MergeAdjacentNormalChunks();
+
+  // Construct the dummy source file based on the src_ranges.
+  std::vector<uint8_t> src_content;
+  for (const auto& r : src_ranges) {
+    size_t end = std::min(src_image->file_content_.size(), r.second * BLOCK_SIZE);
+    src_content.insert(src_content.end(), src_image->file_content_.begin() + r.first * BLOCK_SIZE,
+                       src_image->file_content_.begin() + end);
+  }
+
+  // Make a copy of the deflated source chunk and update their data offset in the new split
+  // source file.
+  std::vector<ImageChunk> split_src_chunks;
+  for (const auto& tgt_chunk : split_tgt_image.chunks_) {
+    // Normal chunks will use the whole file as a bsdiff source, skip them.
+    if (tgt_chunk.GetType() != CHUNK_DEFLATE) {
+      continue;
+    }
+
+    ImageChunk* src = src_image->FindChunkByName(tgt_chunk.GetEntryName());
+    if (src != nullptr && src->GetType() == CHUNK_DEFLATE) {
+      size_t new_offset = src_ranges.GetOffsetInRangeSet(src->GetStartOffset());
+      // TODO the old source chunk is no longer needed, use move to save some space.
+      ImageChunk curr(CHUNK_DEFLATE, new_offset, &src_image->file_content_, src->GetRawDataLength());
+      curr.SetEntryName(tgt_chunk.GetEntryName());
+      curr.SetUncompressedData(std::vector<uint8_t>(
+          src->DataForPatch(), src->DataForPatch() + src->DataLengthForPatch()));
+
+      split_src_chunks.emplace_back(curr);
+    }
+  }
+
+  ZipModeImage split_src_image(true);
+  split_src_image.Initialize(std::move(split_src_chunks));
+  split_src_image.pseudo_source_ =
+      std::make_unique<ImageChunk>(CHUNK_NORMAL, 0, &src_content, src_content.size());
+
+  return ZipModeImage::GeneratePatchesInternal(&split_tgt_image, &split_src_image, patch_fd,
+                                               debug_dir);
+}
+
+bool ZipModeImage::GeneratePatchesInternal(ZipModeImage* tgt_image, ZipModeImage* src_image,
+                                           int patch_fd, const std::string& debug_dir) {
   // For zips, we only need merge normal chunks for the target:  deflated chunks are matched via
   // filename, and normal chunks are patched using the entire source file as the source.
   tgt_image->MergeAdjacentNormalChunks();
@@ -941,14 +1192,42 @@ bool ZipModeImage::GeneratePatches(ZipModeImage* tgt_image, ZipModeImage* src_im
   }
   free(bsdiff_cache);
 
-  android::base::unique_fd patch_fd(
-      open(patch_name.c_str(), O_CREAT | O_WRONLY | O_TRUNC, S_IRUSR | S_IWUSR));
-  if (patch_fd == -1) {
-    printf("failed to open \"%s\": %s\n", patch_name.c_str(), strerror(errno));
+  if (!tgt_image->WritePatchDataToFd(patch_data, patch_fd)) {
     return false;
   }
 
-  return tgt_image->WritePatchDataToFd(patch_data, patch_fd);
+  if (!debug_dir.empty()) {
+    static size_t cnt = 0;
+    std::string splitted_src_name =
+        android::base::StringPrintf("%s/src-%zu", debug_dir.c_str(), cnt);
+    android::base::unique_fd fd(
+        open(splitted_src_name.c_str(), O_CREAT | O_WRONLY | O_TRUNC, S_IRUSR | S_IWUSR));
+
+    if (fd == -1) {
+      printf("Failed to open %s\n", splitted_src_name.c_str());
+      return false;
+    }
+    if (!android::base::WriteFully(fd, src_image->pseudo_source_->DataForPatch(),
+                                   src_image->pseudo_source_->DataLengthForPatch())) {
+      printf("Failed to write split source data into %s\n", splitted_src_name.c_str());
+      return false;
+    }
+
+    std::string patch_name = android::base::StringPrintf("%s/patch-%zu", debug_dir.c_str(), cnt);
+    fd.reset(open(patch_name.c_str(), O_CREAT | O_WRONLY | O_TRUNC, S_IRUSR | S_IWUSR));
+
+    if (fd == -1) {
+      printf("Failed to open %s\n", patch_name.c_str());
+      return false;
+    }
+    if (!tgt_image->WritePatchDataToFd(patch_data, fd)) {
+      return false;
+    }
+
+    cnt++;
+  }
+
+  return true;
 }
 
 class ImageModeImage : public Image {
@@ -1112,18 +1391,15 @@ bool ImageModeImage::CheckAndProcessChunks(ImageModeImage* tgt_image, ImageModeI
       continue;
     }
 
-    // Confirm that we can recompress the data and get exactly the same bits as are in the
-    // input target image.
-    if (!tgt_chunk.ReconstructDeflateChunk()) {
-      printf("failed to reconstruct target deflate chunk %zu [%s]; treating as normal\n", i,
-             tgt_chunk.GetEntryName().c_str());
-      tgt_chunk.ChangeDeflateChunkToNormal();
-      src_chunk.ChangeDeflateChunkToNormal();
-      continue;
-    }
-
     // If two deflate chunks are identical treat them as normal chunks.
     if (tgt_chunk == src_chunk) {
+      tgt_chunk.ChangeDeflateChunkToNormal();
+      src_chunk.ChangeDeflateChunkToNormal();
+    } else if (!tgt_chunk.ReconstructDeflateChunk()) {
+      // We cannot recompress the data and get exactly the same bits as are in the
+      // input target image.
+      printf("failed to reconstruct target deflate chunk %zu [%s]; treating as normal\n", i,
+             tgt_chunk.GetEntryName().c_str());
       tgt_chunk.ChangeDeflateChunkToNormal();
       src_chunk.ChangeDeflateChunkToNormal();
     }
@@ -1180,11 +1456,13 @@ bool ImageModeImage::GeneratePatches(ImageModeImage* tgt_image, ImageModeImage* 
 int imgdiff(int argc, const char** argv) {
   bool zip_mode = false;
   std::vector<uint8_t> bonus_data;
+  size_t blocks_limit = 0;
+  std::string debug_dir;
 
   int opt;
   optind = 1;  // Reset the getopt state so that we can call it multiple times for test.
 
-  while ((opt = getopt(argc, const_cast<char**>(argv), "zb:")) != -1) {
+  while ((opt = getopt(argc, const_cast<char**>(argv), "zb:l:d:")) != -1) {
     switch (opt) {
       case 'z':
         zip_mode = true;
@@ -1209,6 +1487,15 @@ int imgdiff(int argc, const char** argv) {
         }
         break;
       }
+      case 'l':
+        if (!android::base::ParseUint(optarg, &blocks_limit)) {
+          printf("failed to parse size blocks_limit: %s\n", optarg);
+          return 1;
+        }
+        break;
+      case 'd':
+        debug_dir = optarg;
+        break;
       default:
         printf("unexpected opt: %s\n", optarg);
         return 2;
@@ -1216,13 +1503,19 @@ int imgdiff(int argc, const char** argv) {
   }
 
   if (argc - optind != 3) {
-    printf("usage: %s [-z] [-b <bonus-file>] <src-img> <tgt-img> <patch-file>\n", argv[0]);
+    printf("usage: %s [options] <src-img> <tgt-img> <patch-file>\n", argv[0]);
+    printf(
+        "  -z,               Generate patches in zip mode, src and tgt should be zip files.\n"
+        "  -b <bonus-file>,  Bonus file in addition to src, image mode only\n"
+        "  -l <block-limit>, For large zips, split the src and tgt based on the block limit;\n"
+        "                    and generate patches between each of them.\n"
+        "  -d <debug_dir>,   Debug directory to put the split srcs and patches, zip mode only.\n");
     return 2;
   }
 
   if (zip_mode) {
-    ZipModeImage src_image(true);
-    ZipModeImage tgt_image(false);
+    ZipModeImage src_image(true, blocks_limit * BLOCK_SIZE);
+    ZipModeImage tgt_image(false, blocks_limit * BLOCK_SIZE);
 
     if (!src_image.Initialize(argv[optind])) {
       return 1;
@@ -1236,7 +1529,7 @@ int imgdiff(int argc, const char** argv) {
     }
     // Compute bsdiff patches for each chunk's data (the uncompressed data, in the case of
     // deflate chunks).
-    if (!ZipModeImage::GeneratePatches(&tgt_image, &src_image, argv[optind + 2])) {
+    if (!ZipModeImage::GeneratePatches(&tgt_image, &src_image, argv[optind + 2], debug_dir)) {
       return 1;
     }
   } else {
