@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a034fc35_afef5141",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-02T20:49:01Z",
+      "side": 1,
+      "message": "mark it explicit?",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 536,
+        "endChar": 3
+      },
+      "revId": "bddecb63968e77141f0eb1841e9a4e95c418470a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70b1b31_69b72c2f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-02T20:49:01Z",
+      "side": 1,
+      "message": "Shall we move this static method into ZipModeImage class?",
+      "revId": "bddecb63968e77141f0eb1841e9a4e95c418470a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
