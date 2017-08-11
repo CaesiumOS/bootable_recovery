@@ -33,7 +33,7 @@
 #include <android-base/logging.h>
 #include <android-base/memory.h>
 #include <applypatch/applypatch.h>
-#include <applypatch/imgdiff.h>
+#include <applypatch/imgdiff_common.h>
 #include <openssl/sha.h>
 #include <zlib.h>
 
