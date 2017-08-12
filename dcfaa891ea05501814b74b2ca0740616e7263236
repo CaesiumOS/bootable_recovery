@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1fc536ec_f15d4f93",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:53:27Z",
+      "side": 1,
+      "message": "It\u0027s not talking about the same thing... The const reference here can bind to anything, which means it accepts all sort of callers (passing in lvalue, rvalue, const or not). But the const reference means this parameter cannot be modified, which is against the semantic of moving.\n\nstd::move(entry_name) gives \"const std::string\u0026\u0026\", which is const rvalue (note the \"const\" here). That doesn\u0027t match the std::string\u0027s move ctor, which accepts non-const rvalue \"std::string\u0026\u0026\" only. So instead, it would go with the copy ctor.",
+      "parentUuid": "bacdde15_68476f10",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 42
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0f854db_00875fea",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
