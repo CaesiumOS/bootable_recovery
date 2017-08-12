@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bacdde15_68476f10",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-12T05:34:41Z",
+      "side": 1,
+      "message": "But I think const reference can be bind to a rvalue?\nAccording to https://stackoverflow.com/questions/15681691/difference-between-returning-a-const-reference-and-rvalue-reference",
+      "parentUuid": "5bddb662_7b3abfed",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 42
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0f854db_00875fea",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
