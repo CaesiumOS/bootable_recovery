@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fad1ac0_c3844c21",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "nit: update this (and the chars-per-line)",
+      "range": {
+        "startLine": 234,
+        "startChar": 36,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "e0603f6cfe76503397f20fa42fb51e6fcf2e16ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

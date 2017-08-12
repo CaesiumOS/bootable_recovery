@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bddb662_7b3abfed",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "Don\u0027t think it\u0027ll be moving this way. std::move() casts it to const\u0026\u0026, which would be copied into entry_name_.\n\nMake ImageChunk taking std::string by value, and having caller to pass in rvalue",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 42
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f854db_00875fea",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 441,
+        "startChar": 14,
+        "endLine": 441,
+        "endChar": 28
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc42011f_675a3f5f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "It doesn\u0027t look that beneficial to reserve, but I guess it won\u0027t hurt either...",
+      "range": {
+        "startLine": 937,
+        "startChar": 2,
+        "endLine": 937,
+        "endChar": 48
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0413f83_1f31c935",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "nit: too long",
+      "range": {
+        "startLine": 961,
+        "startChar": 100,
+        "endLine": 961,
+        "endChar": 101
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f90abd6_92327c68",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "Shall we make this function accepting const ImageChunk\u0026 and size_t directly?",
+      "range": {
+        "startLine": 963,
+        "startChar": 8,
+        "endLine": 964,
+        "endChar": 55
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fefe5b17_18dc8b01",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-12T05:28:37Z",
+      "side": 1,
+      "message": "I think this should be moved out into the caller function. Because this is just appending the data to hard-coded chunk 1.\n\nThat way we can get const ImageModeImage\u0026 for this GeneratePatches().",
+      "range": {
+        "startLine": 1190,
+        "startChar": 4,
+        "endLine": 1193,
+        "endChar": 5
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
