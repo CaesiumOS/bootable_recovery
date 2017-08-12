@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "02e6c601_3e75b88d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-12T20:10:57Z",
+      "side": 1,
+      "message": "Done.   I write a small program to convince myself....",
+      "parentUuid": "1fc536ec_f15d4f93",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 42
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0f854db_00875fea",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "writtenOn": "2017-08-12T05:28:37Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 441,
+        "startChar": 14,
+        "endLine": 441,
+        "endChar": 28
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b64a21_7ff67fc3",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-12T20:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f854db_00875fea",
       "range": {
         "startLine": 441,
         "startChar": 14,
@@ -142,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "9cb2139d_541f1219",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-12T20:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0413f83_1f31c935",
+      "range": {
+        "startLine": 961,
+        "startChar": 100,
+        "endLine": 961,
+        "endChar": 101
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f90abd6_92327c68",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
@@ -165,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "5356668e_ecf6e9f8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-12T20:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f90abd6_92327c68",
+      "range": {
+        "startLine": 963,
+        "startChar": 8,
+        "endLine": 964,
+        "endChar": 55
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fefe5b17_18dc8b01",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
@@ -176,6 +272,30 @@
       "writtenOn": "2017-08-12T05:28:37Z",
       "side": 1,
       "message": "I think this should be moved out into the caller function. Because this is just appending the data to hard-coded chunk 1.\n\nThat way we can get const ImageModeImage\u0026 for this GeneratePatches().",
+      "range": {
+        "startLine": 1190,
+        "startChar": 4,
+        "endLine": 1193,
+        "endChar": 5
+      },
+      "revId": "dcfaa891ea05501814b74b2ca0740616e7263236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c1528e_fe73910e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-12T20:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefe5b17_18dc8b01",
       "range": {
         "startLine": 1190,
         "startChar": 4,
