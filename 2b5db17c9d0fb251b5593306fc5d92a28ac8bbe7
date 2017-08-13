@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08ad18d4_6375bf6f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-13T04:17:17Z",
+      "side": 1,
+      "message": "Not from this CL, but since you\u0027re here: this could be std::move(curr) to allow moving.",
+      "range": {
+        "startLine": 857,
+        "startChar": 22,
+        "endLine": 857,
+        "endChar": 26
+      },
+      "revId": "2b5db17c9d0fb251b5593306fc5d92a28ac8bbe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390e0410_ef1a49e9",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-13T04:17:17Z",
+      "side": 1,
+      "message": "nit: likely another clang-format bad result",
+      "range": {
+        "startLine": 1209,
+        "startChar": 100,
+        "endLine": 1209,
+        "endChar": 101
+      },
+      "revId": "2b5db17c9d0fb251b5593306fc5d92a28ac8bbe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
