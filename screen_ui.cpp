@@ -278,6 +278,40 @@ int ScreenRecoveryUI::DrawTextLines(int x, int y, const char* const* lines) cons
   return offset;
 }
 
+int ScreenRecoveryUI::DrawWrappedTextLines(int x, int y, const char* const* lines) const {
+  int offset = 0;
+  for (size_t i = 0; lines != nullptr && lines[i] != nullptr; ++i) {
+    if (strlen(lines[i]) <= text_cols_) {
+      offset += DrawTextLine(x, y + offset, lines[i], false);
+      continue;
+    }
+    // Wrap the long line, with a line limit of text_cols_.
+    std::string line(lines[i]);
+    size_t next = 0;
+    while (next < line.size()) {
+      std::string sub = line.substr(next, text_cols_);
+      // Display the whole string left if it fits.
+      if (line.size() - next <= text_cols_) {
+        offset += DrawTextLine(x, y + offset, sub.c_str(), false);
+        next += text_cols_;
+        continue;
+      }
+
+      // Otherwise we backtrack for a break.
+      size_t last_space = sub.find_last_of(" \t\n");
+      if (last_space != std::string::npos) {
+        sub = sub.substr(0, last_space);
+        offset += DrawTextLine(x, y + offset, sub.c_str(), false);
+        next += last_space + 1;
+      } else {  // Nothing available. Draw whatever we have.
+        offset += DrawTextLine(x, y + offset, sub.c_str(), false);
+        next += text_cols_;
+      }
+    }
+  }
+  return offset;
+}
+
 static const char* REGULAR_HELP[] = {
   "Use volume up/down and power.",
   NULL
@@ -316,7 +350,7 @@ void ScreenRecoveryUI::draw_screen_locked() {
     y += DrawTextLines(x, y, HasThreeButtons() ? REGULAR_HELP : LONG_PRESS_HELP);
 
     SetColor(HEADER);
-    y += DrawTextLines(x, y, menu_headers_);
+    y += DrawWrappedTextLines(x, y, menu_headers_);
 
     SetColor(MENU);
     y += DrawHorizontalRule(y) + 4;
