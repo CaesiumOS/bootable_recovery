@@ -127,7 +127,7 @@ void WearRecoveryUI::draw_screen_locked() {
       // This is actually the help strings.
       y += DrawTextLines(x + 4, y, SWIPE_HELP);
       SetColor(HEADER);
-      y += DrawTextLines(x + 4, y, menu_headers_);
+      y += DrawWrappedTextLines(x + 4, y, menu_headers_);
 
       // Show the current menu item number in relation to total number if
       // items don't fit on the screen.
