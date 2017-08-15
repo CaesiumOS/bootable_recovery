@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a95d1c3_72f15daa",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-15T05:25:28Z",
+      "side": 1,
+      "message": "This is the only logical change. To avoid keep a unique pointer as member.",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 35
+      },
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44bd912a_52fd4b16",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-15T05:25:28Z",
+      "side": 1,
+      "message": "Move the function here since it\u0027s only presents in zip mode.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 29
+      },
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
