@@ -18,6 +18,12 @@
 
 #include "update_verifier/update_verifier.h"
 
+#include <android-base/logging.h>
+
 int main(int argc, char** argv) {
+  // Set up update_verifier logging to be written to kmsg; because we may not have Logd during
+  // boot time.
+  android::base::InitLogging(argv, &android::base::KernelLogger);
+
   return update_verifier(argc, argv);
 }
