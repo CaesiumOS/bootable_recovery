@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "36dc760d_33a98d65",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-15T22:11:46Z",
+      "side": 1,
+      "message": "PS5 also removed the piece here",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 5
+      },
+      "revId": "c0259e6cc2b45c97eb1eb420efab7d1d425fc634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "878dc5d9_f6ee8350",
         "filename": "screen_ui.cpp",
         "patchSetId": 4
