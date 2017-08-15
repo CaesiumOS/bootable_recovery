@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "878dc5d9_f6ee8350",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2017-08-15T18:13:53Z",
+      "side": 1,
+      "message": "Instead of creating sub here, just use line.find_last_of(\" \\t\\n\", next + text_cols_, text_cols) in the search for last_space. Then you can create sub when you know how big it needs to be, and that way you\u0027ll avoid creating leading spaces too.",
+      "revId": "c0259e6cc2b45c97eb1eb420efab7d1d425fc634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
