@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "ab2f03cf_cdaa1b47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-17T22:06:34Z",
+      "side": 1,
+      "message": "Would be helpful to use more specific title, such as the bullet one \"Move Image/ImageChunk/PatchChunk declaration into header files\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794eabba_3127dcad",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-17T22:06:34Z",
+      "side": 1,
+      "message": "Shall we keep the original imgdiff.h and give this one a different name? Because to me \"imgdiff.h\" sounds like a common header name that should be included if you want to use that library. How about calling this file as \"imgdiff_types.h\" or \"imgdiff_image.h\" or even \"private/imgdiff.h\"?",
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6afb95be_3add4211",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-17T22:06:34Z",
+      "side": 1,
+      "message": "We should move the implementations like this into .cpp, unless for trivial getter/setters. Also like the include of android-base/logging.h can be removed from the header (because we\u0027re not using types from that header).",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a95d1c3_72f15daa",
         "filename": "applypatch/include/applypatch/imgdiff.h",
         "patchSetId": 2
