@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae6956db_60f27476",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-18T23:08:28Z",
+      "side": 0,
+      "message": "(I thought I asked in previous PS, but couldn\u0027t find my comment...)\n\nIs this an intentional change?",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 3
+      },
+      "revId": "f7ad94313d68dafe509930bb845dad1f9bbee7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
