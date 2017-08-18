@@ -22,6 +22,30 @@
       "revId": "f7ad94313d68dafe509930bb845dad1f9bbee7c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b4eff0_fc58830c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-18T23:12:36Z",
+      "side": 0,
+      "message": "Yes I remove the member field so that we don\u0027t need to maintain the pointer any more.(and potentially the pointer to the split file_content). \n\n\nIt\u0027s replaced by the function:\nconst ImageChunk ZipModeImage::PseudoSource() const {\n  CHECK(is_source_);\n  return ImageChunk(CHUNK_NORMAL, 0, \u0026file_content_, file_content_.size());\n}",
+      "parentUuid": "ae6956db_60f27476",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 3
+      },
+      "revId": "f7ad94313d68dafe509930bb845dad1f9bbee7c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
