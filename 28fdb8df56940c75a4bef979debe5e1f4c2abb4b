@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b9c9ac3_eda5984c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-18T01:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2f03cf_cdaa1b47",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "794eabba_3127dcad",
         "filename": "applypatch/include/applypatch/imgdiff.h",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "4a22f903_9a6e8cca",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-18T01:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "794eabba_3127dcad",
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6afb95be_3add4211",
         "filename": "applypatch/include/applypatch/imgdiff.h",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-08-17T22:06:34Z",
       "side": 1,
       "message": "We should move the implementations like this into .cpp, unless for trivial getter/setters. Also like the include of android-base/logging.h can be removed from the header (because we\u0027re not using types from that header).",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "28fdb8df56940c75a4bef979debe5e1f4c2abb4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41d289d_0f570998",
+        "filename": "applypatch/include/applypatch/imgdiff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-18T01:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6afb95be_3add4211",
       "range": {
         "startLine": 44,
         "startChar": 8,
