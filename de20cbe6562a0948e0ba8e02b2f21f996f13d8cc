@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6356966_05e723da",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-21T16:58:35Z",
+      "side": 1,
+      "message": "Update the comment",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 27
+      },
+      "revId": "de20cbe6562a0948e0ba8e02b2f21f996f13d8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11a5d07_e139eb8a",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-21T16:58:35Z",
+      "side": 1,
+      "message": "nit: maybe give it a different name other than \u0027no\u0027...",
+      "range": {
+        "startLine": 157,
+        "startChar": 28,
+        "endLine": 157,
+        "endChar": 30
+      },
+      "revId": "de20cbe6562a0948e0ba8e02b2f21f996f13d8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa06dfd5_0e2e2fb8",
+        "filename": "tests/component/install_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-08-21T16:58:35Z",
+      "side": 1,
+      "message": "Can we also add tests for no-matching/no-serialno-line/single-serialno cases?",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 3
+      },
+      "revId": "de20cbe6562a0948e0ba8e02b2f21f996f13d8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
