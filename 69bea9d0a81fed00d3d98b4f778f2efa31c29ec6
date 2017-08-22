@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c61f4920_ce2fcd6b",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "what if only tail has overlaps but not head? you still aligned head which is not necessary.",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "286bc248_3d2f7c62",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "This only deal with -0, but what about -1, -2?",
+      "range": {
+        "startLine": 797,
+        "startChar": 80,
+        "endLine": 797,
+        "endChar": 82
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ce8076f_55771179",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "This is not needed, if name \u003d\u003d (chunk.GetEntryName() + \"-0\") then name must ends with \"-0\"",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 43
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10d6fa16_07974307",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "Could you still do merge while keeping the limit? I\u0027m sure there\u0027s many tiny normal chunks needs to be merged.",
+      "range": {
+        "startLine": 846,
+        "startChar": 6,
+        "endLine": 846,
+        "endChar": 28
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d92241e7_6b4833cf",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "if I understand correctly, if -l is used, the output patch file will be a bunch of imgdiff patch file concatenated together? if so, please document this.",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "521a1f68_30e6208b",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "don\u0027t you need to output some kind of transfer list to tell whoever is using imgdiff how you splitted the image?",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8e1f793_18c4a64d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "what happens if the limit is set but it\u0027s larger enough that no split is needed?",
+      "range": {
+        "startLine": 1464,
+        "startChar": 8,
+        "endLine": 1464,
+        "endChar": 24
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de7d2191_fc031523",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-22T00:05:30Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a char?",
+      "range": {
+        "startLine": 636,
+        "startChar": 84,
+        "endLine": 636,
+        "endChar": 90
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
