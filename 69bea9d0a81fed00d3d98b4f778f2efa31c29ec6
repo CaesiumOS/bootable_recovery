@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "468ded10_9a778dd5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-22T00:22:11Z",
+      "side": 1,
+      "message": "I thought about that; but alignhead is the most common cases and we will change the type to normal anyway... So we don\u0027t lose much (at most 1 block).\n\nOtherwise we can\nalignhead;\naligntail;\nalignhead \u0026\u0026 aligntail",
+      "parentUuid": "c61f4920_ce2fcd6b",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286bc248_3d2f7c62",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "8c2700cc_0731ec52",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-22T00:22:11Z",
+      "side": 1,
+      "message": "If target chunk is split but not source, we\u0027ll use the source only once.... so no matching src/tgt for -1 or -2",
+      "parentUuid": "9ce8076f_55771179",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 43
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10d6fa16_07974307",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -76,6 +118,30 @@
       "writtenOn": "2017-08-22T00:05:30Z",
       "side": 1,
       "message": "Could you still do merge while keeping the limit? I\u0027m sure there\u0027s many tiny normal chunks needs to be merged.",
+      "range": {
+        "startLine": 846,
+        "startChar": 6,
+        "endLine": 846,
+        "endChar": 28
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d1027bd_98e3ebaa",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-22T00:22:11Z",
+      "side": 1,
+      "message": "But after merging, we may not find the corresponding normal source chunks by name. So, I\u0027ll merge again before patch generation in L986",
+      "parentUuid": "10d6fa16_07974307",
       "range": {
         "startLine": 846,
         "startChar": 6,
@@ -122,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "76c7bb86_b9af4e40",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-22T00:22:11Z",
+      "side": 1,
+      "message": "Yeah, plan to create a new class and output that in the next CL.\npatch_info {\n  source_range\n  target_range ( or simply target_length)\n  patch_length\n}",
+      "parentUuid": "521a1f68_30e6208b",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8e1f793_18c4a64d",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -133,6 +217,30 @@
       "writtenOn": "2017-08-22T00:05:30Z",
       "side": 1,
       "message": "what happens if the limit is set but it\u0027s larger enough that no split is needed?",
+      "range": {
+        "startLine": 1464,
+        "startChar": 8,
+        "endLine": 1464,
+        "endChar": 24
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "762024fb_89100a65",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-22T00:22:11Z",
+      "side": 1,
+      "message": "Currently there\u0027s no special handling for such case; so we will still go through the split process, but only one target image piece is constructed. Ideally we should get almost the same result if there\u0027s not much name change between src\u0026tgt.",
+      "parentUuid": "d8e1f793_18c4a64d",
       "range": {
         "startLine": 1464,
         "startChar": 8,
