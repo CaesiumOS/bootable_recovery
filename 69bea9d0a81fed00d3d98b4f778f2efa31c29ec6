@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "032c3df5_278b6bac",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-23T07:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce8076f_55771179",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 43
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10d6fa16_07974307",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -165,6 +189,24 @@
       "writtenOn": "2017-08-22T00:05:30Z",
       "side": 1,
       "message": "if I understand correctly, if -l is used, the output patch file will be a bunch of imgdiff patch file concatenated together? if so, please document this.",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aca69a4_f154ff42",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-23T07:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92241e7_6b4833cf",
       "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -264,6 +306,30 @@
       "writtenOn": "2017-08-22T00:05:30Z",
       "side": 1,
       "message": "shouldn\u0027t this be a char?",
+      "range": {
+        "startLine": 636,
+        "startChar": 84,
+        "endLine": 636,
+        "endChar": 90
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66af0022_1f800162",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-23T07:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de7d2191_fc031523",
       "range": {
         "startLine": 636,
         "startChar": 84,
