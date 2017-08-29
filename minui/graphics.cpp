@@ -389,6 +389,15 @@ int gr_init(void)
         gr_draw = gr_backend->init(gr_backend);
     }
 
+#ifdef OVERLAY_ENABLE
+    if (!gr_draw) {
+	    gr_backend = open_overlay();
+	    if (gr_backend) {
+		    gr_draw = gr_backend->init(gr_backend);
+	    }
+    }
+#endif
+
     if (!gr_draw) {
         gr_backend = open_fbdev();
         gr_draw = gr_backend->init(gr_backend);
