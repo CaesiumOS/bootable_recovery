@@ -22,6 +22,30 @@
       "revId": "cb98e00700067f89ead8a3b53af4ef8c18fb329b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a973695_d96acea7",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-29T04:58:33Z",
+      "side": 1,
+      "message": "Done. I then realize the -werror won\u0027t affect the targets in device/ branches.",
+      "parentUuid": "df9e7c34_fcdbf9f7",
+      "range": {
+        "startLine": 242,
+        "startChar": 16,
+        "endLine": 242,
+        "endChar": 35
+      },
+      "revId": "cb98e00700067f89ead8a3b53af4ef8c18fb329b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
