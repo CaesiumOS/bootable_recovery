@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64076d6e_31624518",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T06:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47b1e91_be055c6d",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 21
+      },
+      "revId": "9069487d32938ceab5bc7fa784b2d073ddf9da25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c8deb00_10fb5adb",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-30T04:05:40Z",
       "side": 1,
       "message": "Should you check find_normal here as well?",
+      "range": {
+        "startLine": 792,
+        "startChar": 4,
+        "endLine": 792,
+        "endChar": 6
+      },
+      "revId": "9069487d32938ceab5bc7fa784b2d073ddf9da25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74e5eda0_9cb4b825",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T06:11:01Z",
+      "side": 1,
+      "message": "Done. deflate chunks should not ends wi†h \"-0\" though",
+      "parentUuid": "4c8deb00_10fb5adb",
       "range": {
         "startLine": 792,
         "startChar": 4,

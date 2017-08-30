@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d8f5e6dc_bad59a9e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T06:11:01Z",
+      "side": 1,
+      "message": "Agreed. I haven\u0027t thought about a good way to handle this part. So I put a TODO in L209. Ideally we want to remove the overlaps in the source range; and then cat the discontinuous part together as a new NORMAL chunk.",
+      "parentUuid": "1608d411_75c427a8",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286bc248_3d2f7c62",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -278,6 +296,24 @@
       "side": 1,
       "message": "Then add a TODO?",
       "parentUuid": "76c7bb86_b9af4e40",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3db09d3d_71e44b28",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T06:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9264d5_cb8e87f5",
       "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false

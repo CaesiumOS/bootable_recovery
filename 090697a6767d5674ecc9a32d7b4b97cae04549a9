@@ -342,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "305ea972_032228a8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T06:11:01Z",
+      "side": 1,
+      "message": "Yeah, it doesn\u0027t seem necessary since the num shouldn\u0027t be too large.",
+      "parentUuid": "81dc20e4_fb22058e",
+      "range": {
+        "startLine": 1039,
+        "startChar": 2,
+        "endLine": 1039,
+        "endChar": 49
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6eb03865_f422ea23",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 14
