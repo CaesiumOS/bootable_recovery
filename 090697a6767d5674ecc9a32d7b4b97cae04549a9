@@ -318,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "81dc20e4_fb22058e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-30T04:05:40Z",
+      "side": 1,
+      "message": "I think this reserve here is more about avoiding memory relocation because we already know how large the vector will be.",
+      "parentUuid": "100e9c4f_e72f8645",
+      "range": {
+        "startLine": 1039,
+        "startChar": 2,
+        "endLine": 1039,
+        "endChar": 49
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6eb03865_f422ea23",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 14

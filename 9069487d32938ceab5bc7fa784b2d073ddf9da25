@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d47b1e91_be055c6d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-30T04:05:40Z",
+      "side": 1,
+      "message": "Probably shouldn\u0027t use auto for int types, it\u0027s not obvious if this is 32 bit or 64 bit, signed or unsigned, etc.",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 21
+      },
+      "revId": "9069487d32938ceab5bc7fa784b2d073ddf9da25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c8deb00_10fb5adb",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-30T04:05:40Z",
+      "side": 1,
+      "message": "Should you check find_normal here as well?",
+      "range": {
+        "startLine": 792,
+        "startChar": 4,
+        "endLine": 792,
+        "endChar": 6
+      },
+      "revId": "9069487d32938ceab5bc7fa784b2d073ddf9da25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

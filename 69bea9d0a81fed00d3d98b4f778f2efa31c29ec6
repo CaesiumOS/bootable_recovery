@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1608d411_75c427a8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-30T04:05:40Z",
+      "side": 1,
+      "message": "Ideally you should check which is actually causing the overlaps and then remove that, instead of doing it by trial and error.",
+      "parentUuid": "468ded10_9a778dd5",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286bc248_3d2f7c62",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -248,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "0d9264d5_cb8e87f5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-30T04:05:40Z",
+      "side": 1,
+      "message": "Then add a TODO?",
+      "parentUuid": "76c7bb86_b9af4e40",
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8e1f793_18c4a64d",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 13
@@ -283,6 +319,30 @@
       "side": 1,
       "message": "Currently there\u0027s no special handling for such case; so we will still go through the split process, but only one target image piece is constructed. Ideally we should get almost the same result if there\u0027s not much name change between src\u0026tgt.",
       "parentUuid": "d8e1f793_18c4a64d",
+      "range": {
+        "startLine": 1464,
+        "startChar": 8,
+        "endLine": 1464,
+        "endChar": 24
+      },
+      "revId": "69bea9d0a81fed00d3d98b4f778f2efa31c29ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760bee18_c98e5d6f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-30T04:05:40Z",
+      "side": 1,
+      "message": "some tests would be appreciated to make sure there\u0027s no regression",
+      "parentUuid": "762024fb_89100a65",
       "range": {
         "startLine": 1464,
         "startChar": 8,
