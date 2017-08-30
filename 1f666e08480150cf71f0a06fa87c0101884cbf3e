@@ -45,6 +45,29 @@
       "revId": "1f666e08480150cf71f0a06fa87c0101884cbf3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c1c1e1_45f81a45",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T22:58:25Z",
+      "side": 1,
+      "message": "This can be a uint64_t and thus leads to an overflow.",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 60
+      },
+      "revId": "1f666e08480150cf71f0a06fa87c0101884cbf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
