@@ -65,6 +65,24 @@
     },
     {
       "key": {
+        "uuid": "c09e6e43_b8c891f4",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "It will return true unless length is 0.",
+      "parentUuid": "79595761_5443c085",
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5371f0df_87e19558",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 14
@@ -76,6 +94,30 @@
       "writtenOn": "2017-08-29T21:50:13Z",
       "side": 1,
       "message": "The caller already asserts length \u003e 0?",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 3
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db9b306_16f04037",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5371f0df_87e19558",
       "range": {
         "startLine": 200,
         "startChar": 2,
@@ -111,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "64ef7e14_02524d0c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6057da49_4a1f1e97",
+      "range": {
+        "startLine": 867,
+        "startChar": 14,
+        "endLine": 867,
+        "endChar": 30
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa0e839e_0b613145",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 14
@@ -122,6 +188,30 @@
       "writtenOn": "2017-08-29T21:50:13Z",
       "side": 1,
       "message": "CHECK_LE\n\nhttps://android-review.googlesource.com/c/356251/1/libziparchive/zip_writer.cc#325",
+      "range": {
+        "startLine": 887,
+        "startChar": 4,
+        "endLine": 887,
+        "endChar": 86
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3cd7a4_0dbbb8df",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "Done, the type mismatch for size_t is annoying...",
+      "parentUuid": "fa0e839e_0b613145",
       "range": {
         "startLine": 887,
         "startChar": 4,
@@ -157,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "a0c3ba64_54893a96",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "We\u0027ll use the updated src_length. Since we\u0027re adding the source range based on the aligned size.",
+      "parentUuid": "b71ae57b_fd3059c7",
+      "range": {
+        "startLine": 894,
+        "startChar": 50,
+        "endLine": 894,
+        "endChar": 60
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d4c317e_45cd03bb",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 14
@@ -168,6 +282,30 @@
       "writtenOn": "2017-08-29T21:50:13Z",
       "side": 1,
       "message": "Empty the vector and change it to an assert by the end of the function to make it more useful?",
+      "range": {
+        "startLine": 1039,
+        "startChar": 2,
+        "endLine": 1039,
+        "endChar": 49
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100e9c4f_e72f8645",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4c317e_45cd03bb",
       "range": {
         "startLine": 1039,
         "startChar": 2,
@@ -203,6 +341,30 @@
     },
     {
       "key": {
+        "uuid": "09de90d5_59338a33",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb03865_f422ea23",
+      "range": {
+        "startLine": 1095,
+        "startChar": 68,
+        "endLine": 1095,
+        "endChar": 85
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50e6a2ff_e51f34da",
         "filename": "applypatch/include/applypatch/imgdiff_image.h",
         "patchSetId": 14
@@ -214,6 +376,30 @@
       "writtenOn": "2017-08-29T21:50:13Z",
       "side": 1,
       "message": "nit: Put it along with the other one at L235",
+      "range": {
+        "startLine": 248,
+        "startChar": 14,
+        "endLine": 248,
+        "endChar": 29
+      },
+      "revId": "090697a6767d5674ecc9a32d7b4b97cae04549a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe878c9_547fc535",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-08-30T01:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e6a2ff_e51f34da",
       "range": {
         "startLine": 248,
         "startChar": 14,
