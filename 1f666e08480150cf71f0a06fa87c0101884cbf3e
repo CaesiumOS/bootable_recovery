@@ -68,6 +68,30 @@
       "revId": "1f666e08480150cf71f0a06fa87c0101884cbf3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd95164a_4236c454",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1035212
+      },
+      "writtenOn": "2017-08-31T10:51:06Z",
+      "side": 1,
+      "message": "The result can be typecasted to int64_t to avoid overflow.\nint64_t can hold huge value (2^63) : 9,223,372,036,854,775,807 which is ~8388608 TB\nwhich practically is not possible for volume size.\n\nAlternatively, get_block_device_size() can return int64_t instead of u64.",
+      "parentUuid": "e4c1c1e1_45f81a45",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 60
+      },
+      "revId": "1f666e08480150cf71f0a06fa87c0101884cbf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
