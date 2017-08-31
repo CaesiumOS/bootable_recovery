@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78331258_11df1a78",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-08-31T23:43:21Z",
+      "side": 1,
+      "message": "How about just add this here?\n\nif (chunk.GetType() \u003d\u003d CHUNK_NORMAL \u0026\u0026 !find_normal) {\n  continue;\n}",
+      "revId": "f14502826fcc1b271ba50744519a70dccf80a870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
