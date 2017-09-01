@@ -92,6 +92,30 @@
       "revId": "1f666e08480150cf71f0a06fa87c0101884cbf3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3082d09b_8ae2b90c",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-01T20:06:38Z",
+      "side": 1,
+      "message": "I think for this function itself, we should put explicit checks instead of relying on practical values - otherwise some smarter compiler/analyzer would give warnings anyway.\n\nDo you think it makes sense to use the following?\n\nuint64_t block_device_size \u003d get_block_device_size(fd);\n\nif (block_device_size \u003c reserve_len || block_device_size \u003e std::numeric_limits\u003cint64_t\u003e::max()) {\n  computed_size \u003d 0;\n} else {\n  computed_size \u003d block_device_size - reserve_len;\n}",
+      "parentUuid": "fd95164a_4236c454",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 60
+      },
+      "revId": "1f666e08480150cf71f0a06fa87c0101884cbf3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
