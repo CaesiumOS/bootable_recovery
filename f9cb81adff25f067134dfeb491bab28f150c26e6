@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cfb0959_4f08a807",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c86169_d17a84ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "This excludes the case of no matching entry name, right?",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebee7b50_9dca3ed8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "\"each pair of split source / target images\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96250fea_d6ee2d7e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "ranges?",
+      "range": {
+        "startLine": 197,
+        "startChar": 76,
+        "endLine": 197,
+        "endChar": 82
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8830aa6_42a222e5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "\"a case\"",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 7
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e75af5_52c76836",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "CHECK_LE will dump this automatically",
+      "range": {
+        "startLine": 886,
+        "startChar": 32,
+        "endLine": 886,
+        "endChar": 86
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e941dd3c_f7dd317d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "nit: extremely",
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86abbdea_ded2f7d3",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "nit: use \"\u003d\u003d\" or \"is\"?",
+      "range": {
+        "startLine": 992,
+        "startChar": 37,
+        "endLine": 992,
+        "endChar": 38
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782e5be4_55213b3f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "For the new args, shall we just use long names (e.g. \"--block-limit\"/\"--block_limit\") to avoid the magic letters?",
+      "range": {
+        "startLine": 1420,
+        "startChar": 6,
+        "endLine": 1420,
+        "endChar": 15
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2ef686_82b7622e",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "nit: we",
+      "range": {
+        "startLine": 212,
+        "startChar": 93,
+        "endLine": 212,
+        "endChar": 95
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830036ad_22cb8720",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "These are not happening during a call to SplitZipModeImageWithLimit().",
+      "range": {
+        "startLine": 244,
+        "startChar": 66,
+        "endLine": 246,
+        "endChar": 45
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fbf6686_fe2d89dc",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-05T20:00:51Z",
+      "side": 1,
+      "message": "For both of the source and target, right? If so, \"move them into the given vectors\"?",
+      "range": {
+        "startLine": 265,
+        "startChar": 82,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
