@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ffbed858_95eb290d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cfb0959_4f08a807",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9c86169_d17a84ae",
         "filename": "/COMMIT_MSG",
         "patchSetId": 20
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-05T20:00:51Z",
       "side": 1,
       "message": "This excludes the case of no matching entry name, right?",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98a8c46_ea774fa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c86169_d17a84ae",
       "range": {
         "startLine": 21,
         "startChar": 29,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a0c24c9d_d91c8978",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebee7b50_9dca3ed8",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96250fea_d6ee2d7e",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 20
@@ -82,6 +154,30 @@
       "writtenOn": "2017-09-05T20:00:51Z",
       "side": 1,
       "message": "ranges?",
+      "range": {
+        "startLine": 197,
+        "startChar": 76,
+        "endLine": 197,
+        "endChar": 82
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f366cc4_233afcd1",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96250fea_d6ee2d7e",
       "range": {
         "startLine": 197,
         "startChar": 76,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9d581fe0_9dde6364",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8830aa6_42a222e5",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 7
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6e75af5_52c76836",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 20
@@ -128,6 +248,30 @@
       "writtenOn": "2017-09-05T20:00:51Z",
       "side": 1,
       "message": "CHECK_LE will dump this automatically",
+      "range": {
+        "startLine": 886,
+        "startChar": 32,
+        "endLine": 886,
+        "endChar": 86
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb320603_497c94e8",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e75af5_52c76836",
       "range": {
         "startLine": 886,
         "startChar": 32,
@@ -157,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "ae50a4bf_e30d2df5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e941dd3c_f7dd317d",
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86abbdea_ded2f7d3",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 20
@@ -168,6 +330,30 @@
       "writtenOn": "2017-09-05T20:00:51Z",
       "side": 1,
       "message": "nit: use \"\u003d\u003d\" or \"is\"?",
+      "range": {
+        "startLine": 992,
+        "startChar": 37,
+        "endLine": 992,
+        "endChar": 38
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491ad1c6_5296130e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86abbdea_ded2f7d3",
       "range": {
         "startLine": 992,
         "startChar": 37,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "3ac1086f_dc3a101d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782e5be4_55213b3f",
+      "range": {
+        "startLine": 1420,
+        "startChar": 6,
+        "endLine": 1420,
+        "endChar": 15
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca2ef686_82b7622e",
         "filename": "applypatch/include/applypatch/imgdiff_image.h",
         "patchSetId": 20
@@ -214,6 +424,30 @@
       "writtenOn": "2017-09-05T20:00:51Z",
       "side": 1,
       "message": "nit: we",
+      "range": {
+        "startLine": 212,
+        "startChar": 93,
+        "endLine": 212,
+        "endChar": 95
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44d8a68_4a544c5a",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca2ef686_82b7622e",
       "range": {
         "startLine": 212,
         "startChar": 93,
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "fc5f0030_986ed0ce",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830036ad_22cb8720",
+      "range": {
+        "startLine": 244,
+        "startChar": 66,
+        "endLine": 246,
+        "endChar": 45
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fbf6686_fe2d89dc",
         "filename": "applypatch/include/applypatch/imgdiff_image.h",
         "patchSetId": 20
@@ -260,6 +518,30 @@
       "writtenOn": "2017-09-05T20:00:51Z",
       "side": 1,
       "message": "For both of the source and target, right? If so, \"move them into the given vectors\"?",
+      "range": {
+        "startLine": 265,
+        "startChar": 82,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "f9cb81adff25f067134dfeb491bab28f150c26e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac33f12d_643ad66f",
+        "filename": "applypatch/include/applypatch/imgdiff_image.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-05T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fbf6686_fe2d89dc",
       "range": {
         "startLine": 265,
         "startChar": 82,
