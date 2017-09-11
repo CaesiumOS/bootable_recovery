@@ -45,6 +45,23 @@
       "revId": "3392b011f56ef36c159110be2c0b86dd80ee55b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d181c9e_117ce3f3",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-09-11T16:15:29Z",
+      "side": 1,
+      "message": "we should probably have a TemporaryFile::release for stuff like this. fdopen takes ownership of the fd, so you\u0027ll get a double close from code like this.",
+      "revId": "3392b011f56ef36c159110be2c0b86dd80ee55b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
