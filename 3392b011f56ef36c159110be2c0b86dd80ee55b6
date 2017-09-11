@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31da5c87_a5b8d9df",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-11T15:30:23Z",
+      "side": 1,
+      "message": "Shall we also handle the open streams like this?",
+      "range": {
+        "startLine": 410,
+        "startChar": 26,
+        "endLine": 410,
+        "endChar": 32
+      },
+      "revId": "3392b011f56ef36c159110be2c0b86dd80ee55b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69790238_5daea4e9",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-11T15:30:23Z",
+      "side": 1,
+      "message": "Shall we also use fdopen here (we should still fclose though)? Since TemporaryFile already gives an FD (temp_pipe.fd), we don\u0027t even need to re-fopen to get another?",
+      "range": {
+        "startLine": 488,
+        "startChar": 26,
+        "endLine": 488,
+        "endChar": 31
+      },
+      "revId": "3392b011f56ef36c159110be2c0b86dd80ee55b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
