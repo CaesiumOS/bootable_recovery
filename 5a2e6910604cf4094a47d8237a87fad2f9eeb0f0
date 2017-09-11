@@ -45,6 +45,30 @@
       "revId": "5a2e6910604cf4094a47d8237a87fad2f9eeb0f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "badfab10_fb241d3c",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-11T21:40:04Z",
+      "side": 1,
+      "message": "Done, will clean up its usage in other files in separate CLs.",
+      "parentUuid": "7b217b53_648c7bac",
+      "range": {
+        "startLine": 592,
+        "startChar": 30,
+        "endLine": 592,
+        "endChar": 41
+      },
+      "revId": "5a2e6910604cf4094a47d8237a87fad2f9eeb0f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
