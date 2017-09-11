@@ -16,6 +16,24 @@
       "revId": "7577965ba12ec2ea0df2e523cf335c9c8e5cfd16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71100157_b4aa9eb3",
+        "filename": "screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-11T17:42:46Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Constant_Names\nAll such variables with static storage duration (i.e. statics and globals, see Storage Duration for details) should be named this way. This convention is optional for variables of other storage classes, e.g. automatic variables, otherwise the usual variable naming rules apply.\n\nI guess it could fall into that \"optional\" category? Ideally I\u0027m hoping to move these vars to static constants (for the three above, excluding kDensity), because they\u0027re compile-time known constants. But I didn\u0027t find an easy way to handle target-specific UI libraries - they include screen_ui.h, but without defining -DTARGET_UI_... vars in their CFLAGS.",
+      "parentUuid": "b48553cf_a2a806fc",
+      "revId": "7577965ba12ec2ea0df2e523cf335c9c8e5cfd16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
