@@ -34,6 +34,24 @@
       "revId": "7577965ba12ec2ea0df2e523cf335c9c8e5cfd16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "542b268b_94d56e64",
+        "filename": "screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-09-11T18:31:33Z",
+      "side": 1,
+      "message": "it was the \"whose value is fixed for the duration of the program\" part i was wondering about.\n\nkDensity is computed at run-time, isn\u0027t it? based on the system property? or do you plan on extracting that at build time and hard-coding it.",
+      "parentUuid": "71100157_b4aa9eb3",
+      "revId": "7577965ba12ec2ea0df2e523cf335c9c8e5cfd16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
