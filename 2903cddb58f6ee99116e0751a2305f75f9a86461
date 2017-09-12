@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "829481f6_4361b32a",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-12T06:24:28Z",
+      "side": 1,
+      "message": "Just noticed this: this will give dangling pointers upon reaching L908.",
+      "range": {
+        "startLine": 905,
+        "startChar": 41,
+        "endLine": 906,
+        "endChar": 51
+      },
+      "revId": "2903cddb58f6ee99116e0751a2305f75f9a86461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
