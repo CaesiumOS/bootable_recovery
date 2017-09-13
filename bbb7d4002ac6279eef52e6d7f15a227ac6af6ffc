@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f5579d5_b31a0f30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T01:10:34Z",
+      "side": 1,
+      "message": "Is this a required step to make the split working? Or is this only for debugging purpose? If former, we should mandate the flag if seeing --block-limit?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "bbb7d4002ac6279eef52e6d7f15a227ac6af6ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c08b41_9d3ce60f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T01:10:34Z",
+      "side": 1,
+      "message": "oversized (and L1194)",
+      "range": {
+        "startLine": 1118,
+        "startChar": 100,
+        "endLine": 1118,
+        "endChar": 101
+      },
+      "revId": "bbb7d4002ac6279eef52e6d7f15a227ac6af6ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6359bcc9_7625d66f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T01:10:34Z",
+      "side": 1,
+      "message": "Shall we reserve a version number line at the beginning?",
+      "range": {
+        "startLine": 1130,
+        "startChar": 5,
+        "endLine": 1130,
+        "endChar": 11
+      },
+      "revId": "bbb7d4002ac6279eef52e6d7f15a227ac6af6ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c639c44_988041df",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T01:10:34Z",
+      "side": 1,
+      "message": "Can you document the format (along with the \"large APK split\" general flow) in the file-level doc at L121?",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 50
+      },
+      "revId": "bbb7d4002ac6279eef52e6d7f15a227ac6af6ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1fde385_95b3682a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T01:10:34Z",
+      "side": 1,
+      "message": "nit: not aligned",
+      "range": {
+        "startLine": 1492,
+        "startChar": 10,
+        "endLine": 1492,
+        "endChar": 23
+      },
+      "revId": "bbb7d4002ac6279eef52e6d7f15a227ac6af6ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
