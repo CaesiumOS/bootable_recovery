@@ -652,6 +652,7 @@ TEST_F(UpdaterTest, brotli_new_data) {
   std::string script_new_data =
       "block_image_update(\"" + std::string(update_file.path) +
       R"(", package_extract_file("transfer_list"), "new.dat.br", "patch_data"))";
+  ASSERT_TRUE(updater_info.package_zip != nullptr);
   expect("t", script_new_data.c_str(), kNoCause, &updater_info);
 
   std::string updated_content;
