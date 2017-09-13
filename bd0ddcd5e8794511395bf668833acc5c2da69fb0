@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9452dbdd_888f6c5a",
+        "filename": "common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T21:05:01Z",
+      "side": 1,
+      "message": "Oh sorry I didn\u0027t notice the comment before clicking the button :/\n\nAre you saying using \"static constexpr\" vs \"constexpr\" here (because you have also put L26 as part of the comment)? I\u0027m under the impression that using \"static constexpr\" is only to explicitly express that \"internal\" intent (and align with existing \"static const\"). But otherwise, it\u0027s just no-op in this case?",
+      "parentUuid": "1d2f79dd_7070309c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "bd0ddcd5e8794511395bf668833acc5c2da69fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8443cc8c_5a2de21a",
         "filename": "recovery.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-13T20:55:51Z",
       "side": 1,
       "message": "Forgot to submit this..... So we don\u0027t actually need RECOVERY_API_VERSION later? To change the version, we now need to do that in both common.h and .mk files.",
+      "range": {
+        "startLine": 130,
+        "startChar": 32,
+        "endLine": 130,
+        "endChar": 57
+      },
+      "revId": "bd0ddcd5e8794511395bf668833acc5c2da69fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8efe2308_6f13074c",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-13T21:05:01Z",
+      "side": 1,
+      "message": "Yes, we have to change both of the Android.mk and common.h (and the assertion here is to ensure that consistency). Because we can\u0027t kill the one in Android.mk (used by Makefile), and I don\u0027t want to use macro in the cpp code (error-prone)...",
+      "parentUuid": "8443cc8c_5a2de21a",
       "range": {
         "startLine": 130,
         "startChar": 32,
