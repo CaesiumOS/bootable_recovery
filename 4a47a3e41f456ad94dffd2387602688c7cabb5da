@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e19230c_05f0cc3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-09-20T15:23:12Z",
+      "side": 1,
+      "message": "i wonder if we should make the up/down buttons cycle through locales during the graphics test?",
+      "revId": "4a47a3e41f456ad94dffd2387602688c7cabb5da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
