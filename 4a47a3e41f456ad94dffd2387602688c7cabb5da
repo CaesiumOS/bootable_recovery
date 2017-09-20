@@ -16,6 +16,24 @@
       "revId": "4a47a3e41f456ad94dffd2387602688c7cabb5da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33f9c35a_a472f74e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-20T18:24:13Z",
+      "side": 1,
+      "message": "Good idea; will make the change in a separate CL",
+      "parentUuid": "2e19230c_05f0cc3c",
+      "revId": "4a47a3e41f456ad94dffd2387602688c7cabb5da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
