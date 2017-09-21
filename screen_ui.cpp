@@ -32,6 +32,7 @@
 #include <unistd.h>
 
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <android-base/logging.h>
@@ -256,6 +257,81 @@ void ScreenRecoveryUI::SetColor(UIElement e) const {
       gr_color(255, 255, 255, 255);
       break;
   }
+}
+
+int ScreenRecoveryUI::SelectAndShowBackgroundText(const std::vector<std::string>& locales_entries,
+                                                  int sel) {
+  if (sel < 0) {
+    sel = locales_entries.size() - 1;
+  } else {
+    sel = sel % locales_entries.size();
+  }
+  SetLocale(locales_entries[sel].c_str());
+  std::vector<std::pair<std::string, GRSurface*>> surfaces{ { "erasing_text", nullptr },
+                                                            { "error_text", nullptr },
+                                                            { "installing_text", nullptr },
+                                                            { "no_command_text", nullptr } };
+  for (auto& p : surfaces) {
+    LoadLocalizedBitmap(p.first.c_str(), &p.second);
+  }
+
+  ClearText();
+  pthread_mutex_lock(&updateMutex);
+  gr_color(0, 0, 0, 255);
+  gr_clear();
+
+  int text_y = kMarginHeight;
+  int text_x = kMarginWidth;
+  int line_spacing = gr_sys_font()->char_height;  // Put some extra space between images.
+  // Write the header and descriptive texts.
+  SetColor(INFO);
+  std::string header = "Test background text image";
+  text_y += DrawTextLine(text_x, text_y, header.c_str(), true);
+  std::string locale_selection = android::base::StringPrintf(
+      "Current locale: %s, %d/%zu", locales_entries[sel].c_str(), sel, locales_entries.size());
+  const char* instruction[] = { locale_selection.c_str(),
+                                "Use volume up/down to switch locales and power to exit.", nullptr };
+  text_y += DrawWrappedTextLines(text_x, text_y, instruction);
+
+  // Iterate through the text images and display them in order for the current locale.
+  for (auto& p : surfaces) {
+    text_y += line_spacing;
+    SetColor(LOG);
+    text_y += DrawTextLine(text_x, text_y, p.first.c_str(), false);
+    gr_color(255, 255, 255, 255);
+    gr_texticon(text_x, text_y, p.second);
+    text_y += gr_get_height(p.second);
+  }
+  // Update the whole screen.
+  gr_flip();
+  pthread_mutex_unlock(&updateMutex);
+
+  // Clean up the loaded text image.
+  for (auto& p : surfaces) {
+    if (p.second) free(p.second);
+  }
+  return sel;
+}
+
+void ScreenRecoveryUI::CheckBackgroundTextImages(const std::string& saved_locale) {
+  // Load a list of locales embedded in one of the resource files.
+  std::vector<std::string> locales_entries = get_locales_in_png("installing_text");
+  int selected = 0;
+  SelectAndShowBackgroundText(locales_entries, selected);
+
+  FlushKeys();
+  while (true) {
+    int key = WaitKey();
+    if (key == KEY_POWER || key == KEY_ENTER) {
+      break;
+    } else if (key == KEY_UP || key == KEY_VOLUMEUP) {
+      selected = SelectAndShowBackgroundText(locales_entries, --selected);
+    } else if (key == KEY_DOWN || key == KEY_VOLUMEDOWN) {
+      selected = SelectAndShowBackgroundText(locales_entries, ++selected);
+    }
+  }
+
+  SetLocale(saved_locale);
 }
 
 int ScreenRecoveryUI::DrawHorizontalRule(int y) const {
