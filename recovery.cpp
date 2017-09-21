@@ -982,6 +982,26 @@ static void choose_recovery_file(Device* device) {
   }
 }
 
+static std::vector<std::string> locales_list =
+    {"af", "am", "ar", "az", "be", "bg", "bn", "bs", "b+sr+Latn", "ca", "cs", "da", "de", "el",
+     "en-rAU", "en-rGB", "en-rIN", "es", "es-rUS", "et", "eu", "fa", "fi", "fr", "fr-rCA", "gl",
+     "gu", "hi", "hr", "hu", "hy", "in", "is", "it", "iw", "ja", "ka", "kk", "km", "kn", "ko", "ky",
+     "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "my", "nb", "ne", "nl", "pa", "pl", "pt",
+     "pt-rBR", "pt-rPT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th",
+     "tl", "tr", "uk", "ur", "uz", "vi", "zh-rCN", "zh-rHK", "zh-rTW", "zu",
+    };
+
+static void graphic_test_rotate_locales() {
+  ScreenRecoveryUI* screen_ui = reinterpret_cast<ScreenRecoveryUI*>(ui);
+
+  for (const auto& loc : locales_list) {
+    screen_ui->SetLocale(loc);
+    ui->SetBackground(RecoveryUI::INSTALLING_UPDATE);
+    usleep(500000);
+  }
+  screen_ui->SetLocale(locale);
+};
+
 static void run_graphics_test() {
   // Switch to graphics screen.
   ui->ShowText(false);
@@ -998,6 +1018,8 @@ static void run_graphics_test() {
 
   ui->SetBackground(RecoveryUI::ERASING);
   sleep(1);
+
+  graphic_test_rotate_locales();
 
   // Calling SetBackground() after SetStage() to trigger a redraw.
   ui->SetStage(1, 3);
