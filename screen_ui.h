@@ -80,6 +80,8 @@ class ScreenRecoveryUI : public RecoveryUI {
 
   void SetColor(UIElement e) const;
 
+  void SetLocale(const std::string&);
+
  protected:
   // The margin that we don't want to use for showing texts (e.g. round screen, or screen with
   // rounded corners).
@@ -196,9 +198,6 @@ class ScreenRecoveryUI : public RecoveryUI {
   bool rtl_locale_;
 
   pthread_mutex_t updateMutex;
-
- private:
-  void SetLocale(const std::string&);
 };
 
 #endif  // RECOVERY_UI_H
