@@ -80,6 +80,8 @@ class ScreenRecoveryUI : public RecoveryUI {
 
   void SetColor(UIElement e) const;
 
+  void ReloadBackgroundTextWithLocale(const std::string& locale, bool security_update = false);
+
  protected:
   // The margin that we don't want to use for showing texts (e.g. round screen, or screen with
   // rounded corners).

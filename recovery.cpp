@@ -1025,6 +1025,37 @@ static void run_graphics_test() {
   ui->ShowText(true);
 }
 
+static void graphic_test_chose_rocales(Device* device) {
+  std::vector<std::string> locales_entries = {
+    "Back", "en-US", "af", "am",    "ar",    "az",      "be",    "bg",    "bn", "bs", "ca", "cs",
+    "da",   "de",    "el", "en-AU", "en-GB", "en-IN",   "es",    "es-US", "et", "eu", "fa", "fi",
+    "fr",   "fr-CA", "gl", "gu",    "hi",    "hr",      "hu",    "hy",    "in", "is", "it", "iw",
+    "ja",   "ka",    "kk", "km",    "kn",    "ko",      "ky",    "lo",    "lt", "lv", "mk", "ml",
+    "mn",   "mr",    "ms", "my",    "nb",    "ne",      "nl",    "pa",    "pl", "pt", "ro", "ru",
+    "si",   "sk",    "sl", "sq",    "sr",    "sr-Latn", "sv",    "sw",    "ta", "te", "th", "tl",
+    "tr",   "uk",    "ur", "uz",    "vi",    "zh-CN",   "zh-HK", "zh-TW", "zu",
+  };
+
+  std::vector<const char*> menu_entries(locales_entries.size());
+  std::transform(locales_entries.cbegin(), locales_entries.cend(), menu_entries.begin(),
+                 [](const std::string& entry) { return entry.c_str(); });
+  menu_entries.push_back(nullptr);
+
+  const char* header[] = { "Select the locale for graphic test", nullptr };
+
+  ScreenRecoveryUI* screen_ui = reinterpret_cast<ScreenRecoveryUI*>(ui);
+  int item = 0;
+  while (true) {
+    item = get_menu_selection(header, menu_entries.data(), true, item, device);
+    if (locales_entries[item] == "Back") break;
+
+    screen_ui->ReloadBackgroundTextWithLocale(locales_entries[item].c_str());
+    run_graphics_test();
+  }
+
+  screen_ui->ReloadBackgroundTextWithLocale(locale);
+};
+
 // How long (in seconds) we wait for the fuse-provided package file to
 // appear, before timing out.
 #define SDCARD_INSTALL_TIMEOUT 10
@@ -1188,7 +1219,7 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         break;
 
       case Device::RUN_GRAPHICS_TEST:
-        run_graphics_test();
+        graphic_test_chose_rocales(device);
         break;
 
       case Device::MOUNT_SYSTEM:

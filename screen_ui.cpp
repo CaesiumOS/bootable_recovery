@@ -258,6 +258,19 @@ void ScreenRecoveryUI::SetColor(UIElement e) const {
   }
 }
 
+void ScreenRecoveryUI::ReloadBackgroundTextWithLocale(const std::string& locale,
+                                                      bool security_update) {
+  SetLocale(locale);
+  if (security_update) {
+    LoadLocalizedBitmap("installing_security_text", &installing_text);
+  } else {
+    LoadLocalizedBitmap("installing_text", &installing_text);
+  }
+  LoadLocalizedBitmap("erasing_text", &erasing_text);
+  LoadLocalizedBitmap("no_command_text", &no_command_text);
+  LoadLocalizedBitmap("error_text", &error_text);
+}
+
 int ScreenRecoveryUI::DrawHorizontalRule(int y) const {
   gr_fill(0, y + 4, gr_fb_width(), y + 6);
   return 8;
