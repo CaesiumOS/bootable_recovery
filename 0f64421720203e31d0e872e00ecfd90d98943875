@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60452e0a_d96f2d2f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "pairs of pieces?",
+      "range": {
+        "startLine": 110,
+        "startChar": 51,
+        "endLine": 110,
+        "endChar": 57
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403380a6_60ecb401",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "files",
+      "range": {
+        "startLine": 110,
+        "startChar": 33,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6defec05_58d6da65",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "into",
+      "range": {
+        "startLine": 111,
+        "startChar": 76,
+        "endLine": 111,
+        "endChar": 80
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891cd009_911aa26b",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 14
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e9040d_066ee50c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "Not clear to me: does it mean \"otherwise we will skip this trunk and later do bsdiff between all the skipped trunks and the whole source image\"?",
+      "range": {
+        "startLine": 123,
+        "startChar": 75,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4ec229_024f6944",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "source",
+      "range": {
+        "startLine": 128,
+        "startChar": 82,
+        "endLine": 128,
+        "endChar": 89
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19de3457_b4c95c96",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 129,
+        "startChar": 27,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a55dee_b4f5d37e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "This is unclear: is it a required step to do the split? If so, why do we want to \"get back the original target image\"? Or is it just for validation purpose?\n\nCan we also explain the handling of the aforementioned unnamed trunks?",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 132,
+        "endChar": 61
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6c611f_fcbe4a63",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "This looks closer to \"Concat\" (concatenate) to me",
+      "range": {
+        "startLine": 140,
+        "startChar": 3,
+        "endLine": 140,
+        "endChar": 9
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c17040d_667030aa",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "static_assert VERSION \u003c\u003d 9? Otherwise \u0027IMGDIFFxx\u0027 won\u0027t be 8-byte long",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 35
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75a6caed_e2f33835",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "\"IMGDIFF header\" or the actual string?",
+      "range": {
+        "startLine": 542,
+        "startChar": 30,
+        "endLine": 542,
+        "endChar": 38
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270bd101_48f305c4",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "Is this supposed to be consistent with L1211?",
+      "range": {
+        "startLine": 1152,
+        "startChar": 5,
+        "endLine": 1152,
+        "endChar": 29
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43881ce_5abdf2d6",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "This differs from all the comments (which are implying comma-separated format)",
+      "range": {
+        "startLine": 1179,
+        "startChar": 9,
+        "endLine": 1179,
+        "endChar": 19
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf365884_8a31f99c",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-21T07:00:41Z",
+      "side": 1,
+      "message": "\"block-limit\" to be consistent with \"split-info\"? Or use descriptive words without underscore.",
+      "range": {
+        "startLine": 1545,
+        "startChar": 77,
+        "endLine": 1545,
+        "endChar": 91
+      },
+      "revId": "0f64421720203e31d0e872e00ecfd90d98943875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
