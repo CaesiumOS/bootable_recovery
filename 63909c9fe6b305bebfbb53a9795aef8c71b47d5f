@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "450a57c2_24d16dce",
+        "filename": "device.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb5f420_8e8e4af6",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e25f1a42_09dec557",
         "filename": "minui/include/minui/minui.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T04:49:48Z",
       "side": 1,
       "message": "include \u003cvector\u003e",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 11
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80da63ce_fa1f4978",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e25f1a42_09dec557",
       "range": {
         "startLine": 133,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2f06d6c1_62acf991",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae7d3896_6881aec5",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 16
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36cbf9d4_65228f1e",
         "filename": "minui/resources.cpp",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7b6a83e1_aa0eae2b",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36cbf9d4_65228f1e",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 405,
+        "endChar": 33
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "882d6472_f9954b74",
         "filename": "recovery.cpp",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2017-09-26T04:49:48Z",
       "side": 1,
       "message": "static_cast",
+      "range": {
+        "startLine": 1195,
+        "startChar": 38,
+        "endLine": 1195,
+        "endChar": 54
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30d6a15_d5ad9d35",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882d6472_f9954b74",
       "range": {
         "startLine": 1195,
         "startChar": 38,
@@ -163,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "a3550230_e7283fe4",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3761ed5_bca93350",
+      "range": {
+        "startLine": 269,
+        "startChar": 32,
+        "endLine": 269,
+        "endChar": 40
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60fd0075_8070f485",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8770e4ec_9ac22852",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 4
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f18d952f_8918bb21",
         "filename": "screen_ui.cpp",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2017-09-26T04:49:48Z",
       "side": 1,
       "message": "too long",
+      "range": {
+        "startLine": 293,
+        "startChar": 100,
+        "endLine": 293,
+        "endChar": 101
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7629f7_d8f6cb79",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18d952f_8918bb21",
       "range": {
         "startLine": 293,
         "startChar": 100,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "f3b8e4c7_5122d5da",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done. hmm, since gr_texticon takes GrSurface*; how does const pair\u003c\u003e give a non const pointer.",
+      "parentUuid": "ef01a6c0_46f420ef",
+      "range": {
+        "startLine": 297,
+        "startChar": 7,
+        "endLine": 297,
+        "endChar": 11
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60960958_a8f3c8fe",
         "filename": "screen_ui.cpp",
         "patchSetId": 4
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "3e98091d_b9568519",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done. it doesn\u0027t pair nicely with c style codes...",
+      "parentUuid": "60960958_a8f3c8fe",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 33
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3958289c_5a0541a5",
         "filename": "screen_ui.cpp",
         "patchSetId": 4
@@ -243,6 +483,30 @@
       "writtenOn": "2017-09-26T04:49:48Z",
       "side": 1,
       "message": "Since get_locales_in_png() could return empty vector, we should check the result before using.",
+      "range": {
+        "startLine": 318,
+        "startChar": 45,
+        "endLine": 318,
+        "endChar": 63
+      },
+      "revId": "63909c9fe6b305bebfbb53a9795aef8c71b47d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5789ec33_2ad5837d",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-26T19:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3958289c_5a0541a5",
       "range": {
         "startLine": 318,
         "startChar": 45,
