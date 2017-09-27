@@ -75,7 +75,17 @@ import java.util.Locale;
 public class Main extends Activity {
     private static final String TAG = "RecoveryL10N";
 
+    private static final HashMap<Integer, String> pathMap = new HashMap<Integer, String>();
+    static {
+        pathMap.put(R.string.recovery_installing, "installing_text.png");
+        pathMap.put(R.string.recovery_erasing, "erasing_text.png");
+        pathMap.put(R.string.recovery_no_command, "no_command_text.png");
+        pathMap.put(R.string.recovery_error, "error_text.png");
+        pathMap.put(R.string.recovery_installing_security, "installing_security_text.png");
+    }
+
     HashMap<Locale, Bitmap> savedBitmaps;
+    HashMap<Locale, String> savedText;
     TextView mText;
     int mStringId = R.string.recovery_installing;
 
@@ -91,6 +101,7 @@ public class Main extends Activity {
         }
 
         public void run() {
+            savedText.put(thisLocale, mText.getText().toString());
             Bitmap b = mText.getDrawingCache();
             savedBitmaps.put(thisLocale, b.copy(Bitmap.Config.ARGB_8888, false));
 
@@ -125,6 +136,7 @@ public class Main extends Activity {
         setContentView(R.layout.main);
 
         savedBitmaps = new HashMap<Locale, Bitmap>();
+        savedText = new HashMap<Locale, String>();
 
         Spinner spinner = (Spinner) findViewById(R.id.which);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
@@ -197,6 +209,7 @@ public class Main extends Activity {
     }
 
     private void startSequence(Runnable firstRun, Locale firstLocale) {
+        savedText.clear();
         savedBitmaps.clear();
         switchTo(firstLocale);
         mText.postDelayed(firstRun, 200);
@@ -221,25 +234,33 @@ public class Main extends Activity {
     }
 
     private void mergeBitmaps(final Locale[] locales) {
-        HashMap<String, Integer> countByLanguage = new HashMap<String, Integer>();
+        HashMap<String, Locale> localeCatchMap = new HashMap<String, Locale>();
+        for (Locale loc : locales) {
+            // Update the last country as the catch-all for a given language.
+            localeCatchMap.put(loc.getLanguage(), loc);
+        }
 
         int height = 2;
         int width = 10;
         int maxHeight = 0;
+        ArrayList<Locale> outputLocales = new ArrayList<Locale>();
         for (Locale loc : locales) {
+            String localeText = savedText.get(loc);
+            Locale localeCatch = localeCatchMap.get(loc.getLanguage());
+            // Skip adding the locale if it has the same text as the one of localeCatch.
+            if (loc != localeCatch &&
+                localeText == savedText.get(localeCatch)) {
+              Log.i(TAG, "Skip writing " + loc);
+              continue;
+            }
+
+            outputLocales.add(loc);
             Bitmap b = savedBitmaps.get(loc);
             int h = b.getHeight();
             int w = b.getWidth();
             height += h+1;
             if (h > maxHeight) maxHeight = h;
             if (w > width) width = w;
-
-            String lang = loc.getLanguage();
-            if (countByLanguage.containsKey(lang)) {
-                countByLanguage.put(lang, countByLanguage.get(lang)+1);
-            } else {
-                countByLanguage.put(lang, 1);
-            }
         }
 
         Log.i(TAG, "output bitmap is " + width + " x " + height);
@@ -248,8 +269,17 @@ public class Main extends Activity {
         int[] pixels = new int[maxHeight * width];
 
         int p = 0;
-        for (Locale loc : locales) {
+        for (Locale loc : outputLocales) {
             Bitmap bm = savedBitmaps.get(loc);
+
+            // Make the last country variant for a given language be
+            // the catch-all for that language (because recovery will
+            // take the first one that matches).
+            String lang = loc.getLanguage();
+            if (loc !=localeCatchMap.get(lang)) {
+              lang = loc.toLanguageTag();
+            }
+
             int h = bm.getHeight();
             int w = bm.getWidth();
 
@@ -291,14 +321,6 @@ public class Main extends Activity {
                 }
             }
 
-            // Make the last country variant for a given language be
-            // the catch-all for that language (because recovery will
-            // take the first one that matches).
-            String lang = loc.getLanguage();
-            if (countByLanguage.get(lang) > 1) {
-                countByLanguage.put(lang, countByLanguage.get(lang)-1);
-                lang = loc.toString();
-            }
             int tw = right - left;
             Log.i(TAG, "encoding \"" + loc + "\" as \"" + lang + "\": " + tw + " x " + h);
             byte[] langBytes = lang.getBytes();
@@ -329,7 +351,7 @@ public class Main extends Activity {
         out.setPixel(4, p, colorFor(0));
         p++;
 
-        saveBitmap(out, "text-out.png");
-        Log.i(TAG, "wrote text-out.png");
+        saveBitmap(out, pathMap.get(mStringId));
+        Log.i(TAG, "wrote " + pathMap.get(mStringId));
     }
 }
