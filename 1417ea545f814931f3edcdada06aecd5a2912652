@@ -22,6 +22,30 @@
       "revId": "1417ea545f814931f3edcdada06aecd5a2912652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac487726_750ce551",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-09-28T23:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30744e66_92d37ffa",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "1417ea545f814931f3edcdada06aecd5a2912652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
