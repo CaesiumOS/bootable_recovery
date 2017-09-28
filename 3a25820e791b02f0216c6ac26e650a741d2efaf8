@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "3ed96689_f6315a0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "you needs a grammar checker...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f36b24_3e17d5c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "and a spelll checker...",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9491f011_645bd3f5",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Function_Names\n\nIt\u0027s not required, but I found width() being more cleaner for getters.",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d19d54_5eebddc8",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "any reason this and L74 not being const?",
+      "range": {
+        "startLine": 70,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1d9f0c7_d10e02ff",
         "filename": "minui/resources.cpp",
         "patchSetId": 3
@@ -16,6 +108,167 @@
       "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6b2e4b_e021e01d",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "move inline?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5107ba6d_80e289a8",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "nit: clean up the name",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0795bb_623f0b96",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "Why do we want a separate Init function as opposed to taking name in ctor? A PngReader without a given filename doesn\u0027t look valid at all. Implement operator bool() and add error_code()?\n\nPngReader png(name);\nif (!png) return png.error_code();",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 32
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00527be3_76d64c5a",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "Move down (to L292?)",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 32
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c634c56b_baf28bbf",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "This is changed from png_uint_32 to unsigned int?",
+      "range": {
+        "startLine": 454,
+        "startChar": 7,
+        "endLine": 454,
+        "endChar": 19
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cddddab_d97de4cf",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "Because of the png_read_row() calls here, the \"PngReader\" doesn\u0027t look like an actual reader to me.",
+      "range": {
+        "startLine": 475,
+        "startChar": 8,
+        "endLine": 475,
+        "endChar": 20
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d636eb0_3075e15e",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T05:34:59Z",
+      "side": 1,
+      "message": "This is no-op?",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 12
+      },
+      "revId": "3a25820e791b02f0216c6ac26e650a741d2efaf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
