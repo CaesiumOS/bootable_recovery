@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dedc7c3_656802ff",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T19:15:18Z",
+      "side": 1,
+      "message": "Would prefer only using same-line style for trivial cases (e.g. break, return etc). Can you move this case to {} blocks?",
+      "range": {
+        "startLine": 380,
+        "startChar": 33,
+        "endLine": 380,
+        "endChar": 90
+      },
+      "revId": "80c4ec9ffdc7390e360d12c3fa4f6488c6d1400a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8542e875_21edf86a",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T19:15:18Z",
+      "side": 1,
+      "message": "nit: too long\n\nI should have fixed the clang-format issue in AOSP (https://android-review.googlesource.com/c/platform/bootable/recovery/+/495151)... Can you run that clang-format again?\n\n(Also https://android-review.googlesource.com/c/platform/bootable/recovery/+/495038 is coming, which will check clang-format automatically)",
+      "range": {
+        "startLine": 128,
+        "startChar": 100,
+        "endLine": 128,
+        "endChar": 101
+      },
+      "revId": "80c4ec9ffdc7390e360d12c3fa4f6488c6d1400a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
