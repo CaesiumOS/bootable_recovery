@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12cca509_dac3edfa",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T19:02:02Z",
+      "side": 1,
+      "message": "This changes the behavior? GetCurrentText() will abort() on currentIcon \u003d\u003d NONE",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 45
+      },
+      "revId": "9f87ca70e08c058d611fa79170f5f6dc8ea8d650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab94574_b001d266",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T19:02:02Z",
+      "side": 1,
+      "message": "nit: excess blank line",
+      "revId": "9f87ca70e08c058d611fa79170f5f6dc8ea8d650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c79c9d0_f56d37ba",
+        "filename": "screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-28T19:02:02Z",
+      "side": 1,
+      "message": "nit: excess blank line",
+      "revId": "9f87ca70e08c058d611fa79170f5f6dc8ea8d650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
