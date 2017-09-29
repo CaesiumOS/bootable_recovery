@@ -22,6 +22,30 @@
       "revId": "d33b2f86b79573ccf73fd211d0813b2663fafd38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b42a5f_5fb5588e",
+        "filename": "otafault/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-29T18:17:39Z",
+      "side": 0,
+      "message": "Would be necessary if we want to run this binary under recovery (where we may not have common shared libs like libc/libm/libdl).\n\nThis particular target (test.cpp) actually looks like a trivial test against libotafault. We may possibly move or convert it to unit tests (under tests/) to make it actually useful...",
+      "parentUuid": "598bc795_27e8f074",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "d33b2f86b79573ccf73fd211d0813b2663fafd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

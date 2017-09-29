@@ -22,6 +22,30 @@
       "revId": "9a4136890ec7fbc333fa30c5feb32fa59f234160",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e78f2ab4_a42a2242",
+        "filename": "otafault/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-09-29T18:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6f223e_e8456f9f",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "9a4136890ec7fbc333fa30c5feb32fa59f234160",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
