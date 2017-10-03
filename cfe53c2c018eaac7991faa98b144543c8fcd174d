@@ -16,6 +16,24 @@
       "revId": "cfe53c2c018eaac7991faa98b144543c8fcd174d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0393b94_480a0d46",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-03T22:20:16Z",
+      "side": 1,
+      "message": "Double checked the file and confirmed there\u0027s no extra space. They actually differ by the newline. The original version doesn\u0027t have the newline char (it\u0027s ending with 0x7d \u0027}\u0027 directly, without 0x0a \u0027\\n\u0027), which is not following the standard and the convention (the ones prior to C++11). I didn\u0027t fix this intentionally though - probably it\u0027s added by my editor automatically.\n\nSince having newline would make both of old and new standards happy, I think it\u0027s better to have that 0x0a char...",
+      "parentUuid": "6618f294_a2455e4d",
+      "revId": "cfe53c2c018eaac7991faa98b144543c8fcd174d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
