@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6618f294_a2455e4d",
+        "filename": "otautil/ThermalUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-03T21:49:41Z",
+      "side": 1,
+      "message": "extra spaces?",
+      "revId": "cfe53c2c018eaac7991faa98b144543c8fcd174d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
