@@ -16,6 +16,24 @@
       "revId": "6fc948dc2daa8fe323021c0ddcd6a06222a1c45b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07614709_f3307c93",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-06T18:51:31Z",
+      "side": 1,
+      "message": "True... I should revert the seed part.",
+      "parentUuid": "4fca76d4_7917bc6c",
+      "revId": "6fc948dc2daa8fe323021c0ddcd6a06222a1c45b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
