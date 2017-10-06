@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -26,6 +27,7 @@
 #include <vector>
 
 #include <android-base/file.h>
+#include <android-base/logging.h>
 #include <android-base/properties.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
@@ -595,6 +597,9 @@ TEST_F(UpdaterTest, brotli_new_data) {
   // Add a brotli compressed new data entry.
   ASSERT_EQ(0, zip_writer.StartEntry("new.dat.br", 0));
 
+  unsigned int seed = static_cast<unsigned int>(time(nullptr));
+  srand(seed);
+  LOG(INFO) << "Generating 100 blocks of random data with seed " << seed;
   auto generator = []() { return rand() % 128; };
   // Generate 100 blocks of random data.
   std::string brotli_new_data;
@@ -639,6 +644,7 @@ TEST_F(UpdaterTest, brotli_new_data) {
   ZipArchiveHandle handle;
   ASSERT_EQ(0, OpenArchiveFromMemory(map.addr, map.length, zip_file.path, &handle));
 
+  LOG(INFO) << "Mapped " << map.length << " bytes data at " << static_cast<void*>(map.addr);
   // Set up the handler, command_pipe, patch offset & length.
   UpdaterInfo updater_info;
   updater_info.package_zip = handle;
