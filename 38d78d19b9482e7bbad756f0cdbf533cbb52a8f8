@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "882a575b_35b3d595",
+        "filename": "edify/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-09T18:56:42Z",
+      "side": 1,
+      "message": "PS2 added the host module (for libimgpatch)",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "38d78d19b9482e7bbad756f0cdbf533cbb52a8f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
