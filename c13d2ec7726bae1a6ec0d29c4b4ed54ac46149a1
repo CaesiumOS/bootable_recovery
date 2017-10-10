@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "382f1018_50e159b2",
+        "filename": "otautil/SysUtil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-10-10T18:19:56Z",
+      "side": 1,
+      "message": "this was true before, but note that size_t start is a smaller type than a 64-bit off_t on LP32.",
+      "revId": "c13d2ec7726bae1a6ec0d29c4b4ed54ac46149a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
