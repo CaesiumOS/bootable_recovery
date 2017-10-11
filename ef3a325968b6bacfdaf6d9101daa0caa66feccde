@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19b689ac_054a589a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-11T18:20:51Z",
+      "side": 1,
+      "message": "nit: line too long",
+      "range": {
+        "startLine": 325,
+        "startChar": 97,
+        "endLine": 325,
+        "endChar": 112
+      },
+      "revId": "ef3a325968b6bacfdaf6d9101daa0caa66feccde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "420cf464_280d773a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-11T18:20:51Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1098,
+        "startChar": 100,
+        "endLine": 1098,
+        "endChar": 108
+      },
+      "revId": "ef3a325968b6bacfdaf6d9101daa0caa66feccde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
