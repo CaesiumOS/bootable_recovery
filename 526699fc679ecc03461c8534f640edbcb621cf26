@@ -22,6 +22,30 @@
       "revId": "526699fc679ecc03461c8534f640edbcb621cf26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "666b9f00_5575271a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2017-10-11T23:28:38Z",
+      "side": 1,
+      "message": "I think this is fine, update_engine in Chrome OS also doesn\u0027t depends on imgdiff anymore, I\u0027ll delete the imgdiff ebuild there.",
+      "parentUuid": "7222b4cc_99f3b264",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "526699fc679ecc03461c8534f640edbcb621cf26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
