@@ -16,6 +16,24 @@
       "revId": "a1fd5a6202f4b674c08c5e49cbe65f11bbf2f568",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ca55151_8627e7b5",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-11T23:38:30Z",
+      "side": 1,
+      "message": "Yes, that looks better. Updated in PS3.",
+      "parentUuid": "8adde773_ef93d015",
+      "revId": "a1fd5a6202f4b674c08c5e49cbe65f11bbf2f568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
