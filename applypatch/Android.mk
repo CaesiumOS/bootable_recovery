@@ -75,7 +75,6 @@ LOCAL_SRC_FILES := \
     bspatch.cpp \
     imgpatch.cpp
 LOCAL_MODULE := libimgpatch
-LOCAL_MODULE_HOST_OS := linux
 LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/include
 LOCAL_EXPORT_C_INCLUDE_DIRS := \
