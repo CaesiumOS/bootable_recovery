@@ -40,6 +40,8 @@ extern const char* reason;
 // fopen a file, mounting volumes and making parent dirs as necessary.
 FILE* fopen_path(const char *path, const char *mode);
 
+void check_and_fclose(FILE* fp, const char* name);
+
 void ui_print(const char* format, ...);
 
 bool is_ro_debuggable();

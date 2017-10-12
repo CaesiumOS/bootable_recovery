@@ -23,6 +23,7 @@
 #include <log/log_id.h>
 
 static constexpr int KEEP_LOG_COUNT = 10;
+static constexpr const char* TEMPORARY_LOG_FILE = "/tmp/recovery.log";
 
 ssize_t logbasename(log_id_t id, char prio, const char* filename, const char* buf, size_t len,
                     void* arg);
