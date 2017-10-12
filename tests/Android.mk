@@ -183,6 +183,8 @@ librecovery_static_libraries := \
 libupdate_verifier_static_libraries := \
     libupdate_verifier \
 
+LOCAL_HAL_STATIC_LIBRARIES := libhealthd
+
 LOCAL_STATIC_LIBRARIES := \
     $(libapplypatch_static_libraries) \
     $(librecovery_static_libraries) \
