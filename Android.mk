@@ -41,38 +41,41 @@ LOCAL_MODULE := libmounts
 LOCAL_STATIC_LIBRARIES := libbase
 include $(BUILD_STATIC_LIBRARY)
 
+librecovery_static_libraries := \
+    libbootloader_message \
+    libfusesideload \
+    libminadbd \
+    libminui \
+    libmounts \
+    libotautil \
+    libverifier \
+    libasyncio \
+    libbatterymonitor \
+    libcrypto_utils \
+    libcrypto \
+    libext4_utils \
+    libfs_mgr \
+    libpng \
+    libsparse \
+    libvintf_recovery \
+    libvintf \
+    libselinux \
+    libtinyxml2 \
+    libz \
+    libziparchive \
+    libbase \
+    libcutils \
+    libutils \
+    liblog \
+
 # librecovery (static library)
 # ===============================
 include $(CLEAR_VARS)
 LOCAL_SRC_FILES := \
-    install.cpp
-LOCAL_CFLAGS := -Wall -Werror
-LOCAL_CFLAGS += -DRECOVERY_API_VERSION=$(RECOVERY_API_VERSION)
-
-ifeq ($(AB_OTA_UPDATER),true)
-    LOCAL_CFLAGS += -DAB_OTA_UPDATER=1
-endif
-
-LOCAL_MODULE := librecovery
-LOCAL_STATIC_LIBRARIES := \
-    libminui \
-    libotautil \
-    libvintf_recovery \
-    libcrypto_utils \
-    libcrypto \
-    libbase \
-    libziparchive \
-
-include $(BUILD_STATIC_LIBRARY)
-
-# recovery (static executable)
-# ===============================
-include $(CLEAR_VARS)
-
-LOCAL_SRC_FILES := \
     adb_install.cpp \
     device.cpp \
     fuse_sdcard_provider.cpp \
+    install.cpp \
     recovery.cpp \
     roots.cpp \
     rotate_logs.cpp \
@@ -81,20 +84,11 @@ LOCAL_SRC_FILES := \
     vr_ui.cpp \
     wear_ui.cpp \
 
-LOCAL_MODULE := recovery
+LOCAL_C_INCLUDES += \
+    system/vold \
 
-LOCAL_FORCE_STATIC_EXECUTABLE := true
-
-LOCAL_REQUIRED_MODULES := e2fsdroid_static mke2fs_static mke2fs.conf
-
-ifeq ($(TARGET_USERIMAGES_USE_F2FS),true)
-ifeq ($(HOST_OS),linux)
-LOCAL_REQUIRED_MODULES += mkfs.f2fs
-endif
-endif
-
+LOCAL_CFLAGS := -Wall -Werror
 LOCAL_CFLAGS += -DRECOVERY_API_VERSION=$(RECOVERY_API_VERSION)
-LOCAL_CFLAGS += -Wall -Werror
 
 ifneq ($(TARGET_RECOVERY_UI_MARGIN_HEIGHT),)
 LOCAL_CFLAGS += -DRECOVERY_UI_MARGIN_HEIGHT=$(TARGET_RECOVERY_UI_MARGIN_HEIGHT)
@@ -144,49 +138,57 @@ else
 LOCAL_CFLAGS += -DRECOVERY_UI_VR_STEREO_OFFSET=0
 endif
 
-LOCAL_C_INCLUDES += \
-    system/vold \
+ifeq ($(AB_OTA_UPDATER),true)
+LOCAL_CFLAGS += -DAB_OTA_UPDATER=1
+endif
 
+LOCAL_MODULE := librecovery
 LOCAL_STATIC_LIBRARIES := \
-    librecovery \
-    libverifier \
-    libbatterymonitor \
-    libbootloader_message \
-    libfs_mgr \
-    libext4_utils \
-    libsparse \
-    libziparchive \
-    libotautil \
-    libmounts \
-    libz \
-    libminadbd \
-    libasyncio \
-    libfusesideload \
-    libminui \
-    libpng \
-    libcrypto_utils \
-    libcrypto \
-    libvintf_recovery \
-    libvintf \
-    libtinyxml2 \
-    libbase \
-    libcutils \
-    libutils \
-    liblog \
-    libselinux
+    $(librecovery_static_libraries)
+
+ifeq ($(TARGET_RECOVERY_UI_LIB),)
+LOCAL_SRC_FILES += default_device.cpp
+else
+LOCAL_STATIC_LIBRARIES += $(TARGET_RECOVERY_UI_LIB)
+endif
+
+include $(BUILD_STATIC_LIBRARY)
+
+# recovery (static executable)
+# ===============================
+include $(CLEAR_VARS)
+
+LOCAL_SRC_FILES := \
+    recovery_main.cpp
+
+LOCAL_MODULE := recovery
+
+LOCAL_FORCE_STATIC_EXECUTABLE := true
+
+LOCAL_REQUIRED_MODULES := e2fsdroid_static mke2fs_static mke2fs.conf
+
+ifeq ($(TARGET_USERIMAGES_USE_F2FS),true)
+ifeq ($(HOST_OS),linux)
+LOCAL_REQUIRED_MODULES += mkfs.f2fs
+endif
+endif
+
+LOCAL_CFLAGS := -Wall -Werror
 
 LOCAL_HAL_STATIC_LIBRARIES := libhealthd
 
-ifeq ($(AB_OTA_UPDATER),true)
-    LOCAL_CFLAGS += -DAB_OTA_UPDATER=1
-endif
-
 LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)/sbin
 
-ifeq ($(TARGET_RECOVERY_UI_LIB),)
-  LOCAL_SRC_FILES += default_device.cpp
-else
-  LOCAL_STATIC_LIBRARIES += $(TARGET_RECOVERY_UI_LIB)
+LOCAL_STATIC_LIBRARIES := \
+    librecovery \
+    $(librecovery_static_libraries)
+
+ifneq ($(TARGET_RECOVERY_UI_LIB),)
+# Need to specify librecovery twice: once for librecovery to find make_device(); and the other for
+# make_device() to find the RecoveryUI related functions.
+LOCAL_STATIC_LIBRARIES += \
+    $(TARGET_RECOVERY_UI_LIB) \
+    librecovery
 endif
 
 ifeq ($(BOARD_CACHEIMAGE_PARTITION_SIZE),)
