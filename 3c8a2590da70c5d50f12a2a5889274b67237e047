@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae194cfe_2e588ead",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-18T21:17:15Z",
+      "side": 1,
+      "message": "it should be safe to reuse the receiver_available; otherwise we can replace l1625 and l285 with a new flag.",
+      "range": {
+        "startLine": 1625,
+        "startChar": 15,
+        "endLine": 1625,
+        "endChar": 33
+      },
+      "revId": "3c8a2590da70c5d50f12a2a5889274b67237e047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
