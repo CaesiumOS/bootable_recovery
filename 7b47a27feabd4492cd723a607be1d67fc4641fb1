@@ -117,6 +117,30 @@
       "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a2a344_bacb34b1",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2017-10-19T18:19:46Z",
+      "side": 1,
+      "message": "I will try to run tsan with this unit test today.",
+      "parentUuid": "4b1fa4d2_5cf8a704",
+      "range": {
+        "startLine": 1639,
+        "startChar": 4,
+        "endLine": 1639,
+        "endChar": 41
+      },
+      "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
