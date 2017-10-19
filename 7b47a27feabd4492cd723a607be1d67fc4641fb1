@@ -141,6 +141,30 @@
       "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74dfd15c_a2cc216b",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1056364
+      },
+      "writtenOn": "2017-10-19T19:46:01Z",
+      "side": 1,
+      "message": "Here is the link to run tsan: https://docs.google.com/a/google.com/document/d/1JDdgGr4lmyI_gtryLFC6coV2VWfctty15JKbSM2XcFM/edit?usp\u003dsharing\n\nIn my running test, tsan found two unfinished threads, one is from updater_test.cpp:614, another is from updater_test.cpp:618.",
+      "parentUuid": "02a2a344_bacb34b1",
+      "range": {
+        "startLine": 1639,
+        "startChar": 4,
+        "endLine": 1639,
+        "endChar": 41
+      },
+      "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
