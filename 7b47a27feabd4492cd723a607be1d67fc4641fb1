@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22c0dd02_e7ccc36b",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-19T01:10:37Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 512,
+        "startChar": 47,
+        "endLine": 512,
+        "endChar": 50
+      },
+      "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6317868e_dcf68d20",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-19T01:10:37Z",
+      "side": 1,
+      "message": "unlock\u0027d twice (undefined behavior)",
+      "range": {
+        "startLine": 1639,
+        "startChar": 4,
+        "endLine": 1639,
+        "endChar": 41
+      },
+      "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
