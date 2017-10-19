@@ -93,6 +93,30 @@
       "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1fa4d2_5cf8a704",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-10-19T15:57:47Z",
+      "side": 1,
+      "message": "+yabinc for whether tsan could have helped with this bug.",
+      "parentUuid": "d8aa2101_eccad85a",
+      "range": {
+        "startLine": 1639,
+        "startChar": 4,
+        "endLine": 1639,
+        "endChar": 41
+      },
+      "revId": "7b47a27feabd4492cd723a607be1d67fc4641fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
