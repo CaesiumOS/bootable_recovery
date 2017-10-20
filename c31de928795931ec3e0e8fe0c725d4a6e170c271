@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e3f3cb_0019996e",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-20T17:18:45Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 1610,
+        "startChar": 89,
+        "endLine": 1610,
+        "endChar": 90
+      },
+      "revId": "c31de928795931ec3e0e8fe0c725d4a6e170c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c8f84b_5f63d1bc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-20T17:18:45Z",
+      "side": 1,
+      "message": "nit: returned",
+      "range": {
+        "startLine": 1617,
+        "startChar": 36,
+        "endLine": 1617,
+        "endChar": 43
+      },
+      "revId": "c31de928795931ec3e0e8fe0c725d4a6e170c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0415f8_32a9c981",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-20T17:18:45Z",
+      "side": 1,
+      "message": "Should be printed only on rc \u003d\u003d 0",
+      "range": {
+        "startLine": 1639,
+        "startChar": 4,
+        "endLine": 1639,
+        "endChar": 70
+      },
+      "revId": "c31de928795931ec3e0e8fe0c725d4a6e170c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

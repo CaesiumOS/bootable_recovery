@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a2360c0_6ea2a303",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-20T17:18:45Z",
+      "side": 1,
+      "message": "nit: Although compiler will do its work, why not using constructor directly?",
+      "range": {
+        "startLine": 506,
+        "startChar": 14,
+        "endLine": 506,
+        "endChar": 55
+      },
+      "revId": "fdc7c4e923f62f005f796d8063f5d3763ddcf401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4067dda6_aebc3453",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-20T17:18:45Z",
+      "side": 1,
+      "message": "inconsistent with the 4196 below",
+      "range": {
+        "startLine": 559,
+        "startChar": 15,
+        "endLine": 559,
+        "endChar": 17
+      },
+      "revId": "fdc7c4e923f62f005f796d8063f5d3763ddcf401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48312917_57019fc4",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-20T17:18:45Z",
+      "side": 1,
+      "message": "Instead of constructing again in memory, how about we directly use std::string as the container at L652?",
+      "range": {
+        "startLine": 673,
+        "startChar": 20,
+        "endLine": 673,
+        "endChar": 90
+      },
+      "revId": "fdc7c4e923f62f005f796d8063f5d3763ddcf401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
