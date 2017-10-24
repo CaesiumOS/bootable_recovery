@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf79b287_09be47d8",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-24T20:22:23Z",
+      "side": 1,
+      "message": "wait..we may need to call deflateEnd here also.",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "fdec10333591a885bdc1667088811cdc8bceffb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
