@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8325280e_737e6f6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-25T20:57:08Z",
+      "side": 1,
+      "message": "Given this, we should still address the issue with optind anyway?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 63
+      },
+      "revId": "7e8db3d5424fec0daf9c7dcabe8d511ff5044eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7ceefa5_fe10acb8",
+        "filename": "tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-25T20:57:08Z",
+      "side": 1,
+      "message": "Move such non-local dependencies lower in the list?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "7e8db3d5424fec0daf9c7dcabe8d511ff5044eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "befaa991_92331e41",
+        "filename": "tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-25T20:57:08Z",
+      "side": 1,
+      "message": "How about this one?",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "7e8db3d5424fec0daf9c7dcabe8d511ff5044eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
