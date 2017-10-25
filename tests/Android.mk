@@ -22,6 +22,7 @@ LOCAL_CFLAGS := -Wall -Werror
 LOCAL_MODULE := recovery_unit_test
 LOCAL_COMPATIBILITY_SUITE := device-tests
 LOCAL_STATIC_LIBRARIES := \
+    libBionicGtestMain \
     libverifier \
     libminui \
     libotautil \
@@ -124,6 +125,7 @@ tune2fs_static_libraries := \
     libext2fs
 
 LOCAL_STATIC_LIBRARIES := \
+    libBionicGtestMain \
     libapplypatch_modes \
     libapplypatch \
     libedify \
@@ -199,6 +201,7 @@ LOCAL_C_INCLUDES := bootable/recovery
 LOCAL_SRC_FILES := \
     component/imgdiff_test.cpp
 LOCAL_STATIC_LIBRARIES := \
+    libBionicGtestMain \
     libimgdiff \
     libimgpatch \
     libotautil \
