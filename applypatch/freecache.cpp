@@ -93,7 +93,7 @@ static std::set<std::string> FindExpendableFiles() {
       // We can't delete CACHE_TEMP_SOURCE; if it's there we might have
       // restarted during installation and could be depending on it to
       // be there.
-      if (path == CACHE_TEMP_SOURCE) {
+      if (path == CacheTempSource::source) {
         continue;
       }
 
