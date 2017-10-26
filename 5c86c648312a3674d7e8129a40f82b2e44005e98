@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "87b73843_f2cd25f4",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-26T18:19:47Z",
+      "side": 1,
+      "message": "It would be helpful to correct some numbers here (as well as the missing entries). They\u0027re inconsistent with the lines below (L816 and L827).",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 39
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95af6cdc_b6c2f7f2",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-26T18:19:47Z",
+      "side": 1,
+      "message": "nit: make L849-L853 to be 0-based?",
+      "range": {
+        "startLine": 849,
+        "startChar": 15,
+        "endLine": 849,
+        "endChar": 16
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b19f798_524c2174",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 1
@@ -13,6 +59,30 @@
       "writtenOn": "2017-10-25T20:44:59Z",
       "side": 1,
       "message": "we\u0027re constructing the entries with fixed size; but I guess some metadata in the zip file may vary a few bytes.",
+      "range": {
+        "startLine": 894,
+        "startChar": 4,
+        "endLine": 894,
+        "endChar": 29
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86251464_6a511146",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-26T18:19:47Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right to me. The sizes here are for the offsets in the split tgt_file, right? But since it\u0027s constructed from \"random\" data, how can we know the exact offsets from code? The length in ZipWriter::WriteBytes(data, length) is for the _input_ data, but not the output entry size. If the input data is not that random (e.g. by setting all contents to \u0027a\u0027 at L802/803), the tgt_file as well as the src_file could be much smaller. Alternatively if ZipWriter does a really good compression job, we may also get very different src_file/tgt_file pairs.",
+      "parentUuid": "5b19f798_524c2174",
       "range": {
         "startLine": 894,
         "startChar": 4,
