@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8997e127_c701052d",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-27T01:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b73843_f2cd25f4",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 811,
+        "endChar": 39
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95af6cdc_b6c2f7f2",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-26T18:19:47Z",
       "side": 1,
       "message": "nit: make L849-L853 to be 0-based?",
+      "range": {
+        "startLine": 849,
+        "startChar": 15,
+        "endLine": 849,
+        "endChar": 16
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb58bb49_eb17a3ad",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-27T01:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95af6cdc_b6c2f7f2",
       "range": {
         "startLine": 849,
         "startChar": 15,
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "This doesn\u0027t look right to me. The sizes here are for the offsets in the split tgt_file, right? But since it\u0027s constructed from \"random\" data, how can we know the exact offsets from code? The length in ZipWriter::WriteBytes(data, length) is for the _input_ data, but not the output entry size. If the input data is not that random (e.g. by setting all contents to \u0027a\u0027 at L802/803), the tgt_file as well as the src_file could be much smaller. Alternatively if ZipWriter does a really good compression job, we may also get very different src_file/tgt_file pairs.",
       "parentUuid": "5b19f798_524c2174",
+      "range": {
+        "startLine": 894,
+        "startChar": 4,
+        "endLine": 894,
+        "endChar": 29
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0d5b83a_c9244742",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-27T01:47:11Z",
+      "side": 1,
+      "message": "yes...the test case here assumes the random data is barely compressed; and we left some room for the variation of the compressed size to make sure the target is split as we expected... I haven\u0027t thought about a better way to construct a large enough deflate package.",
+      "parentUuid": "86251464_6a511146",
       "range": {
         "startLine": 894,
         "startChar": 4,
