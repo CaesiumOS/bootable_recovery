@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fab9e9b0_69ddda4b",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-10-30T16:24:10Z",
+      "side": 1,
+      "message": "probably not in this patch which we plan on cherrypicking back, but i wonder whether we should remove the first (bogus) element of `ranges` so that after L140, `range_count` is the number of ranges and `ranges` only contains the ranges.\n\nthen i won\u0027t have to think about `+ 1` versus `+ 1) + 1` :-)",
+      "range": {
+        "startLine": 158,
+        "startChar": 47,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "6ec94c023e2752c5c5f16f03c7832bdeaa4a2d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
