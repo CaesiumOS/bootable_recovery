@@ -22,6 +22,30 @@
       "revId": "6ec94c023e2752c5c5f16f03c7832bdeaa4a2d91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c483c824_0819c5b8",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-30T17:29:30Z",
+      "side": 1,
+      "message": "Makes sense. Filed b/68553827 to track this and some additional cleanup.",
+      "parentUuid": "fab9e9b0_69ddda4b",
+      "range": {
+        "startLine": 158,
+        "startChar": 47,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "6ec94c023e2752c5c5f16f03c7832bdeaa4a2d91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
