@@ -46,6 +46,30 @@
       "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7ef948_0c5f965c",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-30T22:04:07Z",
+      "side": 1,
+      "message": "The other option is to add some build time flags in bsdiff. But since recovery \u0026 update_engine are the only two clients of bsdiff; and the purpose of the compressor implementation is to enable brotli compressed patches in OTA; we\u0027ll need libbrotli here anyway? \n\nSomehow I get the impression that the order of static libs doesn\u0027t matter in bp files..",
+      "parentUuid": "0fdad8b0_4a17969e",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
