@@ -70,6 +70,30 @@
       "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78511d21_e004cb08",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-30T22:07:32Z",
+      "side": 1,
+      "message": "The order still matters even with Soong (it\u0027s a linker thing). But the order doesn\u0027t matter if it\u0027s compiling a static library.\n\nI don\u0027t see the inclusion of brotli.h in bsdiff.h. Or is it going to happen in a future CL?",
+      "parentUuid": "ba7ef948_0c5f965c",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
