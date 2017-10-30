@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4dfb20_21885372",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-30T04:23:46Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need the dependency here unless imgdiff.cpp indeed uses anything directly from there.",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
