@@ -22,6 +22,30 @@
       "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fdad8b0_4a17969e",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1077068
+      },
+      "writtenOn": "2017-10-30T10:01:51Z",
+      "side": 1,
+      "message": "Well.. \"imgdiff.cpp\" includes bsdiff.h which might as well include brotli.h. I\u0027m trying to keep the API clean of these includes at the cost of adding interfaces but if you add an include \"brotli.h\" from a header in bsdiff then this needs to be here.\n\nI really wish we had transitive dependencies.\n\nBTW, I think this should go after libbsdiff",
+      "parentUuid": "6a4dfb20_21885372",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "2daf647a8bc2b5cc58c781ed67d2ab15c1270b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
