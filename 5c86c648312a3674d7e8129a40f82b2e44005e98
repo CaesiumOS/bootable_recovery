@@ -164,6 +164,30 @@
       "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce3ec7e7_eefd11cf",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-10-31T06:14:34Z",
+      "side": 1,
+      "message": "I don\u0027t have a better idea to dynamically construct the src/tgt pair with the desired pattern. Maybe this is a case that we have to go with static test data. src/tgt should be ~80 blocks in total, which is ~320KB?",
+      "parentUuid": "f0d5b83a_c9244742",
+      "range": {
+        "startLine": 894,
+        "startChar": 4,
+        "endLine": 894,
+        "endChar": 29
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
