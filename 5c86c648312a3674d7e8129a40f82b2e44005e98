@@ -188,6 +188,30 @@
       "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa2459fd_25e5d66c",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-31T20:52:55Z",
+      "side": 1,
+      "message": "When I run the test on host, I need to setenv ANDROID_DATA manually to avoid a segfault. Is there another way to avoid the issue?\n\nhttps://cs.corp.google.com/aosp-master/bootable/recovery/tests/common/test_constants.h?l\u003d33",
+      "parentUuid": "ce3ec7e7_eefd11cf",
+      "range": {
+        "startLine": 894,
+        "startChar": 4,
+        "endLine": 894,
+        "endChar": 29
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
