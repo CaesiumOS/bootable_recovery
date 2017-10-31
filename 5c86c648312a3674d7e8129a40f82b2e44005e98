@@ -236,6 +236,30 @@
       "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a179b4_7d37902d",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-10-31T23:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331c3be2_41ee12d7",
+      "range": {
+        "startLine": 894,
+        "startChar": 4,
+        "endLine": 894,
+        "endChar": 29
+      },
+      "revId": "5c86c648312a3674d7e8129a40f82b2e44005e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
