@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebc3287a_ce6192a8",
+        "filename": "tests/common/test_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-01T00:21:20Z",
+      "side": 1,
+      "message": "no longer needed.\n\nI don\u0027t see any reference to data_root. Shall we just move it inside or kill it?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "dce8669e98169913524475c1d2c8c3e64aeed381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1516bca0_20c1f816",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-01T00:21:20Z",
+      "side": 1,
+      "message": "nit: \"Src and tgt files are constructed as follows?\"",
+      "range": {
+        "startLine": 802,
+        "startChar": 5,
+        "endLine": 802,
+        "endChar": 14
+      },
+      "revId": "dce8669e98169913524475c1d2c8c3e64aeed381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9ec3c1_0699bdcb",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-01T00:21:20Z",
+      "side": 1,
+      "message": "nit: not part of this CL, but it\u0027s not needed",
+      "range": {
+        "startLine": 873,
+        "startChar": 18,
+        "endLine": 873,
+        "endChar": 23
+      },
+      "revId": "dce8669e98169913524475c1d2c8c3e64aeed381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
