@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87e885ca_60484424",
+        "filename": "tests/common/test_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-01T00:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc3287a_ce6192a8",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "dce8669e98169913524475c1d2c8c3e64aeed381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1516bca0_20c1f816",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "32a83e72_777fff0f",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-01T00:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1516bca0_20c1f816",
+      "range": {
+        "startLine": 802,
+        "startChar": 5,
+        "endLine": 802,
+        "endChar": 14
+      },
+      "revId": "dce8669e98169913524475c1d2c8c3e64aeed381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a9ec3c1_0699bdcb",
         "filename": "tests/component/imgdiff_test.cpp",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-01T00:21:20Z",
       "side": 1,
       "message": "nit: not part of this CL, but it\u0027s not needed",
+      "range": {
+        "startLine": 873,
+        "startChar": 18,
+        "endLine": 873,
+        "endChar": 23
+      },
+      "revId": "dce8669e98169913524475c1d2c8c3e64aeed381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8870d97b_98caae8b",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-01T00:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9ec3c1_0699bdcb",
       "range": {
         "startLine": 873,
         "startChar": 18,
