@@ -22,6 +22,30 @@
       "revId": "e519a24804ff38fbd6aa56d09b0b6b970da811e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6c8b5e0_a00bb640",
+        "filename": "tests/common/test_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-01T06:33:26Z",
+      "side": 1,
+      "message": "right, that saves some getenv",
+      "parentUuid": "6788c600_8b6e4798",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "e519a24804ff38fbd6aa56d09b0b6b970da811e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
