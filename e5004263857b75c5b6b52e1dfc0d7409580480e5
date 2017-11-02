@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b13279e1_7207ccc5",
+        "filename": "PREUPLOAD.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-11-02T19:42:27Z",
+      "side": 1,
+      "message": "is this actually what you want? system/core also has\n\n  [Builtin Hooks Options]\n  clang_format \u003d --commit ${PREUPLOAD_COMMIT} --style file --extensions c,h,cc,cpp",
+      "revId": "e5004263857b75c5b6b52e1dfc0d7409580480e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
