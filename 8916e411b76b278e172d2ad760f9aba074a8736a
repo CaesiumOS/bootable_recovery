@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ab86552_4b7a89b5",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "using namespace for this case looks an overkill... Shall we expose a function that overrides the variable instead?\n\n(and for namespace, its name doesn\u0027t following the style guide)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8973c5d_ac1a8f74",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "This still looks a bit confusing based on the name. Shall we call it \"update_bootloader_message_in_struct\"?",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3ae067_79dfe5f3",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "fields",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d06795_4ea45ad1",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "this can be killed",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823fa918_ce478957",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "nonexistent_file",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42b2804_74cc101d",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "Looking at the three ApplyPatchCacheTest tests, I think we can simply point CacheTempSource::source to old_file (or new_file). Then we can drop the awkward call that\u0027s shelling out for a cp...",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "385f9a1f_ac6e1395",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "Is there a reason to explicitly close the FD here?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "311e9975_e84fe3ba",
+        "filename": "tests/component/uncrypt_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "#include",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 12
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe3f92c_868442d9",
+        "filename": "tests/component/uncrypt_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-02T03:36:31Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 175,
+        "startChar": 25,
+        "endLine": 175,
+        "endChar": 30
+      },
+      "revId": "8916e411b76b278e172d2ad760f9aba074a8736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
