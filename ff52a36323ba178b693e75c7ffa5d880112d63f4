@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c7f5c56_1a7e6b5a",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-03T06:16:09Z",
+      "side": 1,
+      "message": "Sorry I just realized this value is shared between freespace.cpp and applypatch.cpp. In that case the current way looks error-prone, since these .cpp files could refer to different locations. I think we have to add a getter as well. Exposing the std::string directly also looks fine (but without userspace...). I don\u0027t have strong opinion.",
+      "revId": "ff52a36323ba178b693e75c7ffa5d880112d63f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
