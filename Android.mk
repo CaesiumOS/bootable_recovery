@@ -158,7 +158,6 @@ LOCAL_STATIC_LIBRARIES := \
     libziparchive \
     libotautil \
     libmounts \
-    libz \
     libminadbd \
     libasyncio \
     libfusesideload \
@@ -175,7 +174,8 @@ LOCAL_STATIC_LIBRARIES := \
     liblog \
     libselinux \
     libm \
-    libc
+    libc \
+    libz
 
 LOCAL_HAL_STATIC_LIBRARIES := libhealthd
 
