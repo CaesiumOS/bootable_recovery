@@ -16,6 +16,24 @@
       "revId": "ff52a36323ba178b693e75c7ffa5d880112d63f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a3dbea_e6b1071d",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-03T21:12:58Z",
+      "side": 1,
+      "message": "I don\u0027t find a good way to encapsulate the variable.. so I\u0027ll just declare it in the header.",
+      "parentUuid": "9c7f5c56_1a7e6b5a",
+      "revId": "ff52a36323ba178b693e75c7ffa5d880112d63f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
