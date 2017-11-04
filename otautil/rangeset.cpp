@@ -103,6 +103,38 @@ void RangeSet::Clear() {
   blocks_ = 0;
 }
 
+std::vector<RangeSet> RangeSet::Split(size_t groups) {
+  if (ranges_.empty() || groups == 0) return {};
+
+  size_t blocks_per_group = (blocks_ + groups - 1) / groups;
+  size_t needed = std::min(blocks_per_group, blocks_);
+
+  // Forward iterate each Range and add all or a subset of its blocks into the buffer. Flush the
+  // buffer when it contains desired number of blocks. Since it's modifying the ranges in place,
+  // invalidate the current RangeSet upon finishing.
+  std::vector<RangeSet> result;
+  RangeSet buffer;
+  for (auto it = ranges_.begin(); it != ranges_.end(); /* updated in loop body */) {
+    size_t range_blocks = it->second - it->first;
+    if (range_blocks > needed) {
+      buffer.PushBack({ it->first, it->first + needed });
+      result.push_back(std::move(buffer));
+      buffer.Clear();
+      it->first = it->first + needed;
+      blocks_ -= needed;
+      needed = std::min(blocks_per_group, blocks_);
+    } else {
+      buffer.PushBack({ it->first, it->second });
+      it++;
+      blocks_ -= range_blocks;
+      needed -= range_blocks;
+    }
+  }
+  result.push_back(std::move(buffer));
+  Clear();
+  return result;
+}
+
 std::string RangeSet::ToString() const {
   if (ranges_.empty()) {
     return "";

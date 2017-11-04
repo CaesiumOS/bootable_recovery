@@ -49,6 +49,12 @@ class RangeSet {
   // bounds. For example, "3,5" contains blocks 3 and 4. So "3,5" and "5,7" are not overlapped.
   bool Overlaps(const RangeSet& other) const;
 
+  // Splits the RangeSet into a vector of RangeSets. Each RangeSet has identical number of blocks,
+  // except for the last one. If the total number of blocks (T) is less than groups, it returns a
+  // vector of T groups of 1-block RangeSet. Otherwise the number of the returned RangeSets must
+  // equals to groups. The current RangeSet becomes empty after the split.
+  std::vector<RangeSet> Split(size_t groups);
+
   // Returns the number of Range's in this RangeSet.
   size_t size() const {
     return ranges_.size();
