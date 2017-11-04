@@ -22,6 +22,30 @@
       "revId": "a092a91153024c962206a92b92951b8c8de1b37b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7052924d_c195874f",
+        "filename": "fuse_sideload.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-04T01:37:04Z",
+      "side": 1,
+      "message": "Fixed in PS3.\n\nI did a random code search for \"struct fuse_out_header\", and looked at a wrong header earlier (the non-uapi version)...",
+      "parentUuid": "f2b53dfd_e97f6eee",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "a092a91153024c962206a92b92951b8c8de1b37b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
