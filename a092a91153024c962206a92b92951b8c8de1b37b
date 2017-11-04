@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2b53dfd_e97f6eee",
+        "filename": "fuse_sideload.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-11-04T01:14:42Z",
+      "side": 1,
+      "message": "just use uint64_t?",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "a092a91153024c962206a92b92951b8c8de1b37b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
