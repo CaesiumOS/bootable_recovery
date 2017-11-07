@@ -22,6 +22,30 @@
       "revId": "6798315327690fdbe93add15159be5b925779bfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1df47ce6_04a4079c",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-07T23:39:46Z",
+      "side": 1,
+      "message": "yeah, it\u0027s for the std::max at L176 (missing prior to this CL)",
+      "parentUuid": "143309ff_367bc41b",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "6798315327690fdbe93add15159be5b925779bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
