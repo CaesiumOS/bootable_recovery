@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "142c51fb_b56f0543",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-09T04:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22fe1305_f9f706fc",
+      "range": {
+        "startLine": 117,
+        "startChar": 55,
+        "endLine": 117,
+        "endChar": 81
+      },
+      "revId": "6bba5fc14b21f1728d7c2d2b5fc73f778e9ea769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d876ac2a_0a113aa7",
         "filename": "otautil/rangeset.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-09T03:02:39Z",
       "side": 1,
       "message": "needed can be zero here; and the pushback in l120 will fail, which is not ideal.\nWhen I split (\"6,1,3,3,4,4,5\") with group 3  \nI got \"Empty or negative range: 3, 3\", but the final result seems right.",
+      "range": {
+        "startLine": 119,
+        "startChar": 23,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "6bba5fc14b21f1728d7c2d2b5fc73f778e9ea769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5179cf26_051a40ea",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-09T04:46:20Z",
+      "side": 1,
+      "message": "Good point. These 4 blocks should be split into 2 + 1 + 1 instead.\n\nI changed the implementation a bit, and hopefully it would also look cleaner. Also added a test to cover this case.",
+      "parentUuid": "d876ac2a_0a113aa7",
       "range": {
         "startLine": 119,
         "startChar": 23,
