@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c5d17e0_484c3600",
+        "filename": "otautil/include/otautil/rangeset.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-09T07:14:50Z",
+      "side": 1,
+      "message": "On a second thought, this looks inconsistent with other split functions (e.g. android::base::Split). And doing this won\u0027t give additional benefits, since we\u0027re not moving data around. PS6 changed it to a const function that\u0027s not touching anything during the split.",
+      "range": {
+        "startLine": 56,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "1bd1f2d15e7720096e32535f69008d161d3a65b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
