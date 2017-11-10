@@ -1,0 +1,8 @@
+Verified+1: Alex Deymo <deymo@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Tianjie Xu <xunchang@google.com>
+Submitted-by: Alex Deymo <deymo@google.com>
+Submitted-at: Fri, 10 Nov 2017 09:54:11 +0000
+Reviewed-on: https://android-review.googlesource.com/531527
+Project: platform/bootable/recovery
+Branch: refs/heads/master
