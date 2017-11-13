@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f27dcad0_11885906",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-13T21:26:40Z",
+      "side": 1,
+      "message": "Can you use `git clang-format --style\u003dfile HEAD~1` to format the long lines?\n\n(repo upload should do this automatically, but probably you\u0027re using git push)",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 114
+      },
+      "revId": "d9919b89ef3e65446aba986c9634e2838a4f31be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
