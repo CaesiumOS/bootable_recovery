@@ -251,6 +251,7 @@ static const struct option OPTIONS[] = {
   { "block-limit", required_argument, nullptr, 0 },
   { "debug-dir", required_argument, nullptr, 0 },
   { "split-info", required_argument, nullptr, 0 },
+  { "verbose", no_argument, 0, 'v' },
   { nullptr, 0, nullptr, 0 },
 };
 
@@ -490,17 +491,21 @@ size_t PatchChunk::GetHeaderSize() const {
 }
 
 // Return the offset of the next patch into the patch data.
-size_t PatchChunk::WriteHeaderToFd(int fd, size_t offset) const {
+size_t PatchChunk::WriteHeaderToFd(int fd, size_t offset, bool verbose) const {
   Write4(fd, type_);
   switch (type_) {
     case CHUNK_NORMAL:
-      printf("normal   (%10zu, %10zu)  %10zu\n", target_start_, target_len_, data_.size());
+      if (verbose) {
+        printf("normal   (%10zu, %10zu)  %10zu\n", target_start_, target_len_, data_.size());
+      }
       Write8(fd, static_cast<int64_t>(source_start_));
       Write8(fd, static_cast<int64_t>(source_len_));
       Write8(fd, static_cast<int64_t>(offset));
       return offset + data_.size();
     case CHUNK_DEFLATE:
-      printf("deflate  (%10zu, %10zu)  %10zu\n", target_start_, target_len_, data_.size());
+      if (verbose) {
+        printf("deflate  (%10zu, %10zu)  %10zu\n", target_start_, target_len_, data_.size());
+      }
       Write8(fd, static_cast<int64_t>(source_start_));
       Write8(fd, static_cast<int64_t>(source_len_));
       Write8(fd, static_cast<int64_t>(offset));
@@ -513,7 +518,9 @@ size_t PatchChunk::WriteHeaderToFd(int fd, size_t offset) const {
       Write4(fd, ImageChunk::STRATEGY);
       return offset + data_.size();
     case CHUNK_RAW:
-      printf("raw      (%10zu, %10zu)\n", target_start_, target_len_);
+      if (verbose) {
+        printf("raw      (%10zu, %10zu)\n", target_start_, target_len_);
+      }
       Write4(fd, static_cast<int32_t>(data_.size()));
       if (!android::base::WriteFully(fd, data_.data(), data_.size())) {
         CHECK(false) << "failed to write " << data_.size() << " bytes patch";
@@ -533,7 +540,8 @@ size_t PatchChunk::PatchSize() const {
 }
 
 // Write the contents of |patch_chunks| to |patch_fd|.
-bool PatchChunk::WritePatchDataToFd(const std::vector<PatchChunk>& patch_chunks, int patch_fd) {
+bool PatchChunk::WritePatchDataToFd(const std::vector<PatchChunk>& patch_chunks, int patch_fd,
+                                    bool verbose) {
   // Figure out how big the imgdiff file header is going to be, so that we can correctly compute
   // the offset of each bsdiff patch within the file.
   size_t total_header_size = 12;
@@ -551,8 +559,8 @@ bool PatchChunk::WritePatchDataToFd(const std::vector<PatchChunk>& patch_chunks,
 
   Write4(patch_fd, static_cast<int32_t>(patch_chunks.size()));
   for (size_t i = 0; i < patch_chunks.size(); ++i) {
-    printf("chunk %zu: ", i);
-    offset = patch_chunks[i].WriteHeaderToFd(patch_fd, offset);
+    if (verbose) printf("chunk %zu: ", i);
+    offset = patch_chunks[i].WriteHeaderToFd(patch_fd, offset, verbose);
   }
 
   // Append each chunk's bsdiff patch, in order.
@@ -1123,7 +1131,7 @@ bool ZipModeImage::GeneratePatchesInternal(const ZipModeImage& tgt_image,
 }
 
 bool ZipModeImage::GeneratePatches(const ZipModeImage& tgt_image, const ZipModeImage& src_image,
-                                   const std::string& patch_name) {
+                                   const std::string& patch_name, bool verbose) {
   std::vector<PatchChunk> patch_chunks;
 
   ZipModeImage::GeneratePatchesInternal(tgt_image, src_image, &patch_chunks);
@@ -1137,16 +1145,18 @@ bool ZipModeImage::GeneratePatches(const ZipModeImage& tgt_image, const ZipModeI
     return false;
   }
 
-  return PatchChunk::WritePatchDataToFd(patch_chunks, patch_fd);
+  return PatchChunk::WritePatchDataToFd(patch_chunks, patch_fd, verbose);
 }
 
 bool ZipModeImage::GeneratePatches(const std::vector<ZipModeImage>& split_tgt_images,
                                    const std::vector<ZipModeImage>& split_src_images,
                                    const std::vector<SortedRangeSet>& split_src_ranges,
                                    const std::string& patch_name,
-                                   const std::string& split_info_file,
-                                   const std::string& debug_dir) {
-  printf("Construct patches for %zu split images...\n", split_tgt_images.size());
+                                   const std::string& split_info_file, const std::string& debug_dir,
+                                   bool verbose) {
+  if (verbose) {
+    printf("Construct patches for %zu split images...\n", split_tgt_images.size());
+  }
 
   android::base::unique_fd patch_fd(
       open(patch_name.c_str(), O_CREAT | O_WRONLY | O_TRUNC, S_IRUSR | S_IWUSR));
@@ -1170,7 +1180,7 @@ bool ZipModeImage::GeneratePatches(const std::vector<ZipModeImage>& split_tgt_im
       total_patch_size += p.PatchSize();
     }
 
-    if (!PatchChunk::WritePatchDataToFd(patch_chunks, patch_fd)) {
+    if (!PatchChunk::WritePatchDataToFd(patch_chunks, patch_fd, verbose)) {
       return false;
     }
 
@@ -1204,7 +1214,7 @@ bool ZipModeImage::GeneratePatches(const std::vector<ZipModeImage>& split_tgt_im
         printf("Failed to open %s\n", patch_name.c_str());
         return false;
       }
-      if (!PatchChunk::WritePatchDataToFd(patch_chunks, fd)) {
+      if (!PatchChunk::WritePatchDataToFd(patch_chunks, fd, verbose)) {
         return false;
       }
     }
@@ -1413,9 +1423,11 @@ bool ImageModeImage::CheckAndProcessChunks(ImageModeImage* tgt_image, ImageModeI
 // In image mode, generate patches against the given source chunks and bonus_data; write the
 // result to |patch_name|.
 bool ImageModeImage::GeneratePatches(const ImageModeImage& tgt_image,
-                                     const ImageModeImage& src_image,
-                                     const std::string& patch_name) {
-  printf("Construct patches for %zu chunks...\n", tgt_image.NumOfChunks());
+                                     const ImageModeImage& src_image, const std::string& patch_name,
+                                     bool verbose) {
+  if (verbose) {
+    printf("Construct patches for %zu chunks...\n", tgt_image.NumOfChunks());
+  }
   std::vector<PatchChunk> patch_chunks;
   patch_chunks.reserve(tgt_image.NumOfChunks());
 
@@ -1433,8 +1445,10 @@ bool ImageModeImage::GeneratePatches(const ImageModeImage& tgt_image,
       printf("Failed to generate patch for target chunk %zu: ", i);
       return false;
     }
-    printf("patch %3zu is %zu bytes (of %zu)\n", i, patch_data.size(),
-           tgt_chunk.GetRawDataLength());
+    if (verbose) {
+      printf("[2]patch %3zu is %zu bytes (of %zu)\n", i, patch_data.size(),
+             tgt_chunk.GetRawDataLength());
+    }
 
     if (PatchChunk::RawDataIsSmaller(tgt_chunk, patch_data.size())) {
       patch_chunks.emplace_back(tgt_chunk);
@@ -1452,21 +1466,23 @@ bool ImageModeImage::GeneratePatches(const ImageModeImage& tgt_image,
     return false;
   }
 
-  return PatchChunk::WritePatchDataToFd(patch_chunks, patch_fd);
+  return PatchChunk::WritePatchDataToFd(patch_chunks, patch_fd, verbose);
 }
 
 int imgdiff(int argc, const char** argv) {
+  bool verbose = false;
   bool zip_mode = false;
   std::vector<uint8_t> bonus_data;
   size_t blocks_limit = 0;
   std::string split_info_file;
   std::string debug_dir;
 
-  int opt;
   int option_index;
   optind = 1;  // Reset the getopt state so that we can call it multiple times for test.
 
-  while ((opt = getopt_long(argc, const_cast<char**>(argv), "zb:", OPTIONS, &option_index)) != -1) {
+  while (true) {
+    auto opt = getopt_long(argc, const_cast<char**>(argv), "zb:v", OPTIONS, &option_index);
+    if (opt == -1) break;
     switch (opt) {
       case 'z':
         zip_mode = true;
@@ -1491,6 +1507,9 @@ int imgdiff(int argc, const char** argv) {
         }
         break;
       }
+      case 'v':
+        verbose = true;
+        break;
       case 0: {
         std::string name = OPTIONS[option_index].name;
         if (name == "block-limit" && !android::base::ParseUint(optarg, &blocks_limit)) {
@@ -1519,7 +1538,8 @@ int imgdiff(int argc, const char** argv) {
         "                    patches together and output them into <patch-file>.\n"
         "  --split-info,     Output the split information (patch_size, tgt_size, src_ranges);\n"
         "                    zip mode with block-limit only.\n"
-        "  --debug_dir,      Debug directory to put the split srcs and patches, zip mode only.\n");
+        "  --debug_dir,      Debug directory to put the split srcs and patches, zip mode only.\n"
+        "  -v, --verbose,    Enable verbose logging.\n");
     return 2;
   }
 
@@ -1556,11 +1576,11 @@ int imgdiff(int argc, const char** argv) {
                                                &split_src_images, &split_src_ranges);
 
       if (!ZipModeImage::GeneratePatches(split_tgt_images, split_src_images, split_src_ranges,
-                                         argv[optind + 2], split_info_file, debug_dir)) {
+                                         argv[optind + 2], split_info_file, debug_dir, verbose)) {
         return 1;
       }
 
-    } else if (!ZipModeImage::GeneratePatches(tgt_image, src_image, argv[optind + 2])) {
+    } else if (!ZipModeImage::GeneratePatches(tgt_image, src_image, argv[optind + 2], verbose)) {
       return 1;
     }
   } else {
@@ -1582,7 +1602,7 @@ int imgdiff(int argc, const char** argv) {
       return 1;
     }
 
-    if (!ImageModeImage::GeneratePatches(tgt_image, src_image, argv[optind + 2])) {
+    if (!ImageModeImage::GeneratePatches(tgt_image, src_image, argv[optind + 2], verbose)) {
       return 1;
     }
   }

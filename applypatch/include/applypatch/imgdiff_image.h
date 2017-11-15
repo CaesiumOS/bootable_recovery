@@ -136,11 +136,12 @@ class PatchChunk {
   // Return the total size (header + data) of the patch.
   size_t PatchSize() const;
 
-  static bool WritePatchDataToFd(const std::vector<PatchChunk>& patch_chunks, int patch_fd);
+  static bool WritePatchDataToFd(const std::vector<PatchChunk>& patch_chunks, int patch_fd,
+                                 bool verbose);
 
  private:
   size_t GetHeaderSize() const;
-  size_t WriteHeaderToFd(int fd, size_t offset) const;
+  size_t WriteHeaderToFd(int fd, size_t offset, bool verbose) const;
 
   // The patch chunk type is the same as the target chunk type. The only exception is we change
   // the |type_| to CHUNK_RAW if target length is smaller than the patch size.
@@ -237,7 +238,7 @@ class ZipModeImage : public Image {
 
   // Compute the patch between tgt & src images, and write the data into |patch_name|.
   static bool GeneratePatches(const ZipModeImage& tgt_image, const ZipModeImage& src_image,
-                              const std::string& patch_name);
+                              const std::string& patch_name, bool verbose);
 
   // Compute the patch based on the lists of split src and tgt images. Generate patches for each
   // pair of split pieces and write the data to |patch_name|. If |debug_dir| is specified, write
@@ -246,7 +247,7 @@ class ZipModeImage : public Image {
                               const std::vector<ZipModeImage>& split_src_images,
                               const std::vector<SortedRangeSet>& split_src_ranges,
                               const std::string& patch_name, const std::string& split_info_file,
-                              const std::string& debug_dir);
+                              const std::string& debug_dir, bool verbose);
 
   // Split the tgt chunks and src chunks based on the size limit.
   static bool SplitZipModeImageWithLimit(const ZipModeImage& tgt_image,
@@ -302,7 +303,7 @@ class ImageModeImage : public Image {
   // In image mode, generate patches against the given source chunks and bonus_data; write the
   // result to |patch_name|.
   static bool GeneratePatches(const ImageModeImage& tgt_image, const ImageModeImage& src_image,
-                              const std::string& patch_name);
+                              const std::string& patch_name, bool verbose);
 };
 
 #endif  // _APPLYPATCH_IMGDIFF_IMAGE_H
