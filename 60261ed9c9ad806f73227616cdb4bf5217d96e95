@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "530d9552_d931311e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-11-16T01:39:56Z",
+      "side": 1,
+      "message": "in general, don\u0027t put punctuation at the end of a log line. in particular, this will look weird because you\u0027ll have \"... temporary file.: Blah\".",
+      "range": {
+        "startLine": 343,
+        "startChar": 63,
+        "endLine": 343,
+        "endChar": 64
+      },
+      "revId": "60261ed9c9ad806f73227616cdb4bf5217d96e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
