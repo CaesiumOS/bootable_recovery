@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55dd03cd_44c5e657",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1124348
+      },
+      "writtenOn": "2017-11-18T19:38:46Z",
+      "side": 1,
+      "message": "probably need:\nv-\u003elength \u003c 0 || (...)",
+      "range": {
+        "startLine": 267,
+        "startChar": 13,
+        "endLine": 267,
+        "endChar": 71
+      },
+      "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
