@@ -22,6 +22,30 @@
       "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01981e70_36566e71",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-11-19T04:05:03Z",
+      "side": 1,
+      "message": "just to confirm, is this footer not for crypto purpose? Otherwise a key will be necessary.",
+      "parentUuid": "55dd03cd_44c5e657",
+      "range": {
+        "startLine": 267,
+        "startChar": 13,
+        "endLine": 267,
+        "endChar": 71
+      },
+      "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
