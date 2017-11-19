@@ -70,6 +70,30 @@
       "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1a95053_10d5951e",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1051712
+      },
+      "writtenOn": "2017-11-19T06:04:23Z",
+      "side": 1,
+      "message": "Done. Pevious tool uses (device size - reserved size) and rounds that down to block size.\n\nhttps://cs.corp.google.com/android/external/qemu/android/third_party/ext4_utils/src/ext4_utils.c?type\u003dcs\u0026q\u003dget_file_size+file:%5Eexternal/qemu/android/third_party/ext4_utils/+package:%5Eandroid$\u0026l\u003d410",
+      "parentUuid": "f58165c0_43ea4134",
+      "range": {
+        "startLine": 267,
+        "startChar": 13,
+        "endLine": 267,
+        "endChar": 71
+      },
+      "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
