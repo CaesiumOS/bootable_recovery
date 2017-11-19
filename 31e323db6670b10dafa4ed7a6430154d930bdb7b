@@ -46,6 +46,30 @@
       "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f58165c0_43ea4134",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1124348
+      },
+      "writtenOn": "2017-11-19T04:29:27Z",
+      "side": 1,
+      "message": "In my case, yes. (length is unset, encryptable\u003dfooter) but I assume with the old tool if you stuck length\u003d-4096 into fstab it would have reserved 1 block, right? Also - Not sure if the previous tool dealt with rounding issues correctly or not, but it looks like a non-multiple of the blocksize will end up reserving 1 less block than expected.",
+      "parentUuid": "01981e70_36566e71",
+      "range": {
+        "startLine": 267,
+        "startChar": 13,
+        "endLine": 267,
+        "endChar": 71
+      },
+      "revId": "31e323db6670b10dafa4ed7a6430154d930bdb7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
