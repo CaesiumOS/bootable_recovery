@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b80123ab_af4ebcad",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-29T19:22:15Z",
+      "side": 1,
+      "message": "Here\u0027s the only logical change, we shouldn\u0027t see retry_count\u003d0 for a fresh update; also we add that \"retry_count\u003d0\" into the BCB after parsing all the arguments for a fresh update. So we can treat an interrupted update from a new one, and treat it as a retried update.",
+      "range": {
+        "startLine": 1554,
+        "startChar": 5,
+        "endLine": 1554,
+        "endChar": 50
+      },
+      "revId": "f0189f58badda715b99dfa9a8e834231f635ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
