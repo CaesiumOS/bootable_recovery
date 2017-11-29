@@ -332,6 +332,17 @@ int format_volume(const char* volume, const char* directory) {
   }
 
   int result = exec_cmd(f2fs_args);
+  if (result == 0 && directory != nullptr) {
+    std::vector<std::string> sload_args = {
+      "/sbin/sload.f2fs",
+      "-f",
+      directory,
+      "-t",
+      volume,
+      v->blk_device,
+    };
+    result = exec_cmd(sload_args);
+  }
   if (result != 0) {
     PLOG(ERROR) << "format_volume: Failed to make f2fs on " << v->blk_device;
     return -1;
