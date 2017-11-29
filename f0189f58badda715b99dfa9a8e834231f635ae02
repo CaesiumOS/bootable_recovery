@@ -45,6 +45,30 @@
       "revId": "f0189f58badda715b99dfa9a8e834231f635ae02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c922929_cbe61dcb",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2017-11-29T19:51:16Z",
+      "side": 1,
+      "message": "I should switch the order of 1555 and 1558, so both place are incremented once...",
+      "parentUuid": "921362e5_37d10f73",
+      "range": {
+        "startLine": 1558,
+        "startChar": 8,
+        "endLine": 1558,
+        "endChar": 36
+      },
+      "revId": "f0189f58badda715b99dfa9a8e834231f635ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
