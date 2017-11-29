@@ -22,6 +22,29 @@
       "revId": "f0189f58badda715b99dfa9a8e834231f635ae02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921362e5_37d10f73",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-11-29T19:35:05Z",
+      "side": 1,
+      "message": "Seems this function writes (retry_count + 1) into BCB (but without touching retry_count itself).",
+      "range": {
+        "startLine": 1558,
+        "startChar": 8,
+        "endLine": 1558,
+        "endChar": 36
+      },
+      "revId": "f0189f58badda715b99dfa9a8e834231f635ae02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
