@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "137828ec_271efc3c",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2017-12-01T20:04:20Z",
+      "side": 1,
+      "message": "Unfortunately, it\u0027s not easy, since the tools except mkfs.f2fs share the most of source codes together and determine individual role according to its binary name. I relaxed this rule to allow *.* or *_* for this exceptional build like this.\n\nhttps://android-review.googlesource.com/#/c/platform/external/f2fs-tools/+/553474/",
+      "parentUuid": "c593d6a3_e2b015eb",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ce2fc15_fe0937e4",
         "filename": "updater/install.cpp",
         "patchSetId": 1
