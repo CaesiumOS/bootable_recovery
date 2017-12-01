@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "863094a0_8c9b2cde",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-12-01T17:18:03Z",
+      "side": 1,
+      "message": "seems like some of your patches have sload.f2fs and others have sload_f2fs?",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ce2fc15_fe0937e4",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-12-01T17:18:03Z",
+      "side": 1,
+      "message": "weird whitespace on this line.",
+      "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9d387c0_e6e8ca90",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-12-01T17:18:03Z",
+      "side": 1,
+      "message": "this error reporting looks correct, but the error reporting in the previous file seems less good (showing errno but not status)?",
+      "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
