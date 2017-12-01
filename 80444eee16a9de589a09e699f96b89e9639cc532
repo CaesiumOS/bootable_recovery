@@ -16,6 +16,29 @@
       "revId": "80444eee16a9de589a09e699f96b89e9639cc532",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84640e42_643e1bbd",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-01T19:01:07Z",
+      "side": 1,
+      "message": "nit: This still misses a space (and same below).\n\n\u0027git clang-format --style\u003dfile HEAD~1\u0027 will fix that automatically. Also it would be triggered automatically if using repo upload (without --no-verify, but it will reject your CL since there\u0027s no \"Test:\" line in the commit message).",
+      "range": {
+        "startLine": 323,
+        "startChar": 32,
+        "endLine": 323,
+        "endChar": 33
+      },
+      "revId": "80444eee16a9de589a09e699f96b89e9639cc532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
