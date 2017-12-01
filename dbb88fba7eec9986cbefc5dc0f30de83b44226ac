@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4438e5b6_75f03201",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2017-12-01T18:53:25Z",
+      "side": 1,
+      "message": "Yes, sload.f2fs is built statically for recovery, and sload_f2fs is for general android host/target build, which is like mkfs.f2fs vs. make_f2fs.",
+      "parentUuid": "863094a0_8c9b2cde",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ce2fc15_fe0937e4",
         "filename": "updater/install.cpp",
         "patchSetId": 1
@@ -53,6 +77,24 @@
       "writtenOn": "2017-12-01T17:18:03Z",
       "side": 1,
       "message": "this error reporting looks correct, but the error reporting in the previous file seems less good (showing errno but not status)?",
+      "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80e06431_7f376196",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2017-12-01T18:53:25Z",
+      "side": 1,
+      "message": "Which previous file?",
+      "parentUuid": "a9d387c0_e6e8ca90",
       "revId": "dbb88fba7eec9986cbefc5dc0f30de83b44226ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
