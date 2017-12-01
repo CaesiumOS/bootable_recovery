@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b306936_fa4f8de0",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-12-01T18:56:42Z",
+      "side": 1,
+      "message": "this is what i meant by \"the previous file\".",
+      "revId": "80444eee16a9de589a09e699f96b89e9639cc532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
