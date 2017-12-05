@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f3cc06_65359a32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-05T04:13:41Z",
+      "side": 1,
+      "message": "nit: recovery",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "bf669749be00e20a2f7b171a745d5825070e94f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd932077_b6f6953a",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-05T04:13:41Z",
+      "side": 1,
+      "message": "Is this supposed to be \u0027\"/sbin/\" + cmd\u0027 (and the one below)?",
+      "range": {
+        "startLine": 328,
+        "startChar": 45,
+        "endLine": 328,
+        "endChar": 58
+      },
+      "revId": "bf669749be00e20a2f7b171a745d5825070e94f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4010ee23_220e1736",
+        "filename": "roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-05T04:13:41Z",
+      "side": 1,
+      "message": "indentation is still off a bit...",
+      "range": {
+        "startLine": 329,
+        "startChar": 41,
+        "endLine": 329,
+        "endChar": 45
+      },
+      "revId": "bf669749be00e20a2f7b171a745d5825070e94f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
