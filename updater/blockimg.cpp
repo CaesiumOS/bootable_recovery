@@ -39,6 +39,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
@@ -67,9 +68,102 @@ static constexpr const char* STASH_DIRECTORY_BASE = "/cache/recovery";
 static constexpr mode_t STASH_DIRECTORY_MODE = 0700;
 static constexpr mode_t STASH_FILE_MODE = 0600;
 
+std::string last_command_dir = "/cache/recovery/last_command";
+
 static CauseCode failure_type = kNoCause;
 static bool is_retry = false;
 static std::unordered_map<std::string, RangeSet> stash_map;
+
+// Parse the last command index of the last update and save the result to |last_command_index|. Also
+// create the last command directory if it doesn't exist when we perform an update.
+static bool ParseLastCommandDir(bool dryrun, int* last_command_index) {
+  struct stat sb;
+  int res = stat(last_command_dir.c_str(), &sb);
+  if (res == -1 && errno != ENOENT) {
+    PLOG(ERROR) << "Failed to stat last command directory: " << last_command_dir;
+    return false;
+  }
+
+  if (res == 0) {
+    LOG(INFO) << "Using existing last command directory";
+    // Check if the last command exists.
+    std::string last_command = last_command_dir + "/last_command";
+    android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(last_command.c_str(), O_RDONLY)));
+    if (fd == -1) {
+      if (errno != ENOENT) {
+        PLOG(ERROR) << "Failed to open " << last_command;
+        return false;
+      }
+
+      LOG(INFO) << last_command << " doesn't exist.";
+      return true;
+    }
+
+    // Now that the last_command file exists, parse the last command index of previous update.
+    // If failed, ignore the error and delete the file.
+    std::string content;
+    if (!android::base::ReadFdToString(fd.get(), &content)) {
+      LOG(ERROR) << "Failed to read: " << last_command;
+      unlink(last_command.c_str());
+      return true;
+    }
+
+    std::vector<std::string> lines = android::base::Split(content, "\n");
+    if (lines.size() != 2) {
+      LOG(ERROR) << "Unexpected line counts in last command file: " << content;
+      unlink(last_command.c_str());
+    } else if (!android::base::ParseInt(lines[0], last_command_index)) {
+      LOG(ERROR) << "Failed to parse integer in: " << lines[0];
+      unlink(last_command.c_str());
+    }
+    return true;
+  }
+
+  // The last command dir doesn't exist when we perform an update; create a new one and set the
+  // proper access permission.
+  if (!dryrun) {
+    if (mkdir(last_command_dir.c_str(), 0600) != 0) {
+      PLOG(ERROR) << "Failed to create " << last_command_dir;
+      return false;
+    }
+
+    if (chown(last_command_dir.c_str(), AID_SYSTEM, AID_SYSTEM) != 0) {
+      PLOG(ERROR) << "Failed to change owner for " << last_command_dir;
+      return false;
+    }
+  }
+  return true;
+}
+
+// Update the last command index in the last_command file if the current command writes to the
+// stash either explicitly or implicitly.
+static bool UpdateLastCommandIndex(int command_index, std::string command_string) {
+  std::string last_command = last_command_dir + "/last_command";
+  std::string last_command_tmp = std::string(last_command) + ".tmp";
+  std::string content = std::to_string(command_index) + "\n" + command_string;
+  if (!android::base::WriteStringToFile(content, last_command_tmp.c_str())) {
+    PLOG(ERROR) << "Failed to update last command";
+    return false;
+  }
+
+  if (rename(last_command_tmp.c_str(), last_command.c_str()) == -1) {
+    PLOG(ERROR) << "Failed to rename" << last_command_tmp;
+    return false;
+  }
+
+  android::base::unique_fd dfd(
+      TEMP_FAILURE_RETRY(ota_open(last_command_dir.c_str(), O_RDONLY | O_DIRECTORY)));
+  if (dfd == -1) {
+    PLOG(ERROR) << "Failed to open " << last_command_dir;
+    return false;
+  }
+  if (fsync(dfd) == -1) {
+    PLOG(ERROR) << "Failed to fsync " << last_command_dir;
+    return false;
+  }
+
+  return true;
+}
 
 static int read_all(int fd, uint8_t* data, size_t size) {
     size_t so_far = 0;
@@ -439,6 +533,7 @@ static int WriteBlocks(const RangeSet& tgt, const std::vector<uint8_t>& buffer, 
 struct CommandParameters {
     std::vector<std::string> tokens;
     size_t cpos;
+    size_t cmdindex;
     const char* cmdname;
     const char* cmdline;
     std::string freestash;
@@ -455,6 +550,7 @@ struct CommandParameters {
     pthread_t thread;
     std::vector<uint8_t> buffer;
     uint8_t* patch_start;
+    bool target_verified;  // The target blocks has expected contents already.
 };
 
 // Print the hash in hex for corrupted source blocks (excluding the stashed blocks which is
@@ -638,6 +734,18 @@ static void DeleteStash(const std::string& base) {
   if (rmdir(dirname.c_str()) == -1) {
     if (errno != ENOENT && errno != ENOTDIR) {
       PLOG(ERROR) << "rmdir \"" << dirname << "\" failed";
+    }
+  }
+}
+
+static void DeleteLastCommandDir() {
+  LOG(INFO) << "deleting last command dir";
+  std::string last_command = last_command_dir + "/last_command";
+  if (unlink(last_command.c_str()) == -1 && errno != ENOENT) {
+    PLOG(ERROR) << "Failed to unlink: " << last_command;
+  } else if (rmdir(last_command_dir.c_str()) == -1) {
+    if (errno != ENOENT && errno != ENOTDIR) {
+      PLOG(ERROR) << "Failed to rmdir " << last_command_dir;
     }
   }
 }
@@ -1072,6 +1180,8 @@ static int LoadSrcTgtVersion3(CommandParameters& params, RangeSet& tgt, size_t* 
         return -1;
       }
 
+      UpdateLastCommandIndex(params.cmdindex, params.cmdline);
+
       params.stashed += *src_blocks;
       // Can be deleted when the write has completed.
       if (!stash_exists) {
@@ -1112,8 +1222,11 @@ static int PerformCommandMove(CommandParameters& params) {
 
   if (status == 0) {
     params.foundwrites = true;
-  } else if (params.foundwrites) {
-    LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+  } else {
+    params.target_verified = true;
+    if (params.foundwrites) {
+      LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+    }
   }
 
   if (params.canwrite) {
@@ -1177,8 +1290,12 @@ static int PerformCommandStash(CommandParameters& params) {
   }
 
   LOG(INFO) << "stashing " << blocks << " blocks to " << id;
-  params.stashed += blocks;
-  return WriteStash(params.stashbase, id, blocks, params.buffer, false, nullptr);
+  int result = WriteStash(params.stashbase, id, blocks, params.buffer, false, nullptr);
+  if (result != -1) {
+    UpdateLastCommandIndex(params.cmdindex, params.cmdline);
+    params.stashed += blocks;
+  }
+  return result;
 }
 
 static int PerformCommandFree(CommandParameters& params) {
@@ -1306,8 +1423,11 @@ static int PerformCommandDiff(CommandParameters& params) {
 
   if (status == 0) {
     params.foundwrites = true;
-  } else if (params.foundwrites) {
-    LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+  } else {
+    params.target_verified = true;
+    if (params.foundwrites) {
+      LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+    }
   }
 
   if (params.canwrite) {
@@ -1566,6 +1686,20 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
 
   params.createdstash = res;
 
+  // When performing an update, save the index and cmdline of the current command into
+  // the last command file if this command writes to the stash either explicitly of implicitly.
+  // Upon resuming an update, read the saved index first; then
+  //   1. In verification mode, check if all commands before the saved index has already produced
+  //      the expected target blocks. If not, delete the last command file so that we will
+  //      later resume the update from the start of the transfer list.
+  //   2. In update mode, skip all commands before the saved index. Therefore, we can avoid deleting
+  //      stashes with duplicate id unintentionally (b/69858743); and also speed up the update.
+  // If an update succeeds or is unresumable, delete the last command directory.
+  int saved_last_command_index = -1;
+  if (!ParseLastCommandDir(params.canwrite, &saved_last_command_index)) {
+    return StringValue("");
+  }
+
   start += 2;
 
   // Build a map of the available commands
@@ -1581,12 +1715,13 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   int rc = -1;
 
   // Subsequent lines are all individual transfer commands
-  for (auto it = lines.cbegin() + start; it != lines.cend(); it++) {
-    const std::string& line(*it);
+  for (size_t i = start; i < lines.size(); i++) {
+    const std::string& line(lines[i]);
     if (line.empty()) continue;
 
     params.tokens = android::base::Split(line, " ");
     params.cpos = 0;
+    params.cmdindex = i - start;
     params.cmdname = params.tokens[params.cpos++].c_str();
     params.cmdline = line.c_str();
 
@@ -1597,9 +1732,37 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
 
     const Command* cmd = cmd_map[params.cmdname];
 
-    if (cmd->f != nullptr && cmd->f(params) == -1) {
+    if (cmd->f == nullptr) {
+      LOG(ERROR) << "failed to find the function for command [" << line << "]";
+      goto pbiudone;
+    }
+
+    // Skip all commands before the saved last command index when resuming an update.
+    if (params.canwrite && static_cast<int>(params.cmdindex) <= saved_last_command_index) {
+      LOG(INFO) << "Skipping already executed command: " << params.cmdindex
+                << ", last executed command for previous update: " << saved_last_command_index;
+      continue;
+    }
+
+    if (cmd->f(params) == -1) {
       LOG(ERROR) << "failed to execute command [" << line << "]";
       goto pbiudone;
+    }
+
+    // In verify mode, check if the commands before the saved last_command_index have been
+    // executed correctly. If some target blocks have unexpected contents, delete the last command
+    // file so that we will resume the update from the first command in the transfer list.
+    if (!params.canwrite && saved_last_command_index != -1 &&
+        static_cast<int>(params.cmdindex) <= saved_last_command_index) {
+      // TODO(xunchang) check that the cmdline of the saved index is correct.
+      std::string cmdname = std::string(params.cmdname);
+      if ((cmdname == "move" || cmdname == "bsdiff" || cmdname == "imgdiff") &&
+          !params.target_verified) {
+        LOG(WARNING) << "Previously executed command " << saved_last_command_index << ": "
+                     << params.cmdline << " doesn't produce expected target blocks.";
+        saved_last_command_index = -1;
+        DeleteLastCommandDir();
+      }
     }
 
     if (params.canwrite) {
@@ -1608,6 +1771,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
         PLOG(ERROR) << "fsync failed";
         goto pbiudone;
       }
+
       fprintf(cmd_pipe, "set_progress %.4f\n", static_cast<double>(params.written) / total_blocks);
       fflush(cmd_pipe);
     }
@@ -1643,6 +1807,7 @@ pbiudone:
       // Delete stash only after successfully completing the update, as it may contain blocks needed
       // to complete the update later.
       DeleteStash(params.stashbase);
+      DeleteLastCommandDir();
     }
 
     pthread_mutex_destroy(&params.nti.mu);
@@ -1665,6 +1830,7 @@ pbiudone:
   // created the stash.
   if (params.isunresumable || (!params.canwrite && params.createdstash)) {
     DeleteStash(params.stashbase);
+    DeleteLastCommandDir();
   }
 
   if (failure_type != kNoCause && state->cause_code == kNoCause) {
