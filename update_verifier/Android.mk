@@ -57,6 +57,10 @@ LOCAL_SRC_FILES := \
     update_verifier_main.cpp
 
 LOCAL_MODULE := update_verifier
+
+LOCAL_REQUIRED_MODULES := \
+    update_verifier.rc
+
 LOCAL_STATIC_LIBRARIES := \
     libupdate_verifier \
     libotautil
@@ -72,6 +76,12 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_CFLAGS := -Wall -Werror
 
-LOCAL_INIT_RC := update_verifier.rc
-
 include $(BUILD_EXECUTABLE)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := update_verifier.rc
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR_ETC)/init
+LOCAL_MODULE_STEM := $(LOCAL_MODULE)
+LOCAL_SRC_FILES := update_verifier.rc
+include $(BUILD_PREBUILT)
