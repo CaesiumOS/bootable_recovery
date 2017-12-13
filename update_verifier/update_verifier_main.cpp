@@ -20,7 +20,15 @@
 
 #include "update_verifier/update_verifier.h"
 
+#include <cutils/properties.h>
+
 int main(int argc, char** argv) {
+  char val[PROPERTY_VALUE_MAX];
+
+  if (property_get("ro.boot.slot_suffix", val, "") == 0) {
+    return 0;  // non-A/B update device, so we quit
+  }
+
   // Set up update_verifier logging to be written to kmsg; because we may not have Logd during
   // boot time.
   android::base::InitLogging(argv, &android::base::KernelLogger);
