@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62ae9189_3fbd45bf",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-13T19:56:32Z",
+      "side": 1,
+      "message": "Do you have any public doc regarding the path? I\u0027m not sure if it\u0027s generic, or just for sdm845. The one I can find is https://gitlab.com/Codeaurora/platform_hardware_qcom_display/commit/8b021cfacef931eea3418aea3e081adaffa85574. If it\u0027s qcom specific, maybe we should name it like \"BRIGHTNESS_FILE_SDM845\"? Otherwise \"NEW_...\" sounds a generic change (which also adds difficulty to next naming...)",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "4ded6c708f1c967bf507bd304961c3f2bd1be655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4b7e36_da9c74de",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-13T19:56:32Z",
+      "side": 1,
+      "message": "nit: Can you add \"_\" suffix for protected variables?",
+      "range": {
+        "startLine": 151,
+        "startChar": 14,
+        "endLine": 151,
+        "endChar": 29
+      },
+      "revId": "4ded6c708f1c967bf507bd304961c3f2bd1be655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
