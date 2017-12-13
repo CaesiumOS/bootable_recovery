@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15b919e3_c42c40f0",
+        "filename": "update_verifier/update_verifier_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2017-12-13T13:18:57Z",
+      "side": 1,
+      "message": "I think we now prefer android::base::GetProperty() over property_get().",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "dbee2d9fd0cf9be7bb52d2450d0f5036e3b7eed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
