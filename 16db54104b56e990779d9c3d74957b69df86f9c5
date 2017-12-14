@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1bd0fc7_9393f014",
+        "filename": "update_verifier/update_verifier_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-14T02:04:33Z",
+      "side": 1,
+      "message": "Should include string explicitly. Also per https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes (the one project/bootable/recovery uses), the includes should be in this order:\n\n#include \u003cstring\u003e\n\n#include \u003candroid-base/logging.h\u003e\n#include \u003candroid-base/properties.h\u003e\n\n#include \"update_verifier/update_verifier.h\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "16db54104b56e990779d9c3d74957b69df86f9c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
