@@ -22,6 +22,30 @@
       "revId": "16db54104b56e990779d9c3d74957b69df86f9c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7140ed8_be46bdc3",
+        "filename": "update_verifier/update_verifier_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2017-12-14T02:22:22Z",
+      "side": 1,
+      "message": "Done. Thanks for reminding this!",
+      "parentUuid": "d1bd0fc7_9393f014",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "16db54104b56e990779d9c3d74957b69df86f9c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
