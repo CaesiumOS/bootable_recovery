@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6459176_338c2b91",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1180253
+      },
+      "writtenOn": "2017-12-15T04:01:58Z",
+      "side": 1,
+      "message": "Rename to SDM, The qcom software engineer reply us,it\u0027s generic for sdm845, sdm670 and the new platform in the future.The current file under the sys/class/graphics/fb0 path is no longer used.",
+      "parentUuid": "62ae9189_3fbd45bf",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "4ded6c708f1c967bf507bd304961c3f2bd1be655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b4b7e36_da9c74de",
         "filename": "ui.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4ded6c708f1c967bf507bd304961c3f2bd1be655",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5675581b_31d60c05",
+        "filename": "ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180253
+      },
+      "writtenOn": "2017-12-15T04:01:58Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "1b4b7e36_da9c74de",
+      "range": {
+        "startLine": 151,
+        "startChar": 14,
+        "endLine": 151,
+        "endChar": 29
+      },
+      "revId": "4ded6c708f1c967bf507bd304961c3f2bd1be655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
