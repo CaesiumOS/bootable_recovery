@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb9c6eb9_bfba5875",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-15T05:03:16Z",
+      "side": 1,
+      "message": "nit: too long. also prefer \"bool* f2fs_fs\"",
+      "range": {
+        "startLine": 175,
+        "startChar": 91,
+        "endLine": 175,
+        "endChar": 104
+      },
+      "revId": "aa6d5937b370cce8c482d94bc66cfe1cd6d37031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af4563e_d27fac22",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-15T05:03:16Z",
+      "side": 1,
+      "message": "prefer using {}, or putting them into one line (and same below)",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "aa6d5937b370cce8c482d94bc66cfe1cd6d37031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f79b041_df3503c5",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2017-12-15T05:03:16Z",
+      "side": 1,
+      "message": "This means (existing) devices must pick up the kernel change, otherwise uncrypt would always fail. So they won\u0027t be able to keep the current non-update-on-boot approach (and thus no OTA if package is on /data). Do we have any way to handle that?",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 34
+      },
+      "revId": "aa6d5937b370cce8c482d94bc66cfe1cd6d37031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
