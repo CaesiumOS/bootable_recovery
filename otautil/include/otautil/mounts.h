@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef MOUNTS_H_
-#define MOUNTS_H_
+#ifndef _OTAUTIL_MOUNTS_H_
+#define _OTAUTIL_MOUNTS_H_
 
 struct MountedVolume;
 
@@ -25,4 +25,4 @@ MountedVolume* find_mounted_volume_by_mount_point(const char* mount_point);
 
 int unmount_mounted_volume(MountedVolume* volume);
 
-#endif
+#endif  // _OTAUTIL_MOUNTS_H_
