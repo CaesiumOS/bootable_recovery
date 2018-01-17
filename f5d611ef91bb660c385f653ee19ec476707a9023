@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1666865d_1160d5aa",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-17T19:04:59Z",
+      "side": 1,
+      "message": "Do we need to create another layer? Can we use /cache/recovery as the dir so that we don\u0027t need to mkdir/unlink?",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "f5d611ef91bb660c385f653ee19ec476707a9023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def24682_be87b9d6",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-17T19:04:59Z",
+      "side": 1,
+      "message": "WriteStringToFd doesn\u0027t fsync",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 145,
+        "endChar": 39
+      },
+      "revId": "f5d611ef91bb660c385f653ee19ec476707a9023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5041627_e51c5c3d",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-17T19:04:59Z",
+      "side": 1,
+      "message": "nit: have",
+      "range": {
+        "startLine": 554,
+        "startChar": 48,
+        "endLine": 554,
+        "endChar": 51
+      },
+      "revId": "f5d611ef91bb660c385f653ee19ec476707a9023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0377c798_ee46ca29",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-17T19:04:59Z",
+      "side": 1,
+      "message": "implicit conversion from size_t to int. Shall we just make cmdindex an int?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 34,
+        "endLine": 1184,
+        "endChar": 49
+      },
+      "revId": "f5d611ef91bb660c385f653ee19ec476707a9023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66fb7f57_36b0053c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-17T19:04:59Z",
+      "side": 1,
+      "message": "\"result \u003d\u003d 0\" looks more readable here",
+      "range": {
+        "startLine": 1297,
+        "startChar": 6,
+        "endLine": 1297,
+        "endChar": 19
+      },
+      "revId": "f5d611ef91bb660c385f653ee19ec476707a9023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fbd00fe_b49b35f2",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-17T19:04:59Z",
+      "side": 1,
+      "message": "Don\u0027t see this flag ever gets reset?",
+      "range": {
+        "startLine": 1766,
+        "startChar": 11,
+        "endLine": 1766,
+        "endChar": 33
+      },
+      "revId": "f5d611ef91bb660c385f653ee19ec476707a9023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
