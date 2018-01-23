@@ -1175,7 +1175,11 @@ Value* ApplyPatchSpaceFn(const char* name, State* state,
         return nullptr;
     }
 
-    return StringValue(strdup(CacheSizeCheck(bytes) ? "" : "t"));
+    // Skip the cache size check if the update is a retry.
+    if (state->is_retry || CacheSizeCheck(bytes) == 0) {
+      return StringValue(strdup("t"));
+    }
+    return StringValue(strdup(""));
 }
 
 // apply_patch(file, size, init_sha1, tgt_sha1, patch)

@@ -1390,6 +1390,7 @@ static bool is_battery_ok() {
     }
 }
 
+// Set the retry count to |retry_count| in BCB.
 static void set_retry_bootloader_message(int retry_count, int argc, char** argv) {
     bootloader_message boot = {};
     strlcpy(boot.command, "boot-recovery", sizeof(boot.command));
@@ -1402,14 +1403,11 @@ static void set_retry_bootloader_message(int retry_count, int argc, char** argv)
         }
     }
 
-    // Initialize counter to 1 if it's not in BCB, otherwise increment it by 1.
-    if (retry_count == 0) {
-        strlcat(boot.recovery, "--retry_count=1\n", sizeof(boot.recovery));
-    } else {
-        char buffer[20];
-        snprintf(buffer, sizeof(buffer), "--retry_count=%d\n", retry_count+1);
-        strlcat(boot.recovery, buffer, sizeof(boot.recovery));
-    }
+    // Update the retry counter in BCB.
+    char buffer[20];
+    snprintf(buffer, sizeof(buffer), "--retry_count=%d\n", retry_count);
+    strlcat(boot.recovery, buffer, sizeof(boot.recovery));
+
     std::string err;
     if (!write_bootloader_message(boot, &err)) {
         LOGE("%s\n", err.c_str());
@@ -1674,6 +1672,12 @@ int main(int argc, char **argv) {
             log_failure_code(kBootreasonInBlacklist, update_package);
             status = INSTALL_SKIPPED;
         } else {
+            // It's a fresh update. Initialize the retry_count in the BCB to 1; therefore we can
+            // later identify the interrupted update due to unexpected reboots.
+            if (retry_count == 0) {
+                set_retry_bootloader_message(retry_count + 1, argc, argv);
+            }
+
             status = install_package(update_package, &should_wipe_cache,
                                      TEMPORARY_INSTALL_FILE, true, retry_count);
             if (status == INSTALL_SUCCESS && should_wipe_cache) {
@@ -1685,6 +1689,7 @@ int main(int argc, char **argv) {
                 // times before we abandon this OTA update.
                 if (status == INSTALL_RETRY && retry_count < EIO_RETRY_COUNT) {
                     copy_logs();
+                    retry_count += 1;
                     set_retry_bootloader_message(retry_count, argc, argv);
                     // Print retry count on screen.
                     ui->Print("Retry attempt %d\n", retry_count);
