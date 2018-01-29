@@ -52,6 +52,24 @@
       "revId": "2d548e9d4af2901ab8fada84d84314b01e9cc09a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bb58986_182059ca",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-01-29T19:46:29Z",
+      "side": 1,
+      "message": "Ensured ErrorAbort will have exactly one line break..",
+      "parentUuid": "0843fbff_0a513f78",
+      "revId": "2d548e9d4af2901ab8fada84d84314b01e9cc09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
