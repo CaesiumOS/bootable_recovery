@@ -34,6 +34,24 @@
       "revId": "2d548e9d4af2901ab8fada84d84314b01e9cc09a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0843fbff_0a513f78",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-01-29T18:44:04Z",
+      "side": 1,
+      "message": "\u003e Looks like we always put a line break when calling ErrorAbort\n\nSeems a mix of the two, with more instances not having \"\\n\" (90 vs 14 from a grep)",
+      "parentUuid": "0f10fcde_dc76d3eb",
+      "revId": "2d548e9d4af2901ab8fada84d84314b01e9cc09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
