@@ -16,6 +16,24 @@
       "revId": "2d548e9d4af2901ab8fada84d84314b01e9cc09a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f10fcde_dc76d3eb",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-01-29T18:09:35Z",
+      "side": 1,
+      "message": "Looks like we always put a line break when calling ErrorAbort, so the printed message becomes\n\"\"\"\nscript aborted: mkdir \"/cache/81e887e384e799176110af4d50d31aecd576cedb/\" failed: No such file or directory\ncalled abort()\nmkdir \"/cache/81e887e384e799176110af4d50d31aecd576cedb/\" failed: No such file or directory\ncalled abort()\n\"\"\"\nThe new line after \"called abort()\" is appended by the logging function automatically.",
+      "parentUuid": "85aa5157_01a32f3e",
+      "revId": "2d548e9d4af2901ab8fada84d84314b01e9cc09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
