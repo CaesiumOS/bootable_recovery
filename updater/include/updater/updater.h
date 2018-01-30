@@ -18,16 +18,24 @@
 #define _UPDATER_UPDATER_H_
 
 #include <stdio.h>
+
+#include <string>
+#include <unordered_map>
+
 #include <ziparchive/zip_archive.h>
 
-typedef struct {
-    FILE* cmd_pipe;
-    ZipArchiveHandle package_zip;
-    int version;
+struct UpdaterInfo {
+  FILE* cmd_pipe;
+  ZipArchiveHandle package_zip;
+  int version;
 
-    uint8_t* package_zip_addr;
-    size_t package_zip_len;
-} UpdaterInfo;
+  uint8_t* package_zip_addr;
+  size_t package_zip_len;
+#ifndef __ANDROID__
+  std::unordered_map<std::string, std::string> blockdev_name_map;
+  std::unordered_map<std::string, std::string> prop_map;
+#endif
+};
 
 struct selabel_handle;
 extern struct selabel_handle *sehandle;
