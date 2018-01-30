@@ -27,6 +27,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
@@ -114,9 +115,9 @@ Value* IfElseFn(const char* name, State* state, const std::vector<std::unique_pt
 Value* AbortFn(const char* name, State* state, const std::vector<std::unique_ptr<Expr>>& argv) {
     std::string msg;
     if (!argv.empty() && Evaluate(state, argv[0], &msg)) {
-        state->errmsg = msg;
+      state->errmsg += msg;
     } else {
-        state->errmsg = "called abort()";
+      state->errmsg += "called abort()";
     }
     return nullptr;
 }
@@ -311,6 +312,14 @@ Value* Literal(const char* name, State* state, const std::vector<std::unique_ptr
     return StringValue(name);
 }
 
+#ifndef __ANDROID__
+Value* HostPlaceHolderFn(const char* name, State* /* state */,
+                         const std::vector<std::unique_ptr<Expr>>& /* argv */) {
+  LOG(INFO) << "Skip executing function " << name << " in host verification mode";
+  return StringValue("t");
+}
+#endif
+
 // -----------------------------------------------------------------
 //   the function table
 // -----------------------------------------------------------------
@@ -322,11 +331,15 @@ void RegisterFunction(const std::string& name, Function fn) {
 }
 
 Function FindFunction(const std::string& name) {
-    if (fn_table.find(name) == fn_table.end()) {
-        return nullptr;
-    } else {
-        return fn_table[name];
+  if (fn_table.find(name) != fn_table.end()) {
+    return fn_table[name];
     }
+
+#ifdef __ANDROID__
+    return nullptr;
+#else
+    return HostPlaceHolderFn;
+#endif
 }
 
 void RegisterBuiltins() {
@@ -410,12 +423,15 @@ Value* ErrorAbort(State* state, const char* format, ...) {
 }
 
 Value* ErrorAbort(State* state, CauseCode cause_code, const char* format, ...) {
-    va_list ap;
-    va_start(ap, format);
-    android::base::StringAppendV(&state->errmsg, format, ap);
-    va_end(ap);
-    state->cause_code = cause_code;
-    return nullptr;
+  std::string err_message;
+  va_list ap;
+  va_start(ap, format);
+  android::base::StringAppendV(&err_message, format, ap);
+  va_end(ap);
+  // Ensure that there's exactly one line break at the end of the error message.
+  state->errmsg = android::base::Trim(err_message) + "\n";
+  state->cause_code = cause_code;
+  return nullptr;
 }
 
 State::State(const std::string& script, void* cookie)

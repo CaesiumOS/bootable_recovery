@@ -31,7 +31,6 @@
 #include <sys/ioctl.h>
 #include <time.h>
 #include <unistd.h>
-#include <fec/io.h>
 
 #include <functional>
 #include <memory>
@@ -46,7 +45,6 @@
 #include <applypatch/applypatch.h>
 #include <brotli/decode.h>
 #include <openssl/sha.h>
-#include <private/android_filesystem_config.h>
 #include <ziparchive/zip_archive.h>
 
 #include "edify/expr.h"
@@ -57,13 +55,22 @@
 #include "updater/install.h"
 #include "updater/updater.h"
 
+#ifdef __ANDROID__
+#include <fec/io.h>
+#include <private/android_filesystem_config.h>
+#endif
+
 // Set this to 0 to interpret 'erase' transfers to mean do a
 // BLKDISCARD ioctl (the normal behavior).  Set to 1 to interpret
 // erase to mean fill the region with zeroes.
+#ifdef __ANDROID__
 #define DEBUG_ERASE  0
+#else
+#define DEBUG_ERASE 1
+#endif
 
 static constexpr size_t BLOCKSIZE = 4096;
-static constexpr const char* STASH_DIRECTORY_BASE = "/cache/recovery";
+static constexpr const char* STASH_DIRECTORY_BASE = "/usr/local/google/home/xunchang/1/tmp";
 static constexpr mode_t STASH_DIRECTORY_MODE = 0700;
 static constexpr mode_t STASH_FILE_MODE = 0600;
 
@@ -756,10 +763,12 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
         return -1;
     }
 
+#ifdef __ANDROID__
     if (fchown(fd, AID_SYSTEM, AID_SYSTEM) != 0) {  // system user
         PLOG(ERROR) << "failed to chown \"" << fn << "\"";
         return -1;
     }
+#endif
 
     if (write_all(fd, buffer, blocks * BLOCKSIZE) == -1) {
         return -1;
@@ -817,7 +826,7 @@ static int CreateStash(State* state, size_t maxblocks, const std::string& blockd
   size_t max_stash_size = maxblocks * BLOCKSIZE;
 
   if (res == -1 && errno != ENOENT) {
-    ErrorAbort(state, kStashCreationFailure, "stat \"%s\" failed: %s\n", dirname.c_str(),
+    ErrorAbort(state, kStashCreationFailure, "stat \"%s\" failed: %s", dirname.c_str(),
                strerror(errno));
     return -1;
   } else if (res != 0) {
@@ -825,19 +834,21 @@ static int CreateStash(State* state, size_t maxblocks, const std::string& blockd
     res = mkdir(dirname.c_str(), STASH_DIRECTORY_MODE);
 
     if (res != 0) {
-      ErrorAbort(state, kStashCreationFailure, "mkdir \"%s\" failed: %s\n", dirname.c_str(),
+      ErrorAbort(state, kStashCreationFailure, "mkdir \"%s\" failed: %s", dirname.c_str(),
                  strerror(errno));
       return -1;
     }
 
+#ifdef __ANDROID__
     if (chown(dirname.c_str(), AID_SYSTEM, AID_SYSTEM) != 0) {  // system user
-      ErrorAbort(state, kStashCreationFailure, "chown \"%s\" failed: %s\n", dirname.c_str(),
+      ErrorAbort(state, kStashCreationFailure, "chown \"%s\" failed: %s", dirname.c_str(),
                  strerror(errno));
       return -1;
     }
+#endif
 
     if (CacheSizeCheck(max_stash_size) != 0) {
-      ErrorAbort(state, kStashCreationFailure, "not enough space for stash (%zu needed)\n",
+      ErrorAbort(state, kStashCreationFailure, "not enough space for stash (%zu needed)",
                  max_stash_size);
       return -1;
     }
@@ -869,7 +880,7 @@ static int CreateStash(State* state, size_t maxblocks, const std::string& blockd
   if (max_stash_size > existing) {
     size_t needed = max_stash_size - existing;
     if (CacheSizeCheck(needed) != 0) {
-      ErrorAbort(state, kStashCreationFailure, "not enough space for stash (%zu more needed)\n",
+      ErrorAbort(state, kStashCreationFailure, "not enough space for stash (%zu more needed)",
                  needed);
       return -1;
     }
@@ -1113,7 +1124,9 @@ static int PerformCommandMove(CommandParameters& params) {
   if (status == 0) {
     params.foundwrites = true;
   } else if (params.foundwrites) {
-    LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+    LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname
+                 << "] status: " << status;
+    LOG(INFO) << params.cmdline;
   }
 
   if (params.canwrite) {
@@ -1307,7 +1320,9 @@ static int PerformCommandDiff(CommandParameters& params) {
   if (status == 0) {
     params.foundwrites = true;
   } else if (params.foundwrites) {
-    LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+    LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname
+                 << "] status: " << status;
+    LOG(INFO) << params.cmdline;
   }
 
   if (params.canwrite) {
@@ -1471,6 +1486,16 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     return StringValue("");
   }
 
+#ifndef __ANDROID__
+  const std::string& name_string = blockdev_filename->data;
+  if (ui->blockdev_name_map.find(name_string) == ui->blockdev_name_map.end()) {
+    LOG(ERROR) << "Failed to find blockdev for " << name_string;
+    return StringValue("");
+  }
+
+  blockdev_filename->data = ui->blockdev_name_map[name_string];
+#endif
+
   ZipString path_data(patch_data_fn->data.c_str());
   ZipEntry patch_entry;
   if (FindEntry(za, path_data, &patch_entry) != 0) {
@@ -1517,7 +1542,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
 
   std::vector<std::string> lines = android::base::Split(transfer_list_value->data, "\n");
   if (lines.size() < 2) {
-    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zd]\n",
+    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zd]",
                lines.size());
     return StringValue("");
   }
@@ -1533,7 +1558,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   // Second line in transfer list is the total number of blocks we expect to write.
   size_t total_blocks;
   if (!android::base::ParseUint(lines[1], &total_blocks)) {
-    ErrorAbort(state, kArgsParsingFailure, "unexpected block count [%s]\n", lines[1].c_str());
+    ErrorAbort(state, kArgsParsingFailure, "unexpected block count [%s]", lines[1].c_str());
     return StringValue("");
   }
 
@@ -1543,7 +1568,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
 
   size_t start = 2;
   if (lines.size() < 4) {
-    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zu]\n",
+    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zu]",
                lines.size());
     return StringValue("");
   }
@@ -1554,7 +1579,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   // Fourth line is the maximum number of blocks that will be stashed simultaneously
   size_t stash_max_blocks;
   if (!android::base::ParseUint(lines[3], &stash_max_blocks)) {
-    ErrorAbort(state, kArgsParsingFailure, "unexpected maximum stash blocks [%s]\n",
+    ErrorAbort(state, kArgsParsingFailure, "unexpected maximum stash blocks [%s]",
                lines[3].c_str());
     return StringValue("");
   }
@@ -1777,6 +1802,17 @@ Value* RangeSha1Fn(const char* name, State* state, const std::vector<std::unique
     return StringValue("");
   }
 
+#ifndef __ANDROID__
+  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+  const std::string& name_string = blockdev_filename->data;
+  if (ui->blockdev_name_map.find(name_string) == ui->blockdev_name_map.end()) {
+    LOG(ERROR) << "Failed to find blockdev for " << name_string;
+    return StringValue("");
+  }
+
+  blockdev_filename->data = ui->blockdev_name_map[name_string];
+#endif
+
   android::base::unique_fd fd(ota_open(blockdev_filename->data.c_str(), O_RDWR));
   if (fd == -1) {
     ErrorAbort(state, kFileOpenFailure, "open \"%s\" failed: %s", blockdev_filename->data.c_str(),
@@ -1814,6 +1850,7 @@ Value* RangeSha1Fn(const char* name, State* state, const std::vector<std::unique
   return StringValue(print_sha1(digest));
 }
 
+#ifdef __ANDROID__
 // This function checks if a device has been remounted R/W prior to an incremental
 // OTA update. This is an common cause of update abortion. The function reads the
 // 1st block of each partition and check for mounting time/count. It return string "t"
@@ -1956,10 +1993,14 @@ Value* BlockImageRecoverFn(const char* name, State* state,
   return StringValue("t");
 }
 
+#endif
+
 void RegisterBlockImageFunctions() {
   RegisterFunction("block_image_verify", BlockImageVerifyFn);
   RegisterFunction("block_image_update", BlockImageUpdateFn);
+  RegisterFunction("range_sha1", RangeSha1Fn);
+#ifdef __ANDROID__
   RegisterFunction("block_image_recover", BlockImageRecoverFn);
   RegisterFunction("check_first_block", CheckFirstBlockFn);
-  RegisterFunction("range_sha1", RangeSha1Fn);
+#endif
 }
