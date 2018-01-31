@@ -50,6 +50,23 @@ updater_common_static_libraries := \
     libbrotli \
     $(tune2fs_static_libraries)
 
+updater_host_static_libraries := \
+    libapplypatch \
+    libbspatch \
+    libedify \
+    libziparchive \
+    libotautil \
+    libutils \
+    libotafault \
+    liblog \
+    libsparse \
+    libbz \
+    libz \
+    libbase \
+    libcrypto \
+    libcrypto_utils \
+    libbrotli \
+
 # libupdater (static library)
 # ===============================
 include $(CLEAR_VARS)
@@ -76,6 +93,33 @@ LOCAL_STATIC_LIBRARIES := \
     $(updater_common_static_libraries)
 
 include $(BUILD_STATIC_LIBRARY)
+
+# libupdater (static library)
+# ===============================
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := libupdater
+
+LOCAL_SRC_FILES := \
+    install.cpp \
+    blockimg.cpp
+
+LOCAL_C_INCLUDES := \
+    $(LOCAL_PATH)/.. \
+    $(LOCAL_PATH)/include \
+    external/e2fsprogs/misc
+
+LOCAL_CFLAGS := \
+    -Wall \
+    -Werror
+
+LOCAL_EXPORT_C_INCLUDE_DIRS := \
+    $(LOCAL_PATH)/include
+
+LOCAL_STATIC_LIBRARIES := \
+    $(updater_host_static_libraries)
+
+include $(BUILD_HOST_STATIC_LIBRARY)
 
 # updater (static executable)
 # ===============================
@@ -130,3 +174,47 @@ inc :=
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 
 include $(BUILD_EXECUTABLE)
+
+# updater_host (static executable)
+# ===============================
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := updater_host
+
+LOCAL_SRC_FILES := \
+    updater_host_utils.cpp \
+    updater_host.cpp
+
+LOCAL_C_INCLUDES := \
+    $(LOCAL_PATH)/.. \
+    $(LOCAL_PATH)/include
+
+LOCAL_CFLAGS := \
+    -Wall \
+    -Werror
+
+LOCAL_STATIC_LIBRARIES := \
+    libupdater \
+    $(TARGET_RECOVERY_UPDATER_LIBS) \
+    $(TARGET_RECOVERY_UPDATER_EXTRA_LIBS) \
+    $(updater_host_static_libraries)
+
+LOCAL_MODULE_CLASS := EXECUTABLES
+inc := $(call local-generated-sources-dir)/register.inc
+
+$(inc) : libs := $(TARGET_RECOVERY_UPDATER_LIBS)
+$(inc) :
+	$(hide) mkdir -p $(dir $@)
+	$(hide) echo "" > $@
+	$(hide) $(foreach lib,$(libs),echo "extern void Register_$(lib)(void);" >> $@;)
+	$(hide) echo "void RegisterDeviceExtensions() {" >> $@
+	$(hide) $(foreach lib,$(libs),echo "  Register_$(lib)();" >> $@;)
+	$(hide) echo "}" >> $@
+
+LOCAL_GENERATED_SOURCES := $(inc)
+
+inc :=
+
+LOCAL_FORCE_STATIC_EXECUTABLE := true
+
+include $(BUILD_HOST_EXECUTABLE)
