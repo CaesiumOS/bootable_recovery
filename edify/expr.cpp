@@ -27,6 +27,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
@@ -311,6 +312,14 @@ Value* Literal(const char* name, State* state, const std::vector<std::unique_ptr
     return StringValue(name);
 }
 
+#ifndef __ANDROID__
+Value* HostPlaceHolderFn(const char* name, State* /* state */,
+                         const std::vector<std::unique_ptr<Expr>>& /* argv */) {
+  LOG(INFO) << "Skip executing function " << name << " in host verification mode";
+  return StringValue("t");
+}
+#endif
+
 // -----------------------------------------------------------------
 //   the function table
 // -----------------------------------------------------------------
@@ -322,11 +331,15 @@ void RegisterFunction(const std::string& name, Function fn) {
 }
 
 Function FindFunction(const std::string& name) {
-    if (fn_table.find(name) == fn_table.end()) {
-        return nullptr;
-    } else {
-        return fn_table[name];
+  if (fn_table.find(name) != fn_table.end()) {
+    return fn_table[name];
     }
+
+#ifdef __ANDROID__
+    return nullptr;
+#else
+    return HostPlaceHolderFn;
+#endif
 }
 
 void RegisterBuiltins() {

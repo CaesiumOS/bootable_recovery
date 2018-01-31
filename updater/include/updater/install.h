@@ -17,6 +17,8 @@
 #ifndef _UPDATER_INSTALL_H_
 #define _UPDATER_INSTALL_H_
 
+#include <string>
+
 struct State;
 
 void RegisterInstallFunctions();
@@ -24,5 +26,12 @@ void RegisterInstallFunctions();
 // uiPrintf function prints msg to screen as well as logs
 void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...)
     __attribute__((__format__(printf, 2, 3)));
+
+#ifndef __ANDROID__
+// Look up the corresponding temp file name for the block device. If found, put the result in
+// |tempfile_name|. Return true if the temp file exists, and false otherwise.
+bool blockdev_name_lookup(State* _Nonnull state, const std::string& dev_name,
+                          const std::string& func_name, std::string* _Nonnull tempfile_name);
+#endif  // __ANDROID__
 
 #endif
