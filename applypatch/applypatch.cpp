@@ -447,12 +447,15 @@ size_t FreeSpaceForFile(const char* filename) {
 }
 
 int CacheSizeCheck(size_t bytes) {
-    if (MakeFreeSpaceOnCache(bytes) < 0) {
-        printf("unable to make %zu bytes available on /cache\n", bytes);
-        return 1;
-    } else {
-        return 0;
-    }
+#ifdef __ANDROID__
+  if (MakeFreeSpaceOnCache(bytes) < 0) {
+    printf("unable to make %zu bytes available on /cache\n", bytes);
+    return 1;
+  }
+#else
+  printf("Skipping cache size check (%zu) bytes on host\n", bytes);
+#endif
+  return 0;
 }
 
 // This function applies binary patches to EMMC target files in a way that is safe (the original
@@ -477,7 +480,7 @@ int CacheSizeCheck(size_t bytes) {
 // become obsolete since we have dropped the support for patching non-EMMC targets (EMMC targets
 // have the size embedded in the filename).
 int applypatch(const char* source_filename, const char* target_filename,
-               const char* target_sha1_str, size_t target_size __unused,
+               const char* target_sha1_str, size_t /* target_size */,
                const std::vector<std::string>& patch_sha1_str,
                const std::vector<std::unique_ptr<Value>>& patch_data, const Value* bonus_data) {
   printf("patch %s: ", source_filename);
@@ -617,6 +620,7 @@ static int GenerateTarget(const FileContents& source_file, const std::unique_ptr
 
   CHECK(android::base::StartsWith(target_filename, "EMMC:"));
 
+#ifdef __ANDROID__
   // We still write the original source to cache, in case the partition write is interrupted.
   if (MakeFreeSpaceOnCache(source_file.data.size()) < 0) {
     printf("not enough free space on /cache\n");
@@ -626,6 +630,7 @@ static int GenerateTarget(const FileContents& source_file, const std::unique_ptr
     printf("failed to back up source file\n");
     return 1;
   }
+#endif
 
   // We store the decoded output in memory.
   std::string memory_sink_str;  // Don't need to reserve space.
