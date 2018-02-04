@@ -20,6 +20,8 @@
 #include <string>
 
 extern std::string last_command_file;
+extern std::string stash_directory_base;
+
 void RegisterBlockImageFunctions();
 
 #endif
