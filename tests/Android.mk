@@ -200,8 +200,10 @@ LOCAL_MODULE := recovery_host_test
 LOCAL_MODULE_HOST_OS := linux
 LOCAL_C_INCLUDES := bootable/recovery
 LOCAL_SRC_FILES := \
-    component/imgdiff_test.cpp
+    component/imgdiff_test.cpp \
+    component/updater_host_simulator_test.cpp
 LOCAL_STATIC_LIBRARIES := \
+    libupdater_host \
     libimgdiff \
     libimgpatch \
     libotautil \
@@ -212,10 +214,14 @@ LOCAL_STATIC_LIBRARIES := \
     libbase \
     libcrypto \
     libbrotli \
+    libsparse \
     libbz \
     libdivsufsort64 \
     libdivsufsort \
     libz \
+    libapplypatch \
+    libedify \
+    libotafault \
     libBionicGtestMain
 LOCAL_SHARED_LIBRARIES := \
     liblog
