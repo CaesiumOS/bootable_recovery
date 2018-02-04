@@ -14,7 +14,7 @@
 
 cc_library_static {
     name: "libotafault",
-
+    host_supported: true,
     srcs: [
         "config.cpp",
         "ota_io.cpp",
