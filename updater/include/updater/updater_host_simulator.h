@@ -21,6 +21,7 @@
 #include <unordered_map>
 
 #include <android-base/test_utils.h>
+#include <gtest/gtest_prod.h>
 #include <ziparchive/zip_archive.h>
 
 #include "otautil/SysUtil.h"
@@ -77,6 +78,10 @@ class UpdaterSimulator {
                                 std::string* content);
 
  private:
+  friend class UpdaterHostSimulatorTest;
+  FRIEND_TEST(UpdaterHostSimulatorTest, ExtractSourceImagesSmoke);
+  FRIEND_TEST(UpdaterHostSimulatorTest, ExtractSourceImagesSmokeNoSystemImage);
+
   // Iterate over the |partition_info| and look for the corresponding image file in the source
   // target-file under "IMAGES/*.img". If found, extract the image to a temporary file; and put
   // the mapping of blockdev_name:temp_file_name in |blockdev_map_|. Otherwise, we will skip that
