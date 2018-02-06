@@ -22,6 +22,7 @@
 #include <unordered_set>
 
 #include <android-base/test_utils.h>
+#include <gtest/gtest_prod.h>
 #include <ziparchive/zip_archive.h>
 
 #include "otautil/SysUtil.h"
@@ -73,6 +74,11 @@ class UpdaterSimulator {
   }
 
  private:
+  friend class UpdaterHostSimulatorTest;
+  FRIEND_TEST(UpdaterHostSimulatorTest, UnzipSourceImagesSmoke);
+  FRIEND_TEST(UpdaterHostSimulatorTest, MountBlockdevToTempFilesSmoke);
+  FRIEND_TEST(UpdaterHostSimulatorTest, MountBlockdevToTempFilesNoSystemImage);
+
   // Unzip the image files under /IMAGES/*.img from the source zip file into work_dir/IMAGES/*.
   bool UnzipSourceImages();
 
