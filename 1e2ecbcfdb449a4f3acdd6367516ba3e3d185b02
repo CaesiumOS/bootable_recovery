@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84e562e6_9bdc8548",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T00:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae67f337_1a8cdfe2",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "1e2ecbcfdb449a4f3acdd6367516ba3e3d185b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4fc07dd_fc01aeac",
         "filename": "tests/component/updater_test.cpp",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-05T19:49:14Z",
       "side": 1,
       "message": "presumably a case that clang-format fails to handle and needs manual tweaks...",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 910,
+        "endChar": 1
+      },
+      "revId": "1e2ecbcfdb449a4f3acdd6367516ba3e3d185b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1515ae0e_696174db",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T00:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4fc07dd_fc01aeac",
       "range": {
         "startLine": 910,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e574dc11_5757dd42",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T00:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05a8738c_b57d5d6f",
+      "range": {
+        "startLine": 1678,
+        "startChar": 46,
+        "endLine": 1679,
+        "endChar": 70
+      },
+      "revId": "1e2ecbcfdb449a4f3acdd6367516ba3e3d185b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ba5707d_3398b78c",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-05T19:49:14Z",
       "side": 1,
       "message": "Shall we add an \u0027else\u0027 branch that explicits set saved_last_command_index to -1? Then nNo need to wonder if ParseLastCommandFile() or one of its callees may have changed the index on returning false.",
+      "range": {
+        "startLine": 1686,
+        "startChar": 2,
+        "endLine": 1686,
+        "endChar": 3
+      },
+      "revId": "1e2ecbcfdb449a4f3acdd6367516ba3e3d185b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bdc973_bdf68655",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T00:19:44Z",
+      "side": 1,
+      "message": "Done, ParseLastCommandFile will always return false if it cannot find a value",
+      "parentUuid": "6ba5707d_3398b78c",
       "range": {
         "startLine": 1686,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0f2ed3e1_e4567f45",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T00:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159e846c_8fbbe0d0",
+      "range": {
+        "startLine": 1709,
+        "startChar": 11,
+        "endLine": 1709,
+        "endChar": 31
+      },
+      "revId": "1e2ecbcfdb449a4f3acdd6367516ba3e3d185b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21844288_4bd2a8e9",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2018-02-05T19:49:14Z",
       "side": 1,
       "message": "nit: file",
+      "range": {
+        "startLine": 1813,
+        "startChar": 29,
+        "endLine": 1813,
+        "endChar": 38
+      },
+      "revId": "1e2ecbcfdb449a4f3acdd6367516ba3e3d185b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4fb76d_dc8c7c72",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T00:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21844288_4bd2a8e9",
       "range": {
         "startLine": 1813,
         "startChar": 29,
