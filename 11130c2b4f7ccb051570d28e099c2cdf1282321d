@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e99732_d5f534d6",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-07T19:04:10Z",
+      "side": 1,
+      "message": "is ro.adb.secure also part build option (usually associated with user variant)",
+      "range": {
+        "startLine": 138,
+        "startChar": 65,
+        "endLine": 138,
+        "endChar": 73
+      },
+      "revId": "11130c2b4f7ccb051570d28e099c2cdf1282321d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
