@@ -34,6 +34,24 @@
       "revId": "be7abd4c2a7b89860e7f08cabafb702f3783e077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f32f6e2e_a7d80405",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-02-09T22:16:56Z",
+      "side": 1,
+      "message": "i think because this file was 4-space, but you\u0027re adding new 2-space code.",
+      "parentUuid": "e4b37456_6267e3fd",
+      "revId": "be7abd4c2a7b89860e7f08cabafb702f3783e077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
