@@ -73,8 +73,9 @@ bool blockdev_name_lookup(State* state, const std::string& dev_name, const std::
                           std::string* tempfile_name) {
   UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
   CHECK(ui != nullptr);
+  CHECK(tempfile_name != nullptr);
 
-  if (ui->blockdev_name_map.find(dev_name) == ui->blockdev_name_map.end()) {
+  if (!ui->FindMockedBlockDevice(dev_name, tempfile_name)) {
     std::string warning_message =
         "Failed to find blockdev: " + dev_name + "\n Skipped " + func_name;
     LOG(WARNING) << warning_message;
@@ -82,7 +83,6 @@ bool blockdev_name_lookup(State* state, const std::string& dev_name, const std::
     return false;
   }
 
-  *tempfile_name = ui->blockdev_name_map[dev_name];
   return true;
 }
 

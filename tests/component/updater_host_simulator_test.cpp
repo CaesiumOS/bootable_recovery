@@ -189,23 +189,22 @@ TEST_F(UpdaterHostSimulatorTest, ExtractSourceImagesSmoke) {
   EXPECT_TRUE(simulator.ExtractSourceImages(partition_info));
 
   EXPECT_EQ(static_cast<size_t>(4), simulator.temp_files_.size());
-  EXPECT_EQ(static_cast<size_t>(4), simulator.mounted_partitions_.size());
 
-  const std::unordered_map<string, string>& file_map = simulator.blockdev_map_;
+  const std::unordered_map<string, MockedBlockDevice>& file_map = simulator.blockdev_map_;
   EXPECT_EQ(static_cast<size_t>(4), file_map.size());
 
   // Check that the temp files for each block device are created successfully.
   EXPECT_NE(file_map.end(), file_map.find("/dev/block/by-name/system"));
-  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/system").c_str(), R_OK));
+  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/system").mounted_file_path.c_str(), R_OK));
 
   EXPECT_NE(file_map.end(), file_map.find("/dev/block/by-name/recovery"));
-  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/recovery").c_str(), R_OK));
+  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/recovery").mounted_file_path.c_str(), R_OK));
 
   EXPECT_NE(file_map.end(), file_map.find("/dev/block/by-name/boot"));
-  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/boot").c_str(), R_OK));
+  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/boot").mounted_file_path.c_str(), R_OK));
 
   EXPECT_NE(file_map.end(), file_map.find("/dev/block/by-name/misc"));
-  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/misc").c_str(), R_OK));
+  EXPECT_EQ(0, access(file_map.at("/dev/block/by-name/misc").mounted_file_path.c_str(), R_OK));
 }
 
 TEST_F(UpdaterHostSimulatorTest, ExtractSourceImagesSmokeNoSystemImage) {

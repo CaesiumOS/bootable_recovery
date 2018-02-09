@@ -26,6 +26,7 @@
 
 #include "otautil/SysUtil.h"
 #include "otautil/error_code.h"
+#include "updater/updater.h"
 
 // A wrapper class for update simulation; it reads necessary files from the source target-file,
 // mocks the source device, and runs supported commands embedded in the updater script  on the host.
@@ -104,11 +105,9 @@ class UpdaterSimulator {
 
   // A map to mock the system properties.
   std::unordered_map<std::string, std::string> build_props_;
-  // Mock the block device on source build by mapping the blockdev_name to a temp file.
-  std::unordered_map<std::string, std::string> blockdev_map_;
-  // This map contains the name of partitions that are mounted to the temp files, and their
-  // corresponding fs_type.
-  std::unordered_map<std::string, std::string> mounted_partitions_;
+  // Mock the block device on source build by mapping the blockdev_name to the MockedBlockDevice
+  // class.
+  std::unordered_map<std::string, MockedBlockDevice> blockdev_map_;
   // Place holder for the created temp files to help simulation.
   std::list<TemporaryFile> temp_files_;
 

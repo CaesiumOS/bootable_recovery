@@ -20,6 +20,7 @@
 
 #include "updater/updater_host_simulator.h"
 
+#include <unordered_set>
 #include <vector>
 
 #include <android-base/file.h>
@@ -35,6 +36,18 @@
 #include "updater/updater.h"
 
 using std::string;
+
+bool UpdaterInfo::FindMockedBlockDevice(const std::string& block_device,
+                                        std::string* mounted_file_path) {
+  CHECK(mounted_file_path != nullptr);
+  if (blockdev_name_map.find(block_device) == blockdev_name_map.end()) {
+    return false;
+  }
+
+  *mounted_file_path = blockdev_name_map.at(block_device).mounted_file_path;
+  blockdev_name_map.at(block_device).updated = true;
+  return true;
+}
 
 bool UpdaterSimulator::SimgToImg(int input_fd, int output_fd) {
   if (lseek64(input_fd, 0, SEEK_SET) == -1) {
@@ -226,7 +239,6 @@ bool UpdaterSimulator::SimulateUpdate() {
   updater_info.package_zip = ota_package_handle_;
   updater_info.version = 3;
   updater_info.package_zip_addr = mapped_ota_package_.addr;
-  updater_info.package_zip_len = mapped_ota_package_.length;
   updater_info.blockdev_name_map = blockdev_map_;
   updater_info.prop_map = build_props_;
 
@@ -275,6 +287,7 @@ bool UpdaterSimulator::ExtractSourceImages(
     const std::vector<std::vector<std::string>>& partition_info) {
   // Iterate the mount point name in |partition_map|, look for the images in source zip under
   // "IMAGES/*.img" and extract them to the temp files.
+  std::unordered_set<string> mounted_partitions;
   for (const auto& info : partition_info) {
     CHECK_EQ(static_cast<size_t>(3), info.size());
     const string& blockdev_name = info[0];
@@ -316,13 +329,14 @@ bool UpdaterSimulator::ExtractSourceImages(
     LOG(INFO) << "Mounted " << mount_point << "\nMapping: " << blockdev_name << " to "
               << temp_files_.back().path;
 
-    blockdev_map_.emplace(blockdev_name, temp_files_.back().path);
-    mounted_partitions_.emplace(mount_point, fs_type);
+    blockdev_map_.emplace(blockdev_name,
+                          MockedBlockDevice(blockdev_name, mount_point, temp_files_.back().path));
+    mounted_partitions.emplace(mount_point);
   }
 
   // Make sure we always have a system image.
   // TODO(xunchang) assert the existence of other necessary images.
-  if (mounted_partitions_.find("/system") == mounted_partitions_.end()) {
+  if (mounted_partitions.find("/system") == mounted_partitions.end()) {
     LOG(ERROR) << "Failed to mount the system partition for source build.";
     return false;
   }

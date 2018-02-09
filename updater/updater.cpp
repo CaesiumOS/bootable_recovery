@@ -155,7 +155,6 @@ int main(int argc, char** argv) {
   updater_info.package_zip = za;
   updater_info.version = atoi(version);
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   State state(script, &updater_info);
 

@@ -24,23 +24,43 @@
 
 #include <ziparchive/zip_archive.h>
 
-struct UpdaterInfo {
+#ifndef __android__
+class MockedBlockDevice {
+ public:
+  MockedBlockDevice(const std::string& block_device, const std::string& mount_point,
+                    const std::string& temp_file_path)
+      : blockdev_name(block_device),
+        mount_point(mount_point),
+        mounted_file_path(temp_file_path),
+        updated(false) {}
+
+  std::string blockdev_name;
+  std::string mount_point;
+  std::string mounted_file_path;
+  bool updated;
+};
+
+#endif
+
+class UpdaterInfo {
+ public:
+#ifndef __ANDROID__
+  // Map from the blockdev name to the mocked block device, host simulation only.
+  std::unordered_map<std::string, MockedBlockDevice> blockdev_name_map;
+  // Map to store the system props, host simulation only.
+  std::unordered_map<std::string, std::string> prop_map;
+
+  bool FindMockedBlockDevice(const std::string& block_device, std::string* mounted_file_path);
+#endif
+
   FILE* cmd_pipe;
   ZipArchiveHandle package_zip;
   int version;
 
   uint8_t* package_zip_addr;
-  size_t package_zip_len;
-
-#ifndef __ANDROID__
-  // Map from the blockdev name to temp files, host simulation only.
-  std::unordered_map<std::string, std::string> blockdev_name_map;
-  // Map to store the system props, host simulation only.
-  std::unordered_map<std::string, std::string> prop_map;
-#endif
 };
 
 struct selabel_handle;
 extern struct selabel_handle *sehandle;
 
-#endif
+#endif  // __ANDROID__
