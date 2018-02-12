@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65ea8a34_3a6da59d",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-12T18:30:12Z",
+      "side": 1,
+      "message": "nit: add surrounding lines to be consistent with the rest of the file?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "ce009b2623db111397fec8b821f54392ed19e394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62bb2f2_36df6bc9",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-12T18:30:12Z",
+      "side": 1,
+      "message": "Is it possible to just relocate the /cache path on host?",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 623,
+        "endChar": 18
+      },
+      "revId": "ce009b2623db111397fec8b821f54392ed19e394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626429a1_61fbfa6e",
+        "filename": "edify/expr.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-12T18:30:12Z",
+      "side": 1,
+      "message": "If we compile the host tool with the same source as the updater, we shouldn\u0027t ever hit this case?",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 316,
+        "endChar": 22
+      },
+      "revId": "ce009b2623db111397fec8b821f54392ed19e394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
