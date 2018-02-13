@@ -31,7 +31,6 @@
 #include <sys/ioctl.h>
 #include <time.h>
 #include <unistd.h>
-#include <fec/io.h>
 
 #include <functional>
 #include <limits>
@@ -48,7 +47,6 @@
 #include <applypatch/applypatch.h>
 #include <brotli/decode.h>
 #include <openssl/sha.h>
-#include <private/android_filesystem_config.h>
 #include <ziparchive/zip_archive.h>
 
 #include "edify/expr.h"
@@ -59,11 +57,23 @@
 #include "otautil/rangeset.h"
 #include "updater/install.h"
 #include "updater/updater.h"
+#include "updater/updater_utils.h"
+
+#ifdef __ANDROID__
+#include <fec/io.h>
+#include <private/android_filesystem_config.h>
+#endif
 
 // Set this to 0 to interpret 'erase' transfers to mean do a
 // BLKDISCARD ioctl (the normal behavior).  Set to 1 to interpret
 // erase to mean fill the region with zeroes.
+#ifdef __ANDROID__
 #define DEBUG_ERASE  0
+#else
+#define DEBUG_ERASE 1
+#define AID_SYSTEM -1
+
+#endif  // __ANDROID__
 
 static constexpr size_t BLOCKSIZE = 4096;
 static constexpr mode_t STASH_DIRECTORY_MODE = 0700;
@@ -1567,6 +1577,10 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     return StringValue("");
   }
 
+  if (!update_blockdev_name(state, name, &blockdev_filename->data)) {
+    return StringValue("t");
+  }
+
   UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
   if (ui == nullptr) {
     return StringValue("");
@@ -1943,6 +1957,10 @@ Value* RangeSha1Fn(const char* name, State* state, const std::vector<std::unique
     return StringValue("");
   }
 
+  if (!update_blockdev_name(state, name, &blockdev_filename->data)) {
+    return StringValue("t");
+  }
+
   android::base::unique_fd fd(ota_open(blockdev_filename->data.c_str(), O_RDWR));
   if (fd == -1) {
     ErrorAbort(state, kFileOpenFailure, "open \"%s\" failed: %s", blockdev_filename->data.c_str(),
@@ -1980,6 +1998,7 @@ Value* RangeSha1Fn(const char* name, State* state, const std::vector<std::unique
   return StringValue(print_sha1(digest));
 }
 
+#ifdef __ANDROID__
 // This function checks if a device has been remounted R/W prior to an incremental
 // OTA update. This is an common cause of update abortion. The function reads the
 // 1st block of each partition and check for mounting time/count. It return string "t"
@@ -2122,10 +2141,17 @@ Value* BlockImageRecoverFn(const char* name, State* state,
   return StringValue("t");
 }
 
+#endif
+
 void RegisterBlockImageFunctions() {
   RegisterFunction("block_image_verify", BlockImageVerifyFn);
   RegisterFunction("block_image_update", BlockImageUpdateFn);
+  RegisterFunction("range_sha1", RangeSha1Fn);
+#ifdef __ANDROID__
   RegisterFunction("block_image_recover", BlockImageRecoverFn);
   RegisterFunction("check_first_block", CheckFirstBlockFn);
-  RegisterFunction("range_sha1", RangeSha1Fn);
+#else
+  RegisterFunction("block_image_recover", HostPlaceHolderFn);
+  RegisterFunction("check_first_block", HostPlaceHolderFn);
+#endif
 }

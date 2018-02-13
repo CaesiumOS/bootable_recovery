@@ -17,19 +17,10 @@
 #ifndef _UPDATER_UPDATER_H_
 #define _UPDATER_UPDATER_H_
 
-#include <stdio.h>
-#include <ziparchive/zip_archive.h>
+#ifdef __ANDROID__
+#include "updater/updater_device.h"
+#else
+#include "updater/updater_host.h"
+#endif  // __ANDROID__
 
-typedef struct {
-    FILE* cmd_pipe;
-    ZipArchiveHandle package_zip;
-    int version;
-
-    uint8_t* package_zip_addr;
-    size_t package_zip_len;
-} UpdaterInfo;
-
-struct selabel_handle;
-extern struct selabel_handle *sehandle;
-
-#endif
+#endif  // _UPDATER_UPDATER_H_
