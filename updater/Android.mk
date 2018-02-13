@@ -24,29 +24,31 @@ tune2fs_static_libraries := \
 
 updater_common_static_libraries := \
     libapplypatch \
-    libbootloader_message \
     libedify \
     libotafault \
     libotautil \
     libbspatch \
     libziparchive \
     libutils \
-    libext4_utils \
-    libfec \
-    libfec_rs \
-    libfs_mgr \
     liblog \
-    libselinux \
     libsparse \
-    libsquashfs_utils \
     libbz \
     libz \
     libbase \
     libcrypto \
     libcrypto_utils \
+    libbrotli \
+
+updater_android_static_libraries := \
+    libbootloader_message \
+    libext4_utils \
+    libfec \
+    libfec_rs \
+    libfs_mgr \
+    libselinux \
+    libsquashfs_utils \
     libcutils \
     libtune2fs \
-    libbrotli \
     $(tune2fs_static_libraries)
 
 # libupdater (static library)
@@ -58,7 +60,8 @@ LOCAL_MODULE := libupdater
 LOCAL_SRC_FILES := \
     commands.cpp \
     install.cpp \
-    blockimg.cpp
+    blockimg.cpp \
+    updater_utils.cpp
 
 LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/include \
@@ -72,9 +75,41 @@ LOCAL_EXPORT_C_INCLUDE_DIRS := \
     $(LOCAL_PATH)/include
 
 LOCAL_STATIC_LIBRARIES := \
-    $(updater_common_static_libraries)
+    $(updater_common_static_libraries) \
+    $(updater_android_static_libraries)
 
 include $(BUILD_STATIC_LIBRARY)
+
+# libupdaterhost (static library)
+# ===============================
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := libupdaterhost
+
+LOCAL_MODULE_HOST_OS := linux
+
+LOCAL_SRC_FILES := \
+    commands.cpp \
+    install.cpp \
+    blockimg.cpp \
+    updater_host_simulator_utils.cpp \
+    updater_host_simulator.cpp
+
+LOCAL_C_INCLUDES := \
+    $(LOCAL_PATH)/.. \
+    $(LOCAL_PATH)/include
+
+LOCAL_CFLAGS := \
+    -Wall \
+    -Werror
+
+LOCAL_EXPORT_C_INCLUDE_DIRS := \
+    $(LOCAL_PATH)/include
+
+LOCAL_STATIC_LIBRARIES := \
+    $(updater_common_static_libraries) \
+
+include $(BUILD_HOST_STATIC_LIBRARY)
 
 # updater (static executable)
 # ===============================
@@ -96,7 +131,8 @@ LOCAL_STATIC_LIBRARIES := \
     libupdater \
     $(TARGET_RECOVERY_UPDATER_LIBS) \
     $(TARGET_RECOVERY_UPDATER_EXTRA_LIBS) \
-    $(updater_common_static_libraries)
+    $(updater_common_static_libraries) \
+    $(updater_android_static_libraries)
 
 # Each library in TARGET_RECOVERY_UPDATER_LIBS should have a function
 # named "Register_<libname>()".  Here we emit a little C function that
@@ -128,3 +164,48 @@ inc :=
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 
 include $(BUILD_EXECUTABLE)
+
+# updater_host_simulator (static executable)
+# ===============================
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := updater_host_simulator
+
+LOCAL_MODULE_HOST_OS := linux
+
+LOCAL_SRC_FILES := \
+    updater_host_simulator_main.cpp
+
+LOCAL_C_INCLUDES := \
+    $(LOCAL_PATH)/.. \
+    $(LOCAL_PATH)/include
+
+LOCAL_CFLAGS := \
+    -Wall \
+    -Werror
+
+LOCAL_STATIC_LIBRARIES := \
+    libupdaterhost \
+    $(TARGET_RECOVERY_UPDATER_LIBS) \
+    $(TARGET_RECOVERY_UPDATER_EXTRA_LIBS) \
+    $(updater_common_static_libraries)
+
+LOCAL_MODULE_CLASS := EXECUTABLES
+inc := $(call local-generated-sources-dir)/register.inc
+
+$(inc) : libs := $(TARGET_RECOVERY_UPDATER_LIBS)
+$(inc) :
+	$(hide) mkdir -p $(dir $@)
+	$(hide) echo "" > $@
+	$(hide) $(foreach lib,$(libs),echo "extern void Register_$(lib)(void);" >> $@;)
+	$(hide) echo "void RegisterDeviceExtensions() {" >> $@
+	$(hide) $(foreach lib,$(libs),echo "  Register_$(lib)();" >> $@;)
+	$(hide) echo "}" >> $@
+
+LOCAL_GENERATED_SOURCES := $(inc)
+
+inc :=
+
+LOCAL_FORCE_STATIC_EXECUTABLE := true
+
+include $(BUILD_HOST_EXECUTABLE)
