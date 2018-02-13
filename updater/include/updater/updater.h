@@ -18,18 +18,36 @@
 #define _UPDATER_UPDATER_H_
 
 #include <stdio.h>
+
+#include <string>
+#include <unordered_map>
+
 #include <ziparchive/zip_archive.h>
 
-typedef struct {
-    FILE* cmd_pipe;
-    ZipArchiveHandle package_zip;
-    int version;
+#ifndef __android__
+#include "updater/mock_block_device.h"
+#endif
 
-    uint8_t* package_zip_addr;
-    size_t package_zip_len;
-} UpdaterInfo;
+class UpdaterInfo {
+ public:
+#ifndef __ANDROID__
+  // Map from the blockdev name to the mocked block device, host simulation only.
+  std::unordered_map<std::string, MockedBlockDevice> blockdev_name_map;
+  // Map to store the system props, host simulation only.
+  std::unordered_map<std::string, std::string> prop_map;
+
+  bool FindMockedBlockDevice(const std::string& block_device, std::string* mounted_file_path);
+#endif
+
+  FILE* cmd_pipe;
+  ZipArchiveHandle package_zip;
+  int version;
+
+  uint8_t* package_zip_addr;
+  size_t package_zip_len;
+};
 
 struct selabel_handle;
 extern struct selabel_handle *sehandle;
 
-#endif
+#endif  // __ANDROID__
