@@ -30,7 +30,7 @@
 #include <selinux/selinux.h>
 #include <ziparchive/zip_archive.h>
 
-#include "config.h"
+#include "otafault/config.h"
 #include "edify/expr.h"
 #include "otautil/DirUtil.h"
 #include "otautil/SysUtil.h"

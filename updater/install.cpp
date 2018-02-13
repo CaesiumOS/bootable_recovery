@@ -43,10 +43,21 @@
 #include <android-base/logging.h>
 #include <android-base/parsedouble.h>
 #include <android-base/parseint.h>
-#include <android-base/properties.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 #include <applypatch/applypatch.h>
+#include <ziparchive/zip_archive.h>
+
+#include "edify/expr.h"
+#include "error_code.h"
+#include "ota_io.h"
+#include "otautil/DirUtil.h"
+#include "print_sha1.h"
+#include "updater/updater.h"
+#include "updater/updater_utils.h"
+
+#ifdef __ANDROID__
+#include <android-base/properties.h>
 #include <bootloader_message/bootloader_message.h>
 #include <cutils/android_reboot.h>
 #include <ext4_utils/make_ext4fs.h>
@@ -54,16 +65,10 @@
 #include <openssl/sha.h>
 #include <selinux/label.h>
 #include <selinux/selinux.h>
-#include <ziparchive/zip_archive.h>
-
-#include "edify/expr.h"
-#include "error_code.h"
 #include "mounts.h"
-#include "ota_io.h"
-#include "otautil/DirUtil.h"
-#include "print_sha1.h"
+
 #include "tune2fs.h"
-#include "updater/updater.h"
+#endif
 
 // Send over the buffer to recovery though the command pipe.
 static void uiPrint(State* state, const std::string& buffer) {
@@ -95,6 +100,7 @@ void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...) {
   uiPrint(state, error_msg);
 }
 
+#ifdef __ANDROID__
 static bool is_dir(const std::string& dirpath) {
   struct stat st;
   return stat(dirpath.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
@@ -409,6 +415,7 @@ Value* SetProgressFn(const char* name, State* state, const std::vector<std::uniq
 
   return StringValue(frac_str);
 }
+#endif
 
 // package_extract_file(package_file[, dest_file])
 //   Extracts a single package_file from the update package and writes it to dest_file,
@@ -439,6 +446,14 @@ Value* PackageExtractFileFn(const char* name, State* state,
       LOG(ERROR) << name << ": no " << zip_path << " in package";
       return StringValue("");
     }
+
+#ifndef __ANDROID__
+    // We are likely to fail the destination images look up, skip the two parameters version for
+    // now. TODO(xunchang) Implement this instruction on host. Should be easy since it doesn't need
+    // the source image.
+    LOG(INFO) << "Skip executing package_extract_file from " << zip_path << " to " << dest_path;
+    return StringValue("t");
+#endif
 
     unique_fd fd(TEMP_FAILURE_RETRY(
         ota_open(dest_path.c_str(), O_WRONLY | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR)));
@@ -505,11 +520,12 @@ Value* GetPropFn(const char* name, State* state, const std::vector<std::unique_p
   if (!Evaluate(state, argv[0], &key)) {
     return nullptr;
   }
-  std::string value = android::base::GetProperty(key, "");
+  std::string value = get_property(state, key, "");
 
   return StringValue(value);
 }
 
+#ifdef __ANDROID__
 // file_getprop(file, key)
 //
 //   interprets 'file' as a getprop-style file (key=value pairs, one
@@ -601,6 +617,8 @@ Value* ApplyPatchSpaceFn(const char* name, State* state, const std::vector<std::
   return StringValue(CacheSizeCheck(bytes) ? "" : "t");
 }
 
+#endif
+
 // apply_patch(src_file, tgt_file, tgt_sha1, tgt_size, patch1_sha1, patch1_blob, [...])
 //   Applies a binary patch to the src_file to produce the tgt_file. If the desired target is the
 //   same as the source, pass "-" for tgt_file. tgt_sha1 and tgt_size are the expected final SHA1
@@ -623,8 +641,8 @@ Value* ApplyPatchFn(const char* name, State* state, const std::vector<std::uniqu
     if (!ReadArgs(state, argv, &args, 0, 4)) {
         return ErrorAbort(state, kArgsParsingFailure, "%s() Failed to parse the argument(s)", name);
     }
-    const std::string& source_filename = args[0];
-    const std::string& target_filename = args[1];
+    std::string& source_filename = args[0];
+    std::string& target_filename = args[1];
     const std::string& target_sha1 = args[2];
     const std::string& target_size_str = args[3];
 
@@ -658,6 +676,17 @@ Value* ApplyPatchFn(const char* name, State* state, const std::vector<std::uniqu
         patches.push_back(std::move(arg_values[i * 2 + 1]));
     }
 
+    if (!update_applypatch_blockdev_name(state, name, false, &source_filename)) {
+      return StringValue("");
+    }
+    if (!update_applypatch_blockdev_name(state, name, true, &target_filename)) {
+      return StringValue("");
+    }
+
+    if (source_filename.empty() || target_filename.empty()) {
+      return StringValue("t");
+    }
+
     int result = applypatch(source_filename.c_str(), target_filename.c_str(),
                             target_sha1.c_str(), target_size,
                             patch_sha_str, patches, nullptr);
@@ -681,12 +710,21 @@ Value* ApplyPatchCheckFn(const char* name, State* state, const std::vector<std::
   if (!ReadArgs(state, argv, &args, 0, 1)) {
     return ErrorAbort(state, kArgsParsingFailure, "%s() Failed to parse the argument(s)", name);
   }
-  const std::string& filename = args[0];
+  std::string& filename = args[0];
 
   std::vector<std::string> sha1s;
   if (argv.size() > 1 && !ReadArgs(state, argv, &sha1s, 1, argv.size() - 1)) {
     return ErrorAbort(state, kArgsParsingFailure, "%s() Failed to parse the argument(s)", name);
   }
+
+  if (!update_applypatch_blockdev_name(state, name, false, &filename)) {
+    return StringValue("");
+  }
+
+  if (filename.empty()) {
+    return StringValue("t");
+  }
+
   int result = applypatch_check(filename.c_str(), sha1s);
 
   return StringValue(result == 0 ? "t" : "");
@@ -705,6 +743,7 @@ Value* UIPrintFn(const char* name, State* state, const std::vector<std::unique_p
   return StringValue(buffer);
 }
 
+#ifdef __ANDROID__
 Value* WipeCacheFn(const char* name, State* state, const std::vector<std::unique_ptr<Expr>>& argv) {
   if (!argv.empty()) {
     return ErrorAbort(state, kArgsParsingFailure, "%s() expects no args, got %zu", name,
@@ -751,6 +790,7 @@ Value* RunProgramFn(const char* name, State* state, const std::vector<std::uniqu
 
   return StringValue(std::to_string(status));
 }
+#endif
 
 // sha1_check(data)
 //    to return the sha1 of the data (given in the format returned by
@@ -797,6 +837,7 @@ Value* Sha1CheckFn(const char* name, State* state, const std::vector<std::unique
   return StringValue("");
 }
 
+#ifdef __ANDROID__
 // Read a local file and return its contents (the Value* returned
 // is actually a FileContents*).
 Value* ReadFileFn(const char* name, State* state, const std::vector<std::unique_ptr<Expr>>& argv) {
@@ -1020,32 +1061,39 @@ Value* Tune2FsFn(const char* name, State* state, const std::vector<std::unique_p
   }
   return StringValue("t");
 }
+#endif
 
 void RegisterInstallFunctions() {
+
+  RegisterFunction("ui_print", UIPrintFn);
+  RegisterFunction("package_extract_file", PackageExtractFileFn);
+
+  RegisterFunction("getprop", GetPropFn);
+
+  RegisterFunction("apply_patch", ApplyPatchFn);
+  RegisterFunction("apply_patch_check", ApplyPatchCheckFn);
+
+  RegisterFunction("sha1_check", Sha1CheckFn);
+
+#ifdef __ANDROID__
   RegisterFunction("mount", MountFn);
   RegisterFunction("is_mounted", IsMountedFn);
   RegisterFunction("unmount", UnmountFn);
   RegisterFunction("format", FormatFn);
   RegisterFunction("show_progress", ShowProgressFn);
   RegisterFunction("set_progress", SetProgressFn);
-  RegisterFunction("package_extract_file", PackageExtractFileFn);
 
-  RegisterFunction("getprop", GetPropFn);
   RegisterFunction("file_getprop", FileGetPropFn);
 
-  RegisterFunction("apply_patch", ApplyPatchFn);
-  RegisterFunction("apply_patch_check", ApplyPatchCheckFn);
   RegisterFunction("apply_patch_space", ApplyPatchSpaceFn);
 
   RegisterFunction("wipe_block_device", WipeBlockDeviceFn);
 
   RegisterFunction("read_file", ReadFileFn);
-  RegisterFunction("sha1_check", Sha1CheckFn);
   RegisterFunction("write_value", WriteValueFn);
 
   RegisterFunction("wipe_cache", WipeCacheFn);
 
-  RegisterFunction("ui_print", UIPrintFn);
 
   RegisterFunction("run_program", RunProgramFn);
 
@@ -1055,4 +1103,33 @@ void RegisterInstallFunctions() {
 
   RegisterFunction("enable_reboot", EnableRebootFn);
   RegisterFunction("tune2fs", Tune2FsFn);
+#else
+  RegisterFunction("mount", HostPlaceHolderFn);
+  RegisterFunction("is_mounted", HostPlaceHolderFn);
+  RegisterFunction("unmount", HostPlaceHolderFn);
+  RegisterFunction("format", HostPlaceHolderFn);
+  RegisterFunction("show_progress", HostPlaceHolderFn);
+  RegisterFunction("set_progress", HostPlaceHolderFn);
+
+  RegisterFunction("file_getprop", HostPlaceHolderFn);
+
+  RegisterFunction("apply_patch_space", HostPlaceHolderFn);
+
+  RegisterFunction("wipe_block_device", HostPlaceHolderFn);
+
+  RegisterFunction("read_file", HostPlaceHolderFn);
+  RegisterFunction("write_value", HostPlaceHolderFn);
+
+  RegisterFunction("wipe_cache", HostPlaceHolderFn);
+
+
+  RegisterFunction("run_program", HostPlaceHolderFn);
+
+  RegisterFunction("reboot_now", HostPlaceHolderFn);
+  RegisterFunction("get_stage", HostPlaceHolderFn);
+  RegisterFunction("set_stage", HostPlaceHolderFn);
+
+  RegisterFunction("enable_reboot", HostPlaceHolderFn);
+  RegisterFunction("tune2fs", HostPlaceHolderFn);
+#endif
 }

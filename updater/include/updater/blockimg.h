@@ -17,6 +17,10 @@
 #ifndef _UPDATER_BLOCKIMG_H_
 #define _UPDATER_BLOCKIMG_H_
 
+#include <string>
+
+extern std::string stash_directory_base;
+
 void RegisterBlockImageFunctions();
 
 #endif
