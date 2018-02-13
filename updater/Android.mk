@@ -104,7 +104,8 @@ LOCAL_EXPORT_C_INCLUDE_DIRS := \
     $(LOCAL_PATH)/include
 
 LOCAL_STATIC_LIBRARIES := \
-    $(updater_common_static_libraries)
+    $(updater_common_static_libraries) \
+    libgtest_prod
 
 include $(BUILD_HOST_STATIC_LIBRARY)
 
@@ -184,7 +185,8 @@ LOCAL_STATIC_LIBRARIES := \
     libupdater_host \
     $(TARGET_RECOVERY_UPDATER_LIBS) \
     $(TARGET_RECOVERY_UPDATER_EXTRA_LIBS) \
-    $(updater_common_static_libraries)
+    $(updater_common_static_libraries) \
+    libgtest_prod
 
 LOCAL_MODULE_CLASS := EXECUTABLES
 inc := $(call local-generated-sources-dir)/register.inc

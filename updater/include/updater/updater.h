@@ -44,7 +44,6 @@ class UpdaterInfo {
   int version;
 
   uint8_t* package_zip_addr;
-  size_t package_zip_len;
 };
 
 struct selabel_handle;

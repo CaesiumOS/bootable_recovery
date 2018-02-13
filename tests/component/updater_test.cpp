@@ -485,7 +485,6 @@ TEST_F(UpdaterTest, block_image_update_patch_data) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   // Execute the commands in the transfer list.
   TemporaryFile update_file;
@@ -532,7 +531,6 @@ TEST_F(UpdaterTest, block_image_update_fail) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   TemporaryFile update_file;
   ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
@@ -578,7 +576,6 @@ TEST_F(UpdaterTest, new_data_over_write) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   TemporaryFile update_file;
   std::string script = "block_image_update(\"" + std::string(update_file.path) +
@@ -620,7 +617,6 @@ TEST_F(UpdaterTest, new_data_short_write) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   // Updater should report the failure gracefully rather than stuck in deadlock.
   TemporaryFile update_file;
@@ -691,7 +687,6 @@ TEST_F(UpdaterTest, brotli_new_data) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wb");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   // Check if we can decompress the new data correctly.
   TemporaryFile update_file;
@@ -765,7 +760,6 @@ TEST_F(UpdaterTest, last_command_update) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   std::string src_content = block1 + block2 + block3;
   TemporaryFile update_file;
@@ -831,7 +825,6 @@ TEST_F(UpdaterTest, last_command_update_unresumable) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   // Set up the last_command_file
   ASSERT_TRUE(
@@ -895,7 +888,6 @@ TEST_F(UpdaterTest, last_command_verify) {
   TemporaryFile temp_pipe;
   updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
   updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
 
   std::string src_content = block1 + block1 + block3;
   TemporaryFile update_file;
