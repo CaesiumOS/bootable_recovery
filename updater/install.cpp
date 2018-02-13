@@ -43,10 +43,20 @@
 #include <android-base/logging.h>
 #include <android-base/parsedouble.h>
 #include <android-base/parseint.h>
-#include <android-base/properties.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 #include <applypatch/applypatch.h>
+#include <ziparchive/zip_archive.h>
+
+#include "edify/expr.h"
+#include "otafault/ota_io.h"
+#include "otautil/DirUtil.h"
+#include "otautil/error_code.h"
+#include "otautil/print_sha1.h"
+#include "updater/updater.h"
+
+#ifdef __ANDROID__
+#include <android-base/properties.h>
 #include <bootloader_message/bootloader_message.h>
 #include <cutils/android_reboot.h>
 #include <ext4_utils/wipe.h>
@@ -54,15 +64,45 @@
 #include <selinux/label.h>
 #include <selinux/selinux.h>
 #include <tune2fs.h>
-#include <ziparchive/zip_archive.h>
 
-#include "edify/expr.h"
 #include "mounts.h"
-#include "otafault/ota_io.h"
-#include "otautil/DirUtil.h"
-#include "otautil/error_code.h"
-#include "otautil/print_sha1.h"
-#include "updater/updater.h"
+#else
+#include "updater/updater_host_simulator_utils.h"
+#endif
+
+#ifndef __ANDROID__
+// Replace the blockdev_name embedded in the apply_patch command by the corresponding tempfile
+// path; and put the result in |replace_name|. Leave the |replace_name| empty if the tempfile
+// doesn't exist. Return false if the apply patch command has a syntax error, and true otherwise.
+static bool replace_applypatch_blockdev_name(State* state, const std::string& filename,
+                                             bool is_target, const std::string& func_name,
+                                             std::string* replace_name) {
+  std::vector<std::string> pieces = android::base::Split(filename, ":");
+  if (is_target) {
+    if (filename == "-") {
+      return true;
+    }
+    if (pieces.size() != 2 || pieces[0] != "EMMC") {
+      LOG(ERROR) << "Unexpected target string format in apply_patch: " << filename;
+      return false;
+    }
+  } else if (pieces.size() < 4 || pieces.size() % 2 != 0 || pieces[0] != "EMMC") {
+    LOG(ERROR) << "Unexpected source string format in apply_patch: " << filename;
+    return false;
+  }
+
+  std::string tempfile_name;
+  if (!blockdev_name_lookup(state, pieces[1], func_name, &tempfile_name)) {
+    *replace_name = "";
+    return true;
+  }
+
+  pieces[1] = std::move(tempfile_name);
+  *replace_name = android::base::Join(pieces, ':');
+
+  return true;
+}
+#endif
 
 // Send over the buffer to recovery though the command pipe.
 static void uiPrint(State* state, const std::string& buffer) {
@@ -136,6 +176,14 @@ Value* PackageExtractFileFn(const char* name, State* state,
       LOG(ERROR) << name << ": no " << zip_path << " in package";
       return StringValue("");
     }
+
+#ifndef __ANDROID__
+    // We are likely to fail the destination images look up, skip the two parameters version for
+    // now. TODO(xunchang) Implement this instruction on host. Should be easy since it doesn't need
+    // the source image.
+    LOG(INFO) << "Skip executing package_extract_file from " << zip_path << " to " << dest_path;
+    return StringValue("t");
+#endif
 
     unique_fd fd(TEMP_FAILURE_RETRY(
         ota_open(dest_path.c_str(), O_WRONLY | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR)));
@@ -220,8 +268,8 @@ Value* ApplyPatchFn(const char* name, State* state,
   if (!ReadArgs(state, argv, &args, 0, 4)) {
     return ErrorAbort(state, kArgsParsingFailure, "%s() Failed to parse the argument(s)", name);
   }
-  const std::string& source_filename = args[0];
-  const std::string& target_filename = args[1];
+  std::string& source_filename = args[0];
+  std::string& target_filename = args[1];
   const std::string& target_sha1 = args[2];
   const std::string& target_size_str = args[3];
 
@@ -253,6 +301,26 @@ Value* ApplyPatchFn(const char* name, State* state,
     patches.push_back(std::move(arg_values[i * 2 + 1]));
   }
 
+#ifndef __ANDROID__
+  std::string source_string;
+  if (!replace_applypatch_blockdev_name(state, source_filename, false, "apply_patch",
+                                        &source_string)) {
+    return StringValue("");
+  }
+  std::string target_string;
+  if (!replace_applypatch_blockdev_name(state, target_filename, true, "apply_patch",
+                                        &target_string)) {
+    return StringValue("");
+  }
+
+  if (source_string.empty() || target_string.empty()) {
+    return StringValue("t");
+  }
+
+  source_filename = std::move(source_string);
+  target_filename = std::move(target_string);
+#endif
+
   int result = applypatch(source_filename.c_str(), target_filename.c_str(), target_sha1.c_str(),
                           target_size, patch_sha_str, patches, nullptr);
 
@@ -276,12 +344,27 @@ Value* ApplyPatchCheckFn(const char* name, State* state,
   if (!ReadArgs(state, argv, &args, 0, 1)) {
     return ErrorAbort(state, kArgsParsingFailure, "%s() Failed to parse the argument(s)", name);
   }
-  const std::string& filename = args[0];
+  std::string& filename = args[0];
 
   std::vector<std::string> sha1s;
   if (argv.size() > 1 && !ReadArgs(state, argv, &sha1s, 1, argv.size() - 1)) {
     return ErrorAbort(state, kArgsParsingFailure, "%s() Failed to parse the argument(s)", name);
   }
+
+#ifndef __ANDROID__
+  std::string source_string;
+  if (!replace_applypatch_blockdev_name(state, filename, false, "apply_patch_check",
+                                        &source_string)) {
+    return StringValue("");
+  }
+
+  if (source_string.empty()) {
+    return StringValue("t");
+  }
+
+  filename = std::move(source_string);
+#endif
+
   int result = applypatch_check(filename.c_str(), sha1s);
 
   return StringValue(result == 0 ? "t" : "");
@@ -332,6 +415,7 @@ Value* Sha1CheckFn(const char* name, State* state, const std::vector<std::unique
   return StringValue("");
 }
 
+#ifdef __ANDROID__
 // mount(fs_type, partition_type, location, mount_point)
 // mount(fs_type, partition_type, location, mount_point, mount_options)
 
@@ -1009,32 +1093,58 @@ Value* Tune2FsFn(const char* name, State* state, const std::vector<std::unique_p
   }
   return StringValue("t");
 }
+#else
+Value* GetPropHostFn(const char* name, State* state,
+                     const std::vector<std::unique_ptr<Expr>>& argv) {
+  if (argv.size() != 1) {
+    return ErrorAbort(state, kArgsParsingFailure, "%s() expects 1 arg, got %zu", name, argv.size());
+  }
+  std::string key;
+  if (!Evaluate(state, argv[0], &key)) {
+    return nullptr;
+  }
+  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+  if (ui->prop_map.find(key) == ui->prop_map.end()) {
+    // TODO create fallback
+    LOG(ERROR) << "Failed to find property: " << key;
+    return StringValue("");
+  }
+
+  return StringValue(ui->prop_map[key]);
+}
+
+#endif
 
 void RegisterInstallFunctions() {
+  RegisterFunction("ui_print", UIPrintFn);
+
+  RegisterFunction("package_extract_file", PackageExtractFileFn);
+
+  RegisterFunction("apply_patch", ApplyPatchFn);
+  RegisterFunction("apply_patch_check", ApplyPatchCheckFn);
+
+  RegisterFunction("sha1_check", Sha1CheckFn);
+
+#ifdef __ANDROID__
   RegisterFunction("mount", MountFn);
   RegisterFunction("is_mounted", IsMountedFn);
   RegisterFunction("unmount", UnmountFn);
   RegisterFunction("format", FormatFn);
   RegisterFunction("show_progress", ShowProgressFn);
   RegisterFunction("set_progress", SetProgressFn);
-  RegisterFunction("package_extract_file", PackageExtractFileFn);
 
   RegisterFunction("getprop", GetPropFn);
   RegisterFunction("file_getprop", FileGetPropFn);
 
-  RegisterFunction("apply_patch", ApplyPatchFn);
-  RegisterFunction("apply_patch_check", ApplyPatchCheckFn);
   RegisterFunction("apply_patch_space", ApplyPatchSpaceFn);
 
   RegisterFunction("wipe_block_device", WipeBlockDeviceFn);
 
   RegisterFunction("read_file", ReadFileFn);
-  RegisterFunction("sha1_check", Sha1CheckFn);
   RegisterFunction("write_value", WriteValueFn);
 
   RegisterFunction("wipe_cache", WipeCacheFn);
 
-  RegisterFunction("ui_print", UIPrintFn);
 
   RegisterFunction("run_program", RunProgramFn);
 
@@ -1044,4 +1154,35 @@ void RegisterInstallFunctions() {
 
   RegisterFunction("enable_reboot", EnableRebootFn);
   RegisterFunction("tune2fs", Tune2FsFn);
+#else
+  RegisterFunction("getprop", GetPropHostFn);
+
+  // Map unsupported functions to the place holder function.
+  RegisterFunction("mount", HostPlaceHolderFn);
+  RegisterFunction("is_mounted", HostPlaceHolderFn);
+  RegisterFunction("unmount", HostPlaceHolderFn);
+  RegisterFunction("format", HostPlaceHolderFn);
+  RegisterFunction("show_progress", HostPlaceHolderFn);
+  RegisterFunction("set_progress", HostPlaceHolderFn);
+
+  RegisterFunction("file_getprop", HostPlaceHolderFn);
+
+  RegisterFunction("apply_patch_space", HostPlaceHolderFn);
+
+  RegisterFunction("wipe_block_device", HostPlaceHolderFn);
+
+  RegisterFunction("read_file", HostPlaceHolderFn);
+  RegisterFunction("write_value", HostPlaceHolderFn);
+
+  RegisterFunction("wipe_cache", HostPlaceHolderFn);
+
+  RegisterFunction("run_program", HostPlaceHolderFn);
+
+  RegisterFunction("reboot_now", HostPlaceHolderFn);
+  RegisterFunction("get_stage", HostPlaceHolderFn);
+  RegisterFunction("set_stage", HostPlaceHolderFn);
+
+  RegisterFunction("enable_reboot", HostPlaceHolderFn);
+  RegisterFunction("tune2fs", HostPlaceHolderFn);
+#endif
 }
