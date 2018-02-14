@@ -62,7 +62,7 @@
 // Set this to 0 to interpret 'erase' transfers to mean do a
 // BLKDISCARD ioctl (the normal behavior).  Set to 1 to interpret
 // erase to mean fill the region with zeroes.
-#define DEBUG_ERASE  0
+#define DEBUG_ERASE  1
 
 static constexpr size_t BLOCKSIZE = 4096;
 static constexpr const char* STASH_DIRECTORY_BASE = "/cache/recovery";
@@ -1726,7 +1726,6 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     }
 
     const Command* cmd = cmd_map[params.cmdname];
-
     if (cmd->f == nullptr) {
       LOG(ERROR) << "failed to find the function for command [" << line << "]";
       goto pbiudone;

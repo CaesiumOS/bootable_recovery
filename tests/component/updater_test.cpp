@@ -924,3 +924,38 @@ TEST_F(UpdaterTest, last_command_verify) {
   ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
   CloseArchive(handle);
 }
+
+TEST_F(UpdaterTest, block_image_brotli_dead_lock) {
+  std::string test_ota = from_testdata_base("test_ota.zip");
+
+  MemMapping map;
+  ASSERT_TRUE(map.MapFile(test_ota.c_str()));
+  ZipArchiveHandle handle;
+  ASSERT_EQ(0, OpenArchiveFromMemory(map.addr, map.length, test_ota.c_str(), &handle));
+
+  // Set up the handler, command_pipe, patch offset & length.
+  UpdaterInfo updater_info;
+  updater_info.package_zip = handle;
+  TemporaryFile temp_pipe;
+  updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
+  updater_info.package_zip_addr = map.addr;
+  updater_info.package_zip_len = map.length;
+
+  const size_t system_image_size = 3*1024*1024*1024ull;
+  TemporaryFile update_file;
+  size_t remain = system_image_size;
+  uint8_t buffer[32768] = {};
+  while (remain > 0) {
+    size_t to_write = std::min(sizeof(buffer), remain);
+    ASSERT_TRUE(android::base::WriteFully(update_file.fd, buffer, to_write));
+    remain -= to_write;
+  }
+  GTEST_LOG_(INFO) << "Finish writing source system image";
+
+  std::string script = "block_image_update(\"" + std::string(update_file.path) +
+      R"(", package_extract_file("system.transfer.list"), "system.new.dat.br", "system.patch.dat"))";
+  expect("t", script.c_str(), kNoCause, &updater_info);
+
+  ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
+  CloseArchive(handle);
+}
