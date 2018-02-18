@@ -190,7 +190,9 @@ static int exec_cmd(const std::vector<std::string>& args) {
 
   pid_t child;
   if ((child = vfork()) == 0) {
-    execv(argv[0], argv.data());
+    // Our tooling gets upset about using `execv` here, and Linux docs
+    // technically only call out `execve` as 'safe' with vfork.
+    execve(argv[0], argv.data(), environ);
     _exit(EXIT_FAILURE);
   }
 
