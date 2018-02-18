@@ -188,9 +188,13 @@ static int exec_cmd(const std::vector<std::string>& args) {
                  [](const std::string& arg) { return const_cast<char*>(arg.c_str()); });
   argv.push_back(nullptr);
 
+  // Our tooling gets upset about arbitrary function calls after a vfork, so we
+  // grab this pointer early.
+  char** argv_ptr = argv.data();
+
   pid_t child;
   if ((child = vfork()) == 0) {
-    execv(argv[0], argv.data());
+    execv(*argv_ptr, argv_ptr);
     _exit(EXIT_FAILURE);
   }
 
