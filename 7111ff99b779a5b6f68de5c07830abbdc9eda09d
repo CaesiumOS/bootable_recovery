@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ef2396_cdcc109d",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-02-20T15:32:54Z",
+      "side": 1,
+      "message": "no, i think you\u0027re misreading the documentation :-)\n\nthe system call documentation is saying that you\u0027re supposed to make the execve(2) system call. it doesn\u0027t mention the rest of the exec family because execve(2) is the only system call. the rest of the family is written in terms of execve(2).\n\nfor example:\n\n  int execv(const char* name, char* const* argv) {\n    return execve(name, argv, environ);\n  }\n\nfull details:\n\nhttps://cs.corp.google.com/search/?q\u003dfile:bionic+file:/exec\u0026m\u003d100\u0026sort\u003d1\u0026sq\u003dpackage:%5Eandroid$\u0026type\u003dcs",
+      "revId": "7111ff99b779a5b6f68de5c07830abbdc9eda09d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
