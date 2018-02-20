@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321433e2_2f70af63",
+        "filename": "updater/Android.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-20T23:53:34Z",
+      "side": 1,
+      "message": "I suspect this will fail on macOS, since we have disabled libapplypatch there",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e3fed6_d9c162f4",
+        "filename": "updater/Android.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-20T23:53:34Z",
+      "side": 1,
+      "message": "Using the same name between host and device is more preferable - easier to migrate to Soong",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3a575f_50cb89b6",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-20T23:53:34Z",
+      "side": 1,
+      "message": "This is the \"name\" at L1541?",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a57136b_50fcec89",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-20T23:53:34Z",
+      "side": 1,
+      "message": "Can we do better abstraction to get rid of these inline #ifdef? This applies to the blockdev here, as well as the prop in updater/install.cpp.\n\nAlso shall it always be fatal upon seeing unknown partition name?",
+      "range": {
+        "startLine": 1969,
+        "startChar": 0,
+        "endLine": 1976,
+        "endChar": 6
+      },
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee8788e_4da03c92",
+        "filename": "updater/include/updater/mock_block_device.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-20T23:53:34Z",
+      "side": 1,
+      "message": "Why are we exposing this header as part of libupdater? This (and along with other newly added headers) should be in a separate module (or at least local to updater/)?",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
