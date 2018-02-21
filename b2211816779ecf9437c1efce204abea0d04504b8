@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "0a1839d6_30d72cab",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-02-21T00:41:13Z",
+      "side": 1,
+      "message": "if you had AID_SYSTEM defined as -1 for the platform, you could turn these into no-ops.",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df3a575f_50cb89b6",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 10
@@ -53,6 +70,24 @@
       "writtenOn": "2018-02-20T23:53:34Z",
       "side": 1,
       "message": "This is the \"name\" at L1541?",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611f5989_82654303",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-02-21T00:41:13Z",
+      "side": 1,
+      "message": "(note that you can make these look a bit nicer these days: http://en.cppreference.com/w/cpp/string/basic_string/operator%22%22s )",
+      "parentUuid": "df3a575f_50cb89b6",
       "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -79,6 +114,23 @@
       "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef18ecb_71f8683b",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-02-21T00:41:13Z",
+      "side": 1,
+      "message": "maybe move the android-specific and host-specific functions to separate android-only/host-only files?",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
