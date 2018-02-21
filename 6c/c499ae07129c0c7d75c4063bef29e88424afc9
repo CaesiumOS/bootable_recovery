@@ -1,0 +1,10 @@
+Verified+1: hansson <hansson@google.com>
+Code-Review+2: Narayan Kamath <narayan@google.com>
+Code-Review+1: Jiyong Park <jiyong@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: hansson <hansson@google.com>
+Submitted-at: Wed, 21 Feb 2018 17:20:42 +0000
+Reviewed-on: https://android-review.googlesource.com/622867
+Project: platform/bootable/recovery
+Branch: refs/heads/master
