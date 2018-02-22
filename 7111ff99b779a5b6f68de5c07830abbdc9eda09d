@@ -16,6 +16,24 @@
       "revId": "7111ff99b779a5b6f68de5c07830abbdc9eda09d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c0f995_5eff20ed",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2018-02-22T19:49:11Z",
+      "side": 1,
+      "message": "I also misread the complaint, apparently. :)\n\nThe little carat was pointing to the `a` in argv[0], so it was actually upset about the vector::operator[]() and vector::data() calls. POSIX apparently bans any function calls at all that aren\u0027t explicitly whitelisted, so that seems legit, though given that these are nearly the most inlinable functions in the world, I\u0027m unsure how much we care about appeasing the analyzer here. Feel free to abandon this CL if the answer is \"we don\u0027t\" :)\n\n(I was also playing with s/vfork/fork/, so I\u0027m assuming the analyzer test \u0027passed\u0027 before because I forgot to undo that change before committing, or something.)",
+      "parentUuid": "84ef2396_cdcc109d",
+      "revId": "7111ff99b779a5b6f68de5c07830abbdc9eda09d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
