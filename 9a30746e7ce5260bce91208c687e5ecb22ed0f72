@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "74af0e50_6f6d2fc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T02:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c94b90_55bea8ec",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6904cd1_46c6c2b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T02:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cebf216f_3d6d00bb",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "088124ab_00542701",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aacbe1b_35dd1430",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T02:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088124ab_00542701",
+      "range": {
+        "startLine": 15,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "355037e4_15dcb77d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T02:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f816f6b7_189df11b",
+      "range": {
+        "startLine": 17,
+        "startChar": 69,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a850892c_e70dfcad",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0542d359_4e767e00",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T02:13:52Z",
+      "side": 1,
+      "message": "done with the signature change.",
+      "parentUuid": "a850892c_e70dfcad",
+      "range": {
+        "startLine": 983,
+        "startChar": 2,
+        "endLine": 983,
+        "endChar": 54
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dae821a1_2c3746c1",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2018-02-23T01:17:23Z",
       "side": 1,
       "message": "now this condition looks obviously holding...",
+      "range": {
+        "startLine": 1019,
+        "startChar": 2,
+        "endLine": 1019,
+        "endChar": 39
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4df0a7_56e17502",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T02:13:52Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "dae821a1_2c3746c1",
       "range": {
         "startLine": 1019,
         "startChar": 2,
