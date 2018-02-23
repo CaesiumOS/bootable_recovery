@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ebef177_dc6a91b7",
+        "filename": "updater/Android.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321433e2_2f70af63",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2e3fed6_d9c162f4",
         "filename": "updater/Android.mk",
         "patchSetId": 10
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "a3d8803a_e29d6a65",
+        "filename": "updater/Android.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e3fed6_d9c162f4",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1839d6_30d72cab",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 10
@@ -53,6 +95,24 @@
       "writtenOn": "2018-02-21T00:41:13Z",
       "side": 1,
       "message": "if you had AID_SYSTEM defined as -1 for the platform, you could turn these into no-ops.",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dd0da70_6b750cc7",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a1839d6_30d72cab",
       "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "d25dab99_ae99c9cc",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611f5989_82654303",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a57136b_50fcec89",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 10
@@ -105,6 +183,30 @@
       "writtenOn": "2018-02-20T23:53:34Z",
       "side": 1,
       "message": "Can we do better abstraction to get rid of these inline #ifdef? This applies to the blockdev here, as well as the prop in updater/install.cpp.\n\nAlso shall it always be fatal upon seeing unknown partition name?",
+      "range": {
+        "startLine": 1969,
+        "startChar": 0,
+        "endLine": 1976,
+        "endChar": 6
+      },
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108e0931_83e46e2e",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "I moved the block device name replacement into a common header; and two different implementation for device and host.\n\nI encountered the patch check and block_image_update on modem... That\u0027s why I didn\u0027t abort the update for now.\nblock_image_update(\"/dev/block/platform/soc.0/f9824900.sdhci/by-name/modem\", package_extract_file(\"modem.transfer.list\"), \"modem.new.dat\", \"modem.patch.dat\") \n\nWe can later implement a white list, or implement the mock for radios. I checked the radio.img of angler, which seems to be in fat16 format. But I haven\u0027t found its format in details nor  done the reverse engineering...",
+      "parentUuid": "7a57136b_50fcec89",
       "range": {
         "startLine": 1969,
         "startChar": 0,
@@ -134,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "d3c48c1e_61a2c4cf",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "I can do that in a follow up CL. Right now the device side has all the functions defined, while the host side only has a subset of them. Maybe not worth the efforts to create a separate file for device-only updater functions...",
+      "parentUuid": "eef18ecb_71f8683b",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ee8788e_4da03c92",
         "filename": "updater/include/updater/mock_block_device.h",
         "patchSetId": 10
@@ -145,6 +265,24 @@
       "writtenOn": "2018-02-20T23:53:34Z",
       "side": 1,
       "message": "Why are we exposing this header as part of libupdater? This (and along with other newly added headers) should be in a separate module (or at least local to updater/)?",
+      "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae103ad_c85ed251",
+        "filename": "updater/include/updater/mock_block_device.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T19:19:40Z",
+      "side": 1,
+      "message": "Moved under updater/. So the only users of the exposed headers is recovery_component_test.\n\nSince we call the libupdater functions in updater_host_simulator, I worried about the cross dependency if we move that to another module. Or we can move mock_device \u0026 simulator_utils to a separate module and leave the updater_host_simulator.h here.",
+      "parentUuid": "0ee8788e_4da03c92",
       "revId": "b2211816779ecf9437c1efce204abea0d04504b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
