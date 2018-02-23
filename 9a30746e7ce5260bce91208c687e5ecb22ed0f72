@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "57c94b90_55bea8ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:39:46Z",
+      "side": 1,
+      "message": "lead",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebf216f_3d6d00bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:39:46Z",
+      "side": 1,
+      "message": "assertion failure",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "088124ab_00542701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:39:46Z",
+      "side": 1,
+      "message": "handles",
+      "range": {
+        "startLine": 15,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f816f6b7_189df11b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:39:46Z",
+      "side": 1,
+      "message": "nit: passes",
+      "range": {
+        "startLine": 17,
+        "startChar": 69,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a850892c_e70dfcad",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 2
@@ -41,6 +133,29 @@
         "startChar": 2,
         "endLine": 1019,
         "endChar": 39
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d73ce0d_3fab6e87",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:39:46Z",
+      "side": 1,
+      "message": "Trying to understand the expected behavior here. If the target file is not aligned to 4K (since we have trimmed it down to the actual size at L653), will the last block in the updated target file be fully zero\u0027d out?\n\n(Seems the code prior to this CL may read out-of-bounds?)",
+      "range": {
+        "startLine": 1033,
+        "startChar": 4,
+        "endLine": 1034,
+        "endChar": 88
       },
       "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
