@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a850892c_e70dfcad",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:17:23Z",
+      "side": 1,
+      "message": "Shall we signal this as a return value of AddSplitImageFromChunkList?",
+      "range": {
+        "startLine": 983,
+        "startChar": 2,
+        "endLine": 983,
+        "endChar": 54
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae821a1_2c3746c1",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-23T01:17:23Z",
+      "side": 1,
+      "message": "now this condition looks obviously holding...",
+      "range": {
+        "startLine": 1019,
+        "startChar": 2,
+        "endLine": 1019,
+        "endChar": 39
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
