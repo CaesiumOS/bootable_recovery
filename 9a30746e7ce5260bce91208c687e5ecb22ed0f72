@@ -160,6 +160,30 @@
       "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb19b601_bb6ea785",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-23T01:49:04Z",
+      "side": 1,
+      "message": "The imgdiff will fail during the validation step. Because expected_tgt_size !\u003d sum(size of split tgt images).\n\nWe won\u0027t not read OOB since we\u0027re assuming the each split tgt size is larger than one block. And for the last split tgt, end_offset \u003d\u003d tgt_image.file_content_.size()",
+      "parentUuid": "8d73ce0d_3fab6e87",
+      "range": {
+        "startLine": 1033,
+        "startChar": 4,
+        "endLine": 1034,
+        "endChar": 88
+      },
+      "revId": "9a30746e7ce5260bce91208c687e5ecb22ed0f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
