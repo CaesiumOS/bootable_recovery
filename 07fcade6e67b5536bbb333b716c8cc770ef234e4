@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a8102be_cda0b1be",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-27T23:28:08Z",
+      "side": 1,
+      "message": "I think the order matters for static libraries. May need to move this after libvintf.",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "07fcade6e67b5536bbb333b716c8cc770ef234e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
