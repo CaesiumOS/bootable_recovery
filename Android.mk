@@ -166,6 +166,7 @@ LOCAL_STATIC_LIBRARIES := \
     libcrypto_utils \
     libcrypto \
     libvintf_recovery \
+    libhidl-gen-utils \
     libvintf \
     libtinyxml2 \
     libbase \
