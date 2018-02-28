@@ -93,6 +93,30 @@
       "revId": "d9c3794514738aabf995af207fff14eef305d934",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "874064ed_6524c090",
+        "filename": "otautil/include/otautil/cache_location.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-02-28T02:28:16Z",
+      "side": 1,
+      "message": "yes, i think that\u0027s the best choice.",
+      "parentUuid": "a66ae255_3ede5f73",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "d9c3794514738aabf995af207fff14eef305d934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
