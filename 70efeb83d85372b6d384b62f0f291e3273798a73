@@ -22,6 +22,30 @@
       "revId": "70efeb83d85372b6d384b62f0f291e3273798a73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45da0756_34899988",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-02-28T07:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d96627f9_37234445",
+      "range": {
+        "startLine": 1730,
+        "startChar": 4,
+        "endLine": 1730,
+        "endChar": 6
+      },
+      "revId": "70efeb83d85372b6d384b62f0f291e3273798a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
