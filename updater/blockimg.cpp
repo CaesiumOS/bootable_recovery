@@ -1728,8 +1728,8 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     const Command* cmd = cmd_map[params.cmdname];
 
     if (cmd->f == nullptr) {
-      LOG(ERROR) << "failed to find the function for command [" << line << "]";
-      goto pbiudone;
+      LOG(DEBUG) << "skip executing command [" << line << "]";
+      continue;
     }
 
     // Skip all commands before the saved last command index when resuming an update.
