@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b693d5b9_67abd790",
+        "filename": "otautil/include/otautil/cache_location.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-28T05:15:33Z",
+      "side": 1,
+      "message": "Since this is not a getter/setter, this should be ResetLocations (or just Reset)?",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "42b421a0ff2d55ef9b377ddd0ba3ebe4d35746f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d920640a_d123524b",
+        "filename": "otautil/include/otautil/cache_location.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-02-28T05:15:33Z",
+      "side": 1,
+      "message": "And this should be kDefaultCacheTempSource as constant.\n\nAlso it seems that these default constants shouldn\u0027t be exported. Move them inside the class, or put them in .cpp?",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 50
+      },
+      "revId": "42b421a0ff2d55ef9b377ddd0ba3ebe4d35746f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
