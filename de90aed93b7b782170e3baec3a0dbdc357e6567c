@@ -46,6 +46,30 @@
       "revId": "de90aed93b7b782170e3baec3a0dbdc357e6567c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a6dacc_d3085aec",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-07T22:33:56Z",
+      "side": 1,
+      "message": "\u003e This is just a problem in Android: entire transitive closure of libraries needs to be pulled in.\n\nThat only applies to binaries, but not for the static library like this. And this is the only line that can be potentially removed - I\u0027m not asking for exporting whole library in libvintf.\n\nWhen searching the CLs in this topic, it seems we\u0027re already doing so for libvintf (but not libvintf_recovery):\nhttps://android-review.googlesource.com/c/platform/system/libvintf/+/633727/6/Android.bp#99",
+      "parentUuid": "7b1d5441_ff116a4a",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "de90aed93b7b782170e3baec3a0dbdc357e6567c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
