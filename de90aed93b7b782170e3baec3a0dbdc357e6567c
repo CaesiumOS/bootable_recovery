@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "847fce0c_1bb2134f",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-07T22:21:58Z",
+      "side": 1,
+      "message": "Does vintf/VintfObjectRecovery.h transitively include some header from libhidl-gen-utils? If that\u0027s the case, shall we have libvintf_recovery export the shared header? That way we don\u0027t need the line for this static library.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "de90aed93b7b782170e3baec3a0dbdc357e6567c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
