@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fdeb65d_568819fd",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-03-07T18:26:54Z",
+      "side": 1,
+      "message": "still needed?",
+      "revId": "8c7761edec5a85f0d544c4fa1b24f26d976fdb64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d802ea15_72d52dc4",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-03-07T18:26:54Z",
+      "side": 1,
+      "message": "maybe libadbd should export headers?",
+      "revId": "8c7761edec5a85f0d544c4fa1b24f26d976fdb64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
