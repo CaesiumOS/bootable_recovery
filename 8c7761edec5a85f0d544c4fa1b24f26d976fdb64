@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4180ffb_50a4acfa",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-07T18:56:37Z",
+      "side": 1,
+      "message": "This will be gone with https://android-review.googlesource.com/c/platform/bootable/recovery/+/634763/ (which is a follow-up CL depending on this one)",
+      "parentUuid": "6fdeb65d_568819fd",
+      "revId": "8c7761edec5a85f0d544c4fa1b24f26d976fdb64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d802ea15_72d52dc4",
         "filename": "minadbd/Android.bp",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-03-07T18:26:54Z",
       "side": 1,
       "message": "maybe libadbd should export headers?",
+      "revId": "8c7761edec5a85f0d544c4fa1b24f26d976fdb64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c9f06f4_040df3d7",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-07T18:56:37Z",
+      "side": 1,
+      "message": "Currently minadbd uses:\n\n#include \"adb.h\"\n#include \"adb_auth.h\"\n#include \"transport.h\"\n#include \"fdevent.h\"  // This one can probably be removed\n#include \"sysdeps.h\"\n\nlibadbd needs to at least expose the above headers",
+      "parentUuid": "d802ea15_72d52dc4",
       "revId": "8c7761edec5a85f0d544c4fa1b24f26d976fdb64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
