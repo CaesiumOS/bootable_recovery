@@ -22,6 +22,30 @@
       "revId": "de90aed93b7b782170e3baec3a0dbdc357e6567c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1d5441_ff116a4a",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:27:24Z",
+      "side": 1,
+      "message": "it\u0027s not about the header, libvintf uses the FQName class provided there. This is just a problem in Android: entire transitive closure of libraries needs to be pulled in.\n\nAlthough, @elsk, this could be avoided by using whole_static_libs in libvintf_recovery to include things it needs. This may promote bloat (you\u0027d have to check), but it could fix the problem",
+      "parentUuid": "847fce0c_1bb2134f",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "de90aed93b7b782170e3baec3a0dbdc357e6567c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
