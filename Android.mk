@@ -58,6 +58,7 @@ LOCAL_STATIC_LIBRARIES := \
     libminui \
     libotautil \
     libvintf_recovery \
+    libhidl-gen-utils \
     libcrypto_utils \
     libcrypto \
     libbase \
@@ -167,6 +168,7 @@ LOCAL_STATIC_LIBRARIES := \
     libcrypto \
     libvintf_recovery \
     libvintf \
+    libhidl-gen-utils \
     libtinyxml2 \
     libbase \
     libcutils \
