@@ -15,6 +15,7 @@
  */
 
 #include "applypatch_modes.h"
+#include "otautil/cache_location.h"
 
 // This program (applypatch) applies binary patches to files in a way that
 // is safe (the original file is not touched until we have the desired
@@ -24,5 +25,7 @@
 // See the comments to applypatch_modes() function.
 
 int main(int argc, char** argv) {
-    return applypatch_modes(argc, const_cast<const char**>(argv));
+  // Initialize the cache_temp_source to its default location.
+  CacheLocation::location().ResetLocations();
+  return applypatch_modes(argc, const_cast<const char**>(argv));
 }
