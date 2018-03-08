@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9240d2b3_1a9bed14",
+        "filename": "applypatch/applypatch_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-08T21:45:08Z",
+      "side": 1,
+      "message": "This looks like a weird pattern... Why don\u0027t we just initialize those location variables in ctor? And seems we then no longer need this ResetLocations() function.",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "91516745261070e1bd76122d557d77a2244e0545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
