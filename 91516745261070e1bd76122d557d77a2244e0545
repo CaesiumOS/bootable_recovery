@@ -22,6 +22,30 @@
       "revId": "91516745261070e1bd76122d557d77a2244e0545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93f2d62_707f6da7",
+        "filename": "applypatch/applypatch_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-08T22:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9240d2b3_1a9bed14",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "91516745261070e1bd76122d557d77a2244e0545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
