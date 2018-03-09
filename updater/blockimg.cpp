@@ -748,7 +748,6 @@ static int LoadStash(CommandParameters& params, const std::string& id, bool veri
       }
       if (VerifyBlocks(id, buffer, src.blocks(), true) != 0) {
         LOG(ERROR) << "failed to verify loaded source blocks in stash map.";
-        PrintHashForCorruptedStashedBlocks(id, buffer, src);
         return -1;
       }
       return 0;
