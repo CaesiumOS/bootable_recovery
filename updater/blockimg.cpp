@@ -621,7 +621,7 @@ static void PrintHashForCorruptedStashedBlocks(const std::string& id,
                                                const std::vector<uint8_t>& buffer,
                                                const RangeSet& src) {
   LOG(INFO) << "printing hash in hex for stash_id: " << id;
-  CHECK_EQ(src.blocks() * BLOCKSIZE, buffer.size());
+  CHECK_LE(src.blocks() * BLOCKSIZE, buffer.size());
 
   for (size_t i = 0; i < src.blocks(); i++) {
     size_t block_num = src.GetBlockNumber(i);
