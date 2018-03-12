@@ -48,6 +48,8 @@
 #include "updater/install.h"
 #include "updater/updater.h"
 
+using namespace std::string_literals;
+
 struct selabel_handle *sehandle = nullptr;
 
 static void expect(const char* expected, const char* expr_str, CauseCode cause_code,
@@ -721,12 +723,12 @@ TEST_F(UpdaterTest, brotli_new_data) {
 TEST_F(UpdaterTest, last_command_update) {
   std::string last_command_file = CacheLocation::location().last_command_file();
 
+  std::string block0 = std::string(4096, '0');
   std::string block1 = std::string(4096, '1');
   std::string block2 = std::string(4096, '2');
-  std::string block3 = std::string(4096, '3');
+  std::string block0_hash = get_sha1(block0);
   std::string block1_hash = get_sha1(block1);
   std::string block2_hash = get_sha1(block2);
-  std::string block3_hash = get_sha1(block3);
 
   // Compose the transfer list to fail the first update.
   std::vector<std::string> transfer_list_fail = {
@@ -734,9 +736,9 @@ TEST_F(UpdaterTest, last_command_update) {
     "2",
     "0",
     "2",
-    "stash " + block1_hash + " 2,0,1",
-    "move " + block1_hash + " 2,1,2 1 2,0,1",
-    "stash " + block3_hash + " 2,2,3",
+    "stash " + block0_hash + " 2,0,1",
+    "move " + block0_hash + " 2,1,2 1 2,0,1",
+    "stash " + block2_hash + " 2,2,3",
     "fail",
   };
 
@@ -746,10 +748,10 @@ TEST_F(UpdaterTest, last_command_update) {
     "2",
     "0",
     "2",
-    "stash " + block1_hash + " 2,0,1",
-    "move " + block1_hash + " 2,1,2 1 2,0,1",
-    "stash " + block3_hash + " 2,2,3",
-    "move " + block1_hash + " 2,2,3 1 2,0,1",
+    "stash " + block0_hash + " 2,0,1",
+    "move " + block0_hash + " 2,1,2 1 2,0,1",
+    "stash " + block2_hash + " 2,2,3",
+    "move " + block0_hash + " 2,2,3 1 2,0,1",
   };
 
   std::unordered_map<std::string, std::string> entries = {
@@ -776,7 +778,7 @@ TEST_F(UpdaterTest, last_command_update) {
   updater_info.package_zip_addr = map.addr;
   updater_info.package_zip_len = map.length;
 
-  std::string src_content = block1 + block2 + block3;
+  std::string src_content = block0 + block1 + block2;
   TemporaryFile update_file;
   ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
   std::string script =
@@ -787,10 +789,12 @@ TEST_F(UpdaterTest, last_command_update) {
   // Expect last_command to contain the last stash command.
   std::string last_command_content;
   ASSERT_TRUE(android::base::ReadFileToString(last_command_file.c_str(), &last_command_content));
-  EXPECT_EQ("2\nstash " + block3_hash + " 2,2,3", last_command_content);
+
+  std::string expected = update_file.path + "\n2\nstash "s + block2_hash + " 2,2,3";
+  EXPECT_EQ(expected, last_command_content);
   std::string updated_contents;
   ASSERT_TRUE(android::base::ReadFileToString(update_file.path, &updated_contents));
-  ASSERT_EQ(block1 + block1 + block3, updated_contents);
+  ASSERT_EQ(block0 + block0 + block2, updated_contents);
 
   // Resume the update, expect the first 'move' to be skipped but the second 'move' to be executed.
   ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
@@ -799,7 +803,7 @@ TEST_F(UpdaterTest, last_command_update) {
       R"(", package_extract_file("transfer_list_continue"), "new_data", "patch_data"))";
   expect("t", script_second_update.c_str(), kNoCause, &updater_info);
   ASSERT_TRUE(android::base::ReadFileToString(update_file.path, &updated_contents));
-  ASSERT_EQ(block1 + block2 + block1, updated_contents);
+  ASSERT_EQ(block0 + block1 + block0, updated_contents);
 
   ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
   CloseArchive(handle);
@@ -808,14 +812,14 @@ TEST_F(UpdaterTest, last_command_update) {
 TEST_F(UpdaterTest, last_command_update_unresumable) {
   std::string last_command_file = CacheLocation::location().last_command_file();
 
+  std::string block0 = std::string(4096, '0');
   std::string block1 = std::string(4096, '1');
-  std::string block2 = std::string(4096, '2');
+  std::string block0_hash = get_sha1(block0);
   std::string block1_hash = get_sha1(block1);
-  std::string block2_hash = get_sha1(block2);
 
   // Construct an unresumable update with source blocks mismatch.
   std::vector<std::string> transfer_list_unresumable = {
-    "4", "2", "0", "2", "stash " + block1_hash + " 2,0,1", "move " + block2_hash + " 2,1,2 1 2,0,1",
+    "4", "2", "0", "2", "stash " + block0_hash + " 2,0,1", "move " + block1_hash + " 2,1,2 1 2,0,1",
   };
 
   std::unordered_map<std::string, std::string> entries = {
@@ -843,11 +847,11 @@ TEST_F(UpdaterTest, last_command_update_unresumable) {
 
   // Set up the last_command_file
   ASSERT_TRUE(
-      android::base::WriteStringToFile("0\nstash " + block1_hash + " 2,0,1", last_command_file));
+      android::base::WriteStringToFile("0\nstash " + block0_hash + " 2,0,1", last_command_file));
 
   // The last_command_file will be deleted if the update encounters an unresumable failure
   // later.
-  std::string src_content = block1 + block1;
+  std::string src_content = block0 + block0;
   TemporaryFile update_file;
   ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
   std::string script =
@@ -863,22 +867,24 @@ TEST_F(UpdaterTest, last_command_update_unresumable) {
 TEST_F(UpdaterTest, last_command_verify) {
   std::string last_command_file = CacheLocation::location().last_command_file();
 
+  std::string block0 = std::string(4096, '0');
   std::string block1 = std::string(4096, '1');
   std::string block2 = std::string(4096, '2');
-  std::string block3 = std::string(4096, '3');
+  std::string block0_hash = get_sha1(block0);
   std::string block1_hash = get_sha1(block1);
   std::string block2_hash = get_sha1(block2);
-  std::string block3_hash = get_sha1(block3);
 
+  // stash block 0
+  // move block 1 to block 0
+  // stash block 0
   std::vector<std::string> transfer_list_verify = {
     "4",
     "2",
     "0",
     "2",
-    "stash " + block1_hash + " 2,0,1",
-    "move " + block1_hash + " 2,0,1 1 2,0,1",
-    "move " + block1_hash + " 2,1,2 1 2,0,1",
-    "stash " + block3_hash + " 2,2,3",
+    "stash " + block0_hash + " 2,0,1",
+    "move " + block0_hash + " 2,1,2 1 2,0,1",
+    "stash " + block2_hash + " 2,2,3",
   };
 
   std::unordered_map<std::string, std::string> entries = {
@@ -904,12 +910,12 @@ TEST_F(UpdaterTest, last_command_verify) {
   updater_info.package_zip_addr = map.addr;
   updater_info.package_zip_len = map.length;
 
-  std::string src_content = block1 + block1 + block3;
+  std::string src_content = block0 + block0 + block2;
   TemporaryFile update_file;
   ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
 
-  ASSERT_TRUE(
-      android::base::WriteStringToFile("2\nstash " + block3_hash + " 2,2,3", last_command_file));
+  std::string saved_command = update_file.path + "\n2\nstash "s + block2_hash + " 2,2,3";
+  ASSERT_TRUE(android::base::WriteStringToFile(saved_command, last_command_file));
 
   // Expect the verification to succeed and the last_command_file is intact.
   std::string script_verify =
@@ -918,15 +924,83 @@ TEST_F(UpdaterTest, last_command_verify) {
   expect("t", script_verify.c_str(), kNoCause, &updater_info);
 
   std::string last_command_content;
-  ASSERT_TRUE(android::base::ReadFileToString(last_command_file.c_str(), &last_command_content));
-  EXPECT_EQ("2\nstash " + block3_hash + " 2,2,3", last_command_content);
+  ASSERT_TRUE(android::base::ReadFileToString(last_command_file, &last_command_content));
+  EXPECT_EQ(saved_command, last_command_content);
 
   // Expect the verification to succeed but last_command_file to be deleted; because the target
   // blocks don't have the expected contents for the second move command.
-  src_content = block1 + block2 + block3;
+  src_content = block0 + block1 + block2;
   ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
   expect("t", script_verify.c_str(), kNoCause, &updater_info);
   ASSERT_EQ(-1, access(last_command_file.c_str(), R_OK));
+
+  ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
+  CloseArchive(handle);
+}
+
+TEST_F(UpdaterTest, last_command_different_blockdev) {
+  std::string last_command_file = CacheLocation::location().last_command_file();
+
+  std::string block0 = std::string(4096, '0');
+  std::string block1 = std::string(4096, '1');
+  std::string block2 = std::string(4096, '2');
+  std::string block0_hash = get_sha1(block0);
+  std::string block1_hash = get_sha1(block1);
+  std::string block2_hash = get_sha1(block2);
+
+  // stash block 0
+  // move block 0 to block 1
+  // stash block 2
+  std::vector<std::string> transfer_list_update = {
+    "4",
+    "2",
+    "0",
+    "2",
+    "stash " + block0_hash + " 2,0,1",
+    "move " + block0_hash + " 2,1,2 1 2,0,1",
+    "stash " + block2_hash + " 2,2,3",
+  };
+
+  std::unordered_map<std::string, std::string> entries = {
+    { "new_data", "" },
+    { "patch_data", "" },
+    { "transfer_list_update", android::base::Join(transfer_list_update, '\n') },
+  };
+
+  // Build the update package.
+  TemporaryFile zip_file;
+  BuildUpdatePackage(entries, zip_file.release());
+
+  MemMapping map;
+  ASSERT_TRUE(map.MapFile(zip_file.path));
+  ZipArchiveHandle handle;
+  ASSERT_EQ(0, OpenArchiveFromMemory(map.addr, map.length, zip_file.path, &handle));
+
+  // Set up the handler, command_pipe, patch offset & length.
+  UpdaterInfo updater_info;
+  updater_info.package_zip = handle;
+  TemporaryFile temp_pipe;
+  updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
+  updater_info.package_zip_addr = map.addr;
+  updater_info.package_zip_len = map.length;
+
+  std::string src_content = block0 + block1 + block2;
+  TemporaryFile update_file;
+  ASSERT_TRUE(android::base::WriteStringToFile(src_content, update_file.path));
+
+  std::string saved_command = "/dev/different_blockdev\n1\nmove " + block0_hash + " 2,1,2 1 2,0,1";
+  ASSERT_TRUE(android::base::WriteStringToFile(saved_command, last_command_file));
+
+  std::string script_update =
+      "block_image_update(\"" + std::string(update_file.path) +
+      R"(", package_extract_file("transfer_list_update"), "new_data","patch_data"))";
+  expect("t", script_update.c_str(), kNoCause, &updater_info);
+
+  EXPECT_EQ(-1, access(last_command_file.c_str(), R_OK));
+
+  std::string expected = block0 + block0 + block2;
+  ASSERT_TRUE(android::base::ReadFileToString(update_file.path, &src_content));
+  EXPECT_EQ(expected, src_content);
 
   ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
   CloseArchive(handle);
