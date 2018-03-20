@@ -28,6 +28,76 @@
 // From minui/minui.h.
 struct GRSurface;
 
+// This class maintains the menu selection and display of the screen ui.
+class MenuElement {
+ public:
+  explicit MenuElement(bool scrollable)
+      : scrollable_(scrollable),
+        show_menu_(false),
+        text_headers_(nullptr),
+        menu_start_(0),
+        selection_(0) {}
+
+  // Getter functions.
+  bool show_menu() const {
+    return show_menu_;
+  }
+  int selection() const {
+    return selection_;
+  }
+
+  // Return the |index of the first menu item|; and |index of the last menu item| + 1.
+  size_t MenuStart() const;
+  size_t MenuEnd() const;
+
+  // Return the header of the menu.
+  const char* const* text_headers() const;
+  // Return the ith element of the menu items.
+  std::string TextItem(size_t index) const;
+
+  // Check if the menu items fit on the screen. Return true and set the |cur_selection_str|
+  // exceeds the screen limit.
+  bool ItemsOverflow(std::string* cur_selection_str) const;
+
+  // Init the |max_display_items_| and |max_item_length_|.
+  void InitItemsParameters(size_t text_rows, size_t text_cols);
+
+  // Start the menu with |headers| and |items| in text. Set the default selection to
+  // |initial_selection|.
+  void Start(const char* const* headers, const char* const* items, int initial_selection);
+
+  // Set the current selection to |sel|. Handle the overflow cases depending on if the menu is
+  // scrollable.
+  int Select(int sel);
+
+  // End the menu and clear the internal states.
+  void Clear();
+
+ private:
+  // Return count of menu items.
+  int ItemsCount() const;
+
+  // The menu is scrollable to display more items. Used on wear devices who have smaller screens.
+  const bool scrollable_;
+
+  // The max number of menu items to fit on a screen.
+  size_t max_display_items_;
+  // The length of each item to fit on a screen.
+  size_t max_item_length_;
+
+  // If the ui should draw the menu.
+  bool show_menu_;
+
+  // Internal storage for the menu headers and items in text.
+  const char* const* text_headers_;
+  std::vector<std::string> text_items_;
+
+  // The first item to display on the screen.
+  size_t menu_start_;
+  // Current menu selection.
+  int selection_;
+};
+
 // Implementation of RecoveryUI appropriate for devices with a screen
 // (shows an icon + a progress bar, text logging, menu, etc.)
 class ScreenRecoveryUI : public RecoveryUI {
@@ -44,6 +114,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   };
 
   ScreenRecoveryUI();
+  explicit ScreenRecoveryUI(bool scrollable_menu);
 
   bool Init(const std::string& locale) override;
 
@@ -101,6 +172,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   virtual void draw_background_locked();
   virtual void draw_foreground_locked();
   virtual void draw_screen_locked();
+  virtual void draw_menu_and_text_buffer_locked(const char* const* helper_message);
   virtual void update_screen_locked();
   virtual void update_progress_locked();
 
@@ -184,10 +256,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   bool show_text;
   bool show_text_ever;  // has show_text ever been true?
 
-  std::vector<std::string> menu_;
-  const char* const* menu_headers_;
-  bool show_menu;
-  int menu_items, menu_sel;
+  MenuElement menu_;
 
   // An alternate text screen, swapped with 'text_' when we're viewing a log file.
   char** file_viewer_text_;
