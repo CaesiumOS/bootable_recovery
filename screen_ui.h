@@ -111,6 +111,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   };
 
   ScreenRecoveryUI();
+  ScreenRecoveryUI(bool scrollable_menu);
 
   bool Init(const std::string& locale) override;
 

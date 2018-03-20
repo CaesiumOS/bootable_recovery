@@ -54,11 +54,14 @@ static double now() {
 }
 
 static const char* REGULAR_HELP[] = {
-  "Use volume up/down and power.", nullptr,
+  "Use volume up/down and power.",
+  nullptr,
 };
 
 static const char* LONG_PRESS_HELP[] = {
-  "Any button cycles highlight.", "Long-press activates.", nullptr,
+  "Any button cycles highlight.",
+  "Long-press activates.",
+  nullptr,
 };
 
 const char* const* MenuElement::text_headers() const {
@@ -90,7 +93,7 @@ size_t MenuElement::MenuStart() const {
 }
 
 size_t MenuElement::MenuEnd() const {
-  CHECK_LE(menu_start_ + max_display_items_, static_cast<size_t>(std::numeric_limits<int>::max()));
+  CHECK_LE(menu_start_ + max_display_items_, static_cast<size_t>(std::numeric_limits<int >::max()));
 
   return std::min<int>(ItemsCount(), menu_start_ + max_display_items_);
 }
@@ -196,7 +199,9 @@ void MenuElement::Clear() {
   selection_ = 0;
 }
 
-ScreenRecoveryUI::ScreenRecoveryUI()
+ScreenRecoveryUI::ScreenRecoveryUI() : ScreenRecoveryUI(false) {}
+
+ScreenRecoveryUI::ScreenRecoveryUI(bool scrollable_menu)
     : kMarginWidth(RECOVERY_UI_MARGIN_WIDTH),
       kMarginHeight(RECOVERY_UI_MARGIN_HEIGHT),
       kAnimationFps(RECOVERY_UI_ANIMATION_FPS),
@@ -214,7 +219,7 @@ ScreenRecoveryUI::ScreenRecoveryUI()
       text_row_(0),
       show_text(false),
       show_text_ever(false),
-      menu_(true),
+      menu_(scrollable_menu),
       file_viewer_text_(nullptr),
       intro_frames(0),
       loop_frames(0),
@@ -590,7 +595,8 @@ void ScreenRecoveryUI::draw_screen_locked() {
         // Draw the highlight bar.
         SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
 
-        int bar_height = menu_.is_text_menu() ? char_height_ + 4 : menu_.GraphicItem(i)->height + 4;
+        int bar_height = menu_.is_text_menu() ? char_height_ + 4 :
+                           menu_.GraphicItem(i)->height + 4;
         DrawHighlightBar(0, y - 2, ScreenWidth(), bar_height);
 
         // Bold white text for the selected item.
@@ -1022,7 +1028,7 @@ void ScreenRecoveryUI::StartMenu(const char* const* headers, const char* const* 
 void ScreenRecoveryUI::StartSpecialMenu(int initial_selection) {
   pthread_mutex_lock(&updateMutex);
 
-  menu_.Start(installing_text, { erasing_text, error_text, no_command_text }, initial_selection);
+  menu_.Start(installing_text, {erasing_text, error_text, no_command_text}, initial_selection);
 
   update_screen_locked();
   pthread_mutex_unlock(&updateMutex);
