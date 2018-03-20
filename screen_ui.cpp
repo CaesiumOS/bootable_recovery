@@ -54,11 +54,14 @@ static double now() {
 }
 
 static const char* REGULAR_HELP[] = {
-  "Use volume up/down and power.", nullptr,
+  "Use volume up/down and power.",
+  nullptr,
 };
 
 static const char* LONG_PRESS_HELP[] = {
-  "Any button cycles highlight.", "Long-press activates.", nullptr,
+  "Any button cycles highlight.",
+  "Long-press activates.",
+  nullptr,
 };
 
 const char* const* MenuElement::text_headers() const {
@@ -196,7 +199,9 @@ void MenuElement::Clear() {
   selection_ = 0;
 }
 
-ScreenRecoveryUI::ScreenRecoveryUI()
+ScreenRecoveryUI::ScreenRecoveryUI() : ScreenRecoveryUI(false) {}
+
+ScreenRecoveryUI::ScreenRecoveryUI(bool scrollable_menu)
     : kMarginWidth(RECOVERY_UI_MARGIN_WIDTH),
       kMarginHeight(RECOVERY_UI_MARGIN_HEIGHT),
       kAnimationFps(RECOVERY_UI_ANIMATION_FPS),
@@ -214,7 +219,7 @@ ScreenRecoveryUI::ScreenRecoveryUI()
       text_row_(0),
       show_text(false),
       show_text_ever(false),
-      menu_(true),
+      menu_(scrollable_menu),
       file_viewer_text_(nullptr),
       intro_frames(0),
       loop_frames(0),
@@ -557,6 +562,11 @@ void ScreenRecoveryUI::draw_screen_locked() {
   gr_color(0, 0, 0, 255);
   gr_clear();
 
+  draw_menu_and_text_buffer_locked(HasThreeButtons() ? REGULAR_HELP : LONG_PRESS_HELP);
+}
+
+// Draws the menu and text buffer on the screen. Should only be called with updateMutex locked.
+void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helper_message) {
   int y = kMarginHeight;
   if (menu_.show_menu()) {
     static constexpr int kMenuIndent = 4;
@@ -568,8 +578,9 @@ void ScreenRecoveryUI::draw_screen_locked() {
     for (const auto& chunk : android::base::Split(recovery_fingerprint, ":")) {
       y += DrawTextLine(x, y, chunk.c_str(), false);
     }
-    y += DrawTextLines(x, y, HasThreeButtons() ? REGULAR_HELP : LONG_PRESS_HELP);
+    y += DrawTextLines(x, y, helper_message);
 
+    // Draw menu header
     if (menu_.is_text_menu()) {
       y += DrawWrappedTextLines(kMarginWidth, y, menu_.text_headers());
     } else {
@@ -582,6 +593,7 @@ void ScreenRecoveryUI::draw_screen_locked() {
       y += DrawTextLine(x, y, cur_selection_str.c_str(), false);
     }
 
+    // Draw menu items
     SetColor(MENU);
     y += DrawHorizontalRule(y) + 4;
     for (size_t i = menu_.MenuStart(); i < menu_.MenuEnd(); ++i) {
