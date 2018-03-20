@@ -28,6 +28,73 @@
 // From minui/minui.h.
 struct GRSurface;
 
+class MenuElement {
+ public:
+  explicit MenuElement(bool scrollable)
+      : scrollable_(scrollable),
+        show_menu_(false),
+        is_text_menu_(true),
+        text_headers_(nullptr),
+        graphic_headers_(nullptr),
+        menu_start_(0),
+        selection_(0) {}
+
+  bool show_menu() const {
+    return show_menu_;
+  }
+
+  bool is_text_menu() const {
+    return is_text_menu_;
+  }
+
+  size_t MenuStart() const;
+
+  size_t MenuEnd() const;
+
+  int selection() const {
+    return selection_;
+  }
+
+  const char* const* text_headers() const;
+  GRSurface* graphic_headers() const;
+
+  std::string TextItem(size_t index) const;
+  GRSurface* GraphicItem(size_t index) const;
+
+  void InitItemsParameters(size_t text_rows, size_t text_cols);
+
+  void Start(const char* const* headers, const char* const* items, int initial_selection);
+
+  void Start(GRSurface* header, const std::vector<GRSurface*>& items, int initial_selection);
+
+  int ItemsCount() const;
+
+  bool ItemsOverflow(std::string* cur_selection_str) const;
+
+  int Select(int sel);
+
+  void Clear();
+
+ private:
+  const bool scrollable_;
+
+  size_t max_display_items_;
+  size_t max_item_length_;
+
+  bool show_menu_;
+
+  bool is_text_menu_;
+
+  const char* const* text_headers_;
+  std::vector<std::string> text_items_;
+
+  GRSurface* graphic_headers_;
+  std::vector<GRSurface*> graphic_items_;
+
+  size_t menu_start_;
+  int selection_;
+};
+
 // Implementation of RecoveryUI appropriate for devices with a screen
 // (shows an icon + a progress bar, text logging, menu, etc.)
 class ScreenRecoveryUI : public RecoveryUI {
@@ -71,6 +138,8 @@ class ScreenRecoveryUI : public RecoveryUI {
   // menu display
   void StartMenu(const char* const* headers, const char* const* items,
                  int initial_selection) override;
+  void StartSpecialMenu(int initial_selection) override;
+
   int SelectMenu(int sel) override;
   void EndMenu() override;
 
@@ -184,10 +253,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   bool show_text;
   bool show_text_ever;  // has show_text ever been true?
 
-  std::vector<std::string> menu_;
-  const char* const* menu_headers_;
-  bool show_menu;
-  int menu_items, menu_sel;
+  MenuElement menu_;
 
   // An alternate text screen, swapped with 'text_' when we're viewing a log file.
   char** file_viewer_text_;

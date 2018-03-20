@@ -67,7 +67,6 @@ LOCAL_SRC_FILES := \
     screen_ui.cpp \
     ui.cpp \
     vr_ui.cpp \
-    wear_ui.cpp \
 
 LOCAL_MODULE := recovery
 

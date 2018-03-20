@@ -53,6 +53,149 @@ static double now() {
   return tv.tv_sec + tv.tv_usec / 1000000.0;
 }
 
+static const char* REGULAR_HELP[] = {
+  "Use volume up/down and power.", nullptr,
+};
+
+static const char* LONG_PRESS_HELP[] = {
+  "Any button cycles highlight.", "Long-press activates.", nullptr,
+};
+
+const char* const* MenuElement::text_headers() const {
+  CHECK(is_text_menu_);
+  return text_headers_;
+}
+
+GRSurface* MenuElement::graphic_headers() const {
+  CHECK(!is_text_menu_);
+  return graphic_headers_;
+}
+
+std::string MenuElement::TextItem(size_t index) const {
+  CHECK(is_text_menu_);
+  CHECK_LT(index, text_items_.size());
+
+  return text_items_[index];
+}
+
+GRSurface* MenuElement::GraphicItem(size_t index) const {
+  CHECK(!is_text_menu_);
+  CHECK_LT(index, graphic_items_.size());
+
+  return graphic_items_[index];
+}
+
+size_t MenuElement::MenuStart() const {
+  return menu_start_;
+}
+
+size_t MenuElement::MenuEnd() const {
+  CHECK_LE(menu_start_ + max_display_items_, static_cast<size_t>(std::numeric_limits<int>::max()));
+
+  return std::min<int>(ItemsCount(), menu_start_ + max_display_items_);
+}
+
+void MenuElement::InitItemsParameters(size_t text_rows, size_t text_cols) {
+  CHECK_GT(text_rows, 0u);
+  CHECK_GT(text_cols, 1u);
+
+  CHECK_LE(text_rows, static_cast<size_t>(std::numeric_limits<int>::max()));
+
+  max_display_items_ = text_rows;
+  max_item_length_ = text_cols - 1;
+}
+
+void MenuElement::Start(const char* const* headers, const char* const* items,
+                        int initial_selection) {
+  Clear();
+
+  show_menu_ = true;
+  is_text_menu_ = true;
+  text_headers_ = headers;
+
+  size_t max_items_count = scrollable_ ? std::numeric_limits<int>::max() : max_display_items_;
+  for (size_t i = 0; i < max_items_count && items[i] != nullptr; ++i) {
+    text_items_.emplace_back(items[i], strnlen(items[i], max_item_length_));
+  }
+
+  CHECK(!text_items_.empty());
+  selection_ = initial_selection;
+}
+
+void MenuElement::Start(GRSurface* const header, const std::vector<GRSurface*>& items,
+                        int initial_selection) {
+  Clear();
+
+  show_menu_ = true;
+  is_text_menu_ = false;
+  graphic_headers_ = header;
+
+  graphic_items_ = items;
+  size_t max_items_count = scrollable_ ? std::numeric_limits<int>::max() : max_display_items_;
+  if (graphic_items_.size() > max_items_count) {
+    graphic_items_.resize(max_items_count);
+  }
+
+  CHECK(!graphic_items_.empty());
+  selection_ = initial_selection;
+}
+
+int MenuElement::ItemsCount() const {
+  return is_text_menu_ ? text_items_.size() : graphic_items_.size();
+}
+
+bool MenuElement::ItemsOverflow(std::string* cur_selection_str) const {
+  if (!scrollable_ || static_cast<size_t>(ItemsCount()) <= max_display_items_) {
+    return false;
+  }
+
+  *cur_selection_str =
+      android::base::StringPrintf("Current item: %d/%d", selection_ + 1, ItemsCount());
+  return true;
+}
+
+int MenuElement::Select(int sel) {
+  if (!scrollable_) {
+    if (sel < 0) {
+      selection_ = ItemsCount() - 1;
+    } else if (sel >= ItemsCount()) {
+      selection_ = 0;
+    } else {
+      selection_ = sel;
+    }
+
+    return selection_;
+  }
+
+  if (sel < 0) {
+    selection_ = 0;
+  } else if (sel >= ItemsCount()) {
+    selection_ = ItemsCount() - 1;
+  } else {
+    if (static_cast<size_t>(sel) < menu_start_) {
+      menu_start_--;
+    } else if (static_cast<size_t>(sel) >= MenuEnd()) {
+      menu_start_++;
+    }
+    selection_ = sel;
+  }
+
+  return selection_;
+}
+
+void MenuElement::Clear() {
+  show_menu_ = false;
+  is_text_menu_ = true;
+
+  text_headers_ = nullptr;
+  text_items_.clear();
+  graphic_headers_ = nullptr;
+  graphic_items_.clear();
+
+  menu_start_ = 0;
+  selection_ = 0;
+}
+
 ScreenRecoveryUI::ScreenRecoveryUI()
     : kMarginWidth(RECOVERY_UI_MARGIN_WIDTH),
       kMarginHeight(RECOVERY_UI_MARGIN_HEIGHT),
@@ -71,10 +214,7 @@ ScreenRecoveryUI::ScreenRecoveryUI()
       text_row_(0),
       show_text(false),
       show_text_ever(false),
-      menu_headers_(nullptr),
-      show_menu(false),
-      menu_items(0),
-      menu_sel(0),
+      menu_(true),
       file_viewer_text_(nullptr),
       intro_frames(0),
       loop_frames(0),
@@ -405,17 +545,6 @@ int ScreenRecoveryUI::DrawWrappedTextLines(int x, int y, const char* const* line
   return offset;
 }
 
-static const char* REGULAR_HELP[] = {
-  "Use volume up/down and power.",
-  NULL
-};
-
-static const char* LONG_PRESS_HELP[] = {
-  "Any button cycles highlight.",
-  "Long-press activates.",
-  NULL
-};
-
 // Redraws everything on the screen. Does not flip pages. Should only be called with updateMutex
 // locked.
 void ScreenRecoveryUI::draw_screen_locked() {
@@ -429,10 +558,9 @@ void ScreenRecoveryUI::draw_screen_locked() {
   gr_clear();
 
   int y = kMarginHeight;
-  if (show_menu) {
+  if (menu_.show_menu()) {
     static constexpr int kMenuIndent = 4;
     int x = kMarginWidth + kMenuIndent;
-
     SetColor(INFO);
     y += DrawTextLine(x, y, "Android Recovery", true);
     std::string recovery_fingerprint =
@@ -442,24 +570,42 @@ void ScreenRecoveryUI::draw_screen_locked() {
     }
     y += DrawTextLines(x, y, HasThreeButtons() ? REGULAR_HELP : LONG_PRESS_HELP);
 
-    SetColor(HEADER);
-    // Ignore kMenuIndent, which is not taken into account by text_cols_.
-    y += DrawWrappedTextLines(kMarginWidth, y, menu_headers_);
+    if (menu_.is_text_menu()) {
+      y += DrawWrappedTextLines(kMarginWidth, y, menu_.text_headers());
+    } else {
+      DrawTextIcon(kMarginWidth, y, menu_.graphic_headers());
+      y += menu_.graphic_headers()->height;
+    }
+
+    std::string cur_selection_str;
+    if (menu_.ItemsOverflow(&cur_selection_str)) {
+      y += DrawTextLine(x, y, cur_selection_str.c_str(), false);
+    }
 
     SetColor(MENU);
     y += DrawHorizontalRule(y) + 4;
-    for (int i = 0; i < menu_items; ++i) {
-      if (i == menu_sel) {
+    for (size_t i = menu_.MenuStart(); i < menu_.MenuEnd(); ++i) {
+      bool bold = false;
+      if (i == static_cast<size_t>(menu_.selection())) {
         // Draw the highlight bar.
         SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
-        DrawHighlightBar(0, y - 2, ScreenWidth(), char_height_ + 4);
+
+        int bar_height = menu_.is_text_menu() ? char_height_ + 4 : menu_.GraphicItem(i)->height + 4;
+        DrawHighlightBar(0, y - 2, ScreenWidth(), bar_height);
+
         // Bold white text for the selected item.
         SetColor(MENU_SEL_FG);
-        y += DrawTextLine(x, y, menu_[i].c_str(), true);
-        SetColor(MENU);
-      } else {
-        y += DrawTextLine(x, y, menu_[i].c_str(), false);
+        bold = true;
       }
+
+      if (menu_.is_text_menu()) {
+        y += DrawTextLine(x, y, menu_.TextItem(i).c_str(), bold);
+      } else {
+        DrawTextIcon(x, y, menu_.GraphicItem(i));
+        y += menu_.GraphicItem(i)->height;
+      }
+
+      SetColor(MENU);
     }
     y += DrawHorizontalRule(y);
   }
@@ -609,6 +755,7 @@ bool ScreenRecoveryUI::Init(const std::string& locale) {
   text_ = Alloc2d(text_rows_, text_cols_ + 1);
   file_viewer_text_ = Alloc2d(text_rows_, text_cols_ + 1);
 
+  menu_.InitItemsParameters(1, text_cols_);
   text_col_ = text_row_ = 0;
 
   // Set up the locale info.
@@ -865,31 +1012,31 @@ void ScreenRecoveryUI::StartMenu(const char* const* headers, const char* const* 
                                  int initial_selection) {
   pthread_mutex_lock(&updateMutex);
   if (text_rows_ > 0 && text_cols_ > 0) {
-    menu_headers_ = headers;
-    menu_.clear();
-    for (size_t i = 0; i < text_rows_ && items[i] != nullptr; ++i) {
-      menu_.emplace_back(std::string(items[i], strnlen(items[i], text_cols_ - 1)));
-    }
-    menu_items = static_cast<int>(menu_.size());
-    show_menu = true;
-    menu_sel = initial_selection;
+    menu_.Start(headers, items, initial_selection);
+
     update_screen_locked();
   }
   pthread_mutex_unlock(&updateMutex);
 }
 
+void ScreenRecoveryUI::StartSpecialMenu(int initial_selection) {
+  pthread_mutex_lock(&updateMutex);
+
+  menu_.Start(installing_text, { erasing_text, error_text, no_command_text }, initial_selection);
+
+  update_screen_locked();
+  pthread_mutex_unlock(&updateMutex);
+}
+
 int ScreenRecoveryUI::SelectMenu(int sel) {
   pthread_mutex_lock(&updateMutex);
-  if (show_menu) {
-    int old_sel = menu_sel;
-    menu_sel = sel;
+  if (menu_.show_menu()) {
+    int old_sel = menu_.selection();
+    sel = menu_.Select(sel);
 
-    // Wrap at top and bottom.
-    if (menu_sel < 0) menu_sel = menu_items - 1;
-    if (menu_sel >= menu_items) menu_sel = 0;
-
-    sel = menu_sel;
-    if (menu_sel != old_sel) update_screen_locked();
+    if (sel != old_sel) {
+      update_screen_locked();
+    }
   }
   pthread_mutex_unlock(&updateMutex);
   return sel;
@@ -897,10 +1044,11 @@ int ScreenRecoveryUI::SelectMenu(int sel) {
 
 void ScreenRecoveryUI::EndMenu() {
   pthread_mutex_lock(&updateMutex);
-  if (show_menu && text_rows_ > 0 && text_cols_ > 0) {
-    show_menu = false;
+  if (menu_.show_menu() && text_rows_ > 0 && text_cols_ > 0) {
+    menu_.Clear();
     update_screen_locked();
   }
+
   pthread_mutex_unlock(&updateMutex);
 }
 

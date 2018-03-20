@@ -29,24 +29,19 @@ static const char* MENU_ITEMS[] = {
   "View recovery logs",
   "Run graphics test",
   "Run locale test",
+  "Show rescue party",
   "Power off",
   nullptr,
 };
 
 static const Device::BuiltinAction MENU_ACTIONS[] = {
-  Device::REBOOT,
-  Device::REBOOT_BOOTLOADER,
-  Device::APPLY_ADB_SIDELOAD,
-  Device::APPLY_SDCARD,
-  Device::WIPE_DATA,
+  Device::REBOOT,          Device::REBOOT_BOOTLOADER,  Device::APPLY_ADB_SIDELOAD,
+  Device::APPLY_SDCARD,    Device::WIPE_DATA,
 #ifndef AB_OTA_UPDATER
   Device::WIPE_CACHE,
 #endif  // !AB_OTA_UPDATER
-  Device::MOUNT_SYSTEM,
-  Device::VIEW_RECOVERY_LOGS,
-  Device::RUN_GRAPHICS_TEST,
-  Device::RUN_LOCALE_TEST,
-  Device::SHUTDOWN,
+  Device::MOUNT_SYSTEM,    Device::VIEW_RECOVERY_LOGS, Device::RUN_GRAPHICS_TEST,
+  Device::RUN_LOCALE_TEST, Device::SHOW_RESCUE_PARTY,  Device::SHUTDOWN,
 };
 
 static_assert(sizeof(MENU_ITEMS) / sizeof(MENU_ITEMS[0]) ==
