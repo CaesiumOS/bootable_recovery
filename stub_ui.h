@@ -56,6 +56,7 @@ class StubRecoveryUI : public RecoveryUI {
   // menu display
   void StartMenu(const char* const* /* headers */, const char* const* /* items */,
                  int /* initial_selection */) override {}
+  void StartSpecialMenu(int /* initial_selection */) {}
   int SelectMenu(int sel) override {
     return sel;
   }

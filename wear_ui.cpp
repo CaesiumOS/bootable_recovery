@@ -45,7 +45,7 @@ bool WearRecoveryUI::Init(const std::string& locale) {
     return false;
   }
 
-  menu_.InitItemsParameters(text_rows_ - kMenuUnusableRows - 1, text_cols_);
+  menu_.InitItemsParameters(text_rows_ - kMenuUnusableRows, text_cols_);
   return true;
 }
 

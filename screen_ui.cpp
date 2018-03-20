@@ -53,14 +53,39 @@ static double now() {
   return tv.tv_sec + tv.tv_usec / 1000000.0;
 }
 
+static const char* REGULAR_HELP[] = {
+  "Use volume up/down and power.",
+  nullptr,
+};
+
+static const char* LONG_PRESS_HELP[] = {
+  "Any button cycles highlight.",
+  "Long-press activates.",
+  nullptr,
+};
+
 const char* const* MenuElement::text_headers() const {
+  CHECK(is_text_menu_);
   return text_headers_;
 }
 
+GRSurface* MenuElement::graphic_headers() const {
+  CHECK(!is_text_menu_);
+  return graphic_headers_;
+}
+
 std::string MenuElement::TextItem(size_t index) const {
+  CHECK(is_text_menu_);
   CHECK_LT(index, text_items_.size());
 
   return text_items_[index];
+}
+
+GRSurface* MenuElement::GraphicItem(size_t index) const {
+  CHECK(!is_text_menu_);
+  CHECK_LT(index, graphic_items_.size());
+
+  return graphic_items_[index];
 }
 
 size_t MenuElement::MenuStart() const {
@@ -71,23 +96,6 @@ size_t MenuElement::MenuEnd() const {
   CHECK_LE(menu_start_ + max_display_items_, static_cast<size_t>(std::numeric_limits<int>::max()));
 
   return std::min<int>(ItemsCount(), menu_start_ + max_display_items_);
-}
-
-int MenuElement::ItemsCount() const {
-  size_t count = text_items_.size();
-  CHECK_LE(count, static_cast<size_t>(std::numeric_limits<int>::max()));
-
-  return count;
-}
-
-bool MenuElement::ItemsOverflow(std::string* cur_selection_str) const {
-  if (!scrollable_ || static_cast<size_t>(ItemsCount()) <= max_display_items_) {
-    return false;
-  }
-
-  *cur_selection_str =
-      android::base::StringPrintf("Current item: %d/%d", selection_ + 1, ItemsCount());
-  return true;
 }
 
 void MenuElement::InitItemsParameters(size_t text_rows, size_t text_cols) {
@@ -105,6 +113,7 @@ void MenuElement::Start(const char* const* headers, const char* const* items,
   Clear();
 
   show_menu_ = true;
+  is_text_menu_ = true;
   text_headers_ = headers;
 
   size_t max_items_count = scrollable_ ? std::numeric_limits<int>::max() : max_display_items_;
@@ -116,8 +125,39 @@ void MenuElement::Start(const char* const* headers, const char* const* items,
   selection_ = initial_selection;
 }
 
+void MenuElement::Start(GRSurface* const header, const std::vector<GRSurface*>& items,
+                        int initial_selection) {
+  Clear();
+
+  show_menu_ = true;
+  is_text_menu_ = false;
+  graphic_headers_ = header;
+
+  graphic_items_ = items;
+  size_t max_items_count = scrollable_ ? std::numeric_limits<int>::max() : max_display_items_;
+  if (graphic_items_.size() > max_items_count) {
+    graphic_items_.resize(max_items_count);
+  }
+
+  CHECK(!graphic_items_.empty());
+  selection_ = initial_selection;
+}
+
+int MenuElement::ItemsCount() const {
+  return is_text_menu_ ? text_items_.size() : graphic_items_.size();
+}
+
+bool MenuElement::ItemsOverflow(std::string* cur_selection_str) const {
+  if (!scrollable_ || static_cast<size_t>(ItemsCount()) <= max_display_items_) {
+    return false;
+  }
+
+  *cur_selection_str =
+      android::base::StringPrintf("Current item: %d/%d", selection_ + 1, ItemsCount());
+  return true;
+}
+
 int MenuElement::Select(int sel) {
-  // Rotate the selection at boundary if the menu is not scrollable.
   if (!scrollable_) {
     if (sel < 0) {
       selection_ = ItemsCount() - 1;
@@ -148,9 +188,12 @@ int MenuElement::Select(int sel) {
 
 void MenuElement::Clear() {
   show_menu_ = false;
+  is_text_menu_ = true;
 
   text_headers_ = nullptr;
   text_items_.clear();
+  graphic_headers_ = nullptr;
+  graphic_items_.clear();
 
   menu_start_ = 0;
   selection_ = 0;
@@ -507,17 +550,6 @@ int ScreenRecoveryUI::DrawWrappedTextLines(int x, int y, const char* const* line
   return offset;
 }
 
-static const char* REGULAR_HELP[] = {
-  "Use volume up/down and power.",
-  nullptr,
-};
-
-static const char* LONG_PRESS_HELP[] = {
-  "Any button cycles highlight.",
-  "Long-press activates.",
-  nullptr,
-};
-
 // Redraws everything on the screen. Does not flip pages. Should only be called with updateMutex
 // locked.
 void ScreenRecoveryUI::draw_screen_locked() {
@@ -550,11 +582,16 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helpe
 
     SetColor(HEADER);
     // Draw menu header
-    y += DrawWrappedTextLines(x, y, menu_.text_headers());
+    if (menu_.is_text_menu()) {
+      y += DrawWrappedTextLines(kMarginWidth, y, menu_.text_headers());
+    } else {
+      DrawTextIcon(kMarginWidth, y, menu_.graphic_headers());
+      y += menu_.graphic_headers()->height;
+    }
 
     std::string cur_selection_str;
     if (menu_.ItemsOverflow(&cur_selection_str)) {
-      y += DrawTextLine(x, y, cur_selection_str.c_str(), true);
+      y += DrawTextLine(x, y, cur_selection_str.c_str(), false);
     }
 
     // Draw menu items
@@ -566,7 +603,7 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helpe
         // Draw the highlight bar.
         SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
 
-        int bar_height = char_height_ + 4;
+        int bar_height = menu_.is_text_menu() ? char_height_ + 4 : menu_.GraphicItem(i)->height + 4;
         DrawHighlightBar(0, y - 2, ScreenWidth(), bar_height);
 
         // Bold white text for the selected item.
@@ -574,7 +611,12 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helpe
         bold = true;
       }
 
-      y += DrawTextLine(x, y, menu_.TextItem(i).c_str(), bold);
+      if (menu_.is_text_menu()) {
+        y += DrawTextLine(x, y, menu_.TextItem(i).c_str(), bold);
+      } else {
+        DrawTextIcon(x, y, menu_.GraphicItem(i));
+        y += menu_.GraphicItem(i)->height;
+      }
 
       SetColor(MENU);
     }
@@ -728,6 +770,7 @@ bool ScreenRecoveryUI::Init(const std::string& locale) {
   text_ = Alloc2d(text_rows_, text_cols_ + 1);
   file_viewer_text_ = Alloc2d(text_rows_, text_cols_ + 1);
 
+  menu_.InitItemsParameters(1, text_cols_);
   text_col_ = text_row_ = 0;
 
   // Set up the locale info.
@@ -988,6 +1031,15 @@ void ScreenRecoveryUI::StartMenu(const char* const* headers, const char* const* 
 
     update_screen_locked();
   }
+  pthread_mutex_unlock(&updateMutex);
+}
+
+void ScreenRecoveryUI::StartSpecialMenu(int initial_selection) {
+  pthread_mutex_lock(&updateMutex);
+
+  menu_.Start(installing_text, { erasing_text, error_text, no_command_text }, initial_selection);
+
+  update_screen_locked();
   pthread_mutex_unlock(&updateMutex);
 }
 
