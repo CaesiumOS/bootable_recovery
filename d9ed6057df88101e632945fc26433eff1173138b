@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9855dde_a6a1c690",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-03-21T22:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6178a8de_c6f5ac0f",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 18
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8b77dcf_c2f2b50b",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-21T19:55:29Z",
       "side": 1,
       "message": "nit: prefer using curly bracket, or putting in one line.",
+      "range": {
+        "startLine": 202,
+        "startChar": 16,
+        "endLine": 202,
+        "endChar": 32
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf450bd_0e9acebd",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-03-21T22:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b77dcf_c2f2b50b",
       "range": {
         "startLine": 202,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "71094cc8_2cdb6242",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-03-21T22:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17023b12_1ccaff91",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 51
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "beafdb1f_bfcefbf3",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "df14ec0b_cdd78aa2",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-03-21T22:17:40Z",
+      "side": 1,
+      "message": "IOCTL(2)  man says we can get ENOTTY, if it doesn\u0027t support.",
+      "parentUuid": "beafdb1f_bfcefbf3",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7767454_aab4e5a8",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2018-03-21T19:55:29Z",
       "side": 1,
       "message": "This err could less likely explain the ioctl failure here...",
+      "range": {
+        "startLine": 330,
+        "startChar": 67,
+        "endLine": 330,
+        "endChar": 70
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c64f4e_e42dd783",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-03-21T22:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7767454_aab4e5a8",
       "range": {
         "startLine": 330,
         "startChar": 67,
