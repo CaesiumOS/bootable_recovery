@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce4d636c_34228760",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-21T04:47:43Z",
+      "side": 1,
+      "message": "minor indent change to make the screen_ui and wear_ui consistent.",
+      "range": {
+        "startLine": 553,
+        "startChar": 30,
+        "endLine": 553,
+        "endChar": 31
+      },
+      "revId": "ea555367a92bdc93ca0d09b7f951e1f81b2dacc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
