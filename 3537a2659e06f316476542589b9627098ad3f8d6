@@ -91,6 +91,30 @@
       "revId": "3537a2659e06f316476542589b9627098ad3f8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf19ece_1b2d8573",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-21T19:04:44Z",
+      "side": 0,
+      "message": "I assume it\u0027s checking if the item string is empty, but it doesn\u0027t make sense for std::string... Maybe we should add the check in the base class.",
+      "parentUuid": "ad84049e_102eae36",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "3537a2659e06f316476542589b9627098ad3f8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
