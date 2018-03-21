@@ -45,6 +45,52 @@
       "revId": "3537a2659e06f316476542589b9627098ad3f8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e409e2_8028c7c8",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 0,
+      "message": "Seems the condition check here could make some difference?",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "3537a2659e06f316476542589b9627098ad3f8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad84049e_102eae36",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 0,
+      "message": "This is one of that parts that differ from its base class. Does you change address the difference?",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "3537a2659e06f316476542589b9627098ad3f8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

@@ -2,6 +2,213 @@
   "comments": [
     {
       "key": {
+        "uuid": "e4b63262_70fc2c8e",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "It seems the lift cycle of menu_ only exists between StartMenu and EndMenu? Shall we just instantiate the menu from here, as opposed to always providing a \"menu container\"?",
+      "range": {
+        "startLine": 991,
+        "startChar": 4,
+        "endLine": 991,
+        "endChar": 51
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ce956e_bbf347b1",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "Can we just call this \"Menu\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1bbca7b_efc51e77",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "Does it matter if we just make this as an argument of InitItemsParameters() (or do a renaming)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b108a56_46d00690",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc41716a_446cded5",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "I have been following (or trying to, at least) https://google.github.io/styleguide/cppguide.html#Function_Comments\n\nThese comments should be descriptive (\"Opens the file\") rather than imperative (\"Open the file\");",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b25ef17_267d556d",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "I think \u0027arg\u0027 or |arg| or plain arg makes sense, but not |index of the first menu item|.",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278204e4_e04a095d",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "Would be more helpful if you explain all these terms (\"text\", \"headers\", \"item\") with some example in the class comment. Then all these getter functions can be self-explanatory.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e83491_d10d21b3",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "vertically, or both?",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ea712a_94baef0b",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "now it\u0027s the time?",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 72
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edce7e07_f8ec0f74",
         "filename": "wear_ui.cpp",
         "patchSetId": 4
@@ -13,6 +220,30 @@
       "writtenOn": "2018-03-21T04:51:19Z",
       "side": 1,
       "message": "The value is supposed to be text_rows_ - kMenuUnusableRows (items was 0:text_rows_ - kMenuUnusableRows - 1) in our design, but from practice I found the left half of the last menu item is hidden by the round screen... It\u0027s more obvious in the \"view recovery logs\". So I decrement the usable text rows by one.",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565406ad_cbf2de1e",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T18:39:33Z",
+      "side": 1,
+      "message": "Have you checked if that\u0027s a general case? Some device is setting a large enough kMenuUnusableRows that leaves only one menu item visible. Does your change affect those cases?\n\nI won\u0027t consider \u0027view recovery logs\u0027 as a very useful use case on wearables, in particular on devices with round screen.",
+      "parentUuid": "edce7e07_f8ec0f74",
       "range": {
         "startLine": 48,
         "startChar": 28,
