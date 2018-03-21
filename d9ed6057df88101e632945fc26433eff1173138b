@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6178a8de_c6f5ac0f",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T19:55:29Z",
+      "side": 1,
+      "message": "Since this is a local function with only one caller, we shouldn\u0027t make it look like an optional arg?",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 18
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b77dcf_c2f2b50b",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T19:55:29Z",
+      "side": 1,
+      "message": "nit: prefer using curly bracket, or putting in one line.",
+      "range": {
+        "startLine": 202,
+        "startChar": 16,
+        "endLine": 202,
+        "endChar": 32
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17023b12_1ccaff91",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T19:55:29Z",
+      "side": 1,
+      "message": "Can you also add a comment around here about the patch and the required kernel version?",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 51
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beafdb1f_bfcefbf3",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T19:55:29Z",
+      "side": 1,
+      "message": "errno?",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7767454_aab4e5a8",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-21T19:55:29Z",
+      "side": 1,
+      "message": "This err could less likely explain the ioctl failure here...",
+      "range": {
+        "startLine": 330,
+        "startChar": 67,
+        "endLine": 330,
+        "endChar": 70
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
