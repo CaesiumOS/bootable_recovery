@@ -670,6 +670,50 @@ static int get_menu_selection(const char* const* headers, const char* const* ite
   return chosen_item;
 }
 
+static int get_rescue_party_selection(int initial_selection, Device* device) {
+  // Throw away keys pressed previously, so user doesn't accidentally trigger menu items.
+  ui->FlushKeys();
+
+  ui->StartSpecialMenu(0);
+
+  int selected = initial_selection;
+  int chosen_item = -1;
+  while (chosen_item < 0) {
+    int key = ui->WaitKey();
+    if (key == -1) {  // WaitKey() timed out.
+      if (ui->WasTextEverVisible()) {
+        continue;
+      } else {
+        LOG(INFO) << "Timed out waiting for key input; rebooting.";
+        ui->EndMenu();
+        return -1;
+      }
+    }
+
+    bool visible = ui->IsTextVisible();
+    int action = device->HandleMenuKey(key, visible);
+
+    if (action < 0) {
+      switch (action) {
+        case Device::kHighlightUp:
+          selected = ui->SelectMenu(--selected);
+          break;
+        case Device::kHighlightDown:
+          selected = ui->SelectMenu(++selected);
+          break;
+        case Device::kInvokeItem:
+          chosen_item = selected;
+          break;
+        case Device::kNoAction:
+          break;
+      }
+    }
+  }
+
+  ui->EndMenu();
+  return chosen_item;
+}
+
 // Returns the selected filename, or an empty string.
 static std::string browse_directory(const std::string& path, Device* device) {
   ensure_path_mounted(path.c_str());
@@ -763,6 +807,7 @@ static bool wipe_data(Device* device) {
 
 static bool prompt_and_wipe_data(Device* device) {
   // Use a single string and let ScreenRecoveryUI handles the wrapping.
+#if 0
   const char* const headers[] = {
     "Can't load Android system. Your data may be corrupt. "
     "If you continue to get this message, you may need to "
@@ -775,8 +820,10 @@ static bool prompt_and_wipe_data(Device* device) {
     "Factory data reset",
     NULL
   };
+#endif
+
   for (;;) {
-    int chosen_item = get_menu_selection(headers, items, true, 0, device);
+    int chosen_item = get_rescue_party_selection(0, device);
     if (chosen_item != 1) {
       return true;  // Just reboot, no wipe; not a failure, user asked for it
     }
@@ -1196,6 +1243,12 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         screen_ui->CheckBackgroundTextImages(locale);
         break;
       }
+
+      case Device::SHOW_RESCUE_PARTY: {
+        prompt_and_wipe_data(device);
+        break;
+      }
+
       case Device::MOUNT_SYSTEM:
         // For a system image built with the root directory (i.e. system_root_image == "true"), we
         // mount it to /system_root, and symlink /system to /system_root/system to make adb shell

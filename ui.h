@@ -133,6 +133,8 @@ class RecoveryUI {
   virtual void StartMenu(const char* const* headers, const char* const* items,
                          int initial_selection) = 0;
 
+  virtual void StartSpecialMenu(int initial_selection) = 0;
+
   // Sets the menu highlight to the given index, wrapping if necessary. Returns the actual item
   // selected.
   virtual int SelectMenu(int sel) = 0;

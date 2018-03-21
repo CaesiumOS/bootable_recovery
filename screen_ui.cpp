@@ -54,13 +54,27 @@ static double now() {
 }
 
 const char* const* MenuElement::text_headers() const {
+  CHECK(is_text_menu_);
   return text_headers_;
 }
 
+GRSurface* MenuElement::graphic_headers() const {
+  CHECK(!is_text_menu_);
+  return graphic_headers_;
+}
+
 std::string MenuElement::TextItem(size_t index) const {
+  CHECK(is_text_menu_);
   CHECK_LT(index, text_items_.size());
 
   return text_items_[index];
+}
+
+GRSurface* MenuElement::GraphicItem(size_t index) const {
+  CHECK(!is_text_menu_);
+  CHECK_LT(index, graphic_items_.size());
+
+  return graphic_items_[index];
 }
 
 size_t MenuElement::MenuStart() const {
@@ -74,10 +88,7 @@ size_t MenuElement::MenuEnd() const {
 }
 
 int MenuElement::ItemsCount() const {
-  size_t count = text_items_.size();
-  CHECK_LE(count, static_cast<size_t>(std::numeric_limits<int>::max()));
-
-  return count;
+  return is_text_menu_ ? text_items_.size() : graphic_items_.size();
 }
 
 bool MenuElement::ItemsOverflow(std::string* cur_selection_str) const {
@@ -105,6 +116,7 @@ void MenuElement::Start(const char* const* headers, const char* const* items,
   Clear();
 
   show_menu_ = true;
+  is_text_menu_ = true;
   text_headers_ = headers;
 
   // It's fine to have more entries than text_rows_ if scrollable menu is supported.
@@ -114,6 +126,24 @@ void MenuElement::Start(const char* const* headers, const char* const* items,
   }
 
   CHECK(!text_items_.empty());
+  selection_ = initial_selection;
+}
+
+void MenuElement::Start(GRSurface* const header, const std::vector<GRSurface*>& items,
+                        int initial_selection) {
+  Clear();
+
+  show_menu_ = true;
+  is_text_menu_ = false;
+  graphic_headers_ = header;
+
+  graphic_items_ = items;
+  size_t max_items_count = scrollable_ ? std::numeric_limits<int>::max() : max_display_items_;
+  if (graphic_items_.size() > max_items_count) {
+    graphic_items_.resize(max_items_count);
+  }
+
+  CHECK(!graphic_items_.empty());
   selection_ = initial_selection;
 }
 
@@ -149,9 +179,12 @@ int MenuElement::Select(int sel) {
 
 void MenuElement::Clear() {
   show_menu_ = false;
+  is_text_menu_ = true;
 
   text_headers_ = nullptr;
   text_items_.clear();
+  graphic_headers_ = nullptr;
+  graphic_items_.clear();
 
   menu_start_ = 0;
   selection_ = 0;
@@ -552,7 +585,12 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helpe
 
     // Draw menu header.
     SetColor(HEADER);
-    y += DrawWrappedTextLines(x, y, menu_.text_headers());
+    if (menu_.is_text_menu()) {
+      y += DrawWrappedTextLines(x, y, menu_.text_headers());
+    } else {
+      DrawTextIcon(x, y, menu_.graphic_headers());
+      y += menu_.graphic_headers()->height;
+    }
 
     // Show the current menu item number in relation to total number if items don't fit on the
     // screen.
@@ -570,7 +608,7 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helpe
         // Draw the highlight bar.
         SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
 
-        int bar_height = char_height_ + 4;
+        int bar_height = menu_.is_text_menu() ? char_height_ + 4 : menu_.GraphicItem(i)->height + 4;
         DrawHighlightBar(0, y - 2, ScreenWidth(), bar_height);
 
         // Bold white text for the selected item.
@@ -578,7 +616,12 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(const char* const* helpe
         bold = true;
       }
 
-      y += DrawTextLine(x, y, menu_.TextItem(i).c_str(), bold);
+      if (menu_.is_text_menu()) {
+        y += DrawTextLine(x, y, menu_.TextItem(i).c_str(), bold);
+      } else {
+        DrawTextIcon(x, y, menu_.GraphicItem(i));
+        y += menu_.GraphicItem(i)->height;
+      }
 
       SetColor(MENU);
     }
@@ -992,6 +1035,15 @@ void ScreenRecoveryUI::StartMenu(const char* const* headers, const char* const* 
 
     update_screen_locked();
   }
+  pthread_mutex_unlock(&updateMutex);
+}
+
+void ScreenRecoveryUI::StartSpecialMenu(int initial_selection) {
+  pthread_mutex_lock(&updateMutex);
+
+  menu_.Start(installing_text, { erasing_text, error_text, no_command_text }, initial_selection);
+
+  update_screen_locked();
   pthread_mutex_unlock(&updateMutex);
 }
 

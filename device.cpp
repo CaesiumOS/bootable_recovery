@@ -29,6 +29,7 @@ static const char* MENU_ITEMS[] = {
   "View recovery logs",
   "Run graphics test",
   "Run locale test",
+  "Show rescue party",
   "Power off",
   nullptr,
 };
@@ -46,6 +47,7 @@ static const Device::BuiltinAction MENU_ACTIONS[] = {
   Device::VIEW_RECOVERY_LOGS,
   Device::RUN_GRAPHICS_TEST,
   Device::RUN_LOCALE_TEST,
+  Device::SHOW_RESCUE_PARTY,
   Device::SHUTDOWN,
 };
 

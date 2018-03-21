@@ -34,6 +34,7 @@ class MenuElement {
   explicit MenuElement(bool scrollable)
       : scrollable_(scrollable),
         show_menu_(false),
+        is_text_menu_(true),
         text_headers_(nullptr),
         menu_start_(0),
         selection_(0) {}
@@ -41,6 +42,9 @@ class MenuElement {
   // Getter functions.
   bool show_menu() const {
     return show_menu_;
+  }
+  bool is_text_menu() const {
+    return is_text_menu_;
   }
   int selection() const {
     return selection_;
@@ -52,8 +56,11 @@ class MenuElement {
 
   // Return the header of the menu.
   const char* const* text_headers() const;
+  GRSurface* graphic_headers() const;
+
   // Return the ith element of the menu items.
   std::string TextItem(size_t index) const;
+  GRSurface* GraphicItem(size_t index) const;
 
   // Check if the menu items fit on the screen. Return true and set the |cur_selection_str|
   // exceeds the screen limit.
@@ -65,6 +72,9 @@ class MenuElement {
   // Start the menu with |headers| and |items| in text. Set the default selection to
   // |initial_selection|.
   void Start(const char* const* headers, const char* const* items, int initial_selection);
+
+  // Start the menu from the given graphic surfaces.
+  void Start(GRSurface* header, const std::vector<GRSurface*>& items, int initial_selection);
 
   // Set the current selection to |sel|. Handle the overflow cases depending on if the menu is
   // scrollable.
@@ -88,9 +98,17 @@ class MenuElement {
   // If the ui should draw the menu.
   bool show_menu_;
 
+  // If the menu header and items are loaded from string or graph.
+  bool is_text_menu_;
+
   // Internal storage for the menu headers and items in text.
   const char* const* text_headers_;
   std::vector<std::string> text_items_;
+
+  // Pointers to the menu headers and items in graphic icons. This class does not have the ownership
+  // of the these objects.
+  GRSurface* graphic_headers_;
+  std::vector<GRSurface*> graphic_items_;
 
   // The first item to display on the screen.
   size_t menu_start_;
@@ -142,6 +160,8 @@ class ScreenRecoveryUI : public RecoveryUI {
   // menu display
   void StartMenu(const char* const* headers, const char* const* items,
                  int initial_selection) override;
+  void StartSpecialMenu(int initial_selection) override;
+
   int SelectMenu(int sel) override;
   void EndMenu() override;
 
