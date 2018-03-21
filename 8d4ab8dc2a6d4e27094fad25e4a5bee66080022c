@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edce7e07_f8ec0f74",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-21T04:51:19Z",
+      "side": 1,
+      "message": "The value is supposed to be text_rows_ - kMenuUnusableRows (items was 0:text_rows_ - kMenuUnusableRows - 1) in our design, but from practice I found the left half of the last menu item is hidden by the round screen... It\u0027s more obvious in the \"view recovery logs\". So I decrement the usable text rows by one.",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
