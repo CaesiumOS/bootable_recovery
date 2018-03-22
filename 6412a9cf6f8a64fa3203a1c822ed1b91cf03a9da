@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33a1882d_836017d2",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:56:42Z",
+      "side": 1,
+      "message": "Also from experiments, it looks better to not check for the empty string; and the menu items will contain an empty line as expected. Otherwise we may experience with some phantom items who only appears when highlighted.  The corresponding old code in wear_ui is a no-op anyway.",
+      "range": {
+        "startLine": 573,
+        "startChar": 6,
+        "endLine": 573,
+        "endChar": 64
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
