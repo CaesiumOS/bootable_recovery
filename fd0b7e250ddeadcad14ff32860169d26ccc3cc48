@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc2990fe_522e9a6c",
+        "filename": "Android.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "plan to move this library to soong \u0026 subdir in a seperate cl.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "fd0b7e250ddeadcad14ff32860169d26ccc3cc48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150e59a8_c5d68818",
+        "filename": "Android.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "I expect a merge conflict with master, but cannot think of a better way to handle the static libs dependency.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "fd0b7e250ddeadcad14ff32860169d26ccc3cc48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761cfa95_57e08f25",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "the old code indeed says menu_end \u003d text_rows_ - 1 - kMenuUnusableRows; and uses menu_end as 1 + the last item. So the menu ui is identical to the one before this cl.",
+      "range": {
+        "startLine": 96,
+        "startChar": 53,
+        "endLine": 96,
+        "endChar": 87
+      },
+      "revId": "fd0b7e250ddeadcad14ff32860169d26ccc3cc48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

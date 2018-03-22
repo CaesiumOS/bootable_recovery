@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c4a0ac9_98435953",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b63262_70fc2c8e",
+      "range": {
+        "startLine": 991,
+        "startChar": 4,
+        "endLine": 991,
+        "endChar": 51
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42ce956e_bbf347b1",
         "filename": "screen_ui.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fec7a4f_19692dcc",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ce956e_bbf347b1",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "34e21c4f_14a82b11",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1bbca7b_efc51e77",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b108a56_46d00690",
         "filename": "screen_ui.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c24008_6e042073",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b108a56_46d00690",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "ee7d3edc_7f4893a6",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc41716a_446cded5",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "278204e4_e04a095d",
         "filename": "screen_ui.h",
         "patchSetId": 4
@@ -160,6 +280,30 @@
       "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337382da_c466e09b",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278204e4_e04a095d",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "1b4f00a9_d58b2bfb",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e83491_d10d21b3",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ea712a_94baef0b",
         "filename": "wear_ui.cpp",
         "patchSetId": 4
@@ -206,6 +374,30 @@
       "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e1dfbe_9a08aaf1",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ea712a_94baef0b",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 72
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -244,6 +436,30 @@
       "side": 1,
       "message": "Have you checked if that\u0027s a general case? Some device is setting a large enough kMenuUnusableRows that leaves only one menu item visible. Does your change affect those cases?\n\nI won\u0027t consider \u0027view recovery logs\u0027 as a very useful use case on wearables, in particular on devices with round screen.",
       "parentUuid": "edce7e07_f8ec0f74",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "8d4ab8dc2a6d4e27094fad25e4a5bee66080022c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6d9fa7_a6b513a6",
+        "filename": "wear_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-22T23:52:59Z",
+      "side": 1,
+      "message": "it\u0027s actually behaves the same as the ui before this cl.",
+      "parentUuid": "565406ad_cbf2de1e",
       "range": {
         "startLine": 48,
         "startChar": 28,
