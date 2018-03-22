@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "10ece649_15c68c67",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-22T18:01:03Z",
+      "side": 1,
+      "message": "My read from http://man7.org/linux/man-pages/man2/ioctl.2.html is ENOTTY should be only set via errno, and the return value should be just -1 on error?",
+      "parentUuid": "df14ec0b_cdd78aa2",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "revId": "d9ed6057df88101e632945fc26433eff1173138b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7767454_aab4e5a8",
         "filename": "uncrypt/uncrypt.cpp",
         "patchSetId": 3
