@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41e7b2b8_1086192d",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-03-22T18:22:38Z",
+      "side": 1,
+      "message": "errno is never negative.",
+      "range": {
+        "startLine": 337,
+        "startChar": 21,
+        "endLine": 337,
+        "endChar": 37
+      },
+      "revId": "db05a69407dbc0a1c5e14091951e1d63d8b0970f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0baf08cf_38384925",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-03-22T18:22:38Z",
+      "side": 1,
+      "message": "the difference between PLOG and LOG is that PLOG includes strerror(errno) automatically. (i remember it as \"PLOG is like perror\".)",
+      "range": {
+        "startLine": 339,
+        "startChar": 44,
+        "endLine": 339,
+        "endChar": 64
+      },
+      "revId": "db05a69407dbc0a1c5e14091951e1d63d8b0970f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
