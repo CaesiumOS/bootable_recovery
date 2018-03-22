@@ -1,0 +1,9 @@
+Code-Review+2: Tao Bao <tbao@google.com>
+Autosubmit+1: Jaegeuk Kim <jaegeuk@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Jaegeuk Kim <jaegeuk@google.com>
+Submitted-by: Jaegeuk Kim <jaegeuk@google.com>
+Submitted-at: Thu, 22 Mar 2018 21:40:42 +0000
+Reviewed-on: https://android-review.googlesource.com/564884
+Project: platform/bootable/recovery
+Branch: refs/heads/master
