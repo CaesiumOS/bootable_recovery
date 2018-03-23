@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "98c2fc41_08f3f7bf",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "I initially made this mistake (and pointed out by enh) - this probably doesn\u0027t satisfy the naming convention for constants, as they are not \"fixed for the duration of the program\".",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8db2a2c_eeac17a4",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "help_message",
+      "range": {
+        "startLine": 523,
+        "startChar": 75,
+        "endLine": 523,
+        "endChar": 89
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33a1882d_836017d2",
         "filename": "screen_ui.cpp",
         "patchSetId": 9
@@ -18,6 +64,139 @@
         "startChar": 6,
         "endLine": 573,
         "endChar": 64
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047ad3e1_f8473b6d",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "33a1882d_836017d2",
+      "range": {
+        "startLine": 573,
+        "startChar": 6,
+        "endLine": 573,
+        "endChar": 64
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd079420_968cb831",
+        "filename": "screen_ui.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "make this consistent with L58?",
+      "range": {
+        "startLine": 63,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e3c2aa_747ebf7f",
+        "filename": "tests/Android.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "nit: alphabetical order",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622e488b_6a071543",
+        "filename": "tests/unit/screen_ui_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "static or constexpr?",
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a1d19f_3e50d0f1",
+        "filename": "tests/unit/screen_ui_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "include",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c86a16_d435941d",
+        "filename": "tests/unit/screen_ui_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T04:37:16Z",
+      "side": 1,
+      "message": "wrong order?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 40
       },
       "revId": "6412a9cf6f8a64fa3203a1c822ed1b91cf03a9da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
