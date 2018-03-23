@@ -22,6 +22,30 @@
       "revId": "58f22150b7dc28846d7e0e5977762a843c8d418e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99870883_696be0e9",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T18:46:08Z",
+      "side": 1,
+      "message": "It\u0027s a real name, but the partition itself is optional. I added some info to the commit message in PS3, including the link to build system CL.",
+      "parentUuid": "0215a8db_de802dba",
+      "range": {
+        "startLine": 77,
+        "startChar": 69,
+        "endLine": 77,
+        "endChar": 78
+      },
+      "revId": "58f22150b7dc28846d7e0e5977762a843c8d418e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
