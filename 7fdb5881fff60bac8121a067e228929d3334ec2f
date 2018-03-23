@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09601ed9_b0fd7568",
+        "filename": "Android.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-23T21:39:20Z",
+      "side": 1,
+      "message": "Thanks for pointing out. I just realized midway that the API version and ab_updater flags aren\u0027t needed here... so the only users for them are librecovery \u0026 recovery, which might not worth the effort for the common variable now. We can make that change when moving out the librecovery_ui to a subdir",
+      "parentUuid": "119d1627_ef4578a4",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "7fdb5881fff60bac8121a067e228929d3334ec2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "153adc0d_693079df",
         "filename": "Android.mk",
         "patchSetId": 11
@@ -39,6 +63,24 @@
       "revId": "7fdb5881fff60bac8121a067e228929d3334ec2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53c8def_73ec35d0",
+        "filename": "Android.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-03-23T21:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "153adc0d_693079df",
+      "revId": "7fdb5881fff60bac8121a067e228929d3334ec2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
