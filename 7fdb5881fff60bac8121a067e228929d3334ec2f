@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "119d1627_ef4578a4",
+        "filename": "Android.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T19:16:59Z",
+      "side": 1,
+      "message": "Just define a variable that holds all these common flags?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "7fdb5881fff60bac8121a067e228929d3334ec2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153adc0d_693079df",
+        "filename": "Android.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-23T19:16:59Z",
+      "side": 1,
+      "message": "It might be worth commenting the ordering here:\n\nlibrecovery uses make_device() from TARGET_RECOVERY_UI_LIB, while TARGET_RECOVERY_UI_LIB depends on librecovery_ui for RecoveryUI class.",
+      "revId": "7fdb5881fff60bac8121a067e228929d3334ec2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
