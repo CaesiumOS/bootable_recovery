@@ -462,7 +462,10 @@ int res_create_localized_alpha_surface(const char* name,
     int w = (row[1] << 8) | row[0];
     int h = (row[3] << 8) | row[2];
     __unused int len = row[4];
+    printf("print row, 0: %d, 1: %d, 2: %d, 3: %d, 4: %d ", row[0], row[1], row[2], row[3], row[4]);
+
     char* loc = reinterpret_cast<char*>(&row[5]);
+    printf("loc: %s\n", loc);
 
     if (y + 1 + h >= height || matches_locale(loc, locale)) {
       printf("  %20s: %s (%d x %d @ %d)\n", name, loc, w, h, y);
