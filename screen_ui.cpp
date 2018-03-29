@@ -351,7 +351,8 @@ void ScreenRecoveryUI::SelectAndShowBackgroundText(const std::vector<std::string
                                                    size_t sel) {
   SetLocale(locales_entries[sel]);
   std::vector<std::string> text_name = { "erasing_text", "error_text", "installing_text",
-                                         "installing_security_text", "no_command_text" };
+                                         "installing_security_text", "no_command_text",
+                                         };
   std::unordered_map<std::string, std::unique_ptr<GRSurface, decltype(&free)>> surfaces;
   for (const auto& name : text_name) {
     GRSurface* text_image = nullptr;
