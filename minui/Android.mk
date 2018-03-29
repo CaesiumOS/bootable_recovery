@@ -24,6 +24,7 @@ LOCAL_SRC_FILES := \
     graphics_adf.cpp \
     graphics_drm.cpp \
     graphics_fbdev.cpp \
+    graphics_font.cpp \
     resources.cpp \
 
 LOCAL_WHOLE_STATIC_LIBRARIES := \
@@ -83,3 +84,43 @@ LOCAL_CFLAGS := -Wall -Werror
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/include
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
 include $(BUILD_SHARED_LIBRARY)
+
+# Check the recovery font only if we build the recovery image or use recovery as boot.
+ifeq (,$(filter true, $(TARGET_NO_KERNEL) $(TARGET_NO_RECOVERY)))
+CHECK_RECOVERY_FONT := true
+else ifneq (,$(filter true,$(BOARD_USES_RECOVERY_AS_BOOT)))
+CHECK_RECOVERY_FONT := true
+endif
+
+ifdef CHECK_RECOVERY_FONT
+# recovery_font_check (host executable)
+# ===============================
+include $(CLEAR_VARS)
+LOCAL_MODULE := recovery_font_check
+
+LOCAL_SRC_FILES := \
+    recovery_font_check.cpp \
+    graphics_font.cpp \
+    resources.cpp
+
+LOCAL_SHARED_LIBRARIES := \
+    libpng \
+    libbase
+
+LOCAL_CFLAGS := -Wall -Werror
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/include
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
+include $(BUILD_HOST_EXECUTABLE)
+
+checkbuild: recovery_font_test
+
+RECOVERY_FONT_CHECKER := $(HOST_OUT_EXECUTABLES)/recovery_font_check
+FONT_IMAGE := $(TARGET_RECOVERY_ROOT_OUT)/res/images/font.png
+.PHONY: recovery_font_test
+
+recovery_font_test: recovery_font_check
+	echo Running recovery_font_test
+	echo $(RECOVERY_FONT_CHECKER) $(FONT_IMAGE)
+	$(RECOVERY_FONT_CHECKER) $(FONT_IMAGE) || exit $$?
+
+endif # CHECK_RECOVERY_FONT
