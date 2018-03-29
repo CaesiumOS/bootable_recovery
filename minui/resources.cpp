@@ -100,6 +100,10 @@ class PngHandler {
 PngHandler::PngHandler(const std::string& name) : error_code_(0), png_fp_(nullptr, fclose) {
   std::string res_path = android::base::StringPrintf("/res/images/%s.png", name.c_str());
   png_fp_.reset(fopen(res_path.c_str(), "rbe"));
+  // Try to read from |name| if the resource path does not work.
+  if (!png_fp_) {
+    png_fp_.reset(fopen(name.c_str(), "rbe"));
+  }
   if (!png_fp_) {
     error_code_ = -1;
     return;
@@ -461,7 +465,7 @@ int res_create_localized_alpha_surface(const char* name,
     png_read_row(png_ptr, row.data(), nullptr);
     int w = (row[1] << 8) | row[0];
     int h = (row[3] << 8) | row[2];
-    __unused int len = row[4];
+    // int len = row[4];
     char* loc = reinterpret_cast<char*>(&row[5]);
 
     if (y + 1 + h >= height || matches_locale(loc, locale)) {

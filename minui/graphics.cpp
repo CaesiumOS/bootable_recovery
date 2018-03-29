@@ -289,29 +289,6 @@ unsigned int gr_get_height(GRSurface* surface) {
   return surface->height;
 }
 
-int gr_init_font(const char* name, GRFont** dest) {
-  GRFont* font = static_cast<GRFont*>(calloc(1, sizeof(*gr_font)));
-  if (font == nullptr) {
-    return -1;
-  }
-
-  int res = res_create_alpha_surface(name, &(font->texture));
-  if (res < 0) {
-    free(font);
-    return res;
-  }
-
-  // The font image should be a 96x2 array of character images.  The
-  // columns are the printable ASCII characters 0x20 - 0x7f.  The
-  // top row is regular text; the bottom row is bold.
-  font->char_width = font->texture->width / 96;
-  font->char_height = font->texture->height / 2;
-
-  *dest = font;
-
-  return 0;
-}
-
 void gr_flip() {
   gr_draw = gr_backend->Flip();
 }
