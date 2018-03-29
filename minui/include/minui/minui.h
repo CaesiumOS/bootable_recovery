@@ -116,7 +116,8 @@ bool matches_locale(const std::string& prefix, const std::string& locale);
 // interpreted as an alpha mask used to render text in the current
 // color (with gr_text() or gr_texticon()).
 //
-// All these functions load PNG images from "/res/images/${name}.png".
+// All these functions load PNG images from "/res/images/${name}.png",
+// and fall back to load from ${name} if the resource path doesn't work.
 
 // Load a single display surface from a PNG image.
 int res_create_display_surface(const char* name, GRSurface** pSurface);
