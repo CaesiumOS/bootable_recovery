@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdbaf5ac_3687dadb",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-03-30T22:50:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55bf07c1_139cb397",
+      "range": {
+        "startLine": 281,
+        "startChar": 18,
+        "endLine": 281,
+        "endChar": 35
+      },
+      "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61b5ebb6_65093245",
         "filename": "system_update_app/Android.mk",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5c07030c_cdfe3ba1",
+        "filename": "system_update_app/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-03-30T22:50:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b5ebb6_65093245",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f75e6fd_1038532c",
         "filename": "system_update_app/Android.mk",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459f6ddd_a64b94d7",
+        "filename": "system_update_app/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-03-30T22:50:47Z",
+      "side": 1,
+      "message": "Ah, was wondering about how it works. Thanks !",
+      "parentUuid": "9f75e6fd_1038532c",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
