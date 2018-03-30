@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55bf07c1_139cb397",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-30T22:41:59Z",
+      "side": 1,
+      "message": "sample_updater_app or even sample_updater?\n\nAlso alphabetical order",
+      "range": {
+        "startLine": 281,
+        "startChar": 18,
+        "endLine": 281,
+        "endChar": 35
+      },
+      "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b5ebb6_65093245",
+        "filename": "system_update_app/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-30T22:41:59Z",
+      "side": 1,
+      "message": "Let\u0027s go with AOSP copyright header...\n\n#\n# Copyright (C) 2018 The Android Open Source Project\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f75e6fd_1038532c",
+        "filename": "system_update_app/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-30T22:41:59Z",
+      "side": 1,
+      "message": "system_current (to allow accessing system APIs)",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "cf13d91ed08ae215517a8fe65ee1783202d5f88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
