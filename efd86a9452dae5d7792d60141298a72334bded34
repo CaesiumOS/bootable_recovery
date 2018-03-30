@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6807260_00acf25d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-30T06:33:23Z",
+      "side": 1,
+      "message": "nit: font_10x18.h",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "efd86a9452dae5d7792d60141298a72334bded34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35853bb9_83392272",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-30T06:33:23Z",
+      "side": 1,
+      "message": "Would be helpful to dump the return value from gr_init_font(), so that we can tell where this -1 comes from and hopefully how.",
+      "range": {
+        "startLine": 321,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 14
+      },
+      "revId": "efd86a9452dae5d7792d60141298a72334bded34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
