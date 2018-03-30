@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7c00db4_18c9f198",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-03-30T01:23:43Z",
+      "side": 1,
+      "message": "inline this into gr_init, and return -1 from gr_init if this call fails?",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 33
+      },
+      "revId": "405a4d89cd72e7feb0f15c8cc35024d53b249304",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
