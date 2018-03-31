@@ -18,6 +18,7 @@
         <option name="cleanup" value="true" />
         <option name="push" value="recovery_component_test->/data/local/tmp/recovery_component_test" />
         <option name="push" value="recovery_unit_test->/data/local/tmp/recovery_unit_test" />
+        <option name="push" value="testdata->/data/local/tmp/testdata" />
     </target_preparer>
     <option name="test-suite-tag" value="apct" />
     <test class="com.android.tradefed.testtype.GTest" >
