@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "319f7594_70aadbec",
+        "filename": "sample_updater/AndroidManifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-03-31T01:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd62b1d_03ae95b0",
+      "range": {
+        "startLine": 3,
+        "startChar": 19,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "f8b047f5cbdcac0dd3f89839299a9783beb11f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecd27249_00aad963",
         "filename": "sample_updater/AndroidManifest.xml",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "f8b047f5cbdcac0dd3f89839299a9783beb11f48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce2b205_819f29e1",
+        "filename": "sample_updater/AndroidManifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-03-31T01:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd27249_00aad963",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "f8b047f5cbdcac0dd3f89839299a9783beb11f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
