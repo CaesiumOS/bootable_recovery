@@ -1,0 +1,8 @@
+Code-Review+2: Tao Bao <tbao@google.com>
+Verified+1: Jiachen Zhao <zhaojiac@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Jiachen Zhao <zhaojiac@google.com>
+Submitted-at: Sat, 31 Mar 2018 15:28:17 +0000
+Reviewed-on: https://android-review.googlesource.com/653680
+Project: platform/bootable/recovery
+Branch: refs/heads/master
