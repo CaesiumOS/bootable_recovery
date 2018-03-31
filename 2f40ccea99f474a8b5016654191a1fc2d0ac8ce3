@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7a832d1_1699c951",
+        "filename": "sample_updater/AndroidManifest.xml",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-03-31T00:48:28Z",
+      "side": 1,
+      "message": "Similar AOSP banner (e.g. https://android.googlesource.com/platform/packages/apps/DeskClock/+/master/AndroidManifest.xml#2)",
+      "revId": "2f40ccea99f474a8b5016654191a1fc2d0ac8ce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
