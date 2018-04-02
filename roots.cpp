@@ -303,18 +303,33 @@ int format_volume(const char* volume, const char* directory) {
                            << " command for " << v->blk_device;
                 return -1;
             }
+            // clang-format off
             const char* make_f2fs_argv[] = {
-              "/sbin/mkfs.f2fs", "-f",          "-t",        "-d1",  "-O", "encrypt", "-O",
-              "quota",           v->blk_device, num_sectors, nullptr
+              "/sbin/mkfs.f2fs",
+              "-d1",
+              "-f",
+              "-O", "encrypt",
+              "-O", "quota",
+              "-w", "512",
+              v->blk_device,
+              num_sectors,
+              nullptr
             };
+            // clang-format on
 
             result = exec_cmd(make_f2fs_argv[0], const_cast<char**>(make_f2fs_argv));
             free(num_sectors);
 
             if (result == 0 && directory != nullptr) {
-              const char* sload_f2fs_argv[] = { "/sbin/sload.f2fs", "-f",   directory, "-t", volume,
-                                                v->blk_device,      nullptr };
-
+              // clang-format off
+              const char* sload_f2fs_argv[] = {
+                "/sbin/sload.f2fs",
+                "-f", directory,
+                "-t", volume,
+                v->blk_device,
+                nullptr
+              };
+              // clang-format on
               result = exec_cmd(sload_f2fs_argv[0], const_cast<char**>(sload_f2fs_argv));
             }
         }
