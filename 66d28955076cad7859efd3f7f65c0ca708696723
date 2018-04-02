@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68114ef7_5aab71b3",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-02T20:20:37Z",
+      "side": 1,
+      "message": "Switch the order since retry_count \u003d\u003d 0 looks more lightweight? Same for the change below",
+      "range": {
+        "startLine": 1540,
+        "startChar": 8,
+        "endLine": 1540,
+        "endChar": 44
+      },
+      "revId": "66d28955076cad7859efd3f7f65c0ca708696723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
