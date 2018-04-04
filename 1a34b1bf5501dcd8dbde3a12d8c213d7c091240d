@@ -16,6 +16,24 @@
       "revId": "1a34b1bf5501dcd8dbde3a12d8c213d7c091240d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36eaaf58_a9f55dbc",
+        "filename": "roots.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-04-04T16:15:49Z",
+      "side": 1,
+      "message": "Oh, cool!\nThanks.",
+      "parentUuid": "4f4eeed8_c91598ca",
+      "revId": "1a34b1bf5501dcd8dbde3a12d8c213d7c091240d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
