@@ -1,0 +1,10 @@
+Code-Review+1: Jaegeuk Kim <jaegeuk@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Autosubmit+1: Jaegeuk Kim <jaegeuk@google.com>
+Verified+1: Jaegeuk Kim <jaegeuk@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 05 Apr 2018 06:48:16 +0000
+Reviewed-on: https://android-review.googlesource.com/657074
+Project: platform/bootable/recovery
+Branch: refs/heads/master
