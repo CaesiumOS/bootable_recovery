@@ -24,6 +24,27 @@
 #include "graphics.h"
 #include "minui/minui.h"
 
+struct Crtc {
+  drmModeObjectProperties *props;
+  drmModePropertyRes **props_info;
+};
+
+struct Connector {
+  drmModeObjectProperties *props;
+  drmModePropertyRes **props_info;
+};
+
+struct Plane {
+  drmModePlane *plane;
+  drmModeObjectProperties *props;
+  drmModePropertyRes ** props_info;
+};
+
+struct PipeArg {
+  drmModeModeInfo *mode;
+  uint32_t mode_blob_id;
+};
+
 class GRSurfaceDrm : public GRSurface {
  private:
   uint32_t fb_id;
@@ -41,18 +62,29 @@ class MinuiBackendDrm : public MinuiBackend {
   MinuiBackendDrm();
 
  private:
-  void DrmDisableCrtc(int drm_fd, drmModeCrtc* crtc);
-  void DrmEnableCrtc(int drm_fd, drmModeCrtc* crtc, GRSurfaceDrm* surface);
+  enum screen_side{Left, Right};
+  int DrmDisableCrtc();
+  int DrmEnableCrtc();
   GRSurfaceDrm* DrmCreateSurface(int width, int height);
   void DrmDestroySurface(GRSurfaceDrm* surface);
   void DisableNonMainCrtcs(int fd, drmModeRes* resources, drmModeCrtc* main_crtc);
   drmModeConnector* FindMainMonitor(int fd, drmModeRes* resources, uint32_t* mode_index);
-
+  int SetupPipeline();
+  int TeardownPipeline();
+  void UpdatePlaneFB();
+  int AtomicPopulatePlane(int plane);
   GRSurfaceDrm* GRSurfaceDrms[2];
   int current_buffer;
   drmModeCrtc* main_monitor_crtc;
   drmModeConnector* main_monitor_connector;
   int drm_fd;
+  bool current_blank_state = true;
+  PipeArg *pipe = NULL;
+  drmModeAtomicReqPtr atomic_req = NULL;
+  int fb_prop_id;
+  struct Crtc *crtc_res = NULL;
+  struct Connector *conn_res = NULL;
+  struct Plane *plane_res = NULL;
 };
 
 #endif  // _GRAPHICS_DRM_H_
