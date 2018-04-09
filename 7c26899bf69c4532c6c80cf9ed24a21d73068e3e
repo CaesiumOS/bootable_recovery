@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "219c186c_fcdf6d33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "Is this still WIP?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e8c1aa_d46a7991",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "ifeq (true,$(BOARD_USES_RECOVERY_AS_BOOT))",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d9b04b_7b4540a5",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "recovery_font_check shouldn\u0027t be wrapped with this macro - the rule for the checker should be always available. We can guard the rule for recovery_font_test instead.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a6d970_caf98fbd",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "recovery_font_checker?",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f6029e_9b6201b8",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "This is no-op for BUILD_HOST_EXECUTABLE?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 52
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47eba1cf_aebdb915",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "These variables should be made their PRIVATE_ copies. See the discussion in https://android-review.googlesource.com/c/platform/build/+/637981/5/core/Makefile#1576.",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69dd7b4_1d91cc22",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "no-op?",
+      "range": {
+        "startLine": 123,
+        "startChar": 40,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bbdf279_427da833",
+        "filename": "minui/graphics_font.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "include",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6a2b7c_c021a3fd",
+        "filename": "minui/graphics_font.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "(not regression in this CL) parentheses not needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066e9d6e_3ec565ab",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "checkbuild",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 79
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efbd724e_8ae33c43",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "include",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2d030f_f13156e8",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "not freed?",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e74e0d2_300ecc06",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "\"ret !\u003d 0\" sufficiently indicates an error?",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40054197_a6ff2543",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-09T15:47:48Z",
+      "side": 1,
+      "message": "why changing this?",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 24
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
