@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76ed8014_e8d148e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "It\u0027s not now",
+      "parentUuid": "219c186c_fcdf6d33",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94e8c1aa_d46a7991",
         "filename": "minui/Android.mk",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6f07c4_548ffe6b",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e8c1aa_d46a7991",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4c2a2bfc_f08d0f62",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d9b04b_7b4540a5",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62a6d970_caf98fbd",
         "filename": "minui/Android.mk",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "13bccf13_04dfcbbb",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a6d970_caf98fbd",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5f6029e_9b6201b8",
         "filename": "minui/Android.mk",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8ecf72_0c880106",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f6029e_9b6201b8",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 52
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +277,48 @@
     },
     {
       "key": {
+        "uuid": "4c5ec607_035a8267",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e69dd7b4_1d91cc22",
+      "range": {
+        "startLine": 123,
+        "startChar": 40,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d814c1_fe8a3842",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "I guess the rationale behind is the command in the rule get executed behind the all the prerequisites; but one concern here is the $(font_image) doesn\u0027t have a rule to make. So I put the recovery/boot image here instead.",
+      "parentUuid": "47eba1cf_aebdb915",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bbdf279_427da833",
         "filename": "minui/graphics_font.cpp",
         "patchSetId": 5
@@ -171,6 +333,24 @@
       "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6d2f47_ff77993f",
+        "filename": "minui/graphics_font.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbdf279_427da833",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "974c8559_9c74f09c",
+        "filename": "minui/graphics_font.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6a2b7c_c021a3fd",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "066e9d6e_3ec565ab",
         "filename": "minui/recovery_font_check.cpp",
         "patchSetId": 5
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "114bb5ef_ab39bcc1",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066e9d6e_3ec565ab",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 79
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efbd724e_8ae33c43",
         "filename": "minui/recovery_font_check.cpp",
         "patchSetId": 5
@@ -237,6 +465,24 @@
     },
     {
       "key": {
+        "uuid": "f3393f88_4e5116d9",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efbd724e_8ae33c43",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c2d030f_f13156e8",
         "filename": "minui/recovery_font_check.cpp",
         "patchSetId": 5
@@ -248,6 +494,24 @@
       "writtenOn": "2018-04-09T15:47:48Z",
       "side": 1,
       "message": "not freed?",
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd0c15d_64c45ac1",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "I wrongly thought the resource would be freed at the end of the program.",
+      "parentUuid": "0c2d030f_f13156e8",
       "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -277,6 +541,30 @@
     },
     {
       "key": {
+        "uuid": "9aa1368c_6c2477e2",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e74e0d2_300ecc06",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40054197_a6ff2543",
         "filename": "minui/resources.cpp",
         "patchSetId": 5
@@ -288,6 +576,30 @@
       "writtenOn": "2018-04-09T15:47:48Z",
       "side": 1,
       "message": "why changing this?",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 24
+      },
+      "revId": "7c26899bf69c4532c6c80cf9ed24a21d73068e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dccad30_1f4a5a58",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-09T23:35:42Z",
+      "side": 1,
+      "message": "the marco __unused is undefined for host executables...",
+      "parentUuid": "40054197_a6ff2543",
       "range": {
         "startLine": 468,
         "startChar": 4,
