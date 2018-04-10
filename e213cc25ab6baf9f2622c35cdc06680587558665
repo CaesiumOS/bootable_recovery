@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a55a8f53_b9f24138",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-10T01:51:51Z",
+      "side": 1,
+      "message": "nit: sort",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8aa104b_2ebacd33",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-10T01:51:51Z",
+      "side": 1,
+      "message": "We probably need to explicitly clear this var on the else branch (or outside).",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010e4bf0_ee397d3c",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-10T01:51:51Z",
+      "side": 1,
+      "message": "Should we use \"@echo\"?",
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc49f00_c2966bb6",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-10T01:51:51Z",
+      "side": 1,
+      "message": "nit: mismatch",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9206db_3a0df4fe",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-10T01:51:51Z",
+      "side": 1,
+      "message": "This file should be gone now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
