@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "182e0ce1_2732e928",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-10T04:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a55a8f53_b9f24138",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8aa104b_2ebacd33",
         "filename": "minui/Android.mk",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3d31aa36_f2579722",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-10T04:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8aa104b_2ebacd33",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "010e4bf0_ee397d3c",
         "filename": "minui/Android.mk",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f5bb51_2cb9c7e6",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-10T04:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "010e4bf0_ee397d3c",
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "32bd1c5c_4c7c6c6e",
+        "filename": "minui/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-10T04:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc49f00_c2966bb6",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff9206db_3a0df4fe",
         "filename": "minui/recovery_font_check.cpp",
         "patchSetId": 6
@@ -99,6 +189,30 @@
       "writtenOn": "2018-04-10T01:51:51Z",
       "side": 1,
       "message": "This file should be gone now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "e213cc25ab6baf9f2622c35cdc06680587558665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc8ccbe_0fa515f4",
+        "filename": "minui/recovery_font_check.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-10T04:45:31Z",
+      "side": 1,
+      "message": "oops, git add *  skips the deleted files...",
+      "parentUuid": "ff9206db_3a0df4fe",
       "range": {
         "startLine": 1,
         "startChar": 0,
