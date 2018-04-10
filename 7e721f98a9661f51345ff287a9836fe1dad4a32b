@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a073b76_ea6d8e02",
+        "filename": "minui/Android.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2018-04-10T20:23:31Z",
+      "side": 1,
+      "message": "I\u0027d almost just put this check into the core build-recoveryimage-target, so it always gets run. I suspect most people \u0026 devices don\u0027t use checkbuild.\n\nThat remove a lot of the oddities around depending on recovery.img or boot.img, but really needing $(font_image). What if we eventually supported prebuilts of the recovery image?",
+      "revId": "7e721f98a9661f51345ff287a9836fe1dad4a32b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
