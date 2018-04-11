@@ -25,12 +25,15 @@
 #include <dirent.h>
 #include <ctype.h>
 
+#include <limits>
 #include <memory>
 #include <set>
 #include <string>
 
+#include <android-base/file.h>
 #include <android-base/parseint.h>
 #include <android-base/stringprintf.h>
+#include <android-base/strings.h>
 
 #include "applypatch/applypatch.h"
 #include "otautil/cache_location.h"
@@ -73,27 +76,31 @@ static int EliminateOpenFiles(std::set<std::string>* files) {
   return 0;
 }
 
-static std::set<std::string> FindExpendableFiles() {
+static std::set<std::string> FindExpendableFiles(
+    const std::vector<std::string>& dirs,
+    const std::function<bool(const std::string&)>& name_filter) {
   std::set<std::string> files;
-  // We're allowed to delete unopened regular files in any of these
-  // directories.
-  const char* dirs[2] = {"/cache", "/cache/recovery/otatest"};
 
-  for (size_t i = 0; i < sizeof(dirs)/sizeof(dirs[0]); ++i) {
-    std::unique_ptr<DIR, decltype(&closedir)> d(opendir(dirs[i]), closedir);
+  for (const auto& dirname : dirs) {
+    std::unique_ptr<DIR, decltype(&closedir)> d(opendir(dirname.c_str()), closedir);
     if (!d) {
-      printf("error opening %s: %s\n", dirs[i], strerror(errno));
+      printf("error opening %s: %s\n", dirname.c_str(), strerror(errno));
       continue;
     }
 
     // Look for regular files in the directory (not in any subdirectories).
     struct dirent* de;
     while ((de = readdir(d.get())) != 0) {
-      std::string path = std::string(dirs[i]) + "/" + de->d_name;
+      std::string path = dirname + "/" + de->d_name;
 
       // We can't delete cache_temp_source; if it's there we might have restarted during
       // installation and could be depending on it to be there.
       if (path == CacheLocation::location().cache_temp_source()) {
+        continue;
+      }
+
+      // Do not delete the file if it doesn't have the expected format.
+      if (name_filter != nullptr && !name_filter(de->d_name)) {
         continue;
       }
 
@@ -111,39 +118,102 @@ static std::set<std::string> FindExpendableFiles() {
   return files;
 }
 
+// Parses the index of given log file, e.g. 3 for last_log.3; returns max number if the log name
+// doesn't have the expected format so that we'll delete these ones first.
+static unsigned int GetLogIndex(const std::string& log_name) {
+  if (log_name == "last_log" || log_name == "last_kmsg") {
+    return 0;
+  }
+
+  unsigned int index;
+  if (sscanf(log_name.c_str(), "last_log.%u", &index) == 1 ||
+      sscanf(log_name.c_str(), "last_kmsg.%u", &index) == 1) {
+    return index;
+  }
+
+  return std::numeric_limits<unsigned int>::max();
+}
+
 int MakeFreeSpaceOnCache(size_t bytes_needed) {
+  return MakeFreeSpaceOnPartition(bytes_needed, "/cache", FreeSpaceForFile);
+}
+
+int MakeFreeSpaceOnPartition(size_t bytes_needed, const std::string& partition,
+                             const std::function<size_t(const std::string&)>& space_checker) {
 #ifndef __ANDROID__
   // TODO (xunchang) implement a heuristic cache size check during host simulation.
-  printf("Skip making (%zu) bytes free space on cache; program is running on host\n", bytes_needed);
+  printf("Skip making (%zu) bytes free space on %s; program is running on host\n", bytes_needed,
+         partition.c_str());
   return 0;
 #endif
 
-  size_t free_now = FreeSpaceForFile("/cache");
-  printf("%zu bytes free on /cache (%zu needed)\n", free_now, bytes_needed);
+  struct stat st;
+  if (stat(partition.c_str(), &st) != 0 || !S_ISDIR(st.st_mode)) {
+    printf("Unable to free space on %s\n", partition.c_str());
+    return -1;
+  }
+
+  size_t free_now = space_checker(partition);
+  printf("%zu bytes free on %s (%zu needed)\n", free_now, partition.c_str(), bytes_needed);
 
   if (free_now >= bytes_needed) {
     return 0;
   }
-  std::set<std::string> files = FindExpendableFiles();
-  if (files.empty()) {
-    // nothing we can delete to free up space!
-    printf("no files can be deleted to free space on /cache\n");
-    return -1;
-  }
+
+  // We're allowed to delete unopened regular files in any of these directories.
+  std::set<std::string> files = FindExpendableFiles({ partition }, nullptr);
 
   // We could try to be smarter about which files to delete:  the
   // biggest ones?  the smallest ones that will free up enough space?
   // the oldest?  the newest?
   //
   // Instead, we'll be dumb.
-
   for (const auto& file : files) {
-    unlink(file.c_str());
-    free_now = FreeSpaceForFile("/cache");
+    if (unlink(file.c_str()) == -1) {
+      printf("Failed to delete %s\n", file.c_str());
+      continue;
+    }
+
+    free_now = space_checker(partition);
     printf("deleted %s; now %zu bytes free\n", file.c_str(), free_now);
-    if (free_now < bytes_needed) {
-        break;
+    if (free_now >= bytes_needed) {
+      return 0;
     }
   }
-  return (free_now >= bytes_needed) ? 0 : -1;
+
+  // Deletes the old log files if we are still short of space.
+  auto log_filter = [](const std::string& file_name) {
+    return android::base::StartsWith(file_name, "last_log") ||
+           android::base::StartsWith(file_name, "last_kmsg");
+  };
+  std::set<std::string> log_files =
+      FindExpendableFiles({ CacheLocation::location().cache_log_directory() }, log_filter);
+
+  // Older logs will come to the top of the queue.
+  auto comparator = [](const std::string& name1, const std::string& name2) -> bool {
+    unsigned int index1 = GetLogIndex(android::base::Basename(name1));
+    unsigned int index2 = GetLogIndex(android::base::Basename(name2));
+    if (index1 == index2) {
+      return name1 < name2;
+    }
+
+    return index1 > index2;
+  };
+  std::set<std::string, decltype(comparator)> sorted(comparator);
+  std::copy(log_files.begin(), log_files.end(), std::inserter(sorted, sorted.end()));
+
+  for (const auto& file : sorted) {
+    if (unlink(file.c_str()) == -1) {
+      printf("Failed to delete %s\n", file.c_str());
+      continue;
+    }
+
+    free_now = space_checker(partition);
+    printf("deleted %s; now %zu bytes free\n", file.c_str(), free_now);
+    if (free_now >= bytes_needed) {
+      return 0;
+    }
+  }
+
+  return -1;
 }
