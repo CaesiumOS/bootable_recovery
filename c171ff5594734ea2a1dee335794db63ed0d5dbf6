@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2fb8233d_7b33c8c1",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "485acd33_20e6a5b7",
+      "range": {
+        "startLine": 443,
+        "startChar": 11,
+        "endLine": 443,
+        "endChar": 13
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f64d57ef_1caa0509",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "301fb69d_f03f2c88",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64d57ef_1caa0509",
+      "range": {
+        "startLine": 80,
+        "startChar": 42,
+        "endLine": 80,
+        "endChar": 81
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ff21158_3b06b07f",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2018-04-12T20:37:56Z",
       "side": 1,
       "message": "Since there\u0027s similar code in rotate_logs.cpp, we may consider separating them into otautils.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae6afad_1e38640c",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Will do in the next cl",
+      "parentUuid": "3ff21158_3b06b07f",
       "range": {
         "startLine": 122,
         "startChar": 20,
@@ -170,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "d6099193_7a617e80",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "It can be a directory for test purpose. Add a checker.",
+      "parentUuid": "3f64c694_9b0e4f1e",
+      "range": {
+        "startLine": 140,
+        "startChar": 69,
+        "endLine": 140,
+        "endChar": 78
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dd9fa11_b7b0c0e7",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
@@ -190,6 +286,30 @@
       "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c57446_96d621e0",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd9fa11_b7b0c0e7",
+      "range": {
+        "startLine": 141,
+        "startChar": 29,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -216,6 +336,30 @@
     },
     {
       "key": {
+        "uuid": "a560b14c_9fb591ff",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961e1969_96427d1c",
+      "range": {
+        "startLine": 144,
+        "startChar": 48,
+        "endLine": 144,
+        "endChar": 53
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b56a5dc_f88c85db",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
@@ -227,6 +371,30 @@
       "writtenOn": "2018-04-12T20:37:56Z",
       "side": 1,
       "message": "Not clear about this - are we just trying to give a order between \"last_log\" and \"last_kmsg\"? Then why are we ignoring the path here?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 5
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d25d97_4f25d5c0",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Yes, looks better to set a order between last_log and last_kmsg. Are you saying we should use the basename? It doesn\u0027t make much difference here.",
+      "parentUuid": "6b56a5dc_f88c85db",
       "range": {
         "startLine": 184,
         "startChar": 4,
@@ -262,6 +430,30 @@
     },
     {
       "key": {
+        "uuid": "4396e7e5_7238212b",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e939e933_ba35069c",
+      "range": {
+        "startLine": 196,
+        "startChar": 12,
+        "endLine": 196,
+        "endChar": 19
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1ee48b8_e5538a30",
         "filename": "applypatch/include/applypatch/applypatch.h",
         "patchSetId": 2
@@ -282,6 +474,30 @@
       "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a58c750_da1ad6d6",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ee48b8_e5538a30",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +524,30 @@
     },
     {
       "key": {
+        "uuid": "33613da9_6f516ccb",
+        "filename": "otautil/cache_location.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac28c73_97c51841",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "326c5df2_b01a5be3",
         "filename": "tests/component/applypatch_test.cpp",
         "patchSetId": 2
@@ -331,6 +571,30 @@
     },
     {
       "key": {
+        "uuid": "3e44a5d0_43fbc8df",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326c5df2_b01a5be3",
+      "range": {
+        "startLine": 122,
+        "startChar": 51,
+        "endLine": 122,
+        "endChar": 57
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c498f98_1c608ab0",
         "filename": "tests/component/applypatch_test.cpp",
         "patchSetId": 2
@@ -351,6 +615,30 @@
       "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22f1991_8b9560d2",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c498f98_1c608ab0",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 53
+      },
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
