@@ -42,8 +42,7 @@
 #include <android-base/strings.h>
 #include <minui/minui.h>
 
-#include "common.h"
-#include "device.h"
+//#include "common.h"
 #include "ui.h"
 
 // Return the current time as a double (including fractions of a second).
