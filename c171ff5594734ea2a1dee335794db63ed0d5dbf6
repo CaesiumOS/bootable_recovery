@@ -129,6 +129,24 @@
     },
     {
       "key": {
+        "uuid": "8b2a9b32_38755aae",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-12T21:12:07Z",
+      "side": 1,
+      "message": "We have similar logic in https://cs.corp.google.com/android/bootable/recovery/rotate_logs.cpp?l\u003d69. Plan to consolidate them later. But I think sscanf is more flexible if we later want to handle last_log.#.gz?",
+      "parentUuid": "7567bb34_66a998e3",
+      "revId": "c171ff5594734ea2a1dee335794db63ed0d5dbf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f64c694_9b0e4f1e",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 2
