@@ -58,8 +58,13 @@ static int create_service_thread(void (*func)(int, const std::string&), const st
     return s[0];
 }
 
+<<<<<<< HEAD   (435a20 Merge cherrypicks of [3156476, 3155698, 3156194, 3156639, 31)
 int service_to_fd(const char* name, const atransport* transport) {
     int ret = -1;
+=======
+int service_to_fd(const char* name, atransport* /* transport */) {
+  int ret = -1;
+>>>>>>> CHANGE (570b08 minadbd: track signature change of service_to_fd.)
 
     if (!strncmp(name, "sideload:", 9)) {
         // this exit status causes recovery to print a special error
