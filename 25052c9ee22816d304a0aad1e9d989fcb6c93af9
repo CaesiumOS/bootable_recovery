@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "069753f1_f379e0ff",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T02:00:05Z",
+      "side": 1,
+      "message": "This needs to be updated - and this flow should be covered with a testcase.",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "506289f2_39c79733",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T02:00:05Z",
+      "side": 1,
+      "message": "Do we really need a vector here?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a45219_756c24b9",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T02:00:05Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t apply. We don\u0027t have \"any of these directories\" here.",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 80
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "277aaf38_3e8eaf01",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T02:00:05Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88a6f5c_e923ebc3",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T02:00:05Z",
+      "side": 1,
+      "message": "dump errno",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 12
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ecdf11_46f31699",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T02:00:05Z",
+      "side": 1,
+      "message": "The repeat of these doesn\u0027t look right to me - why are we bundling the cache log freeing into MakeFreeSpaceOnPartition()? Shouldn\u0027t we just handle one given partition (or even honestly call that a dir) in this function, and let the caller to make two calls (one for \"/cache\", while the other for recovery logs)?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 3
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
