@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "9a48b640_d480cb6d",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-04-13T02:38:49Z",
+      "side": 1,
+      "message": "(if you\u0027re missing LOG and PLOG in code like this, you might like http://man7.org/linux/man-pages/man3/error.3.html --- or of course you can use libbase logging, but that\u0027s a bigger change.)",
+      "parentUuid": "b88a6f5c_e923ebc3",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 12
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03ecdf11_46f31699",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 3
