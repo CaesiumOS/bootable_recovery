@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "a5b3eb84_6b481245",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-04-13T15:18:31Z",
+      "side": 1,
+      "message": "(if you pass 0 as the first argument, it won\u0027t exit. similarly if you pass 0 as the second argument, it won\u0027t append strerror. so it\u0027s usable for all error reporting.)",
+      "parentUuid": "1043f4c5_5ba28a4a",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 12
+      },
+      "revId": "25052c9ee22816d304a0aad1e9d989fcb6c93af9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03ecdf11_46f31699",
         "filename": "applypatch/freecache.cpp",
         "patchSetId": 3
