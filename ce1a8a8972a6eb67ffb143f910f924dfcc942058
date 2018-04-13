@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67887c5f_96d3a059",
+        "filename": "applypatch/freecache.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T17:46:21Z",
+      "side": 1,
+      "message": "perror",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 12
+      },
+      "revId": "ce1a8a8972a6eb67ffb143f910f924dfcc942058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6332fa76_e13fba3e",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T17:46:21Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "ce1a8a8972a6eb67ffb143f910f924dfcc942058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea84d7e_4f7df33f",
+        "filename": "otautil/include/otautil/cache_location.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-13T17:46:21Z",
+      "side": 1,
+      "message": "nit: \"l\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "ce1a8a8972a6eb67ffb143f910f924dfcc942058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
