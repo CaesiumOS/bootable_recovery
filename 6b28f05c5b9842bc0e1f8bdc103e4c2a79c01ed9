@@ -22,6 +22,30 @@
       "revId": "6b28f05c5b9842bc0e1f8bdc103e4c2a79c01ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f968899_394b9f11",
+        "filename": "tests/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-16T19:05:01Z",
+      "side": 1,
+      "message": "Seems easier to test them all regardless of the density, otherwise we have to tweak the Makefile when checking in new images (or to find some mdpi/hdpi device).\n\nMy only concern was the bloated testdata (\u003c6MiB for all _text.png files after compression, or 6.5MiB without zip), but at least TH thinks it\u0027s okay...",
+      "parentUuid": "3be4fc0b_98b77fa2",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "6b28f05c5b9842bc0e1f8bdc103e4c2a79c01ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
