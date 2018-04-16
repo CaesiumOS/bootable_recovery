@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be4fc0b_98b77fa2",
+        "filename": "tests/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-16T18:52:01Z",
+      "side": 1,
+      "message": "We\u0027re picking png files for all dpi here, I wonder for component tests if we just want to pick the ones for the given target.",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "6b28f05c5b9842bc0e1f8bdc103e4c2a79c01ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
