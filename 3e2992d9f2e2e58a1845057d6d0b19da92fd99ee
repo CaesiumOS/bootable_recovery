@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "24829cc8_f3057739",
+        "filename": "sample_updater/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-04-17T22:29:11Z",
+      "side": 1,
+      "message": "Yeah. non-AB is included as future improvements at this point:\n\nhttps://docs.google.com/document/d/1cSzAouzf_Qxo7B_1CBn0pROcjpqou41m2i7llhYswIY/edit",
+      "parentUuid": "10938988_87e750f8",
+      "range": {
+        "startLine": 3,
+        "startChar": 33,
+        "endLine": 3,
+        "endChar": 54
+      },
+      "revId": "3e2992d9f2e2e58a1845057d6d0b19da92fd99ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85066690_7615aa14",
         "filename": "sample_updater/README.md",
         "patchSetId": 2
