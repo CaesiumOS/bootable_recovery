@@ -1,1 +1,49 @@
-# System update sample app.
+# Android Update Engine Sample
+
+This app demonstrates how to use Android Update Engine to apply A/B (seamless) update.
+
+## Running on a device
+
+1. Compile the app `$ mma`
+2. Install `$ adb install ../../../out/target/product/marlin/system/app/SampleUpdater/SampleUpdater.apk`
+3. Run app on the device
+4. Add update config files. Directory can be found in logs or on UI. Usually
+   json config files are located in `/data/user/0/com.android.sampleupdater/files/sample-updater-configs`
+
+## Development
+
+- [x] Create a UI with list of configs, current version,
+      control buttons, progress bar and log viewer
+- [x] Add `UpdateEngineDelegate` class and it's helper classes
+- [x] Add `PayloadSpec` and `PayloadSpecs` for working with
+      update zip file
+- [x] Add `UpdateConfig` for working with json config files
+- [x] Add applying non-streaming update
+- [ ] Add applying streaming update
+- [ ] Prepare streaming update (partially downloading package)
+- [ ] Add tests for `MainActivity`
+- [ ] Add tests for `UpdateEngineDelegate`
+- [ ] Add stop/reset the update
+- [ ] Verify system partition checksum for package
+- [ ] HAL compatibility check
+- [ ] Change partition demo
+
+
+## Running tests
+
+1. Build `$ mmma bootable/recovery/sample_updater/`
+2. Install app `$ adb install out/target/product/marlin/system/app/SampleUpdater/SampleUpdater.apk`
+3. Install tests `$ adb install out/target/product/marlin/testcases/SampleUpdaterTests/SampleUpdaterTests.apk`
+4. Run tests `$ adb shell am instrument -w com.android.sampleupdater.tests/android.support.test.runner.AndroidJUnitRunner`
+5. Run a test file `$ adb shell am instrument -w com.android.sampleupdater.tests/android.support.test.runner.AndroidJUnitRunner -c com.android.sampleupdater.util.PayloadSpecsTest`
+
+## Getting access to `update_engine` API and read/write access to `/data`
+
+Run adb shell as a root, and set enforce to permissive:
+
+```txt
+$ adb root
+$ adb shell
+# setenforce 0
+# getenforce
+```
