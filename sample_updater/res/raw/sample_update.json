@@ -1,0 +1,15 @@
+{
+  "__name": "name will be visible on UI",
+  "__url": "https:// or file:// uri to update file (zip, xz, ...)",
+  "__type": "NON_STREAMING (first saves locally) OR STREAMING (on the fly)",
+  "name": "SAMPLE-pi-release PPR1.180329.007",
+  "url": "file:///data/builds/android-update.zip",
+  "type": "NON_STREAMING",
+  "metadata": {
+    "__": "metadata is required only for streaming update",
+    "__offset": "defines beginning of update data in archive",
+    "__size": "size of the update data in archive",
+    "offset": 531,
+    "size": 5012323
+  }
+}
