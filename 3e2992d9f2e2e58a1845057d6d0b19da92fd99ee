@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b60a9d_c35e24dc",
+        "filename": "sample_updater/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-17T22:26:10Z",
+      "side": 1,
+      "message": "I\u0027m sure Jiachen is very helpful, but we don\u0027t put names in code (unless a TODO for a ldap)",
+      "range": {
+        "startLine": 24,
+        "startChar": 62,
+        "endLine": 24,
+        "endChar": 69
+      },
+      "revId": "3e2992d9f2e2e58a1845057d6d0b19da92fd99ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10938988_87e750f8",
+        "filename": "sample_updater/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-17T22:26:10Z",
+      "side": 1,
+      "message": "Has non-A/B become a non-goal?",
+      "range": {
+        "startLine": 3,
+        "startChar": 33,
+        "endLine": 3,
+        "endChar": 54
+      },
+      "revId": "3e2992d9f2e2e58a1845057d6d0b19da92fd99ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85066690_7615aa14",
+        "filename": "sample_updater/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-17T22:26:10Z",
+      "side": 1,
+      "message": "remove, and mention that we should run the commands from $TOPDIR if needed.",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "3e2992d9f2e2e58a1845057d6d0b19da92fd99ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
