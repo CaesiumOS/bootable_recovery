@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SampleUpdater</string>
+    <string name="action_reload">Reload</string>
+    <string name="unknown">Unknown</string>
+</resources>
