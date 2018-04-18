@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97b3ed38_c0a0103f",
+        "filename": "sample_updater/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "Maybe call it \"Android Sample Updater\", since we also mention \"non-A/B updates\" below.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2815a25c_0c4b11f8",
+        "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineDelegate.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "This is no longer a true claim, as we have that unbind() now and we\u0027re building this app against system_current. Maybe amend the comment or clarify that we want to handle the older API levels that don\u0027t have that API.\n\n(We should also clarify the min supported SDK level for this app, in README.md or manifest.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ae99a8_355a7df9",
+        "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineDelegate.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "nit: use the same style as least in this function (w/ or w/o this)",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a855b5e_4d4bba6d",
+        "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineDelegate.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "Are they different from the ones for android.os.UpdateEngine#applyPayload?",
+      "range": {
+        "startLine": 123,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893a6895_7350e3f2",
+        "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineDelegate.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 7
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37448789_35cbb4a4",
+        "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineErrorCodes.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "Since we\u0027ll be building this app against system_current, we shouldn\u0027t make copies of these constants which are already provided by SDK.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7051e3_4efd64fd",
+        "filename": "sample_updater/src/com/android/sampleupdater/util/PayloadSpecs.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-18T18:37:26Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 7
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
