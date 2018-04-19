@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da066f20_4996ba7f",
+        "filename": "sample_updater/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-04-19T16:43:12Z",
+      "side": 1,
+      "message": "isn\u0027t this really Android System Update(r?) API Sample? (whatever the system API is actually called.)\n\nwe\u0027re showing how to use that system API, not how to update samples :-)\n\n(i also wonder if the word \"client\" is worthwhile. i\u0027m trying to think \"what keywords will people be searching for if they\u0027re looking for this?\".)",
+      "parentUuid": "97b3ed38_c0a0103f",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2815a25c_0c4b11f8",
         "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineDelegate.java",
         "patchSetId": 3
