@@ -77,7 +77,7 @@ purpose only.
 - [ ] HAL compatibility check
 - [ ] Change partition demo
 - [ ] Add non-A/B updates demo
-
+- [ ] Update `PackageFiles.java` - add descriptions for filenames
 
 ## Running tests
 
