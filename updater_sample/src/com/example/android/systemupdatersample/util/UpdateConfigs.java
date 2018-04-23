@@ -16,6 +16,9 @@
 
 package com.example.android.systemupdatersample.util;
 
+import static com.example.android.systemupdatersample.util.PackageFiles.PAYLOAD_BINARY_FILE_NAME;
+import static com.example.android.systemupdatersample.util.PackageFiles.PAYLOAD_PROPERTIES_FILE_NAME;
+
 import android.content.Context;
 import android.util.Log;
 
@@ -26,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -53,8 +57,6 @@ public final class UpdateConfigs {
     }
 
     /**
-     * It parses only {@code .json} files.
-     *
      * @param context application context
      * @return list of configs from directory {@link UpdateConfigs#getConfigsRoot}
      */
@@ -78,6 +80,38 @@ public final class UpdateConfigs {
             }
         }
         return configs;
+    }
+
+    /**
+     * @return offset and size of {@code PAYLOAD_BINARY_FILE_NAME} in the package zip file
+     */
+    public static UpdateConfig.InnerFile  getPayloadInnerFile(UpdateConfig config) {
+        UpdateConfig.InnerFile payloadFile = Arrays
+                .stream(config.getStreamingMetadata().getPropertyFiles())
+                .filter(p -> PAYLOAD_BINARY_FILE_NAME.equals(p.getFilename()))
+                .findFirst()
+                .orElse(null);
+        if (payloadFile == null) {
+            throw new RuntimeException(PAYLOAD_BINARY_FILE_NAME + " not found");
+        }
+        return payloadFile;
+    }
+
+    /**
+     * @return physical location of downloaded {@code PAYLOAD_PROPERTIES_FILE_NAME}
+     */
+    public static File getPayloadPropertyFile(UpdateConfig config) {
+        UpdateConfig.InnerFile propertyInnerFile = Arrays
+                .stream(config.getStreamingMetadata().getPropertyFiles())
+                .filter(p -> PAYLOAD_PROPERTIES_FILE_NAME.equals(p.getFilename()))
+                .findFirst()
+                .orElse(null);
+        if (propertyInnerFile == null) {
+            throw new RuntimeException(PAYLOAD_PROPERTIES_FILE_NAME + " not found");
+        }
+        return Paths
+                .get(PackageFiles.UPDATE_ENGINE_OTA_DIR_PATH, propertyInnerFile.getFilename())
+                .toFile();
     }
 
     private UpdateConfigs() {}
