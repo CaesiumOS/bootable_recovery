@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "24c70380_d9883c6f",
+        "filename": "sample_updater/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-23T18:18:41Z",
+      "side": 1,
+      "message": "Checked other samples in the source, it seems \"com.example.android\" is more commonly used, e.g.\nhttps://android.googlesource.com/platform/development/+/master/samples/ContactManager/src/com/example/android/contactmanager/ContactManager.java\n\nSeems we can rename the package to \"com.example.android.systemupdater\" (but still keep it here in bootable/recovery)?",
+      "parentUuid": "da066f20_4996ba7f",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "cdcffef653ff078fb5432ff45ad3a92e14748f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2815a25c_0c4b11f8",
         "filename": "sample_updater/src/com/android/sampleupdater/updateengine/UpdateEngineDelegate.java",
         "patchSetId": 3
