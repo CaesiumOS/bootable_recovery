@@ -16,6 +16,9 @@
 
 package com.example.android.systemupdatersample.util;
 
+import static com.example.android.systemupdatersample.util.PackageFiles.OTA_PACKAGE_DIR;
+import static com.example.android.systemupdatersample.util.PackageFiles.PAYLOAD_PROPERTIES_FILE_NAME;
+
 import android.content.Context;
 import android.util.Log;
 
@@ -26,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -33,7 +37,7 @@ import java.util.List;
  */
 public final class UpdateConfigs {
 
-    private static final String UPDATE_CONFIGS_ROOT = "configs/";
+    public static final String UPDATE_CONFIGS_ROOT = "configs/";
 
     /**
      * @param configs update configs
@@ -48,13 +52,12 @@ public final class UpdateConfigs {
      * @return configs root directory
      */
     public static String getConfigsRoot(Context context) {
-        return Paths.get(context.getFilesDir().toString(),
-                UPDATE_CONFIGS_ROOT).toString();
+        return Paths
+                .get(context.getFilesDir().toString(), UPDATE_CONFIGS_ROOT)
+                .toString();
     }
 
     /**
-     * It parses only {@code .json} files.
-     *
      * @param context application context
      * @return list of configs from directory {@link UpdateConfigs#getConfigsRoot}
      */
@@ -78,6 +81,38 @@ public final class UpdateConfigs {
             }
         }
         return configs;
+    }
+
+    /**
+     * @return physical location of downloaded {@code PAYLOAD_PROPERTIES_FILE_NAME}
+     * @throws RuntimeException when {@code PAYLOAD_PROPERTIES_FILE_NAME}
+     *         not found in {@code config}
+     */
+    public static File getPayloadPropertyFile(UpdateConfig config) {
+        UpdateConfig.InnerFile propertyInnerFile =
+                getInnerFile(PAYLOAD_PROPERTIES_FILE_NAME, config);
+        return Paths
+                .get(OTA_PACKAGE_DIR, propertyInnerFile.getFilename())
+                .toFile();
+    }
+
+    /**
+     * @param filename searches by given filename
+     * @param config searches in {@link UpdateConfig#getStreamingMetadata()}
+     * @return offset and size of {@code filename} in the package zip file
+     *         stored as {@link UpdateConfig.InnerFile}.
+     * @throws RuntimeException when file not found
+     */
+    public static UpdateConfig.InnerFile getInnerFile(final String filename, UpdateConfig config) {
+        UpdateConfig.InnerFile innerFile = Arrays
+                .stream(config.getStreamingMetadata().getPropertyFiles())
+                .filter(file -> filename.equals(file.getFilename()))
+                .findFirst()
+                .orElse(null);
+        if (innerFile == null) {
+            throw new RuntimeException(filename + " not found");
+        }
+        return innerFile;
     }
 
     private UpdateConfigs() {}
