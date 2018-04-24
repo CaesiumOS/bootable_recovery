@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1435141b_201de3d0",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-24T07:15:24Z",
+      "side": 1,
+      "message": "raw",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "d7713dd34143427b3d3e8fede41173743070ecda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80389167_2b9c2f5d",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-24T07:15:24Z",
+      "side": 1,
+      "message": "Shall we just add it to ApplyPatchModesTest::SetUp? As we\u0027re also seeing failures from other tests (e.g. PatchModeEmmcTargetWithMultiplePatches).",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 74
+      },
+      "revId": "d7713dd34143427b3d3e8fede41173743070ecda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
