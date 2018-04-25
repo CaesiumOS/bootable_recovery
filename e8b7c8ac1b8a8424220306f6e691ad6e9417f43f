@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d33de274_3826b211",
+        "filename": "sample_updater/tools/gen_update_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T18:17:04Z",
+      "side": 1,
+      "message": "Use \"/\" - this script is run on host, which will use the separator from the host machine. But we will always need \"/\" on target.",
+      "range": {
+        "startLine": 75,
+        "startChar": 19,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "e8b7c8ac1b8a8424220306f6e691ad6e9417f43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7a9eb7_4d7f2197",
+        "filename": "sample_updater/tools/gen_update_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T18:17:04Z",
+      "side": 1,
+      "message": "Use `__doc__` so that it will print the docstring instead",
+      "range": {
+        "startLine": 126,
+        "startChar": 49,
+        "endLine": 127,
+        "endChar": 91
+      },
+      "revId": "e8b7c8ac1b8a8424220306f6e691ad6e9417f43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966d7edd_2a6be024",
+        "filename": "sample_updater/tools/gen_update_config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T18:17:04Z",
+      "side": 1,
+      "message": "https://stackoverflow.com/questions/6501121/difference-between-exit-and-sys-exit-in-python\n\nAlso use positive value (0–127) as the exit code",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "e8b7c8ac1b8a8424220306f6e691ad6e9417f43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
