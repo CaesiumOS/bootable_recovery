@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88116f1c_db831bf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "call this \"tools\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7056fee7_7b143188",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "license banner",
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd499d4_083f8ddb",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "os.path",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4dacb8_8d1556fd",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "(object)",
+      "range": {
+        "startLine": 9,
+        "startChar": 21,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9709d2_cb71bc0e",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "docstring uses double quote",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19008244_38fc5090",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "not sure what this means...",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a86422_0adfeb88",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "Why don\u0027t we use the standard location (/data/ota_package)?",
+      "range": {
+        "startLine": 19,
+        "startChar": 70,
+        "endLine": 19,
+        "endChar": 86
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50ed1157_fd257429",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "format\n\nhttps://docs.python.org/release/3.1.5/library/stdtypes.html#old-string-formatting-operations",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43bab32_22a499de",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "if it\u0027s streaming, we shouldn\u0027t use \"file://\"?",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33331ddd_ea19ce5e",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "Similar style as L67 (one-liner, with a full stop).",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78ffd2d0_b980045e",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be part of the class. Just move it outside",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9fc4a22_8d75be82",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "too long (run pylint?)",
+      "range": {
+        "startLine": 96,
+        "startChar": 100,
+        "endLine": 96,
+        "endChar": 105
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ddb5b4_c6236f4d",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-25T03:11:57Z",
+      "side": 1,
+      "message": "package_dir?",
+      "range": {
+        "startLine": 98,
+        "startChar": 31,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
