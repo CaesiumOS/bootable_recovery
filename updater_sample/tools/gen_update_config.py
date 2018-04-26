@@ -31,7 +31,7 @@ import sys
 import zipfile
 
 
-class GenUpdateConfig(object): # pylint: disable=too-few-public-methods
+class GenUpdateConfig(object):
     """
     A class that generates update configuration file from an OTA package.
 
@@ -59,6 +59,12 @@ class GenUpdateConfig(object): # pylint: disable=too-few-public-methods
             # compatibility.zip is available only if target supports Treble.
             'compatibility.zip',
         )
+        self._config = None
+
+    @property
+    def config(self):
+        """generated config object"""
+        return self._config
 
     def run(self):
         """generate config"""
@@ -66,7 +72,7 @@ class GenUpdateConfig(object): # pylint: disable=too-few-public-methods
         if self.ab_install_type == GenUpdateConfig.AB_INSTALL_TYPE_STREAMING:
             streaming_metadata = self._gen_ab_streaming_metadata()
 
-        config = {
+        self._config = {
             '__': '*** Generated using tools/gen_update_config.py ***',
             'name': self.ab_install_type[0] + ' ' + os.path.basename(self.package)[:-4],
             'url': self.url,
@@ -74,8 +80,10 @@ class GenUpdateConfig(object): # pylint: disable=too-few-public-methods
             'ab_install_type': self.ab_install_type,
         }
 
+    def write(self):
+        """writes config to the output file"""
         with open(self.out, 'w') as out:
-            json.dump(config, out, indent=4, separators=(',', ': '), sort_keys=True)
+            json.dump(self.config, out, indent=4, separators=(',', ': '), sort_keys=True)
             print('Config is written to ' + out.name)
 
     def _gen_ab_streaming_metadata(self):
@@ -116,7 +124,7 @@ class GenUpdateConfig(object): # pylint: disable=too-few-public-methods
         return property_files
 
 
-def main(): # pylint: disable=missing-docstring
+def main():  # pylint: disable=missing-docstring
     ab_install_type_choices = [
         GenUpdateConfig.AB_INSTALL_TYPE_STREAMING,
         GenUpdateConfig.AB_INSTALL_TYPE_NON_STREAMING]
@@ -148,6 +156,7 @@ def main(): # pylint: disable=missing-docstring
         url=args.url,
         ab_install_type=args.ab_install_type)
     gen.run()
+    gen.write()
 
 
 if __name__ == '__main__':
