@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "07de1f1b_dda4ad47",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T03:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e142e078_3a2020d5",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa3e09_c050b978",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T03:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835df01b_f78bcf05",
+      "range": {
+        "startLine": 105,
+        "startChar": 27,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "960a8c09_0f513b8b",
         "filename": "applypatch/imgpatch.cpp",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32f9afe_b8851f48",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T03:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960a8c09_0f513b8b",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "189953c1_d4fef56e",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T03:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717d907b_1dfc6c05",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8da4420_c09ae4e5",
         "filename": "tests/component/applypatch_test.cpp",
         "patchSetId": 2
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5aa29251_4a9da86d",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T03:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8da4420_c09ae4e5",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d56d6575_8fd778a2",
         "filename": "tests/component/applypatch_test.cpp",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2018-04-26T01:26:14Z",
       "side": 1,
       "message": "FAIL() or GTEST_FAIL()",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 23
+      },
+      "revId": "816c071aad0f988fbdfc4f2cddcf7c4e0255ccc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ece64e7_81c5cf9d",
+        "filename": "tests/component/applypatch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T03:01:55Z",
+      "side": 1,
+      "message": "Thanks, I was looking for that...",
+      "parentUuid": "d56d6575_8fd778a2",
       "range": {
         "startLine": 365,
         "startChar": 4,
