@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "88bd51e0_e3575345",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T22:02:59Z",
+      "side": 1,
+      "message": "this and crtc_x and is all that changes between both. Would be more readable to avoid unnecessary duplication of code",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90c7bc9_a067ea09",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
