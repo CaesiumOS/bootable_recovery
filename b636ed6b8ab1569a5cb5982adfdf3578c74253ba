@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "226d302c_a26607d2",
+        "filename": "sample_updater/utility/gen-update-config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-04-26T19:21:02Z",
+      "side": 1,
+      "message": "I think it be good partners to know that zip files are un-compressed.\nhttps://cs.corp.google.com/android/build/make/tools/releasetools/ota_from_target_files.py?l\u003d522\n\nI will remove and put it in README file.",
+      "parentUuid": "19008244_38fc5090",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "b636ed6b8ab1569a5cb5982adfdf3578c74253ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90a86422_0adfeb88",
         "filename": "sample_updater/utility/gen-update-config.py",
         "patchSetId": 1
