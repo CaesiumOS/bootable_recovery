@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d498460_5d35fee7",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-26T23:08:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like a class name, but a function to me. And do we need a class here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "b02b680d349224b00577c5dccf2313b493663897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "654882d2_0b2a0b82",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-26T23:08:45Z",
+      "side": 1,
+      "message": "we don\u0027t support zip64 for OTA package",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "b02b680d349224b00577c5dccf2313b493663897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56e282f_21e637c0",
+        "filename": "updater_sample/tools/gen_update_config_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-26T23:08:45Z",
+      "side": 1,
+      "message": "Can we just use unittest?",
+      "revId": "b02b680d349224b00577c5dccf2313b493663897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
