@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee2faa36_adbe8fb3",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-04-26T05:23:13Z",
+      "side": 0,
+      "message": "+tomcherry for this bit (which has just moved to the next file in the CL and isn\u0027t actually deleted) since we\u0027ve been talking about adding something like this to liblog for exactly this kind of \"i have a bunch of existing code using printf and i want to redirect it\" use case. the interesting part here being that -- unusually -- we\u0027re redirecting to files rather than logcat. (i don\u0027t have a point, necessarily. i\u0027m just pointing this out. make of it what you will :-) )",
+      "revId": "641fa97def3e6ef52471e47ad25d0658ef4d943e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
