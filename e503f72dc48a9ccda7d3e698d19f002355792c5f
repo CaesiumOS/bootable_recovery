@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42c64442_3613f1c0",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-26T23:36:35Z",
+      "side": 1,
+      "message": "Why do we want to provide another tool that creates fake packages, other than using build/make/tools/releaetools/ota_from_target_files.py? The local tool here could be broken, if we make any change to ota_from_target_files.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "e503f72dc48a9ccda7d3e698d19f002355792c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
