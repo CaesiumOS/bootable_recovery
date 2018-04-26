@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e90c7bc9_a067ea09",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 1,
+      "message": "may not always need to populate 2 planes. And should confirm that there are enough planes available first.",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4e6020_40eed0ab",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 1,
+      "message": "would it make sense to get this as argument to avoid dereferencing multiple times",
+      "range": {
+        "startLine": 568,
+        "startChar": 41,
+        "endLine": 568,
+        "endChar": 77
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec37850_bcd89c05",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 1,
+      "message": "again, this assumes 2 planes, but may not always need them",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca1e944_7da64a38",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 1,
+      "message": "would it make sense to have a helper function for atomic call",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 54
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022b5f90_921db907",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 1,
+      "message": "nit, population all properties when all you need are a few seems overkill but don\u0027t feel too strongly on this",
+      "range": {
+        "startLine": 728,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 76
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227989bf_98757e62",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 1,
+      "message": "can you extend this class instead, thus possibly allowing atomic usage to be optional?\n\n class MinuiBackendAtomicDrm : public MinuiBackendDrm",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

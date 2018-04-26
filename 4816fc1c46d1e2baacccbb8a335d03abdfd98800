@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3fdb8f9_01c174d1",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-26T21:45:43Z",
+      "side": 0,
+      "message": "nit, is there really a need to move this around? makes change harder to review",
+      "revId": "4816fc1c46d1e2baacccbb8a335d03abdfd98800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
