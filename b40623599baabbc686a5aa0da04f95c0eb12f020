@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492dd6f9_ead7efcd",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-26T22:18:30Z",
+      "side": 1,
+      "message": "just capacity.valueInt64 \u003e\u003d *required_battery_level ?",
+      "range": {
+        "startLine": 1319,
+        "startChar": 22,
+        "endLine": 1319,
+        "endChar": 45
+      },
+      "revId": "b40623599baabbc686a5aa0da04f95c0eb12f020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
