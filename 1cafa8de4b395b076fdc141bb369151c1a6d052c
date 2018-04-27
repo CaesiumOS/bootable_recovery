@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c56894b3_dacab2f3",
+        "filename": "tools/recovery_l10n/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-04-27T16:41:45Z",
+      "side": 1,
+      "message": "?",
+      "revId": "1cafa8de4b395b076fdc141bb369151c1a6d052c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
