@@ -16,6 +16,24 @@
       "revId": "1cafa8de4b395b076fdc141bb369151c1a6d052c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714fdf97_86681b2f",
+        "filename": "tools/recovery_l10n/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-27T17:02:31Z",
+      "side": 1,
+      "message": "(I wanted to show this flag to ccross...)\n\nccross@: It seems there\u0027s an issue when building with \"enabled: true\", at least in AOSP.\n\nFrom my local build:\nninja: error: \u0027out/soong/.intermediates/bootable/recovery/tools/recovery_l10n/RecoveryLocalizer/android_common/proguard_dictionary\u0027, needed by \u0027out/target/common/obj/APPS/RecoveryLocalizer_intermediates/proguard_dictionary\u0027, missing and no known rule to make it\n09:52:04 ninja failed with: exit status\n\nAnd TH gave similar results (however, it managed to build some internal targets?)\n\nWhen converting with androidmk, it didn\u0027t generate this optimize block, possibly because there\u0027s no LOCAL_PROGUARD_ENABLED in Android.mk. But Soong defaults that to \"enabled: true\", which seems different from Android.mk?\n\nAlso tried some other flags, like optimize: true, but same error.\n\n\"enabled: false\" allows me to build successfully (at least in AOSP).",
+      "parentUuid": "c56894b3_dacab2f3",
+      "revId": "1cafa8de4b395b076fdc141bb369151c1a6d052c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
