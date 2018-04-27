@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24692349_a5f2fcc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-27T00:58:56Z",
+      "side": 1,
+      "message": "to where? we won\u0027t be able to get that unless running locally?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "c2abecb56542702eb991ac3a97cf91088d0153b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ff7804_efe4f517",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-27T00:58:56Z",
+      "side": 1,
+      "message": "(i intentionally didn\u0027t add TODO for this part, as they might have some value even in normal flow )",
+      "range": {
+        "startLine": 660,
+        "startChar": 4,
+        "endLine": 660,
+        "endChar": 71
+      },
+      "revId": "c2abecb56542702eb991ac3a97cf91088d0153b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
