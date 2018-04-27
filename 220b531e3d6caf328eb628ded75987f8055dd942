@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50248af5_bd997c65",
+        "filename": "applypatch/imgpatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-27T00:39:10Z",
+      "side": 0,
+      "message": "In another case today in https://sponge.corp.google.com/invocation?tab\u003dhost_log.txt\u0026show\u003d\u0026id\u003d9ac20872-a72d-4fab-b9ba-418f234a3d6c, every line of sha1 matches the local test.\n\nBut I forgot to update the data pointer here... so I still print the final sha1 to double check; and this time it matches the inflate result in unit test.",
+      "range": {
+        "startLine": 108,
+        "startChar": 30,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "220b531e3d6caf328eb628ded75987f8055dd942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
