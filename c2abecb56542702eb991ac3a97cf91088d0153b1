@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "195a9226_b255d2fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-27T02:52:09Z",
+      "side": 1,
+      "message": "I got this part wrong in the last CL... In fact, we need to explicitly write partition when applypatch failed; otherwise we will have a zero sized recovery image.\n\nbootable/recovery/tests/component/applypatch_test.cpp:(58) Failure in test ApplyPatchModesTest.PatchModeEmmcTargetWithMultiplePatches\nExpected: (recovery_content.size()) \u003e (45066 + 5199), actual: 0 vs 50265\nbootable/recovery/tests/component/applypatch_test.cpp:(412) Failure in test ApplyPatchModesTest.PatchModeEmmcTargetWithMultiplePatches",
+      "parentUuid": "767b0cd6_dec0e544",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "c2abecb56542702eb991ac3a97cf91088d0153b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1ff7804_efe4f517",
         "filename": "applypatch/applypatch.cpp",
         "patchSetId": 1
