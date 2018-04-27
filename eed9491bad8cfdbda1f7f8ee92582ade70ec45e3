@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "21a79124_c9c3d62c",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1277048
+      },
+      "writtenOn": "2018-04-27T22:24:16Z",
+      "side": 1,
+      "message": "This code appears to assume that NUM_PLANES is \u003e\u003d 2 (why is the third plane not taken down even though NUM_PLANES \u003d\u003d 3?)  Is this better handled with a for loop, or at least protected by an if or a conditional?",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90c7bc9_a067ea09",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -30,6 +47,23 @@
       "writtenOn": "2018-04-26T21:45:43Z",
       "side": 1,
       "message": "may not always need to populate 2 planes. And should confirm that there are enough planes available first.",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5966fbc_3e258de4",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1277048
+      },
+      "writtenOn": "2018-04-27T22:24:16Z",
+      "side": 1,
+      "message": "If you do the commit here, then the whole lifetime of atomic_req is managed in this function and the atomic_req itself can be a local.  That would make the code much more readable.",
       "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -133,6 +167,40 @@
       "writtenOn": "2018-04-26T21:45:43Z",
       "side": 1,
       "message": "can you extend this class instead, thus possibly allowing atomic usage to be optional?\n\n class MinuiBackendAtomicDrm : public MinuiBackendDrm",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb2d5fd_34753646",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1277048
+      },
+      "writtenOn": "2018-04-27T22:24:16Z",
+      "side": 1,
+      "message": "As a piece of state, this adds a lot of complexity to the implementation because now you have to know who set this up and who takes it down, when.  Also, UpdatePlaneFB() shadows it!\n\nAs noted in my comments to MinuiBackendDrm::Blank, it looks like this can be made function-local.",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965165f3_ae187fc7",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1277048
+      },
+      "writtenOn": "2018-04-27T22:24:16Z",
+      "side": 1,
+      "message": "Why are these pointers?  They could be std::vectors and avoid all the manual allocations/frees.",
       "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
