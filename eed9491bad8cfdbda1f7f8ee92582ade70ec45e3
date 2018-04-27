@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "43c633ae_cf10cd56",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-27T22:34:10Z",
+      "side": 1,
+      "message": "didn\u0027t even see that. Why is NUM_PLANES even 3? Only up to planes are used everywhere in code",
+      "parentUuid": "21a79124_c9c3d62c",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90c7bc9_a067ea09",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -64,6 +82,24 @@
       "writtenOn": "2018-04-27T22:24:16Z",
       "side": 1,
       "message": "If you do the commit here, then the whole lifetime of atomic_req is managed in this function and the atomic_req itself can be a local.  That would make the code much more readable.",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f66fa1_b84e4a77",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-04-27T22:34:10Z",
+      "side": 1,
+      "message": "agree, in fact the (duplicate) call to drmModeAtomicCommit made in both Enable/Disable could be moved here to make code much more readable",
+      "parentUuid": "a5966fbc_3e258de4",
       "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
