@@ -52,6 +52,24 @@
       "revId": "1cafa8de4b395b076fdc141bb369151c1a6d052c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82bf535_6a64f5e1",
+        "filename": "tools/recovery_l10n/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-27T17:29:12Z",
+      "side": 1,
+      "message": "Filed b/78770148\n\n(RecoveryLocalizer doesn\u0027t seem needing proguard anyway, so I\u0027ll just disable it in PS2.)",
+      "parentUuid": "aad59eab_2e228f99",
+      "revId": "1cafa8de4b395b076fdc141bb369151c1a6d052c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
