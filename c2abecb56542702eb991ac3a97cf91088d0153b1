@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8dde117b_6bce21c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-27T01:14:05Z",
+      "side": 1,
+      "message": "In the unit tests, it will be saved to the temp location \"target_file\"; we then try to decompress it and check if we can get the same SHA1 on the original data.",
+      "parentUuid": "24692349_a5f2fcc7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "c2abecb56542702eb991ac3a97cf91088d0153b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1ff7804_efe4f517",
         "filename": "applypatch/applypatch.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "c2abecb56542702eb991ac3a97cf91088d0153b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac356fa_e60085d2",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-04-27T01:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ff7804_efe4f517",
+      "range": {
+        "startLine": 660,
+        "startChar": 4,
+        "endLine": 660,
+        "endChar": 71
+      },
+      "revId": "c2abecb56542702eb991ac3a97cf91088d0153b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
