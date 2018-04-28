@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ae036a2_f932aa74",
+        "filename": "otautil/include/otautil/mounts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-04-28T02:12:38Z",
+      "side": 1,
+      "message": "(not in this change, but `#pragma once` is less hassle than maintaining this kind of include guard.)",
+      "revId": "dfa04661061b54590399b665b70b9f60a76bdc83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
