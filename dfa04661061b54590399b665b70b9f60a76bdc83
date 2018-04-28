@@ -16,6 +16,24 @@
       "revId": "dfa04661061b54590399b665b70b9f60a76bdc83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253f5de0_e9cced06",
+        "filename": "otautil/include/otautil/mounts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-04-28T04:16:25Z",
+      "side": 1,
+      "message": "(Since I have to upload ps2 due to the other issue, I just updated it to avoid the hassle next time.)",
+      "parentUuid": "5ae036a2_f932aa74",
+      "revId": "dfa04661061b54590399b665b70b9f60a76bdc83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
