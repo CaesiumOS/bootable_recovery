@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "525606e8_f3eeed87",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-01T04:05:07Z",
+      "side": 0,
+      "message": "The old comment is clearer about the functionality of \"menu_only\", which handles the positive out-of-range value of HandleMenuKey().\n\nAlso I wonder if anybody is using this pattern; the only user is the InvokeMenuItem in prompt_and_wait(): https://cs.corp.google.com/aosp-master/bootable/recovery/recovery.cpp?l\u003d1096; and at least in our device.cpp, InvokeMenuItem only handles the values within range.",
+      "range": {
+        "startLine": 586,
+        "startChar": 60,
+        "endLine": 588,
+        "endChar": 29
+      },
+      "revId": "e4d65b681a58f30df2b38b95434f6a21555db6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
