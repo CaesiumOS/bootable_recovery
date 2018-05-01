@@ -14,14 +14,19 @@
  * limitations under the License.
  */
 
-#include "screen_ui.h"
+#include <stddef.h>
 
 #include <string>
+#include <vector>
 
 #include <gtest/gtest.h>
 
-constexpr const char* HEADER[] = { "header", nullptr };
-constexpr const char* ITEMS[] = { "items1", "items2", "items3", "items4", "1234567890", nullptr };
+#include "screen_ui.h"
+
+static const std::vector<std::string> HEADER = { "header" };
+static const std::vector<std::string> ITEMS = {
+  "item1", "item2", "item3", "item4", "1234567890",
+};
 
 TEST(ScreenUITest, StartPhoneMenuSmoke) {
   Menu menu(false, 10, 20, HEADER, ITEMS, 0);
