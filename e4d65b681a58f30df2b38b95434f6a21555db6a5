@@ -22,6 +22,30 @@
       "revId": "e4d65b681a58f30df2b38b95434f6a21555db6a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b362f652_28eed37a",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-01T17:45:24Z",
+      "side": 0,
+      "message": "PS3 improved the comment (in ui.h).\n\nAgreed that it doesn\u0027t look like a common use case, if at all useful. (Since it\u0027s designed to serve device-specific extension - from the comment in Device::InvokeMenuItem(), checking the code in device.cpp might not be fully convincing.)\n\nThe case I can think of is to allow \"hidden menu\". Say we intentionally want to hide \"Mount /system\" for a particular device, then we don\u0027t list that in device-specific menu. The current pattern would allow that to happen (Device::HandleMenuKey returns a special action code, which then gets handled by Device::InvokeMenuItem). Note that this cannot be done directly in HandleMenuKey, if we want to trigger the generic action handling code in recovery.cpp. But again this is only my speculation based on the code and comment. We can probably remove this path after gathering more info.",
+      "parentUuid": "525606e8_f3eeed87",
+      "range": {
+        "startLine": 586,
+        "startChar": 60,
+        "endLine": 588,
+        "endChar": 29
+      },
+      "revId": "e4d65b681a58f30df2b38b95434f6a21555db6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
