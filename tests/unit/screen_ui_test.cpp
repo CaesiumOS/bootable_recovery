@@ -20,6 +20,7 @@
 
 #include <gtest/gtest.h>
 
+#if 0
 constexpr const char* HEADER[] = { "header", nullptr };
 constexpr const char* ITEMS[] = { "items1", "items2", "items3", "items4", "1234567890", nullptr };
 
@@ -196,3 +197,4 @@ TEST(ScreenUITest, WearMenuSelectItemsOverflow) {
   ASSERT_EQ(0u, menu.MenuStart());
   ASSERT_EQ(3u, menu.MenuEnd());
 }
+#endif

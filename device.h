@@ -17,6 +17,11 @@
 #ifndef _RECOVERY_DEVICE_H
 #define _RECOVERY_DEVICE_H
 
+#include <stddef.h>
+
+#include <string>
+#include <vector>
+
 // Forward declaration to avoid including "ui.h".
 class RecoveryUI;
 
@@ -72,7 +77,7 @@ class Device {
 
   // Return the list of menu items (an array of strings, NULL-terminated). The menu_position passed
   // to InvokeMenuItem will correspond to the indexes into this array.
-  virtual const char* const* GetMenuItems();
+  virtual const std::vector<std::string>& GetMenuItems();
 
   // Perform a recovery action selected from the menu. 'menu_position' will be the item number of
   // the selected menu item, or a non-negative number returned from HandleMenuKey(). The menu will
@@ -80,7 +85,7 @@ class Device {
   // screen. If the menu position is one of the builtin actions, you can just return the
   // corresponding enum value. If it is an action specific to your device, you actually perform it
   // here and return NO_ACTION.
-  virtual BuiltinAction InvokeMenuItem(int menu_position);
+  virtual BuiltinAction InvokeMenuItem(size_t menu_position);
 
   static const int kNoAction = -1;
   static const int kHighlightUp = -2;
