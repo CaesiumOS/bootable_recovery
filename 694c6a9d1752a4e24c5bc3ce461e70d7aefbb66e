@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683b70a5_318c3f8f",
+        "filename": "updater_sample/res/raw/sample.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-02T19:08:42Z",
+      "side": 1,
+      "message": "nit: is this a bug in the conf generator or just a copy paste issue?",
+      "range": {
+        "startLine": 6,
+        "startChar": 19,
+        "endLine": 6,
+        "endChar": 20
+      },
+      "revId": "694c6a9d1752a4e24c5bc3ce461e70d7aefbb66e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f89c3b_f16ecf31",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/util/PackageFiles.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-02T19:08:42Z",
+      "side": 1,
+      "message": "OTA_PACKAGE_DIR_PATH? (or even OTA_PACKAGE_DIR)",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "694c6a9d1752a4e24c5bc3ce461e70d7aefbb66e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87f9784_cd5c6fc5",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/util/PackageFiles.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-02T19:08:42Z",
+      "side": 1,
+      "message": "We should elaborate the reason for downloading this file separately. But that can come later when getting to using the file.",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "694c6a9d1752a4e24c5bc3ce461e70d7aefbb66e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1687db_93872b5a",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/util/PackageFiles.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-02T19:08:42Z",
+      "side": 1,
+      "message": "seems better to use the var at L25 instead",
+      "range": {
+        "startLine": 34,
+        "startChar": 36,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "694c6a9d1752a4e24c5bc3ce461e70d7aefbb66e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
