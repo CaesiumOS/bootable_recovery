@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "873110a2_831c1a2f",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-02T23:26:41Z",
+      "side": 1,
+      "message": "I remembered read somewhere you can hint the linter to organize items line by line, by putting an extra coma behind the last item; just like L515.",
+      "range": {
+        "startLine": 378,
+        "startChar": 5,
+        "endLine": 378,
+        "endChar": 21
+      },
+      "revId": "93e46ad42658fd61104d0c3998ec5c7da2042179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
