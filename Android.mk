@@ -128,7 +128,7 @@ LOCAL_SRC_FILES := \
     recovery.cpp \
     recovery_main.cpp \
     roots.cpp \
-    rotate_logs.cpp \
+    logging.cpp \
 
 LOCAL_MODULE := recovery
 
