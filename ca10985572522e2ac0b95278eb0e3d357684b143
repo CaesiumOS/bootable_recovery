@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0288ee_5c3edf12",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:34:15Z",
+      "side": 1,
+      "message": "alphabetical order",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "ca10985572522e2ac0b95278eb0e3d357684b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ab5438_52427420",
+        "filename": "logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:34:15Z",
+      "side": 1,
+      "message": "move down",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "ca10985572522e2ac0b95278eb0e3d357684b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfdbfe8_4547ec40",
+        "filename": "logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:34:15Z",
+      "side": 1,
+      "message": "If they\u0027re moved into here, they shouldn\u0027t be declared in common.h. As I killed the use of fopen_path() in screen_ui.cpp yesterday (https://android-review.googlesource.com/c/platform/bootable/recovery/+/677406), this function possibly can be removed from common.h.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "ca10985572522e2ac0b95278eb0e3d357684b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91be076e_32acbc65",
+        "filename": "logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:34:15Z",
+      "side": 1,
+      "message": "#include \u003cstddef.h\u003e\n#include \u003csys/types.h\u003e\n\n#include \u003cstring\u003e\n\n#include \u003clog/log_id.h\u003e\n\nAs \u003clog/log_id.h\u003e comes as \"Other libraries\u0027 .h files.\".",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "ca10985572522e2ac0b95278eb0e3d357684b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eac3a58_cba7c719",
+        "filename": "logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:34:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t relate to \"logging\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "ca10985572522e2ac0b95278eb0e3d357684b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
