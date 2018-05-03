@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5af8f974_07cc2e2a",
+        "filename": "device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T19:31:56Z",
+      "side": 1,
+      "message": "ack. the changes should be limited to this cpp file itself since they\u0027re not exposed directly. but i\u0027ll refactor the two (or three after this CL) containers with a separate CL.",
+      "parentUuid": "c0958899_52d12b1d",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cda752d_5762b0a1",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -78,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "872193b3_627c892b",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T19:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cda752d_5762b0a1",
+      "range": {
+        "startLine": 598,
+        "startChar": 34,
+        "endLine": 598,
+        "endChar": 37
+      },
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "346e4b79_17ed08c0",
         "filename": "screen_ui.cpp",
         "patchSetId": 3
@@ -89,6 +131,30 @@
       "writtenOn": "2018-05-03T19:12:17Z",
       "side": 1,
       "message": "Is there a plan to change the caller side too, otherwise the return type change doesn\u0027t seem beneficial as everyone else is using int.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 15,
+        "endLine": 1026,
+        "endChar": 38
+      },
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31c8c08_bd339380",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T19:31:56Z",
+      "side": 1,
+      "message": "who is \"everyone else\"? unless i\u0027ve missed something, all the callers in bootable/recovery have been updated to size_t. since this ShowMenu was recently added, i don\u0027t think there\u0027re external callers yet.",
+      "parentUuid": "346e4b79_17ed08c0",
       "range": {
         "startLine": 1026,
         "startChar": 15,
@@ -148,6 +214,24 @@
       "side": 1,
       "message": "yes, i meant \"why is this safe/correct?\"",
       "parentUuid": "1cfcc73e_ccaf130b",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a2967c_650d6eb1",
+        "filename": "screen_ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T19:31:56Z",
+      "side": 1,
+      "message": "ah now i see your concern - a Menu instance might outlive the headers, right?\n\nalthough it\u0027s safe with the current code (and not a regression from this change), but seems error-prone. because the current Menu is owned by ScreenRecoveryUI (as a std::unique_ptr). PS5 updated to making a copy instead. i can get later CL to move Menu inside ShowMenu.",
+      "parentUuid": "abb076f5_640e7b64",
       "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
