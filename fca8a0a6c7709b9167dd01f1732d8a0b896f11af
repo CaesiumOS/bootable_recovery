@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78d93eb6_1d1d703a",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:18:31Z",
+      "side": 1,
+      "message": "args like \"locale\" will be wrongly reported as invalid",
+      "range": {
+        "startLine": 1068,
+        "startChar": 8,
+        "endLine": 1068,
+        "endChar": 49
+      },
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebab381d_56ccaf1d",
+        "filename": "recovery.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:18:31Z",
+      "side": 1,
+      "message": "#pragma once",
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58227150_9cc5f4ca",
+        "filename": "recovery.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:18:31Z",
+      "side": 1,
+      "message": "we have start_recovery in private/recovery.h (i was trying to expose only to recovery itself, but not included by device-specific codes). it\u0027s fine to use \"recovery.h\", but we should then kill the other one.",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1676ea0_2501b020",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:18:31Z",
+      "side": 1,
+      "message": "are you all these headers are needed? or just a copy/paste from recovery.cpp? e.g. i don\u0027t see a need for \u003cdirent.h\u003e, or \"install.h\".",
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cafa1c8d_01d5dc63",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:18:31Z",
+      "side": 1,
+      "message": "are these changes intentional? it\u0027s reverting the previous clean-ups.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 64
+      },
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb8c823_fddefecd",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T20:18:31Z",
+      "side": 1,
+      "message": "should just pass through the commands",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
