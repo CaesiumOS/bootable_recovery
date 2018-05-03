@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b81b492_a3c9b55e",
+        "filename": "updater_sample/tests/src/com/example/android/systemupdatersample/util/PayloadSpecsTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T06:19:46Z",
+      "side": 1,
+      "message": "bad naming. spell out the full name",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "eafdbf542ef7256212a2d52d94befe0fe3fcf9ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c805840_540e732c",
+        "filename": "updater_sample/tests/src/com/example/android/systemupdatersample/util/PayloadSpecsTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T06:19:46Z",
+      "side": 1,
+      "message": "or `Files.asCharSink(pFile, Charsets.UTF_8).write(PROPERTIES_CONTENTS);`",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 9
+      },
+      "revId": "eafdbf542ef7256212a2d52d94befe0fe3fcf9ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
