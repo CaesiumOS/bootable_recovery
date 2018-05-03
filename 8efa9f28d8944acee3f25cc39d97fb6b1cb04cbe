@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c0958899_52d12b1d",
+        "filename": "device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-03T17:53:44Z",
+      "side": 1,
+      "message": "ah, i didn\u0027t pay attention to why you had this.\n\nhaving two parallel containers is usually a sign that you\u0027re missing a class (in this case, the one that combines an action with a label), but that might be too big a refactoring given the existing callers?",
+      "parentUuid": "4c6f920c_fe962c5d",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cda752d_5762b0a1",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -89,6 +107,24 @@
       "side": 1,
       "message": "It is a reference :) unless you\u0027re thinking about the one below.",
       "parentUuid": "913dc9f6_2ab873d4",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb076f5_640e7b64",
+        "filename": "screen_ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-03T17:53:44Z",
+      "side": 1,
+      "message": "yes, i meant \"why is this safe/correct?\"",
+      "parentUuid": "1cfcc73e_ccaf130b",
       "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
