@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f069822b_a4a130ef",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T04:51:51Z",
+      "side": 1,
+      "message": "Does the following make sense?\n\nIf `ab_install_type` is `STREAMING`, app downloads only the entries in need, as opposed to the entire package, to initiate a streaming update. The `payload.bin` entry, which takes up the majority of the space in an OTA package, will be streamed by update_engine directly. The ZIP entries in such a package need to be saved uncompressed (ZIP_STORED), so that their data can be downloaded directly with the offset and length. As `payload.bin` itself is already in compressed format, the size penalty is marginal.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "015a3f2e8ca9748db6de04f02dab7e2c3a231e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f9a9b3_b5f5c6ad",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T04:51:51Z",
+      "side": 1,
+      "message": "0777",
+      "range": {
+        "startLine": 54,
+        "startChar": 50,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "015a3f2e8ca9748db6de04f02dab7e2c3a231e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0a5a97_dc3b331d",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T04:51:51Z",
+      "side": 1,
+      "message": "android.os.UpdateEngine",
+      "revId": "015a3f2e8ca9748db6de04f02dab7e2c3a231e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52f7573_145b88ab",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T04:51:51Z",
+      "side": 1,
+      "message": "go/java-practices/class-structure",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "015a3f2e8ca9748db6de04f02dab7e2c3a231e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78cadc3_241640b5",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T04:51:51Z",
+      "side": 1,
+      "message": "Use a tag",
+      "range": {
+        "startLine": 160,
+        "startChar": 18,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "015a3f2e8ca9748db6de04f02dab7e2c3a231e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e6536f_73ad86c2",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T04:51:51Z",
+      "side": 1,
+      "message": "nit: easier and consistent to go with a pattern of \"Failed to ...\".",
+      "range": {
+        "startLine": 187,
+        "startChar": 35,
+        "endLine": 187,
+        "endChar": 75
+      },
+      "revId": "015a3f2e8ca9748db6de04f02dab7e2c3a231e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
