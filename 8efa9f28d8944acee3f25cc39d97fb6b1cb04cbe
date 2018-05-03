@@ -235,6 +235,24 @@
       "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389f927a_221c97e3",
+        "filename": "screen_ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-03T20:05:21Z",
+      "side": 1,
+      "message": "yeah, i thought the google style guide explicitly outlawed this, but it doesn\u0027t seem to. i still prefer not to do this without a really good reason though... it\u0027s not like you have millions of these in memory at once, or create and destroy them millions of times.",
+      "parentUuid": "71a2967c_650d6eb1",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
