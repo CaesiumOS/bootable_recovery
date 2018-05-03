@@ -22,6 +22,30 @@
       "revId": "93e46ad42658fd61104d0c3998ec5c7da2042179",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a9208a_c432b71f",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T02:11:46Z",
+      "side": 1,
+      "message": "Hmm seems `git clang-format --style\u003dfile HEAD~1` understands the hint, but `repo upload .` doesn\u0027t.\n\nThe latter expands to `/mnt/aosp/aosp-master/tools/repohooks/tools/clang-format.py --fix --clang-format /mnt/aosp/aosp-master/prebuilts/clang/host/linux-x86/clang-stable/bin/clang-format --git-clang-format /mnt/aosp/aosp-master/prebuilts/clang/host/linux-x86/clang-stable/bin/git-clang-format --commit 2697c8eac4e5566a6963838b0779a2a16118baa3 --style file --extensions c,h,cc,cpp` on my machine, and tries to \"fix\" the lines:\n\n   std::vector\u003cstd::string\u003e instruction \u003d {\n-    locale_selection,\n-    \"Use volume up/down to switch locales and power to exit.\",\n+    locale_selection, \"Use volume up/down to switch locales and power to exit.\",\n   };\n\nMaybe there\u0027s some config issue that leads to the different results. Will check that later since it looks minor.",
+      "parentUuid": "873110a2_831c1a2f",
+      "range": {
+        "startLine": 378,
+        "startChar": 5,
+        "endLine": 378,
+        "endChar": 21
+      },
+      "revId": "93e46ad42658fd61104d0c3998ec5c7da2042179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
