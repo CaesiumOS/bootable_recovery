@@ -113,6 +113,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   explicit ScreenRecoveryUI(bool scrollable_menu);
 
   bool Init(const std::string& locale) override;
+  std::string getLocale() override;
 
   // overall recovery state ("background image")
   void SetBackground(Icon icon) override;
