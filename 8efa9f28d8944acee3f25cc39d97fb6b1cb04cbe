@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4c6f920c_fe962c5d",
+        "filename": "device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T17:42:01Z",
+      "side": 1,
+      "message": "I\u0027m looking for something like below:\n\n```\nstatic const std::vector\u003cstd::string\u003e kMenuItems{\n  \"Reboot system now\",\n  ...\n  \"Power off\"\n};\n\nstatic_assert(kMenuItems.size() \u003d\u003d ...);\n```\n\nHowever clang isn\u0027t happy, as std::vector::size doesn\u0027t give constexpr. arraysize seems to handle actual arrays only (well, seems the right job based on its name...). Since the assertion here looks useful, I\u0027m using this intermediate array as a workaround. Is there a better pattern (or some magic macro) that might fit better?",
+      "parentUuid": "db8b0cae_873d1981",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cda752d_5762b0a1",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -53,6 +71,24 @@
       "writtenOn": "2018-05-03T04:54:20Z",
       "side": 1,
       "message": "a reference rather than a copy?",
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cfcc73e_ccaf130b",
+        "filename": "screen_ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-03T17:42:01Z",
+      "side": 1,
+      "message": "It is a reference :) unless you\u0027re thinking about the one below.",
+      "parentUuid": "913dc9f6_2ab873d4",
       "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
