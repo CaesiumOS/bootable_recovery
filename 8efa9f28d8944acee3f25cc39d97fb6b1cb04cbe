@@ -78,6 +78,29 @@
     },
     {
       "key": {
+        "uuid": "346e4b79_17ed08c0",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-03T19:12:17Z",
+      "side": 1,
+      "message": "Is there a plan to change the caller side too, otherwise the return type change doesn\u0027t seem beneficial as everyone else is using int.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 15,
+        "endLine": 1026,
+        "endChar": 38
+      },
+      "revId": "8efa9f28d8944acee3f25cc39d97fb6b1cb04cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "913dc9f6_2ab873d4",
         "filename": "screen_ui.h",
         "patchSetId": 3
