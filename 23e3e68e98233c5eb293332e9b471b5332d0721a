@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd3b7bc_f5c0c116",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T19:50:14Z",
+      "side": 1,
+      "message": "nit: alphabetical order\n\nand same below at L120",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dcfafd8_57e3da8e",
+        "filename": "logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T19:50:14Z",
+      "side": 1,
+      "message": "nit: Mark fopen_path as static. Use the comment from common.h (before the change).",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 55
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c569e3a1_1e343775",
+        "filename": "logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T19:50:14Z",
+      "side": 1,
+      "message": "this is in otautil/dirutil.h. probably you wanted that instead of otautil/sysutil.h?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4f842e_fb533a83",
+        "filename": "logging.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T19:50:14Z",
+      "side": 1,
+      "message": "nit: reset_tmplog_offset() might be more accurate",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de9887c_f709235c",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T19:50:14Z",
+      "side": 1,
+      "message": "no longer needed",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b724b1_47703cd0",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T19:50:14Z",
+      "side": 1,
+      "message": "these two can be killed?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 76
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
