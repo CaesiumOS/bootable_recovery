@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79c8e4ac_c8d11a1a",
+        "filename": "otautil/include/otautil/sysutil.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-04T15:12:18Z",
+      "side": 1,
+      "message": "(or you could make reboot add that automatically, if it _never_ makes sense to not start with \"reboot,\". if `command` defaults to \"\", callers would become `reboot()` or `reboot(\"recovery\")`. alternatively, you could just have explicit reboot and reboot_recovery functions and hide the magic strings completely.)",
+      "range": {
+        "startLine": 53,
+        "startChar": 88,
+        "endLine": 54,
+        "endChar": 79
+      },
+      "revId": "2c52639d01cb2ff9f0a805e0dda72d39a5487d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
