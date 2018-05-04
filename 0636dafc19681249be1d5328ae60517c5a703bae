@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45df5be0_9458064f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-04T18:17:24Z",
+      "side": 1,
+      "message": "We can remove the global locale. ui is used in a lot more places and while I could pass a device around to every function that uses it, I\u0027m not sure that\u0027s the best way. Many of those functions just print to the ui anyway, so they could LOG instead. Changing these should probably be a later patch",
+      "parentUuid": "9cf8590c_f9768d9e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "0636dafc19681249be1d5328ae60517c5a703bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0c4e3ba_757bf5d5",
         "filename": "screen_ui.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0636dafc19681249be1d5328ae60517c5a703bae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfdee6b2_631995a5",
+        "filename": "screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-04T18:17:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c4e3ba_757bf5d5",
+      "range": {
+        "startLine": 116,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "0636dafc19681249be1d5328ae60517c5a703bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
