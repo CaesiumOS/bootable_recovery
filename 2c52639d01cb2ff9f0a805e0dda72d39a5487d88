@@ -22,6 +22,30 @@
       "revId": "2c52639d01cb2ff9f0a805e0dda72d39a5487d88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da6afb9_f1ce239f",
+        "filename": "otautil/include/otautil/sysutil.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T17:26:04Z",
+      "side": 1,
+      "message": "Ack. yeah, makes sense! i was thinking about adding a CHECK when writing the comment. But supporting `reboot()` would make caller\u0027s life much easier. will address that in follow-ups.",
+      "parentUuid": "79c8e4ac_c8d11a1a",
+      "range": {
+        "startLine": 53,
+        "startChar": 88,
+        "endLine": 54,
+        "endChar": 79
+      },
+      "revId": "2c52639d01cb2ff9f0a805e0dda72d39a5487d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
