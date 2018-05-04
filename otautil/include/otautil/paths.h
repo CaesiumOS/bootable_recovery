@@ -16,7 +16,6 @@
 
 #ifndef _OTAUTIL_PATHS_H_
 #define _OTAUTIL_PATHS_H_
-
 #include <string>
 
 #include <android-base/macros.h>
@@ -46,6 +45,13 @@ class Paths {
   }
   void set_last_command_file(const std::string& last_command_file) {
     last_command_file_ = last_command_file;
+  }
+
+  std::string resource_dir() const {
+    return resource_dir_;
+  }
+  void set_resource_dir(const std::string& resource_dir) {
+    resource_dir_ = resource_dir;
   }
 
   std::string stash_directory_base() const {
@@ -84,6 +90,9 @@ class Paths {
 
   // Path to the last command file.
   std::string last_command_file_;
+
+  // Path to the resource dir;
+  std::string resource_dir_;
 
   // Path to the base directory to write stashes during update.
   std::string stash_directory_base_;
