@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "3767f159_af820fbc",
+        "filename": "common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T20:01:54Z",
+      "side": 1,
+      "message": "also forward declare `struct selabel_handle` in this header",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8dcfafd8_57e3da8e",
         "filename": "logging.cpp",
         "patchSetId": 4
