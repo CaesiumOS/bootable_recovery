@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3614df36_fe71e287",
+        "filename": "logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-04T20:46:07Z",
+      "side": 1,
+      "message": "reset_tmplog_offset",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "ca896ec84baffacc379addbb59884a9c957a2532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
