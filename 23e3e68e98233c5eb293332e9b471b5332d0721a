@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50898818_f335be96",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-04T20:36:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd3b7bc_f5c0c116",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "23e3e68e98233c5eb293332e9b471b5332d0721a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3767f159_af820fbc",
         "filename": "common.h",
         "patchSetId": 4
