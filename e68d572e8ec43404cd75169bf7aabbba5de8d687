@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "219c710a_a6f13549",
+        "filename": "recovery.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-05T17:06:23Z",
+      "side": 1,
+      "message": "The passed parameter looks unneeded. Since it\u0027s not due to this CL, I can clean up in a follow-up.",
+      "range": {
+        "startLine": 900,
+        "startChar": 45,
+        "endLine": 900,
+        "endChar": 67
+      },
+      "revId": "e68d572e8ec43404cd75169bf7aabbba5de8d687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
