@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2450bb2_5f079150",
+        "filename": "recovery.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-07T18:04:12Z",
+      "side": 0,
+      "message": "removing these lines conflicts with a change to the health hal import. I\u0027m going to upload a merge resolution to master, then we can submit this",
+      "revId": "420f7f8df45b16aa984396270419cacf11baeab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
