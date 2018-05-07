@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "0f3e05e3_1faf1b48",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/services/PrepareStreamingService.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-07T22:08:22Z",
+      "side": 1,
+      "message": "Same as below.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "818ac13b47a7b9bd1dd2f2499a30ba4da312b4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f18717_cde0fe7e",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/services/PrepareStreamingService.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-07T22:08:22Z",
+      "side": 1,
+      "message": "Handle this as a failure result rather than RuntimeException ?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "818ac13b47a7b9bd1dd2f2499a30ba4da312b4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de8ee5b_0d38b01e",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-07T22:08:22Z",
+      "side": 1,
+      "message": "log or toast instead of exception ?",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 97
+      },
+      "revId": "818ac13b47a7b9bd1dd2f2499a30ba4da312b4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d11428b7_082da5e2",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/util/UpdateConfigs.java",
         "patchSetId": 16
