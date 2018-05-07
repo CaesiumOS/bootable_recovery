@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "235301f2_775cd0da",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "Put this as part of the command line\n\n$ PYTHON\u003d... ./tools/create_test_ota.py ...",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "e69bc69cdf601c7545ca386f7d6dfadf5eaf27e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf46d43a_b938ef20",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "This is done automatically after source and lunch",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "e69bc69cdf601c7545ca386f7d6dfadf5eaf27e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66bc873_92b1d762",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "built",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "e69bc69cdf601c7545ca386f7d6dfadf5eaf27e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1aa25af_4d055c30",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "Use full path? (bootable/../create_test_ota.py)",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "e69bc69cdf601c7545ca386f7d6dfadf5eaf27e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18db3a11_b6afbb5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "Is it only needed for test purpose (i.e. as the testcase of SystemUpdaterSample itself), or to demo the sample?",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "a2f7efb3d5aab3649a47b54ab71bce408cc2be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ccc44e_ae5a4d14",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "create_test_package or create_test_ota_package?",
+      "revId": "a2f7efb3d5aab3649a47b54ab71bce408cc2be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c93bfa_16116548",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "a2f7efb3d5aab3649a47b54ab71bce408cc2be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f73ed7_8fdc714c",
+        "filename": "updater_sample/tools/create_test_ota.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T16:59:37Z",
+      "side": 1,
+      "message": "nit: .\"\"\"",
+      "range": {
+        "startLine": 88,
+        "startChar": 72,
+        "endLine": 88,
+        "endChar": 75
+      },
+      "revId": "a2f7efb3d5aab3649a47b54ab71bce408cc2be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
