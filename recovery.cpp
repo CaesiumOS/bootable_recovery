@@ -964,6 +964,11 @@ static void log_failure_code(ErrorCode code, const std::string& update_package) 
 }
 
 Device::BuiltinAction start_recovery(Device* device, const std::vector<std::string>& args) {
+  std::vector<std::string> title_lines =
+      android::base::Split(android::base::GetProperty("ro.bootimage.build.fingerprint", ""), ":");
+  title_lines.insert(std::begin(title_lines), "Android Recovery");
+  device->GetUI()->SetTitle(title_lines);
+
   std::vector<char*> args_to_parse(args.size());
   std::transform(args.cbegin(), args.cend(), args_to_parse.begin(),
                  [](const std::string& arg) { return const_cast<char*>(arg.c_str()); });
