@@ -62,6 +62,7 @@ static constexpr const char* CACHE_ROOT = "/cache";
 
 bool has_cache = false;
 
+int kmsg_fd = -1;
 RecoveryUI* ui = nullptr;
 struct selabel_handle* sehandle;
 
@@ -74,6 +75,7 @@ static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity s
   } else {
     fprintf(stdout, "%c:%s\n", log_characters[severity], message);
   }
+  dprintf(kmsg_fd, "%c:%s\n", log_characters[severity], message);
 }
 
 // command line args come from, in decreasing precedence:
@@ -252,6 +254,8 @@ static void redirect_stdio(const char* filename) {
 }
 
 int main(int argc, char** argv) {
+  kmsg_fd = open("/dev/kmsg", O_WRONLY);
+
   // We don't have logcat yet under recovery; so we'll print error on screen and log to stdout
   // (which is redirected to recovery.log) as we used to do.
   android::base::InitLogging(argv, &UiLogger);
