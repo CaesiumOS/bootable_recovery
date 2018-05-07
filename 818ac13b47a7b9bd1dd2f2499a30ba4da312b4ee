@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d11428b7_082da5e2",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/util/UpdateConfigs.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-07T22:03:58Z",
+      "side": 1,
+      "message": "Don\u0027t think this should belong to UpdateConfigs since it\u0027s related to parsing configs.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "818ac13b47a7b9bd1dd2f2499a30ba4da312b4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2989332f_b27a9879",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/util/UpdateConfigs.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-07T22:03:58Z",
+      "side": 1,
+      "message": "Probably too late but \"PackageFile\" is probably a better name ?",
+      "range": {
+        "startLine": 106,
+        "startChar": 31,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "818ac13b47a7b9bd1dd2f2499a30ba4da312b4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
