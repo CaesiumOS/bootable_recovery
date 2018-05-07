@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c96a9d7_df161c91",
+        "filename": "updater_sample/tools/create_test_ota_package.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T23:21:37Z",
+      "side": 1,
+      "message": "(a) use \"build/make/tools/releasetools\" instead;\n\n(b) merge into one line that avoids exporting permanently? \n\n$ PYTHONPATH\u003d... b/r/u/t/create_test_ota_package.py ...",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 95
+      },
+      "revId": "9ac43bf6679bd82448ea1d1327429492881dc378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae374b5_63fcdb8c",
+        "filename": "updater_sample/tools/create_test_ota_package.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-07T23:21:37Z",
+      "side": 1,
+      "message": "Read ANDROID_BUILD_TOP from os.environ and make the life easier, in particular after having the requirement at L20.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "9ac43bf6679bd82448ea1d1327429492881dc378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
