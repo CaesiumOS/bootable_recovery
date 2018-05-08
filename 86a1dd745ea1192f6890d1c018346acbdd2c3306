@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd183c66_99938c25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1108565
+      },
+      "writtenOn": "2018-05-08T05:08:40Z",
+      "side": 1,
+      "message": "why do we _have to_ do this for our purposes? If not, skip? unless, tbao@ is looking forward to this happening :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "86a1dd745ea1192f6890d1c018346acbdd2c3306",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
