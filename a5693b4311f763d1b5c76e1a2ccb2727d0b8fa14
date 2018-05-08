@@ -22,6 +22,30 @@
       "revId": "a5693b4311f763d1b5c76e1a2ccb2727d0b8fa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5cbc01_793dd97a",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1108565
+      },
+      "writtenOn": "2018-05-08T05:07:15Z",
+      "side": 1,
+      "message": "However, it is indeed useful to see them on the console as things are happening, unless there are other ways to get this live anyway. May be this can be configurable (not sure if recovery has those either)",
+      "parentUuid": "b9ed5fa9_1958057c",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "a5693b4311f763d1b5c76e1a2ccb2727d0b8fa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
