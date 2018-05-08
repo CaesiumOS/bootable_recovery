@@ -22,6 +22,30 @@
       "revId": "1743b2d75f0c127873a949f77c34ac004e40a3f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e449f1_f148899d",
+        "filename": "updater_sample/tools/gen_update_config.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-08T15:18:41Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "25f1903a_02a90411",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 42
+      },
+      "revId": "1743b2d75f0c127873a949f77c34ac004e40a3f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
