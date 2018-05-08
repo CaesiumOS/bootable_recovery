@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9ed5fa9_1958057c",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-08T01:32:22Z",
+      "side": 1,
+      "message": "This would dump every single line to kmsg? I don\u0027t think we need that for OTA logs in general, as we\u0027re already (mostly) writing persistent logs on disk.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "a5693b4311f763d1b5c76e1a2ccb2727d0b8fa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
