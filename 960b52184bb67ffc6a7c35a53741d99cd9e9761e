@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d4eb630_6c7a4ee0",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-08T16:42:14Z",
+      "side": 1,
+      "message": "nit:redundant",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 51
+      },
+      "revId": "960b52184bb67ffc6a7c35a53741d99cd9e9761e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
