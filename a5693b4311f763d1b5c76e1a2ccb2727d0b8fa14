@@ -46,6 +46,30 @@
       "revId": "a5693b4311f763d1b5c76e1a2ccb2727d0b8fa14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88e599c_48c444ad",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-08T18:26:42Z",
+      "side": 1,
+      "message": "I would like to have every single line in fastboot mode since it wouldn\u0027t be very convenient to have to look up logs after a flash. For recovery, we can either turn this off or cap it to a certain severity",
+      "parentUuid": "af5cbc01_793dd97a",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "a5693b4311f763d1b5c76e1a2ccb2727d0b8fa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
