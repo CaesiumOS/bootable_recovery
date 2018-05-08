@@ -22,6 +22,30 @@
       "revId": "86a1dd745ea1192f6890d1c018346acbdd2c3306",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1d5263_270a9515",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-08T18:28:09Z",
+      "side": 1,
+      "message": "Having a screen helps to switch modes if USB isn\u0027t working. Its not much effort since it builds on top of recovery code and its already done anyway so I\u0027d really rather not skip it",
+      "parentUuid": "cd183c66_99938c25",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "86a1dd745ea1192f6890d1c018346acbdd2c3306",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
