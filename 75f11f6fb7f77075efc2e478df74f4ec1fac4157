@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "897b0faf_554c3e99",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-09T19:13:34Z",
+      "side": 1,
+      "message": "it seems weird that the text above this includes kMarginWidth, and the text actually in the menu does, but the menu header doesn\u0027t?",
+      "revId": "75f11f6fb7f77075efc2e478df74f4ec1fac4157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
