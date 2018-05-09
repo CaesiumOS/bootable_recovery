@@ -60,6 +60,14 @@ purpose only.
 5. Add update config files.
 6. Push OTA packages to the device.
 
+## Let UpdateEngine to send HTTP headers
+
+If the OTA package server requires some HTTP headers
+to be present, UpdateEngine allows sending certain HTTP headers.
+`android.os.UpdateEngine#applyPayload` contains information on
+which HTTP headers can be sent. This sample app demonstrated
+sending `Authorization` and `User-Agent` while performing streaming
+A/B update.
 
 ## Development
 
@@ -72,12 +80,12 @@ purpose only.
 - [x] Prepare streaming update (partially downloading package)
 - [x] Add applying streaming update
 - [x] Add stop/reset the update
+- [x] Add demo for passing HTTP headers to `UpdateEngine#applyPayload`
 - [ ] Add tests for `MainActivity`
-- [ ] Verify system partition checksum for package
 - [ ] HAL compatibility check
 - [ ] Change partition demo
+- [ ] Verify system partition checksum for package
 - [ ] Add non-A/B updates demo
-- [ ] Add docs for passing HTTP headers to `UpdateEngine#applyPayload`
 
 
 ## Running tests
