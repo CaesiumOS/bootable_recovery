@@ -1184,6 +1184,10 @@ int start_recovery(int argc, char** argv) {
   }
   device->SetUI(ui);
 
+  if (!has_cache) {
+    device->RemoveMenuItemForAction(Device::WIPE_CACHE);
+  }
+
   // Set background string to "installing security update" for security update,
   // otherwise set it to "installing system update".
   ui->SetSystemUpdateText(security_update);
