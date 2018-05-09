@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "976061b7_ba3075dc",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-09T04:37:12Z",
+      "side": 1,
+      "message": "(sorry wasn\u0027t clear earlier)\n\nBetween giving false alarms on invalid \"--locale\"/\"-t\" and silently ignoring unrecognized options, the latter looks worse. How about keeping the OPTIONS in this file as before, but handling \"--locale\"/\"-t\" as no-op? Then we can keep logging on unrecognized options.",
+      "parentUuid": "6d877a4b_14a54271",
+      "range": {
+        "startLine": 1068,
+        "startChar": 8,
+        "endLine": 1068,
+        "endChar": 49
+      },
+      "revId": "fca8a0a6c7709b9167dd01f1732d8a0b896f11af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebab381d_56ccaf1d",
         "filename": "recovery.h",
         "patchSetId": 1
