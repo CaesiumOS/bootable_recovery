@@ -16,6 +16,24 @@
       "revId": "75f11f6fb7f77075efc2e478df74f4ec1fac4157",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2aa7aa5_2ed1a069",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-09T19:18:15Z",
+      "side": 1,
+      "message": "That was the old (but correct) behavior; or we can change the wrapper function to take into account the indent when it calculates the chars per line.",
+      "parentUuid": "897b0faf_554c3e99",
+      "revId": "75f11f6fb7f77075efc2e478df74f4ec1fac4157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
