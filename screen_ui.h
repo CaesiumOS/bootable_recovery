@@ -272,7 +272,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   // An alternate text screen, swapped with 'text_' when we're viewing a log file.
   char** file_viewer_text_;
 
-  pthread_t progress_thread_;
+  std::thread progress_thread_;
 
   // Number of intro frames and loop frames in the animation.
   size_t intro_frames;
