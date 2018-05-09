@@ -27,6 +27,8 @@
 
 #include <functional>
 
+#include <android-base/logging.h>
+
 #include "minui/minui.h"
 
 #define MAX_DEVICES 16
