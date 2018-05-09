@@ -538,7 +538,8 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
     // Draw menu header.
     SetColor(HEADER);
     if (!menu_->scrollable()) {
-      y += DrawWrappedTextLines(x, y, menu_->text_headers());
+      // Ignore kMenuIndent, which is not taken into account when computing text_cols_.
+      y += DrawWrappedTextLines(kMarginWidth, y, menu_->text_headers());
     } else {
       y += DrawTextLines(x, y, menu_->text_headers());
       // Show the current menu item number in relation to total number if items don't fit on the
