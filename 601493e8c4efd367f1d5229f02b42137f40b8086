@@ -94,6 +94,30 @@
       "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02021276_5e1aa0e6",
+        "filename": ".clang-format",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-05-10T20:37:44Z",
+      "side": 1,
+      "message": "It\u0027s not really a huge problem that you need to fix ASAP, though it would be appreciated.  It\u0027s just structured bindings that I\u0027ve been needing to work around and that\u0027s happened since forever so I\u0027m pretty used to it.",
+      "parentUuid": "efe2704a_6948e75c",
+      "range": {
+        "startLine": 23,
+        "startChar": 59,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
