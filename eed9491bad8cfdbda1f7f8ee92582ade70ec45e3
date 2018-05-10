@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f61a402_769b0627",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88bd51e0_e3575345",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21a79124_c9c3d62c",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "773a1037_fdb68420",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "Sorry, mistake on my part. Changing it to 2 and putting these things in a forloop to check for NUM_PLANES",
+      "parentUuid": "43c633ae_cf10cd56",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e90c7bc9_a067ea09",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2018-04-26T21:45:43Z",
       "side": 1,
       "message": "may not always need to populate 2 planes. And should confirm that there are enough planes available first.",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17c0926_aed4f0d1",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "I\u0027ll put it in a forloop to address NUM_PLANES. As far as confirmation, in Init I get the planes and check whether the planes are valid. Is there anything else I\u0027m forgetting to verify?",
+      "parentUuid": "e90c7bc9_a067ea09",
       "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -106,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "ee35e072_58b86e6f",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f66fa1_b84e4a77",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d4e6020_40eed0ab",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -117,6 +189,30 @@
       "writtenOn": "2018-04-26T21:45:43Z",
       "side": 1,
       "message": "would it make sense to get this as argument to avoid dereferencing multiple times",
+      "range": {
+        "startLine": 568,
+        "startChar": 41,
+        "endLine": 568,
+        "endChar": 77
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66f8889_15fa791d",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "I can pass this in, but if it\u0027s already a member function, is it better to use that?",
+      "parentUuid": "2d4e6020_40eed0ab",
       "range": {
         "startLine": 568,
         "startChar": 41,
@@ -146,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "c69dc148_16a87750",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec37850_bcd89c05",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ca1e944_7da64a38",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -169,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "67e1119a_5fea78a7",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "AtomicCommit is called in Blank and UpdatePlaneFB. Do you still think it\u0027s better to have a helper function call and return an int?",
+      "parentUuid": "8ca1e944_7da64a38",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 54
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "022b5f90_921db907",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -180,6 +318,30 @@
       "writtenOn": "2018-04-26T21:45:43Z",
       "side": 1,
       "message": "nit, population all properties when all you need are a few seems overkill but don\u0027t feel too strongly on this",
+      "range": {
+        "startLine": 728,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 76
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0c567d_b72c67af",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure if there\u0027s a way to specify which properties to get.",
+      "parentUuid": "022b5f90_921db907",
       "range": {
         "startLine": 728,
         "startChar": 0,
@@ -226,6 +388,24 @@
     },
     {
       "key": {
+        "uuid": "210b868e_d469ce93",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "Done, I\u0027ve made it local to UpdatePlaneFB and Blank. It\u0027ll just pass it to functions that require now. Thank you!",
+      "parentUuid": "acb2d5fd_34753646",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "965165f3_ae187fc7",
         "filename": "minui/graphics_drm.h",
         "patchSetId": 1
@@ -240,6 +420,24 @@
       "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffee216_b14d99ec",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965165f3_ae187fc7",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

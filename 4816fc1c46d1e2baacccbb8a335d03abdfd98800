@@ -16,6 +16,24 @@
       "revId": "4816fc1c46d1e2baacccbb8a335d03abdfd98800",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24731a0d_d2ccd853",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1311542
+      },
+      "writtenOn": "2018-05-10T22:01:25Z",
+      "side": 0,
+      "message": "I can move it back. Sorry! I just got feedback that static should come before member funcs so I thought I\u0027d move them all. I will move these back and just put my static functions up top.",
+      "parentUuid": "a3fdb8f9_01c174d1",
+      "revId": "4816fc1c46d1e2baacccbb8a335d03abdfd98800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
