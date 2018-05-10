@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6850d2bd_0aca08de",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-10T21:47:59Z",
+      "side": 1,
+      "message": "Sure, the design doc contains word \"HAL\", so I wanted to include it.\n\nNow I\u0027ve added link to documentation for clarity",
+      "parentUuid": "95966260_332eb040",
+      "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5357d522_fa423186",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateConfig.java",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e88be996_38ce6ab1",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateConfig.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-10T21:47:59Z",
+      "side": 1,
+      "message": "done in separate CL",
+      "parentUuid": "5357d522_fa423186",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaffa1cf_4ec73faa",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/services/PrepareStreamingService.java",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c629773_30606407",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/services/PrepareStreamingService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-10T21:47:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "eaffa1cf_4ec73faa",
+      "range": {
+        "startLine": 207,
+        "startChar": 16,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
