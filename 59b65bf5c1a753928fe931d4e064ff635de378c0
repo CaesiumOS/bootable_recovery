@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b0751fa_b8549f04",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-10T00:34:31Z",
+      "side": 1,
+      "message": "You mean instead of \"send\"?",
+      "parentUuid": "c632279d_76c1303d",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "59b65bf5c1a753928fe931d4e064ff635de378c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b133b069_000939fd",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "02abd433_4e141629",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-10T00:34:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b133b069_000939fd",
+      "range": {
+        "startLine": 55,
+        "startChar": 68,
+        "endLine": 55,
+        "endChar": 79
+      },
+      "revId": "59b65bf5c1a753928fe931d4e064ff635de378c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb88aace_9fd1608b",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "59b65bf5c1a753928fe931d4e064ff635de378c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd30c49d_56b14f19",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-10T00:34:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb88aace_9fd1608b",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 88
+      },
+      "revId": "59b65bf5c1a753928fe931d4e064ff635de378c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
