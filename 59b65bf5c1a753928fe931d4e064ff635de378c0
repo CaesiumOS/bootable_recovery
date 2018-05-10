@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a177df2d_e77086c9",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-10T04:28:26Z",
+      "side": 1,
+      "message": "yeah, the description in PS7 also works for me",
+      "parentUuid": "9b0751fa_b8549f04",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "59b65bf5c1a753928fe931d4e064ff635de378c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b133b069_000939fd",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
         "patchSetId": 6
