@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5982d0c2_f47fe027",
+        "filename": ".clang-format",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-10T20:26:12Z",
+      "side": 1,
+      "message": "i seem to remember arguments about this. i\u0027m not sure what the approved way to say \"the currently used clang\" is...",
+      "range": {
+        "startLine": 23,
+        "startChar": 59,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
