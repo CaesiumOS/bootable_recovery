@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95966260_332eb040",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-10T19:02:06Z",
+      "side": 1,
+      "message": "The check includes HAL compatibility, but not all for that (https://source.android.com/devices/architecture/vintf/match-rules has other items being checked).\n\nJust call it package compatibility check?",
+      "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5357d522_fa423186",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateConfig.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-10T19:02:06Z",
+      "side": 1,
+      "message": "nit: ideally the changes in this file should go with a separate CL",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaffa1cf_4ec73faa",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/services/PrepareStreamingService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-10T19:02:06Z",
+      "side": 1,
+      "message": "e?",
+      "range": {
+        "startLine": 207,
+        "startChar": 16,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "65d3243d7c88f4d2fe5f441294c8974845bd3e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
