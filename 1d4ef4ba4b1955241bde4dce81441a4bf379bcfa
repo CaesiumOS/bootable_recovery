@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edcec0b8_c5ac634b",
+        "filename": "device.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-10T19:22:04Z",
+      "side": 0,
+      "message": "makes more sense to move the UI-\u003einit(locale) to makedevice()...But that involves more change in the device specific codes.",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 77
+      },
+      "revId": "1d4ef4ba4b1955241bde4dce81441a4bf379bcfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
