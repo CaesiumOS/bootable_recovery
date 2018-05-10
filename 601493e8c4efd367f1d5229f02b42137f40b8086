@@ -46,6 +46,30 @@
       "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "056022fe_1c44a3d6",
+        "filename": ".clang-format",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-05-10T20:30:32Z",
+      "side": 1,
+      "message": "I think this is fine.  I\u0027m just rooting for this version to be updated, since this version doesn\u0027t handled structured bindings and I use them super often.\n\nI can\u0027t think of a better place, but it seems that this PSA could be placed in a more generic location since it applies to all .clang-format in the tree.",
+      "parentUuid": "5982d0c2_f47fe027",
+      "range": {
+        "startLine": 23,
+        "startChar": 59,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
