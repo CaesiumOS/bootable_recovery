@@ -22,6 +22,30 @@
       "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9badd02e_c9c9eed7",
+        "filename": ".clang-format",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2018-05-10T20:29:48Z",
+      "side": 1,
+      "message": "clang-stable is the one that repo-hooks will continue using, so this is preferred. That said, I do plan to update the one in clang-stable to match what aosp/master is using now in build/soong. It is very unfortunate that repo-hooks doesn\u0027t actually look up the proper version using build/soong instead.",
+      "parentUuid": "5982d0c2_f47fe027",
+      "range": {
+        "startLine": 23,
+        "startChar": 59,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "601493e8c4efd367f1d5229f02b42137f40b8086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
