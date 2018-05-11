@@ -92,7 +92,8 @@ LOCAL_SRC_FILES := \
     component/verifier_test.cpp
 
 LOCAL_SHARED_LIBRARIES := \
-    libhidlbase
+    libhidlbase \
+    libprotobuf-cpp-lite
 
 # libapplypatch, libapplypatch_modes, libimgdiff, libimgpatch.
 libapplypatch_static_libraries := \
