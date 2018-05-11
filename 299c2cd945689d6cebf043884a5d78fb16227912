@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85fe3044_2c6c3d68",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-11T16:23:59Z",
+      "side": 1,
+      "message": "Rename it to uiHideSwitchSlotInfo",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 252,
+        "endChar": 25
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
