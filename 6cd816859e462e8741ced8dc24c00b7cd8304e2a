@@ -46,6 +46,30 @@
       "revId": "6cd816859e462e8741ced8dc24c00b7cd8304e2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8960227c_00a18d57",
+        "filename": "tests/unit/screen_ui_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-11T17:55:35Z",
+      "side": 1,
+      "message": "d\u0027oh!",
+      "parentUuid": "5361cb24_ae96c0c7",
+      "range": {
+        "startLine": 258,
+        "startChar": 48,
+        "endLine": 258,
+        "endChar": 53
+      },
+      "revId": "6cd816859e462e8741ced8dc24c00b7cd8304e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
