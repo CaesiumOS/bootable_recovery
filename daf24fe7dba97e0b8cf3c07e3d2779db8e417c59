@@ -22,6 +22,30 @@
       "revId": "daf24fe7dba97e0b8cf3c07e3d2779db8e417c59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a802c8e5_4d2d46ef",
+        "filename": "device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T02:00:27Z",
+      "side": 1,
+      "message": "did you mean always doing that (by keeping a full menu), or only on invalid request?\n\n(L58 used a wrong variable. I meant to assert !g_menu_actions.empty() instead.)",
+      "parentUuid": "4c8d45cb_b0ce7d1f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "daf24fe7dba97e0b8cf3c07e3d2779db8e417c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
