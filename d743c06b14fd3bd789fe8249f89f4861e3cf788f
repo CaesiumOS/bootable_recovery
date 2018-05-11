@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f9c5754_f7c7ad14",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-05-11T18:28:49Z",
+      "side": 1,
+      "message": "carrying forward comment, since you don\u0027t always need to allocate 2 planes. Would be better to do this dynamically such as:\n\n  num_planes \u003d main_monitor_crtc-\u003emode.hdisplay \u003e MAX_PLANE_WIDTH ? 2 : 1;",
+      "revId": "d743c06b14fd3bd789fe8249f89f4861e3cf788f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

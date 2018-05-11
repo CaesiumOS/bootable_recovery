@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "14201528_6a13ba48",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-05-11T18:28:49Z",
+      "side": 1,
+      "message": "I meant you only need to populate 2 planes if there is a need. That is, only if the resolution is greater than what can be supported by a single plane (i.e. \u003e 1080p?)",
+      "parentUuid": "d17c0926_aed4f0d1",
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5966fbc_3e258de4",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -225,6 +243,30 @@
     },
     {
       "key": {
+        "uuid": "1923988b_5c792ba3",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-05-11T18:28:49Z",
+      "side": 1,
+      "message": "It\u0027s good practice to try to make functions reentrant by instead of relying on global variables. In this particular case may not be an issue because it\u0027s single threaded but it also makes code easier to read and test if need be",
+      "parentUuid": "c66f8889_15fa791d",
+      "range": {
+        "startLine": 568,
+        "startChar": 41,
+        "endLine": 568,
+        "endChar": 77
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ec37850_bcd89c05",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -295,6 +337,30 @@
       "side": 1,
       "message": "AtomicCommit is called in Blank and UpdatePlaneFB. Do you still think it\u0027s better to have a helper function call and return an int?",
       "parentUuid": "8ca1e944_7da64a38",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 54
+      },
+      "revId": "eed9491bad8cfdbda1f7f8ee92582ade70ec45e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3fadb6a_9c83de77",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2018-05-11T18:28:49Z",
+      "side": 1,
+      "message": "It\u0027s also called in DisableNonMainCrtcs, but that\u0027s fine it would only make sense if you\u0027re doing more than just calling drmModeAtomicCommit",
+      "parentUuid": "67e1119a_5fea78a7",
       "range": {
         "startLine": 574,
         "startChar": 0,
