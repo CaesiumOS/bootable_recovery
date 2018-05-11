@@ -70,6 +70,30 @@
       "revId": "daf24fe7dba97e0b8cf3c07e3d2779db8e417c59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df8b720_7348546b",
+        "filename": "device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T04:26:14Z",
+      "side": 1,
+      "message": "(PS3 corrected the CHECK at L58.)\n\nAt least for \"wipe /cache\" and \"apply from sdcard\", it would just give a similar message (if we keep the menu entries, but without making additional code change). Because it will try to find /cache or /sdcard in fstab on invoking the item, then shows the error on screen.\n\nI\u0027m leaning towards hiding those unusable entries though, as some people are still thinking \"wiping /cache partition\" could solve their booting issues (even for Pixel devices!). Or even worse, they could take that \"No /cache partition found\" message as a culprit.\n\n(Internally we once had b/34801448 requested. I\u0027m thinking about hiding that entry very similarly, based on the presence of /sdcard in fstab.)",
+      "parentUuid": "4e32d9f3_b268fa84",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "daf24fe7dba97e0b8cf3c07e3d2779db8e417c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
