@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e3fcb450_f68ab2cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T23:13:31Z",
+      "side": 1,
+      "message": "This sounds a bit misleading - it\u0027s only one-time switch, as opposed to allowing user to switch back and forth.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142f99ba_145cfb18",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T23:13:31Z",
+      "side": 1,
+      "message": "\"Change partition\" is not a good name, as this is about setting active slot. Call it \"Deferred slot switch\" or \"Postponed slot switch\"?",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85fe3044_2c6c3d68",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
         "patchSetId": 2
@@ -18,6 +64,98 @@
         "startChar": 8,
         "endLine": 252,
         "endChar": 25
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c95eb6f_017470c6",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T23:13:31Z",
+      "side": 1,
+      "message": "Can we make this optional based on UpdateConfig?",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 91
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34c09fd6_18102342",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T23:13:31Z",
+      "side": 1,
+      "message": "Sets the new slot that has the updated partitions as the active slot, which device will boot into next time.",
+      "range": {
+        "startLine": 391,
+        "startChar": 7,
+        "endLine": 391,
+        "endChar": 76
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d44173_b08c3486",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T23:13:31Z",
+      "side": 1,
+      "message": "This is inaccurate. The filesystem checksum verification is mandatory. It\u0027s the config\u0027d post-install hooks (https://source.android.com/devices/tech/ota/ab/#post-installation) that get skipped.",
+      "range": {
+        "startLine": 404,
+        "startChar": 11,
+        "endLine": 404,
+        "endChar": 91
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4cb829_283a0072",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/util/UpdateEngineProperties.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-11T23:13:31Z",
+      "side": 1,
+      "message": "Use \"skip\" instead of \"disable\".",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 60
       },
       "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
