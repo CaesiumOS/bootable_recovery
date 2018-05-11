@@ -14,23 +14,64 @@
  * limitations under the License.
  */
 
-#include <string>
+#include <update_verifier/update_verifier.h>
+
+#include <unordered_map>
+#include <vector>
 
 #include <android-base/file.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android-base/test_utils.h>
+#include <google/protobuf/repeated_field.h>
 #include <gtest/gtest.h>
-#include <update_verifier/update_verifier.h>
+
+#include "care_map.pb.h"
 
 class UpdateVerifierTest : public ::testing::Test {
  protected:
   void SetUp() override {
     std::string verity_mode = android::base::GetProperty("ro.boot.veritymode", "");
     verity_supported = android::base::EqualsIgnoreCase(verity_mode, "enforcing");
+
+    care_map_prefix = std::string(temp_dir.path) + "/care_map";
+    care_map_pb = care_map_prefix + ".pb";
+    care_map_txt = care_map_prefix + ".txt";
+  }
+
+  void TearDown() override {
+    unlink(care_map_pb.c_str());
+    unlink(care_map_txt.c_str());
+  }
+
+  std::string construct_proto(
+      std::vector<std::unordered_map<std::string, std::string>>& partitions) {
+    UpdateVerifier::CareMap result;
+    for (const auto& partition : partitions) {
+      UpdateVerifier::CareMap::PartitionInfo info;
+      if (partition.find("name") != partition.end()) {
+        info.set_name(partition.at("name"));
+      }
+      if (partition.find("ranges") != partition.end()) {
+        info.set_ranges(partition.at("ranges"));
+      }
+      if (partition.find("fingerprint") != partition.end()) {
+        info.set_fingerprint(partition.at("fingerprint"));
+      }
+
+      *result.add_partitions() = info;
+    }
+
+    return result.SerializeAsString();
   }
 
   bool verity_supported;
+
+  TemporaryDir temp_dir;
+
+  std::string care_map_prefix;
+  std::string care_map_pb;
+  std::string care_map_txt;
 };
 
 TEST_F(UpdateVerifierTest, verify_image_no_care_map) {
@@ -45,26 +86,26 @@ TEST_F(UpdateVerifierTest, verify_image_smoke) {
     return;
   }
 
-  TemporaryFile temp_file;
   std::string content = "system\n2,0,1";
-  ASSERT_TRUE(android::base::WriteStringToFile(content, temp_file.path));
-  ASSERT_TRUE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile(content, care_map_txt));
+  GTEST_LOG_(ERROR) << care_map_txt << " " << strerror(errno);
+  ASSERT_TRUE(verify_image(care_map_prefix));
 
   // Leading and trailing newlines should be accepted.
-  ASSERT_TRUE(android::base::WriteStringToFile("\n" + content + "\n\n", temp_file.path));
-  ASSERT_TRUE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile("\n" + content + "\n\n", care_map_txt));
+  ASSERT_TRUE(verify_image(care_map_prefix));
 }
 
 TEST_F(UpdateVerifierTest, verify_image_wrong_lines) {
   // The care map file can have only 2 / 4 / 6 lines.
-  TemporaryFile temp_file;
-  ASSERT_FALSE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile("", care_map_txt));
+  ASSERT_FALSE(verify_image(care_map_prefix));
 
-  ASSERT_TRUE(android::base::WriteStringToFile("line1", temp_file.path));
-  ASSERT_FALSE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile("line1", care_map_txt));
+  ASSERT_FALSE(verify_image(care_map_prefix));
 
-  ASSERT_TRUE(android::base::WriteStringToFile("line1\nline2\nline3", temp_file.path));
-  ASSERT_FALSE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile("line1\nline2\nline3", care_map_txt));
+  ASSERT_FALSE(verify_image(care_map_prefix));
 }
 
 TEST_F(UpdateVerifierTest, verify_image_malformed_care_map) {
@@ -74,10 +115,9 @@ TEST_F(UpdateVerifierTest, verify_image_malformed_care_map) {
     return;
   }
 
-  TemporaryFile temp_file;
   std::string content = "system\n2,1,0";
-  ASSERT_TRUE(android::base::WriteStringToFile(content, temp_file.path));
-  ASSERT_FALSE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile(content, care_map_txt));
+  ASSERT_FALSE(verify_image(care_map_prefix));
 }
 
 TEST_F(UpdateVerifierTest, verify_image_legacy_care_map) {
@@ -89,6 +129,55 @@ TEST_F(UpdateVerifierTest, verify_image_legacy_care_map) {
 
   TemporaryFile temp_file;
   std::string content = "/dev/block/bootdevice/by-name/system\n2,1,0";
-  ASSERT_TRUE(android::base::WriteStringToFile(content, temp_file.path));
-  ASSERT_TRUE(verify_image(temp_file.path));
+  ASSERT_TRUE(android::base::WriteStringToFile(content, care_map_txt));
+  ASSERT_TRUE(verify_image(care_map_prefix));
+}
+
+TEST_F(UpdateVerifierTest, verify_image_protobuf_care_map_smoke) {
+  // This test relies on dm-verity support.
+  if (!verity_supported) {
+    GTEST_LOG_(INFO) << "Test skipped on devices without dm-verity support.";
+    return;
+  }
+
+  std::vector<std::unordered_map<std::string, std::string>> partitions = {
+    { { "name", "system" }, { "ranges", "2,0,1" } },
+    { { "name", "vendor" }, { "ranges", "2,1,2" } },
+  };
+
+  std::string proto = construct_proto(partitions);
+  ASSERT_TRUE(android::base::WriteStringToFile(proto, care_map_pb));
+  ASSERT_TRUE(verify_image(care_map_prefix));
+}
+
+TEST_F(UpdateVerifierTest, verify_image_protobuf_care_map_missing_name) {
+  // This test relies on dm-verity support.
+  if (!verity_supported) {
+    GTEST_LOG_(INFO) << "Test skipped on devices without dm-verity support.";
+    return;
+  }
+
+  std::vector<std::unordered_map<std::string, std::string>> partitions = {
+    { { "ranges", "2,0,1" } },
+  };
+
+  std::string proto = construct_proto(partitions);
+  ASSERT_TRUE(android::base::WriteStringToFile(proto, care_map_pb));
+  ASSERT_EXIT(verify_image(care_map_prefix), ::testing::KilledBySignal(SIGABRT), "");
+}
+
+TEST_F(UpdateVerifierTest, verify_image_protobuf_care_map_bad_ranges) {
+  // This test relies on dm-verity support.
+  if (!verity_supported) {
+    GTEST_LOG_(INFO) << "Test skipped on devices without dm-verity support.";
+    return;
+  }
+
+  std::vector<std::unordered_map<std::string, std::string>> partitions = {
+    { { "name", "system" }, { "ranges", "3,0,1" } },
+  };
+
+  std::string proto = construct_proto(partitions);
+  ASSERT_TRUE(android::base::WriteStringToFile(proto, care_map_pb));
+  ASSERT_FALSE(verify_image(care_map_prefix));
 }
