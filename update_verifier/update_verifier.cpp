@@ -60,6 +60,7 @@
 #include <android/hardware/boot/1.0/IBootControl.h>
 #include <cutils/android_reboot.h>
 
+#include "care_map.pb.h"
 #include "otautil/rangeset.h"
 
 using android::sp;
@@ -189,33 +190,12 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
   return ret;
 }
 
-// Returns true to indicate a passing verification (or the error should be ignored); Otherwise
-// returns false on fatal errors, where we should reject the current boot and trigger a fallback.
-// Note that update_verifier should be backward compatible to not reject care_map.txt from old
-// releases, which could otherwise fail to boot into the new release. For example, we've changed
-// the care_map format between N and O. An O update_verifier would fail to work with N
-// care_map.txt. This could be a result of sideloading an O OTA while the device having a pending N
-// update.
-bool verify_image(const std::string& care_map_name) {
-  android::base::unique_fd care_map_fd(TEMP_FAILURE_RETRY(open(care_map_name.c_str(), O_RDONLY)));
-  // If the device is flashed before the current boot, it may not have care_map.txt
-  // in /data/ota_package. To allow the device to continue booting in this situation,
-  // we should print a warning and skip the block verification.
-  if (care_map_fd.get() == -1) {
-    PLOG(WARNING) << "Failed to open " << care_map_name;
-    return true;
-  }
+static bool process_care_map_plain_text(const std::string& care_map_contents) {
   // care_map file has up to six lines, where every two lines make a pair. Within each pair, the
   // first line has the partition name (e.g. "system"), while the second line holds the ranges of
   // all the blocks to verify.
-  std::string file_content;
-  if (!android::base::ReadFdToString(care_map_fd.get(), &file_content)) {
-    LOG(ERROR) << "Error reading care map contents to string.";
-    return false;
-  }
-
-  std::vector<std::string> lines;
-  lines = android::base::Split(android::base::Trim(file_content), "\n");
+  std::vector<std::string> lines =
+      android::base::Split(android::base::Trim(care_map_contents), "\n");
   if (lines.size() != 2 && lines.size() != 4 && lines.size() != 6) {
     LOG(ERROR) << "Invalid lines in care_map: found " << lines.size()
                << " lines, expecting 2 or 4 or 6 lines.";
@@ -235,6 +215,51 @@ bool verify_image(const std::string& care_map_name) {
   }
 
   return true;
+}
+
+static bool process_care_map_protobuf(const std::string& care_map_contents) {
+  UpdateVerifier::CareMap care_map;
+  care_map.ParseFromString(care_map_contents);
+  for (const auto& partition : care_map.partitions()) {
+    CHECK(partition.has_name() && partition.has_ranges());
+    if (!read_blocks(partition.name(), partition.ranges())) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+bool verify_image(const std::string& care_map_prefix) {
+  std::string care_map_file = care_map_prefix + ".pb";
+  android::base::unique_fd care_map_fd(TEMP_FAILURE_RETRY(open(care_map_file.c_str(), O_RDONLY)));
+
+  // Fall back to try the plain text version if we cannot open the protobuf message.
+  if (care_map_fd.get() == -1) {
+    PLOG(WARNING) << "Failed to open " << care_map_file;
+
+    care_map_file = care_map_prefix + ".txt";
+    care_map_fd.reset(TEMP_FAILURE_RETRY(open(care_map_file.c_str(), O_RDONLY)));
+    // If the device is flashed before the current boot, it may not have care_map.txt in
+    // /data/ota_package. To allow the device to continue booting in this situation, we should
+    // print a warning and skip the block verification.
+    if (care_map_fd.get() == -1) {
+      PLOG(WARNING) << "Failed to open " << care_map_file;
+      return true;
+    }
+  }
+
+  std::string file_content;
+  if (!android::base::ReadFdToString(care_map_fd.get(), &file_content)) {
+    LOG(ERROR) << "Error reading care map contents to string.";
+    return false;
+  }
+
+  if (android::base::EndsWith(care_map_file, "pb")) {
+    return process_care_map_protobuf(file_content);
+  }
+
+  return process_care_map_plain_text(file_content);
 }
 
 static int reboot_device() {
@@ -284,8 +309,8 @@ int update_verifier(int argc, char** argv) {
     }
 
     if (!skip_verification) {
-      static constexpr auto CARE_MAP_FILE = "/data/ota_package/care_map.txt";
-      if (!verify_image(CARE_MAP_FILE)) {
+      static constexpr auto CARE_MAP_PREFIX = "/data/ota_package/care_map";
+      if (!verify_image(CARE_MAP_PREFIX)) {
         LOG(ERROR) << "Failed to verify all blocks in care map file.";
         return reboot_device();
       }
