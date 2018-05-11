@@ -33,6 +33,7 @@ cc_library_static {
     ],
 
     srcs: [
+        "care_map.proto",
         "update_verifier.cpp",
     ],
 
@@ -49,6 +50,11 @@ cc_library_static {
         "libbase",
         "libcutils",
     ],
+
+    proto: {
+        type: "lite",
+        export_proto_headers: true,
+    }
 }
 
 cc_binary {
@@ -75,6 +81,7 @@ cc_binary {
         "libhidlbase",
         "liblog",
         "libutils",
+        "libprotobuf-cpp-lite",
     ],
 
     init_rc: [
