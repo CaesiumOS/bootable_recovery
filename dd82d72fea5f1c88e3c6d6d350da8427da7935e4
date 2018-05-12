@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "63643bed_39a750cc",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-12T15:18:02Z",
+      "side": 1,
+      "message": "at least for sockets, another thread calling close(2) doesn\u0027t wake you up. (java fakes it: https://cs.corp.google.com/android/libnativehelper/include/nativehelper/AsynchronousCloseMonitor.h?q\u003dpackage:%5E(android)$+file:(/%7C%5E)nativehelper/AsynchronousCloseMonitor%5C.h$\u0026g\u003d0\u0026l\u003d1 )\n\nso you\u0027ll probably just want to add an atomic\u003cbool\u003e or something.",
+      "parentUuid": "c6cbb5a4_8d6d7a20",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 5
+      },
+      "revId": "dd82d72fea5f1c88e3c6d6d350da8427da7935e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d290c33_d2121fae",
         "filename": "ui.cpp",
         "patchSetId": 2
