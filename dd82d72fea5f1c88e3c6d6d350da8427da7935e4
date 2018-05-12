@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "3a3ea87d_5c761967",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-12T06:12:58Z",
+      "side": 1,
+      "message": "right, i misread the comment about \"20ms\". will change in next PS",
+      "parentUuid": "db97723d_ab378d8e",
+      "range": {
+        "startLine": 659,
+        "startChar": 4,
+        "endLine": 660,
+        "endChar": 38
+      },
+      "revId": "dd82d72fea5f1c88e3c6d6d350da8427da7935e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6cbb5a4_8d6d7a20",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-12T06:12:58Z",
+      "side": 1,
+      "message": "The TH failure captured a real issue with this CL, and it seems relating to the change here.\n\n01-01 00:01:06.132  6842  6842 F DEBUG   : backtrace:\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #00 pc 0001cada  /system/lib/libc.so (abort+58)\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #01 pc 0003294f  /system/lib/libc++.so (abort_message+86)\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #02 pc 00032a37  /system/lib/libc++.so (demangling_terminate_handler()+26)\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #03 pc 000413d7  /system/lib/libc++.so (std::__terminate(void (*)())+2)\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #04 pc 00041459  /system/lib/libc++.so (std::terminate()+72)\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #05 pc 0007c841  /system/lib/libc++.so (std::__1::thread::~thread()+8)\n01-01 00:01:06.132  6842  6842 F DEBUG   :     #06 pc 0001cb4d  /data/nativetest/recovery_unit_test/recovery_unit_test\n\nThe input_thread_ didn\u0027t exit properly, because it\u0027s still waiting for ev_wait (which in turn waits for epoll_wait) while destructing RecoveryUI. Did a quick test locally by calling the ev_exit() provided by minui, and joining on input_thread_. However, that didn\u0027t work either (stuck on exit). Seems ev_exit() not working in the way I expected. Will check further.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 5
+      },
+      "revId": "dd82d72fea5f1c88e3c6d6d350da8427da7935e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d290c33_d2121fae",
         "filename": "ui.cpp",
         "patchSetId": 2
