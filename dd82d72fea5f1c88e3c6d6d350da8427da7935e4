@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db97723d_ab378d8e",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-12T05:48:48Z",
+      "side": 1,
+      "message": "the old code (of which you still have L655-658) tried to make all frames take the same amount of time (1/fps). so i don\u0027t think you want this part of the change. (you could switch to sleep_for, but you\u0027d need something like `std::this_thread::sleep_for(std::chrono::milliseconds{delay * 1000})`.)",
+      "range": {
+        "startLine": 659,
+        "startChar": 4,
+        "endLine": 660,
+        "endChar": 38
+      },
+      "revId": "dd82d72fea5f1c88e3c6d6d350da8427da7935e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d290c33_d2121fae",
+        "filename": "ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-05-12T05:48:48Z",
+      "side": 1,
+      "message": "(usually we just stick this at the top of the file.)",
+      "revId": "dd82d72fea5f1c88e3c6d6d350da8427da7935e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
