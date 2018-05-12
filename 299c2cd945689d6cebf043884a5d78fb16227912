@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e6d41f6_9d30a311",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-12T00:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fcb450_f68ab2cf",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "142f99ba_145cfb18",
         "filename": "updater_sample/README.md",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301be717_f4257510",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-12T00:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142f99ba_145cfb18",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d926a40f_b915af9f",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-12T00:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85fe3044_2c6c3d68",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 252,
+        "endChar": 25
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c95eb6f_017470c6",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b77dc2_5b0aa279",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-12T00:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c95eb6f_017470c6",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 91
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bf80a6f9_8d6fb0a9",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-12T00:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34c09fd6_18102342",
+      "range": {
+        "startLine": 391,
+        "startChar": 7,
+        "endLine": 391,
+        "endChar": 76
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04d44173_b08c3486",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9463d819_154ace30",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-12T00:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d44173_b08c3486",
+      "range": {
+        "startLine": 404,
+        "startChar": 11,
+        "endLine": 404,
+        "endChar": 91
+      },
+      "revId": "299c2cd945689d6cebf043884a5d78fb16227912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
