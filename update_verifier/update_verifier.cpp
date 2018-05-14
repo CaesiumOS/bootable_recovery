@@ -109,6 +109,9 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
       if (dm_block_name == "vroot") {
         dm_block_name = "system";
       }
+      if (dm_block_name == "system_a" || dm_block_name == "system_b") {
+        dm_block_name = "system";
+      }
       if (dm_block_name == partition) {
         dm_block_device = DEV_PATH + std::string(namelist[n]->d_name);
         while (n--) {
