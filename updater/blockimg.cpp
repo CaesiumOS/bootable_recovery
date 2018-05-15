@@ -1161,10 +1161,6 @@ static int LoadSrcTgtVersion3(CommandParameters& params, RangeSet& tgt, size_t* 
         return -1;
       }
 
-      if (!UpdateLastCommandIndex(params.cmdindex, params.cmdline)) {
-        LOG(WARNING) << "Failed to update the last command file.";
-      }
-
       params.stashed += *src_blocks;
       // Can be deleted when the write has completed.
       if (!stash_exists) {
@@ -1218,6 +1214,10 @@ static int PerformCommandMove(CommandParameters& params) {
 
       if (WriteBlocks(tgt, params.buffer, params.fd) == -1) {
         return -1;
+      }
+
+      if (overlap && !UpdateLastCommandIndex(params.cmdindex, params.cmdline)) {
+        LOG(WARNING) << "Failed to update the last command file.";
       }
     } else {
       LOG(INFO) << "skipping " << blocks << " already moved blocks";
@@ -1445,6 +1445,10 @@ static int PerformCommandDiff(CommandParameters& params) {
       // We expect the output of the patcher to fill the tgt ranges exactly.
       if (!writer.Finished()) {
         LOG(ERROR) << "range sink underrun?";
+      }
+
+      if (overlap && !UpdateLastCommandIndex(params.cmdindex, params.cmdline)) {
+        LOG(WARNING) << "Failed to update the last command file.";
       }
     } else {
       LOG(INFO) << "skipping " << blocks << " blocks already patched to " << tgt.blocks() << " ["
