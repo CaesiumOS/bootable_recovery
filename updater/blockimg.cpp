@@ -544,100 +544,31 @@ static int WriteBlocks(const RangeSet& tgt, const std::vector<uint8_t>& buffer, 
 
 // Parameters for transfer list command functions
 struct CommandParameters {
-    std::vector<std::string> tokens;
-    size_t cpos;
-    std::string cmdname;
-    std::string cmdline;
-    std::string freestash;
-    std::string stashbase;
-    bool canwrite;
-    int createdstash;
-    android::base::unique_fd fd;
-    bool foundwrites;
-    bool isunresumable;
-    int version;
-    size_t written;
-    size_t stashed;
-    NewThreadInfo nti;
-    pthread_t thread;
-    std::vector<uint8_t> buffer;
-    uint8_t* patch_start;
-    bool target_verified;  // The target blocks have expected contents already.
+  std::string freestash;
+  std::string stashbase;
+  bool canwrite;
+  int createdstash;
+  android::base::unique_fd fd;
+  bool foundwrites;
+  bool isunresumable;
+
+  NewThreadInfo nti;
+  pthread_t thread;
+  std::vector<uint8_t> buffer;
+  uint8_t* patch_start;
+  bool target_verified;  // The target blocks have expected contents already.
+
+  // Stats.
+  size_t written;
+  size_t stashed;
 };
 
-// Print the hash in hex for corrupted source blocks (excluding the stashed blocks which is
-// handled separately).
-static void PrintHashForCorruptedSourceBlocks(const CommandParameters& params,
-                                              const std::vector<uint8_t>& buffer) {
-  LOG(INFO) << "unexpected contents of source blocks in cmd:\n" << params.cmdline;
-  CHECK(params.tokens[0] == "move" || params.tokens[0] == "bsdiff" ||
-        params.tokens[0] == "imgdiff");
-
-  size_t pos = 0;
-  // Command example:
-  // move <onehash> <tgt_range> <src_blk_count> <src_range> [<loc_range> <stashed_blocks>]
-  // bsdiff <offset> <len> <src_hash> <tgt_hash> <tgt_range> <src_blk_count> <src_range>
-  //        [<loc_range> <stashed_blocks>]
-  if (params.tokens[0] == "move") {
-    // src_range for move starts at the 4th position.
-    if (params.tokens.size() < 5) {
-      LOG(ERROR) << "failed to parse source range in cmd:\n" << params.cmdline;
-      return;
-    }
-    pos = 4;
-  } else {
-    // src_range for diff starts at the 7th position.
-    if (params.tokens.size() < 8) {
-      LOG(ERROR) << "failed to parse source range in cmd:\n" << params.cmdline;
-      return;
-    }
-    pos = 7;
-  }
-
-  // Source blocks in stash only, no work to do.
-  if (params.tokens[pos] == "-") {
-    return;
-  }
-
-  RangeSet src = RangeSet::Parse(params.tokens[pos++]);
-  if (!src) {
-    LOG(ERROR) << "Failed to parse range in " << params.cmdline;
-    return;
-  }
-
-  RangeSet locs;
-  // If there's no stashed blocks, content in the buffer is consecutive and has the same
-  // order as the source blocks.
-  if (pos == params.tokens.size()) {
-    locs = RangeSet(std::vector<Range>{ Range{ 0, src.blocks() } });
-  } else {
-    // Otherwise, the next token is the offset of the source blocks in the target range.
-    // Example: for the tokens <4,63946,63947,63948,63979> <4,6,7,8,39> <stashed_blocks>;
-    // We want to print SHA-1 for the data in buffer[6], buffer[8], buffer[9] ... buffer[38];
-    // this corresponds to the 32 src blocks #63946, #63948, #63949 ... #63978.
-    locs = RangeSet::Parse(params.tokens[pos++]);
-    CHECK_EQ(src.blocks(), locs.blocks());
-  }
-
-  LOG(INFO) << "printing hash in hex for " << src.blocks() << " source blocks";
-  for (size_t i = 0; i < src.blocks(); i++) {
-    size_t block_num = src.GetBlockNumber(i);
-    size_t buffer_index = locs.GetBlockNumber(i);
-    CHECK_LE((buffer_index + 1) * BLOCKSIZE, buffer.size());
-
-    uint8_t digest[SHA_DIGEST_LENGTH];
-    SHA1(buffer.data() + buffer_index * BLOCKSIZE, BLOCKSIZE, digest);
-    std::string hexdigest = print_sha1(digest);
-    LOG(INFO) << "  block number: " << block_num << ", SHA-1: " << hexdigest;
-  }
-}
-
-// If the calculated hash for the whole stash doesn't match the stash id, print the SHA-1
-// in hex for each block.
+// If the calculated hash for the whole stash doesn't match the stash id, print the SHA-1 in hex for
+// each block.
 static void PrintHashForCorruptedStashedBlocks(const std::string& id,
                                                const std::vector<uint8_t>& buffer,
                                                const RangeSet& src) {
-  LOG(INFO) << "printing hash in hex for stash_id: " << id;
+  LOG(INFO) << "Dumping hashes in hex for stash id: " << id;
   CHECK_EQ(src.blocks() * BLOCKSIZE, buffer.size());
 
   for (size_t i = 0; i < src.blocks(); i++) {
@@ -650,15 +581,15 @@ static void PrintHashForCorruptedStashedBlocks(const std::string& id,
   }
 }
 
-// If the stash file doesn't exist, read the source blocks this stash contains and print the
-// SHA-1 for these blocks.
+// If the stash file doesn't exist, read the source blocks this stash contains and print the SHA-1
+// for these blocks.
 static void PrintHashForMissingStashedBlocks(const std::string& id, int fd) {
   if (stash_map.find(id) == stash_map.end()) {
     LOG(ERROR) << "No stash saved for id: " << id;
     return;
   }
 
-  LOG(INFO) << "print hash in hex for source blocks in missing stash: " << id;
+  LOG(INFO) << "Dumping hashes in hex for source blocks in missing stash: " << id;
   const RangeSet& src = stash_map[id];
   std::vector<uint8_t> buffer(src.blocks() * BLOCKSIZE);
   if (ReadBlocks(src, &buffer, fd) == -1) {
@@ -806,8 +737,7 @@ static int LoadStash(const CommandParameters& params, const std::string& id, boo
   if (verify && VerifyBlocks(id, *buffer, blocks, true) != 0) {
     LOG(ERROR) << "unexpected contents in " << fn;
     if (stash_map.find(id) == stash_map.end()) {
-      LOG(ERROR) << "failed to find source blocks number for stash " << id
-                 << " when executing command: " << params.cmdname;
+      LOG(ERROR) << "Failed to find source blocks number for stash " << id;
     } else {
       const RangeSet& src = stash_map[id];
       PrintHashForCorruptedStashedBlocks(id, *buffer, src);
@@ -887,9 +817,9 @@ static int WriteStash(const std::string& base, const std::string& id, int blocks
   return 0;
 }
 
-// Creates a directory for storing stash files and checks if the /cache partition
-// hash enough space for the expected amount of blocks we need to store. Returns
-// >0 if we created the directory, zero if it existed already, and <0 of failure.
+// Creates a directory for storing stash files and checks if the /cache partition hash enough space
+// for the expected amount of blocks we need to store. Returns >0 if we created the directory, zero
+// if it existed already, and <0 of failure.
 static int CreateStash(State* state, size_t maxblocks, const std::string& base) {
   std::string dirname = GetStashFileName(base, "", "");
   struct stat sb;
@@ -963,197 +893,53 @@ static int FreeStash(const std::string& base, const std::string& id) {
   if (base.empty() || id.empty()) {
     return -1;
   }
-
   DeleteFile(GetStashFileName(base, id, ""));
-
   return 0;
 }
 
-// Source contains packed data, which we want to move to the locations given in locs in the dest
-// buffer. source and dest may be the same buffer.
-static void MoveRange(std::vector<uint8_t>& dest, const RangeSet& locs,
-                      const std::vector<uint8_t>& source) {
-  const uint8_t* from = source.data();
-  uint8_t* to = dest.data();
-  size_t start = locs.blocks();
-  // Must do the movement backward.
-  for (auto it = locs.crbegin(); it != locs.crend(); it++) {
-    size_t blocks = it->second - it->first;
-    start -= blocks;
-    memmove(to + (it->first * BLOCKSIZE), from + (start * BLOCKSIZE), blocks * BLOCKSIZE);
-  }
-}
+static int LoadSourceAndTarget(const Command& command, CommandParameters& params) {
+  const SourceInfo& source = command.source();
+  const TargetInfo& target = command.target();
 
-/**
- * We expect to parse the remainder of the parameter tokens as one of:
- *
- *    <src_block_count> <src_range>
- *        (loads data from source image only)
- *
- *    <src_block_count> - <[stash_id:stash_range] ...>
- *        (loads data from stashes only)
- *
- *    <src_block_count> <src_range> <src_loc> <[stash_id:stash_range] ...>
- *        (loads data from both source image and stashes)
- *
- * On return, params.buffer is filled with the loaded source data (rearranged and combined with
- * stashed data as necessary). buffer may be reallocated if needed to accommodate the source data.
- * tgt is the target RangeSet for detecting overlaps. Any stashes required are loaded using
- * LoadStash.
- */
-static int LoadSourceBlocks(CommandParameters& params, const RangeSet& tgt, size_t* src_blocks,
-                            bool* overlap) {
-  CHECK(src_blocks != nullptr);
-  CHECK(overlap != nullptr);
-
-  // <src_block_count>
-  const std::string& token = params.tokens[params.cpos++];
-  if (!android::base::ParseUint(token, src_blocks)) {
-    LOG(ERROR) << "invalid src_block_count \"" << token << "\"";
-    return -1;
-  }
-
-  allocate(*src_blocks * BLOCKSIZE, &params.buffer);
-
-  // "-" or <src_range> [<src_loc>]
-  if (params.tokens[params.cpos] == "-") {
-    // no source ranges, only stashes
-    params.cpos++;
-  } else {
-    RangeSet src = RangeSet::Parse(params.tokens[params.cpos++]);
-    CHECK(static_cast<bool>(src));
-    *overlap = src.Overlaps(tgt);
-
-    if (ReadBlocks(src, &params.buffer, params.fd) == -1) {
-      return -1;
-    }
-
-    if (params.cpos >= params.tokens.size()) {
-      // no stashes, only source range
-      return 0;
-    }
-
-    RangeSet locs = RangeSet::Parse(params.tokens[params.cpos++]);
-    CHECK(static_cast<bool>(locs));
-    MoveRange(params.buffer, locs, params.buffer);
-  }
-
-  // <[stash_id:stash_range]>
-  while (params.cpos < params.tokens.size()) {
-    // Each word is a an index into the stash table, a colon, and then a RangeSet describing where
-    // in the source block that stashed data should go.
-    std::vector<std::string> tokens = android::base::Split(params.tokens[params.cpos++], ":");
-    if (tokens.size() != 2) {
-      LOG(ERROR) << "invalid parameter";
-      return -1;
-    }
-
-    std::vector<uint8_t> stash;
-    if (LoadStash(params, tokens[0], false, &stash, true) == -1) {
-      // These source blocks will fail verification if used later, but we
-      // will let the caller decide if this is a fatal failure
-      LOG(ERROR) << "failed to load stash " << tokens[0];
-      continue;
-    }
-
-    RangeSet locs = RangeSet::Parse(tokens[1]);
-    CHECK(static_cast<bool>(locs));
-    MoveRange(params.buffer, locs, stash);
-  }
-
-  return 0;
-}
-
-/**
- * Do a source/target load for move/bsdiff/imgdiff in version 3.
- *
- * We expect to parse the remainder of the parameter tokens as one of:
- *
- *    <tgt_range> <src_block_count> <src_range>
- *        (loads data from source image only)
- *
- *    <tgt_range> <src_block_count> - <[stash_id:stash_range] ...>
- *        (loads data from stashes only)
- *
- *    <tgt_range> <src_block_count> <src_range> <src_loc> <[stash_id:stash_range] ...>
- *        (loads data from both source image and stashes)
- *
- * 'onehash' tells whether to expect separate source and targe block hashes, or if they are both the
- * same and only one hash should be expected. params.isunresumable will be set to true if block
- * verification fails in a way that the update cannot be resumed anymore.
- *
- * If the function is unable to load the necessary blocks or their contents don't match the hashes,
- * the return value is -1 and the command should be aborted.
- *
- * If the return value is 1, the command has already been completed according to the contents of the
- * target blocks, and should not be performed again.
- *
- * If the return value is 0, source blocks have expected content and the command can be performed.
- */
-static int LoadSrcTgtVersion3(CommandParameters& params, RangeSet* tgt, size_t* src_blocks,
-                              bool onehash) {
-  CHECK(src_blocks != nullptr);
-
-  if (params.cpos >= params.tokens.size()) {
-    LOG(ERROR) << "missing source hash";
-    return -1;
-  }
-
-  std::string srchash = params.tokens[params.cpos++];
-  std::string tgthash;
-
-  if (onehash) {
-    tgthash = srchash;
-  } else {
-    if (params.cpos >= params.tokens.size()) {
-      LOG(ERROR) << "missing target hash";
-      return -1;
-    }
-    tgthash = params.tokens[params.cpos++];
-  }
-
-  // At least it needs to provide three parameters: <tgt_range>, <src_block_count> and
-  // "-"/<src_range>.
-  if (params.cpos + 2 >= params.tokens.size()) {
-    LOG(ERROR) << "invalid parameters";
-    return -1;
-  }
-
-  // <tgt_range>
-  *tgt = RangeSet::Parse(params.tokens[params.cpos++]);
-  CHECK(static_cast<bool>(*tgt));
-
-  std::vector<uint8_t> tgtbuffer(tgt->blocks() * BLOCKSIZE);
-  if (ReadBlocks(*tgt, &tgtbuffer, params.fd) == -1) {
+  const RangeSet& tgt_ranges = target.ranges();
+  size_t tgt_blocks = target.blocks();
+  std::vector<uint8_t> tgt_buffer(tgt_blocks * BLOCKSIZE);
+  if (ReadBlocks(tgt_ranges, &tgt_buffer, params.fd) == -1) {
     return -1;
   }
 
   // Return now if target blocks already have expected content.
-  if (VerifyBlocks(tgthash, tgtbuffer, tgt->blocks(), false) == 0) {
+  if (VerifyBlocks(target.hash(), tgt_buffer, tgt_blocks, false) == 0) {
     return 1;
   }
 
   // Load source blocks.
-  bool overlap = false;
-  if (LoadSourceBlocks(params, *tgt, src_blocks, &overlap) == -1) {
+  if (!source.ReadAll(
+          &params.buffer,
+          std::bind(&ReadBlocks, std::placeholders::_1, std::placeholders::_2, params.fd.get()),
+          std::bind(&LoadStash, std::cref(params), std::placeholders::_1, true,
+                    std::placeholders::_2, false))) {
     return -1;
   }
 
-  if (VerifyBlocks(srchash, params.buffer, *src_blocks, true) == 0) {
+  bool overlap = source.Overlaps(target);
+  std::string srchash = source.hash();
+  size_t src_blocks = source.blocks();
+  if (VerifyBlocks(srchash, params.buffer, src_blocks, true) == 0) {
     // If source and target blocks overlap, stash the source blocks so we can resume from possible
     // write errors. In verify mode, we can skip stashing because the source blocks won't be
     // overwritten.
     if (overlap && params.canwrite) {
-      LOG(INFO) << "stashing " << *src_blocks << " overlapping blocks to " << srchash;
+      LOG(INFO) << "stashing " << src_blocks << " overlapping blocks to " << srchash;
 
       bool stash_exists = false;
-      if (WriteStash(params.stashbase, srchash, *src_blocks, params.buffer, true,
-                     &stash_exists) != 0) {
+      if (WriteStash(params.stashbase, srchash, src_blocks, params.buffer, true, &stash_exists) !=
+          0) {
         LOG(ERROR) << "failed to stash overlapping source blocks";
         return -1;
       }
 
-      params.stashed += *src_blocks;
+      params.stashed += src_blocks;
       // Can be deleted when the write has completed.
       if (!stash_exists) {
         params.freestash = srchash;
@@ -1173,20 +959,19 @@ static int LoadSrcTgtVersion3(CommandParameters& params, RangeSet* tgt, size_t* 
 
   // Valid source data not available, update cannot be resumed.
   LOG(ERROR) << "partition has unexpected contents";
-  PrintHashForCorruptedSourceBlocks(params, params.buffer);
+
+  LOG(INFO) << "unexpected contents of source blocks in cmd [" << command << "]";
+  source.DumpBuffer(params.buffer);
 
   params.isunresumable = true;
 
   return -1;
 }
 
-static int PerformCommandMove(CommandParameters& params) {
-  size_t blocks = 0;
-  RangeSet tgt;
-  int status = LoadSrcTgtVersion3(params, &tgt, &blocks, true);
-
+static int PerformCommandMove(const Command& command, CommandParameters& params) {
+  int status = LoadSourceAndTarget(command, params);
   if (status == -1) {
-    LOG(ERROR) << "failed to read blocks for move";
+    LOG(ERROR) << "Failed to read blocks for move";
     return -1;
   }
 
@@ -1195,15 +980,16 @@ static int PerformCommandMove(CommandParameters& params) {
   } else {
     params.target_verified = true;
     if (params.foundwrites) {
-      LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+      LOG(WARNING) << "warning: commands executed out of order [" << command << "]";
     }
   }
 
+  size_t blocks = command.target().blocks();
   if (params.canwrite) {
     if (status == 0) {
       LOG(INFO) << "  moving " << blocks << " blocks";
 
-      if (WriteBlocks(tgt, params.buffer, params.fd) == -1) {
+      if (WriteBlocks(command.target().ranges(), params.buffer, params.fd) == -1) {
         return -1;
       }
     } else {
@@ -1216,35 +1002,27 @@ static int PerformCommandMove(CommandParameters& params) {
     params.freestash.clear();
   }
 
-  params.written += tgt.blocks();
+  params.written += blocks;
 
   return 0;
 }
 
-static int PerformCommandStash(CommandParameters& params) {
-  // <stash_id> <src_range>
-  if (params.cpos + 1 >= params.tokens.size()) {
-    LOG(ERROR) << "missing id and/or src range fields in stash command";
-    return -1;
-  }
-
-  const std::string& id = params.tokens[params.cpos++];
+static int PerformCommandStash(const Command& command, CommandParameters& params) {
+  const std::string& id = command.stash().id();
   if (LoadStash(params, id, true, &params.buffer, false) == 0) {
     // Stash file already exists and has expected contents. Do not read from source again, as the
     // source may have been already overwritten during a previous attempt.
     return 0;
   }
 
-  RangeSet src = RangeSet::Parse(params.tokens[params.cpos++]);
-  CHECK(static_cast<bool>(src));
-
-  size_t blocks = src.blocks();
-  allocate(blocks * BLOCKSIZE, &params.buffer);
+  const RangeSet& src = command.stash().ranges();
+  allocate(src.blocks() * BLOCKSIZE, &params.buffer);
   if (ReadBlocks(src, &params.buffer, params.fd) == -1) {
     return -1;
   }
   stash_map[id] = src;
 
+  size_t blocks = src.blocks();
   if (VerifyBlocks(id, params.buffer, blocks, true) != 0) {
     // Source blocks have unexpected contents. If we actually need this data later, this is an
     // unrecoverable error. However, the command that uses the data may have already completed
@@ -1266,14 +1044,8 @@ static int PerformCommandStash(CommandParameters& params) {
   return result;
 }
 
-static int PerformCommandFree(CommandParameters& params) {
-  // <stash_id>
-  if (params.cpos >= params.tokens.size()) {
-    LOG(ERROR) << "missing stash id in free command";
-    return -1;
-  }
-
-  const std::string& id = params.tokens[params.cpos++];
+static int PerformCommandFree(const Command& command, CommandParameters& params) {
+  const std::string& id = command.stash().id();
   stash_map.erase(id);
 
   if (params.createdstash || params.canwrite) {
@@ -1283,15 +1055,8 @@ static int PerformCommandFree(CommandParameters& params) {
   return 0;
 }
 
-static int PerformCommandZero(CommandParameters& params) {
-  if (params.cpos >= params.tokens.size()) {
-    LOG(ERROR) << "missing target blocks for zero";
-    return -1;
-  }
-
-  RangeSet tgt = RangeSet::Parse(params.tokens[params.cpos++]);
-  CHECK(static_cast<bool>(tgt));
-
+static int PerformCommandZero(const Command& command, CommandParameters& params) {
+  const RangeSet& tgt = command.target().ranges();
   LOG(INFO) << "  zeroing " << tgt.blocks() << " blocks";
 
   allocate(BLOCKSIZE, &params.buffer);
@@ -1317,23 +1082,17 @@ static int PerformCommandZero(CommandParameters& params) {
     }
   }
 
-  if (params.cmdname[0] == 'z') {
-    // Update only for the zero command, as the erase command will call
-    // this if DEBUG_ERASE is defined.
+  if (command.type() == Command::Type::ZERO) {
+    // Update only for the zero command, as the erase command will call this if DEBUG_ERASE is
+    // defined.
     params.written += tgt.blocks();
   }
 
   return 0;
 }
 
-static int PerformCommandNew(CommandParameters& params) {
-  if (params.cpos >= params.tokens.size()) {
-    LOG(ERROR) << "missing target blocks for new";
-    return -1;
-  }
-
-  RangeSet tgt = RangeSet::Parse(params.tokens[params.cpos++]);
-  CHECK(static_cast<bool>(tgt));
+static int PerformCommandNew(const Command& command, CommandParameters& params) {
+  const RangeSet& tgt = command.target().ranges();
 
   if (params.canwrite) {
     LOG(INFO) << " writing " << tgt.blocks() << " blocks of new data";
@@ -1360,29 +1119,8 @@ static int PerformCommandNew(CommandParameters& params) {
   return 0;
 }
 
-static int PerformCommandDiff(CommandParameters& params) {
-  // <offset> <length>
-  if (params.cpos + 1 >= params.tokens.size()) {
-    LOG(ERROR) << "missing patch offset or length for " << params.cmdname;
-    return -1;
-  }
-
-  size_t offset;
-  if (!android::base::ParseUint(params.tokens[params.cpos++], &offset)) {
-    LOG(ERROR) << "invalid patch offset";
-    return -1;
-  }
-
-  size_t len;
-  if (!android::base::ParseUint(params.tokens[params.cpos++], &len)) {
-    LOG(ERROR) << "invalid patch len";
-    return -1;
-  }
-
-  RangeSet tgt;
-  size_t blocks = 0;
-  int status = LoadSrcTgtVersion3(params, &tgt, &blocks, false);
-
+static int PerformCommandDiff(const Command& command, CommandParameters& params) {
+  int status = LoadSourceAndTarget(command, params);
   if (status == -1) {
     LOG(ERROR) << "failed to read blocks for diff";
     return -1;
@@ -1393,19 +1131,24 @@ static int PerformCommandDiff(CommandParameters& params) {
   } else {
     params.target_verified = true;
     if (params.foundwrites) {
-      LOG(WARNING) << "warning: commands executed out of order [" << params.cmdname << "]";
+      LOG(WARNING) << "warning: commands executed out of order [" << command << "]";
     }
   }
 
+  size_t tgt_blocks = command.target().blocks();
   if (params.canwrite) {
+    size_t src_blocks = command.source().blocks();
     if (status == 0) {
-      LOG(INFO) << "patching " << blocks << " blocks to " << tgt.blocks();
+      LOG(INFO) << "patching " << src_blocks << " blocks to " << tgt_blocks;
+
+      size_t offset = command.patch().offset();
+      size_t len = command.patch().length();
       Value patch_value(
           VAL_BLOB, std::string(reinterpret_cast<const char*>(params.patch_start + offset), len));
 
-      RangeSinkWriter writer(params.fd, tgt);
-      if (params.cmdname[0] == 'i') {  // imgdiff
-        if (ApplyImagePatch(params.buffer.data(), blocks * BLOCKSIZE, patch_value,
+      RangeSinkWriter writer(params.fd, command.target().ranges());
+      if (command.type() == Command::Type::IMGDIFF) {  // imgdiff
+        if (ApplyImagePatch(params.buffer.data(), src_blocks * BLOCKSIZE, patch_value,
                             std::bind(&RangeSinkWriter::Write, &writer, std::placeholders::_1,
                                       std::placeholders::_2),
                             nullptr) != 0) {
@@ -1414,7 +1157,7 @@ static int PerformCommandDiff(CommandParameters& params) {
           return -1;
         }
       } else {
-        if (ApplyBSDiffPatch(params.buffer.data(), blocks * BLOCKSIZE, patch_value, 0,
+        if (ApplyBSDiffPatch(params.buffer.data(), src_blocks * BLOCKSIZE, patch_value, 0,
                              std::bind(&RangeSinkWriter::Write, &writer, std::placeholders::_1,
                                        std::placeholders::_2)) != 0) {
           LOG(ERROR) << "Failed to apply bsdiff patch.";
@@ -1428,8 +1171,8 @@ static int PerformCommandDiff(CommandParameters& params) {
         LOG(ERROR) << "range sink underrun?";
       }
     } else {
-      LOG(INFO) << "skipping " << blocks << " blocks already patched to " << tgt.blocks() << " ["
-                << params.cmdline << "]";
+      LOG(INFO) << "skipping " << src_blocks << " blocks already patched to " << tgt_blocks << " ["
+                << command << "]";
     }
   }
 
@@ -1438,14 +1181,14 @@ static int PerformCommandDiff(CommandParameters& params) {
     params.freestash.clear();
   }
 
-  params.written += tgt.blocks();
+  params.written += tgt_blocks;
 
   return 0;
 }
 
-static int PerformCommandErase(CommandParameters& params) {
+static int PerformCommandErase(const Command& command, CommandParameters& params) {
   if (DEBUG_ERASE) {
-    return PerformCommandZero(params);
+    return PerformCommandZero(command, params);
   }
 
   struct stat sb;
@@ -1459,18 +1202,11 @@ static int PerformCommandErase(CommandParameters& params) {
     return -1;
   }
 
-  if (params.cpos >= params.tokens.size()) {
-    LOG(ERROR) << "missing target blocks for erase";
-    return -1;
-  }
-
-  RangeSet tgt = RangeSet::Parse(params.tokens[params.cpos++]);
-  CHECK(static_cast<bool>(tgt));
-
   if (params.canwrite) {
-    LOG(INFO) << " erasing " << tgt.blocks() << " blocks";
+    const TargetInfo& target = command.target();
+    LOG(INFO) << " erasing " << target.blocks() << " blocks";
 
-    for (const auto& range : tgt) {
+    for (const auto& range : target.ranges()) {
       uint64_t blocks[2];
       // offset in bytes
       blocks[0] = range.first * static_cast<uint64_t>(BLOCKSIZE);
@@ -1487,12 +1223,12 @@ static int PerformCommandErase(CommandParameters& params) {
   return 0;
 }
 
-static int PerformCommandAbort(CommandParameters&) {
+static int PerformCommandAbort(const Command&, CommandParameters&) {
   LOG(INFO) << "Aborting as instructed";
   return -1;
 }
 
-using CommandFunction = std::function<int(CommandParameters&)>;
+using CommandFunction = std::function<int(const Command& command, CommandParameters&)>;
 
 using CommandMap = std::unordered_map<Command::Type, CommandFunction>;
 
@@ -1608,45 +1344,22 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     }
   }
 
-  static constexpr size_t kTransferListHeaderLines = 4;
-  std::vector<std::string> lines = android::base::Split(transfer_list_value->data, "\n");
-  if (lines.size() < kTransferListHeaderLines) {
-    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zu]",
-               lines.size());
+  std::string err;
+  TransferList transfer_list = TransferList::Parse(transfer_list_value->data, &err);
+  if (!transfer_list) {
+    LOG(ERROR) << err;
+    ErrorAbort(state, kArgsParsingFailure, "%s", err.c_str());
     return StringValue("");
   }
 
-  // First line in transfer list is the version number.
-  if (!android::base::ParseInt(lines[0], &params.version, 3, 4)) {
-    LOG(ERROR) << "unexpected transfer list version [" << lines[0] << "]";
+  LOG(INFO) << "blockimg version is " << transfer_list.version();
+  LOG(INFO) << "maximum stash entries " << transfer_list.stash_max_entries();
+
+  if (transfer_list.total_blocks() == 0) {
     return StringValue("");
   }
 
-  LOG(INFO) << "blockimg version is " << params.version;
-
-  // Second line in transfer list is the total number of blocks we expect to write.
-  size_t total_blocks;
-  if (!android::base::ParseUint(lines[1], &total_blocks)) {
-    ErrorAbort(state, kArgsParsingFailure, "unexpected block count [%s]", lines[1].c_str());
-    return StringValue("");
-  }
-
-  if (total_blocks == 0) {
-    return StringValue("t");
-  }
-
-  // Third line is how many stash entries are needed simultaneously.
-  LOG(INFO) << "maximum stash entries " << lines[2];
-
-  // Fourth line is the maximum number of blocks that will be stashed simultaneously
-  size_t stash_max_blocks;
-  if (!android::base::ParseUint(lines[3], &stash_max_blocks)) {
-    ErrorAbort(state, kArgsParsingFailure, "unexpected maximum stash blocks [%s]",
-               lines[3].c_str());
-    return StringValue("");
-  }
-
-  int res = CreateStash(state, stash_max_blocks, params.stashbase);
+  int res = CreateStash(state, transfer_list.stash_max_blocks(), params.stashbase);
   if (res == -1) {
     return StringValue("");
   }
@@ -1695,58 +1408,42 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   }
 
   int rc = -1;
-
-  // Subsequent lines are all individual transfer commands
-  for (size_t i = kTransferListHeaderLines; i < lines.size(); i++) {
-    const std::string& line = lines[i];
-    if (line.empty()) continue;
-
-    size_t cmdindex = i - kTransferListHeaderLines;
-    params.tokens = android::base::Split(line, " ");
-    params.cpos = 0;
-    params.cmdname = params.tokens[params.cpos++];
-    params.cmdline = line;
-    params.target_verified = false;
-
-    Command::Type cmd_type = Command::ParseType(params.cmdname);
-    if (cmd_type == Command::Type::LAST) {
-      LOG(ERROR) << "unexpected command [" << params.cmdname << "]";
-      goto pbiudone;
-    }
-
-    const CommandFunction& performer = command_map.at(cmd_type);
+  for (const auto& command : transfer_list.commands()) {
+    Command::Type op = command.type();
+    const CommandFunction& performer = command_map.at(op);
 
     // Skip the command if we explicitly set the corresponding function pointer to nullptr, e.g.
     // "erase" during block_image_verify.
     if (performer == nullptr) {
-      LOG(DEBUG) << "skip executing command [" << line << "]";
+      LOG(DEBUG) << "skip executing command [" << command << "]";
       continue;
     }
 
     // Skip all commands before the saved last command index when resuming an update, except for
     // "new" command. Because new commands read in the data sequentially.
-    if (params.canwrite && skip_executed_command && cmdindex <= saved_last_command_index &&
-        cmd_type != Command::Type::NEW) {
-      LOG(INFO) << "Skipping already executed command: " << cmdindex
+    if (params.canwrite && skip_executed_command && command.index() <= saved_last_command_index &&
+        op != Command::Type::NEW) {
+      LOG(INFO) << "Skipping already executed command: " << command.index()
                 << ", last executed command for previous update: " << saved_last_command_index;
       continue;
     }
 
-    if (performer(params) == -1) {
-      LOG(ERROR) << "failed to execute command [" << line << "]";
+    params.target_verified = false;
+    if (performer(command, params) == -1) {
+      LOG(ERROR) << "Failed to execute command [" << command << "]";
       goto pbiudone;
     }
 
     // In verify mode, check if the commands before the saved last_command_index have been executed
     // correctly. If some target blocks have unexpected contents, delete the last command file so
     // that we will resume the update from the first command in the transfer list.
-    if (!params.canwrite && skip_executed_command && cmdindex <= saved_last_command_index) {
+    if (!params.canwrite && skip_executed_command && command.index() <= saved_last_command_index) {
       // TODO(xunchang) check that the cmdline of the saved index is correct.
-      if ((cmd_type == Command::Type::MOVE || cmd_type == Command::Type::BSDIFF ||
-           cmd_type == Command::Type::IMGDIFF) &&
+      if ((op == Command::Type::MOVE || op == Command::Type::BSDIFF ||
+           op == Command::Type::IMGDIFF) &&
           !params.target_verified) {
         LOG(WARNING) << "Previously executed command " << saved_last_command_index << ": "
-                     << params.cmdline << " doesn't produce expected target blocks.";
+                     << command << " doesn't produce expected target blocks.";
         skip_executed_command = false;
         DeleteLastCommandFile();
       }
@@ -1759,11 +1456,12 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
         goto pbiudone;
       }
 
-      if (!UpdateLastCommandIndex(cmdindex, params.cmdline)) {
+      if (!UpdateLastCommandIndex(command.index(), command.cmdline())) {
         LOG(WARNING) << "Failed to update the last command file.";
       }
 
-      fprintf(cmd_pipe, "set_progress %.4f\n", static_cast<double>(params.written) / total_blocks);
+      fprintf(cmd_pipe, "set_progress %.4f\n",
+              static_cast<double>(params.written) / transfer_list.total_blocks());
       fflush(cmd_pipe);
     }
   }
@@ -1785,7 +1483,8 @@ pbiudone:
     }
 
     if (rc == 0) {
-      LOG(INFO) << "wrote " << params.written << " blocks; expected " << total_blocks;
+      LOG(INFO) << "wrote " << params.written << " blocks; expected "
+                << transfer_list.total_blocks();
       LOG(INFO) << "stashed " << params.stashed << " blocks";
       LOG(INFO) << "max alloc needed was " << params.buffer.size();
 
@@ -1842,50 +1541,6 @@ pbiudone:
   return StringValue(rc == 0 ? "t" : "");
 }
 
-/**
- * The transfer list is a text file containing commands to transfer data from one place to another
- * on the target partition. We parse it and execute the commands in order:
- *
- *    zero [rangeset]
- *      - Fill the indicated blocks with zeros.
- *
- *    new [rangeset]
- *      - Fill the blocks with data read from the new_data file.
- *
- *    erase [rangeset]
- *      - Mark the given blocks as empty.
- *
- *    move <...>
- *    bsdiff <patchstart> <patchlen> <...>
- *    imgdiff <patchstart> <patchlen> <...>
- *      - Read the source blocks, apply a patch (or not in the case of move), write result to target
- *      blocks.  bsdiff or imgdiff specifies the type of patch; move means no patch at all.
- *
- *        See the comments in LoadSrcTgtVersion3() for a description of the <...> format.
- *
- *    stash <stash_id> <src_range>
- *      - Load the given source range and stash the data in the given slot of the stash table.
- *
- *    free <stash_id>
- *      - Free the given stash data.
- *
- * The creator of the transfer list will guarantee that no block is read (ie, used as the source for
- * a patch or move) after it has been written.
- *
- * The creator will guarantee that a given stash is loaded (with a stash command) before it's used
- * in a move/bsdiff/imgdiff command.
- *
- * Within one command the source and target ranges may overlap so in general we need to read the
- * entire source into memory before writing anything to the target blocks.
- *
- * All the patch data is concatenated into one patch_data file in the update package. It must be
- * stored uncompressed because we memory-map it in directly from the archive. (Since patches are
- * already compressed, we lose very little by not compressing their concatenation.)
- *
- * Commands that read data from the partition (i.e. move/bsdiff/imgdiff/stash) have one or more
- * additional hashes before the range parameters, which are used to check if the command has already
- * been completed and verify the integrity of the source data.
- */
 Value* BlockImageVerifyFn(const char* name, State* state,
                           const std::vector<std::unique_ptr<Expr>>& argv) {
   // Commands which are not allowed are set to nullptr to skip them completely.
