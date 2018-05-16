@@ -22,6 +22,30 @@
       "revId": "f8074565d5a57641a634f11917778e7729f9240a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d296c90d_0f9708f7",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-16T04:10:18Z",
+      "side": 1,
+      "message": "I was thinking the command actually failed in this case, but in fact it\u0027s not unresumabe.\n\nOn the other hand, updating the last command file 1000 times cost less than 1 seconds on sailfish, so the overhead will not be a problem.",
+      "parentUuid": "01fdc063_dc7aa8a8",
+      "range": {
+        "startLine": 1799,
+        "startChar": 6,
+        "endLine": 1803,
+        "endChar": 7
+      },
+      "revId": "f8074565d5a57641a634f11917778e7729f9240a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
