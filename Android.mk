@@ -129,6 +129,7 @@ include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := \
     adb_install.cpp \
+    filesystem_cmds.cpp \
     fuse_sdcard_provider.cpp \
     logging.cpp \
     recovery.cpp \
