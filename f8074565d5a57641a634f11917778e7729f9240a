@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01fdc063_dc7aa8a8",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-16T00:27:47Z",
+      "side": 1,
+      "message": "Because of the fsync here, it still seems calling a command successfully finished too early. Does it incur too much overhead by always updating the last command file (i.e. regardless of the need of \"stash\")?",
+      "range": {
+        "startLine": 1799,
+        "startChar": 6,
+        "endLine": 1803,
+        "endChar": 7
+      },
+      "revId": "f8074565d5a57641a634f11917778e7729f9240a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
