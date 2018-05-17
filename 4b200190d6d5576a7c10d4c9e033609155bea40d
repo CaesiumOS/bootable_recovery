@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f52c5238_71704a40",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like the ideal location. Move to L1069?",
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25e8b5d_678eff7f",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "Since `ui` is exposed as the global variable, using that looks more consistent with other occurrences.",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 17
+      },
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4308b8c_c7f630ce",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "or move into the loop below with (i \u003d\u003d 0) instead?",
+      "range": {
+        "startLine": 536,
+        "startChar": 4,
+        "endLine": 536,
+        "endChar": 34
+      },
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c38c24_fd9634d1",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "nit: size_t",
+      "range": {
+        "startLine": 540,
+        "startChar": 9,
+        "endLine": 540,
+        "endChar": 12
+      },
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d2859e1_c4913468",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "DrawTextLine takes std::string now",
+      "range": {
+        "startLine": 541,
+        "startChar": 45,
+        "endLine": 541,
+        "endChar": 53
+      },
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd62f01_8b2358b6",
+        "filename": "screen_ui.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "nit: https://google.github.io/styleguide/cppguide.html#Inheritance seems prefer \"Do not use virtual when declaring an override.\" (and that\u0027s consistent with other functions in this file.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 9
+      },
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795620c8_e00fd88d",
+        "filename": "stub_ui.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T00:44:23Z",
+      "side": 1,
+      "message": "nit: drop the semicolon (and clang-format should add the space before the brackets back)",
+      "range": {
+        "startLine": 71,
+        "startChar": 71,
+        "endLine": 71,
+        "endChar": 72
+      },
+      "revId": "4b200190d6d5576a7c10d4c9e033609155bea40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
