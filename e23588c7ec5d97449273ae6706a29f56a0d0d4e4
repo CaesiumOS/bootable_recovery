@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11273b07_14e9268e",
+        "filename": "update_verifier/care_map.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T20:34:22Z",
+      "side": 1,
+      "message": "if this is per partition, it should carry the property name to query",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e93883_59f8a12a",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T20:34:22Z",
+      "side": 1,
+      "message": "CHECK aborts update_verifier, and keeps booting",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 9
+      },
+      "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862b0510_70607122",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T20:34:22Z",
+      "side": 1,
+      "message": "Given the dependency on Java system updater (e.g. GmsCore) that unzips the entry based on the entry name, it looks lots of work to support entry renaming. Can we keep the current name as is (although it looks weird)?",
+      "range": {
+        "startLine": 314,
+        "startChar": 46,
+        "endLine": 314,
+        "endChar": 74
+      },
+      "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
