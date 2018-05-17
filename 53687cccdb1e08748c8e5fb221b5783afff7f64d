@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11c3d460_aa6d939c",
+        "filename": "fsck_unshare_blocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T04:36:36Z",
+      "side": 1,
+      "message": "We don\u0027t need to print all these logs to UI, as do_fsck_unshare_blocks() is not triggered interactively from the menu. Just use the regular LOG / PLOG (all recovery logs will be written to /tmp/recovery.log).",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "53687cccdb1e08748c8e5fb221b5783afff7f64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6128c644_270986cf",
+        "filename": "fsck_unshare_blocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T04:36:36Z",
+      "side": 1,
+      "message": "since there\u0027re multiple occurrences, define a constexpr and use that?",
+      "range": {
+        "startLine": 79,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "53687cccdb1e08748c8e5fb221b5783afff7f64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacfc0cd_8ba098e3",
+        "filename": "fsck_unshare_blocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T04:36:36Z",
+      "side": 1,
+      "message": "/tmp is mounted by init.rc (https://cs.corp.google.com/android/bootable/recovery/etc/init.rc?rcl\u003d7f41584d9d9072305535a5063ef73a2ae51aa49f\u0026l\u003d25), and cannot be unmounted. No need to do this check.",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "53687cccdb1e08748c8e5fb221b5783afff7f64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8da0e9_8b0d32c1",
+        "filename": "fsck_unshare_blocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T04:36:36Z",
+      "side": 1,
+      "message": "should be also conditional based on system_root_image?",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 27
+      },
+      "revId": "53687cccdb1e08748c8e5fb221b5783afff7f64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a02e6ae_c3ae0d29",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T04:36:36Z",
+      "side": 1,
+      "message": "nit: move up to make it in alphabetical order",
+      "range": {
+        "startLine": 1152,
+        "startChar": 8,
+        "endLine": 1153,
+        "endChar": 37
+      },
+      "revId": "53687cccdb1e08748c8e5fb221b5783afff7f64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8923ea6b_500275d7",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-17T04:36:36Z",
+      "side": 1,
+      "message": "do we want to check the return value, and possibly stop on error (setting status to INSTALL_ERROR will do that)? otherwise we have to rely on pstore to get the logs (e.g. it\u0027s not working reliably on walleye)",
+      "range": {
+        "startLine": 1326,
+        "startChar": 4,
+        "endLine": 1326,
+        "endChar": 26
+      },
+      "revId": "53687cccdb1e08748c8e5fb221b5783afff7f64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
