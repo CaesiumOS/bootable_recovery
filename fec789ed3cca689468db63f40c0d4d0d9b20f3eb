@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d835a81_4c7b3133",
+        "filename": "ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-17T05:02:51Z",
+      "side": 1,
+      "message": "I understand it helps to terminate the thread with the outer loop, but does it have any side effects like missing key events?",
+      "range": {
+        "startLine": 169,
+        "startChar": 19,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "fec789ed3cca689468db63f40c0d4d0d9b20f3eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
