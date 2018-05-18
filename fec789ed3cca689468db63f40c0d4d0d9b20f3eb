@@ -22,6 +22,30 @@
       "revId": "fec789ed3cca689468db63f40c0d4d0d9b20f3eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35551a73_299e2293",
+        "filename": "ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-18T16:52:06Z",
+      "side": 1,
+      "message": "In terms of missing events, I think it\u0027s safe (i.e. an event arrived while epoll_wait not waiting), based on the example in epoll man page (http://man7.org/linux/man-pages/man7/epoll.7.html) and the test (https://cs.corp.google.com/android/bionic/tests/sys_epoll_test.cpp?l\u003d72).\n\nWhether 500ms is a \"good\" number... May use some help from enh then",
+      "parentUuid": "9d835a81_4c7b3133",
+      "range": {
+        "startLine": 169,
+        "startChar": 19,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "fec789ed3cca689468db63f40c0d4d0d9b20f3eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
