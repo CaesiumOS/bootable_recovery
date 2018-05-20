@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68a6ff22_cb069751",
+        "filename": "update_verifier/care_map.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-20T07:20:47Z",
+      "side": 1,
+      "message": "We can make it a field of map\u003cstring, string\u003e, or a string separated by \":\" just like the one in metadata.\n\nIf we want to add more properties in the future, we can add a new field here. Since if we make into a repeated field here, we lose the ability to locate the property name by variable name.",
+      "parentUuid": "11273b07_14e9268e",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43e93883_59f8a12a",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-17T20:34:22Z",
       "side": 1,
       "message": "CHECK aborts update_verifier, and keeps booting",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 9
+      },
+      "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0b1656_c86e60de",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-20T07:20:47Z",
+      "side": 1,
+      "message": "Switch to return false. It\u0027s just a preliminary check since the empty name will fail in read_blocks anyway.",
+      "parentUuid": "43e93883_59f8a12a",
       "range": {
         "startLine": 225,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e32d26_85372051",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-20T07:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862b0510_70607122",
+      "range": {
+        "startLine": 314,
+        "startChar": 46,
+        "endLine": 314,
+        "endChar": 74
+      },
+      "revId": "e23588c7ec5d97449273ae6706a29f56a0d0d4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
