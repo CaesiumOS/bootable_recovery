@@ -22,6 +22,30 @@
       "revId": "92a10e954c90ae0470099b4b354b6503d176b0f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76251d5_c871d59d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113594
+      },
+      "writtenOn": "2018-05-21T23:18:46Z",
+      "side": 1,
+      "message": "I\u0027ll go ahead an rebase on your CL",
+      "parentUuid": "7effc159_a7ef33d8",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "92a10e954c90ae0470099b4b354b6503d176b0f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
