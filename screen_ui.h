@@ -17,7 +17,6 @@
 #ifndef RECOVERY_SCREEN_UI_H
 #define RECOVERY_SCREEN_UI_H
 
-#include <pthread.h>
 #include <stdio.h>
 
 #include <functional>
@@ -189,7 +188,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   GRSurface* GetCurrentFrame() const;
   GRSurface* GetCurrentText() const;
 
-  static void* ProgressThreadStartRoutine(void* data);
+  static void ProgressThreadStartRoutine(ScreenRecoveryUI* ui);
   void ProgressThreadLoop();
 
   virtual void ShowFile(FILE*);
@@ -275,7 +274,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   // An alternate text screen, swapped with 'text_' when we're viewing a log file.
   char** file_viewer_text_;
 
-  pthread_t progress_thread_;
+  std::thread progress_thread_;
 
   // Number of intro frames and loop frames in the animation.
   size_t intro_frames;
@@ -293,7 +292,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   std::string locale_;
   bool rtl_locale_;
 
-  pthread_mutex_t updateMutex;
+  std::mutex updateMutex;
 
  private:
   void SetLocale(const std::string&);
