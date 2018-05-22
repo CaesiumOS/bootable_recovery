@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1ab14be_e477f0f9",
+        "filename": "tests/component/update_verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-22T17:29:20Z",
+      "side": 1,
+      "message": "ConstructProto?",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a9f3e4_3d12b7c2",
+        "filename": "tests/component/update_verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-22T17:29:20Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2f1bb9_c59277d1",
+        "filename": "tests/component/update_verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-22T17:29:20Z",
+      "side": 1,
+      "message": "This requires device having /vendor?",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a850a9_5e052589",
+        "filename": "update_verifier/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-22T17:29:20Z",
+      "side": 1,
+      "message": "alphabetical",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1387536_94c70d63",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-22T17:29:20Z",
+      "side": 1,
+      "message": "\"Failed to read ...\" (and drop the full stop)",
+      "range": {
+        "startLine": 232,
+        "startChar": 20,
+        "endLine": 232,
+        "endChar": 62
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
