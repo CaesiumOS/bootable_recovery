@@ -356,7 +356,8 @@ TEST_F(ScreenRecoveryUITest, ShowMenu) {
   });
   ASSERT_EQ(3u, ui_->ShowMenu(HEADERS, ITEMS, 3, true,
                               std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+                                        std::placeholders::_1, std::placeholders::_2),
+                              false));
 
   ui_->SetKeyBuffer({
       KeyCode::UP,
@@ -368,7 +369,8 @@ TEST_F(ScreenRecoveryUITest, ShowMenu) {
   });
   ASSERT_EQ(2u, ui_->ShowMenu(HEADERS, ITEMS, 0, true,
                               std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+                                        std::placeholders::_1, std::placeholders::_2),
+                              false));
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu_NotMenuOnly) {
@@ -381,7 +383,8 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_NotMenuOnly) {
   ASSERT_EQ(static_cast<size_t>(kMagicAction),
             ui_->ShowMenu(HEADERS, ITEMS, 3, false,
                           std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                    std::placeholders::_1, std::placeholders::_2)));
+                                    std::placeholders::_1, std::placeholders::_2),
+                          false));
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut) {
@@ -391,7 +394,7 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut) {
   ui_->SetKeyBuffer({
       KeyCode::TIMEOUT,
   });
-  ASSERT_EQ(static_cast<size_t>(-1), ui_->ShowMenu(HEADERS, ITEMS, 3, true, nullptr));
+  ASSERT_EQ(static_cast<size_t>(-1), ui_->ShowMenu(HEADERS, ITEMS, 3, true, nullptr, false));
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut_TextWasEverVisible) {
@@ -409,7 +412,8 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut_TextWasEverVisible) {
   });
   ASSERT_EQ(4u, ui_->ShowMenu(HEADERS, ITEMS, 3, true,
                               std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+                                        std::placeholders::_1, std::placeholders::_2),
+                              false));
 }
 
 TEST_F(ScreenRecoveryUITest, LoadAnimation) {
