@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f6b77d8_79a4e7de",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-22T17:55:54Z",
+      "side": 1,
+      "message": "removed, UpdateManager doesn\u0027t have its own state yet.",
+      "parentUuid": "56f6d194_9d531be0",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "f0ca304330770bb059696b6c860bf75418c13ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51fda44c_62e95127",
         "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateManager.java",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-22T17:47:24Z",
       "side": 1,
       "message": "Will this part happen?",
+      "range": {
+        "startLine": 181,
+        "startChar": 43,
+        "endLine": 181,
+        "endChar": 80
+      },
+      "revId": "f0ca304330770bb059696b6c860bf75418c13ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ce87ba_d431e029",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateManager.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-22T17:55:54Z",
+      "side": 1,
+      "message": "I mistakenly understood that it reset cancels the ongoing update. I\u0027ll fix the docs.",
+      "parentUuid": "51fda44c_62e95127",
       "range": {
         "startLine": 181,
         "startChar": 43,
