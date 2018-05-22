@@ -407,9 +407,10 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut_TextWasEverVisible) {
       KeyCode::DOWN,
       KeyCode::ENTER,
   });
-  ASSERT_EQ(4u, ui_->ShowMenu(HEADERS, ITEMS, 3, true,
-                              std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
-                                        std::placeholders::_1, std::placeholders::_2)));
+  ASSERT_EQ(static_cast<size_t>(-1),
+            ui_->ShowMenu(HEADERS, ITEMS, 3, true,
+                          std::bind(&TestableScreenRecoveryUI::KeyHandler, ui_.get(),
+                                    std::placeholders::_1, std::placeholders::_2)));
 }
 
 TEST_F(ScreenRecoveryUITest, LoadAnimation) {
