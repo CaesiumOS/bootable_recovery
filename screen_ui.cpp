@@ -1012,8 +1012,8 @@ void ScreenRecoveryUI::EndMenu() {
 
 size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
                                   const std::vector<std::string>& items, size_t initial_selection,
-                                  bool menu_only,
-                                  const std::function<int(int, bool)>& key_handler) {
+                                  bool menu_only, const std::function<int(int, bool)>& key_handler,
+                                  bool interruptible) {
   // Throw away keys pressed previously, so user doesn't accidentally trigger menu items.
   FlushKeys();
 
@@ -1024,7 +1024,9 @@ size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
   while (chosen_item < 0) {
     int key = WaitKey();
     if (key == -1) {  // WaitKey() timed out.
-      if (WasTextEverVisible()) {
+      if (interruptible) {
+        break;
+      } else if (WasTextEverVisible()) {
         continue;
       } else {
         LOG(INFO) << "Timed out waiting for key input; rebooting.";

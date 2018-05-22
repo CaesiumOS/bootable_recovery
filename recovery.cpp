@@ -324,7 +324,8 @@ static std::string browse_directory(const std::string& path, Device* device) {
   while (true) {
     chosen_item = ui->ShowMenu(
         headers, entries, chosen_item, true,
-        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2),
+        false);
 
     const std::string& item = entries[chosen_item];
     if (chosen_item == 0) {
@@ -353,7 +354,8 @@ static bool yes_no(Device* device, const char* question1, const char* question2)
 
   size_t chosen_item = ui->ShowMenu(
       headers, items, 0, true,
-      std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+      std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2),
+      false);
   return (chosen_item == 1);
 }
 
@@ -400,7 +402,8 @@ static bool prompt_and_wipe_data(Device* device) {
   for (;;) {
     size_t chosen_item = ui->ShowMenu(
         headers, items, 0, true,
-        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2),
+        false);
     if (chosen_item != 1) {
       return true;  // Just reboot, no wipe; not a failure, user asked for it
     }
@@ -596,7 +599,8 @@ static void choose_recovery_file(Device* device) {
   while (true) {
     chosen_item = ui->ShowMenu(
         headers, entries, chosen_item, true,
-        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2),
+        false);
     if (entries[chosen_item] == "Back") break;
 
     ui->ShowFile(entries[chosen_item]);
@@ -744,7 +748,8 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
 
     size_t chosen_item = ui->ShowMenu(
         {}, device->GetMenuItems(), 0, false,
-        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2),
+        false);
 
     // Device-specific code may take some action here. It may return one of the core actions
     // handled in the switch statement below.
