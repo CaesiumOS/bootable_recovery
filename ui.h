@@ -102,6 +102,9 @@ class RecoveryUI {
   // Waits for a key and return it. May return -1 after timeout.
   virtual int WaitKey();
 
+  // Wakes up the UI if it is waiting on key input, causing WaitKey to return -1.
+  virtual void InterruptKey();
+
   virtual bool IsKeyPressed(int key);
   virtual bool IsLongPress();
 
@@ -146,6 +149,9 @@ class RecoveryUI {
   // key_handler, which may be beyond the range of menu items. This could be used to trigger a
   // device-specific action, even without that being listed in the menu. Caller needs to handle
   // such a case accordingly (e.g. by calling Device::InvokeMenuItem() to process the action).
+  // The function returns -1 if interrupted, such as by InterruptKey(). This can happen for any
+  // reason, so caller needs to synchronize on their own flag as well. If this value is false,
+  // the function will retry until the return is positive.
   // Returns a non-negative value (the chosen item number or device-specific action code), or
   // static_cast<size_t>(-1) if timed out waiting for input.
   virtual size_t ShowMenu(const std::vector<std::string>& headers,
@@ -191,6 +197,7 @@ class RecoveryUI {
   // Key event input queue
   std::mutex key_queue_mutex;
   std::condition_variable key_queue_cond;
+  bool key_queue_interrupted;
   int key_queue[256], key_queue_len;
   char key_pressed[KEY_MAX + 1];  // under key_queue_mutex
   int key_last_down;              // under key_queue_mutex

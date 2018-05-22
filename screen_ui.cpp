@@ -1024,13 +1024,7 @@ size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
   while (chosen_item < 0) {
     int key = WaitKey();
     if (key == -1) {  // WaitKey() timed out.
-      if (WasTextEverVisible()) {
-        continue;
-      } else {
-        LOG(INFO) << "Timed out waiting for key input; rebooting.";
-        EndMenu();
-        return static_cast<size_t>(-1);
-      }
+      break;
     }
 
     bool visible = IsTextVisible();
