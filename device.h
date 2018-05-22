@@ -47,6 +47,8 @@ class Device {
     MOUNT_SYSTEM = 10,
     RUN_GRAPHICS_TEST = 11,
     RUN_LOCALE_TEST = 12,
+    ENTER_FASTBOOT = 13,
+    ENTER_RECOVERY = 14,
   };
 
   explicit Device(RecoveryUI* ui);
