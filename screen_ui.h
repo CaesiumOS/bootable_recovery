@@ -142,7 +142,8 @@ class ScreenRecoveryUI : public RecoveryUI {
   // menu display
   size_t ShowMenu(const std::vector<std::string>& headers, const std::vector<std::string>& items,
                   size_t initial_selection, bool menu_only,
-                  const std::function<int(int, bool)>& key_handler) override;
+                  const std::function<int(int, bool)>& key_handler, bool interruptible);
+
   void SetTitle(const std::vector<std::string>& lines) override;
 
   void KeyLongPress(int) override;
