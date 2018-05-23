@@ -22,6 +22,30 @@
       "revId": "e01145bed0d9dce787e887fa733a8d5ab7470f5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641202f5_994aa4c9",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-23T22:40:27Z",
+      "side": 1,
+      "message": "As discussed, I will create sample app update state (separate from UpdateEngine status),\nand handle if update succeeded in onStatusUpdate.",
+      "parentUuid": "292fbd61_174762b8",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 0
+      },
+      "revId": "e01145bed0d9dce787e887fa733a8d5ab7470f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
