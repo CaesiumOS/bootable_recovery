@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "292fbd61_174762b8",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/ui/MainActivity.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-05-23T17:04:44Z",
+      "side": 1,
+      "message": "This might happen while the manager is not bound. So you might wanna handle this in onStatusUpdate as well.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 0
+      },
+      "revId": "e01145bed0d9dce787e887fa733a8d5ab7470f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
