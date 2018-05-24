@@ -183,6 +183,7 @@ class ImageChunk {
   int GetType() const {
     return type_;
   }
+  const uint8_t* GetRawData() const;
   size_t GetRawDataLength() const {
     return raw_data_len_;
   }
@@ -250,7 +251,6 @@ class ImageChunk {
   size_t source_len_;
   size_t source_uncompressed_len_;
 
-  const uint8_t* GetRawData() const;
   bool TryReconstruction(int level);
 };
 
@@ -312,7 +312,10 @@ bool ImageChunk::SetBonusData(const std::vector<uint8_t>& bonus_data) {
 bool ImageChunk::ChangeChunkToRaw(size_t patch_size) {
   if (type_ == CHUNK_RAW) {
     return true;
-  } else if (type_ == CHUNK_NORMAL && (raw_data_len_ <= 160 || raw_data_len_ < patch_size)) {
+  } else if (raw_data_len_ < patch_size) {
+    type_ = CHUNK_RAW;
+    return true;
+  } else if (type_ == CHUNK_NORMAL && raw_data_len_ <= 160) {
     type_ = CHUNK_RAW;
     return true;
   }
@@ -749,9 +752,9 @@ static bool ReadImage(const char* filename, std::vector<ImageChunk>* chunks,
 static bool MakePatch(const ImageChunk* src, ImageChunk* tgt, std::vector<uint8_t>* patch_data,
                       saidx_t** bsdiff_cache) {
   if (tgt->ChangeChunkToRaw(0)) {
-    size_t patch_size = tgt->DataLengthForPatch();
+    size_t patch_size = tgt->GetRawDataLength();
     patch_data->resize(patch_size);
-    std::copy(tgt->DataForPatch(), tgt->DataForPatch() + patch_size, patch_data->begin());
+    std::copy(tgt->GetRawData(), tgt->GetRawData() + patch_size, patch_data->begin());
     return true;
   }
 
@@ -790,9 +793,9 @@ static bool MakePatch(const ImageChunk* src, ImageChunk* tgt, std::vector<uint8_
   // Change the chunk type to raw if the patch takes less space that way.
   if (tgt->ChangeChunkToRaw(sz)) {
     unlink(ptemp);
-    size_t patch_size = tgt->DataLengthForPatch();
+    size_t patch_size = tgt->GetRawDataLength();
     patch_data->resize(patch_size);
-    std::copy(tgt->DataForPatch(), tgt->DataForPatch() + patch_size, patch_data->begin());
+    std::copy(tgt->GetRawData(), tgt->GetRawData() + patch_size, patch_data->begin());
     return true;
   }
   patch_data->resize(sz);
