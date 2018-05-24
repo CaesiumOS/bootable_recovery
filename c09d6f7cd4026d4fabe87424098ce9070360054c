@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87431005_3a377698",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-24T17:02:45Z",
+      "side": 1,
+      "message": "nit: not really a sentence, with grammar error in \"imgpatch succeed\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "c09d6f7cd4026d4fabe87424098ce9070360054c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68001046_92081b61",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-24T17:02:45Z",
+      "side": 1,
+      "message": "doc how this is generated (here or in commit message)?",
+      "range": {
+        "startLine": 350,
+        "startChar": 56,
+        "endLine": 350,
+        "endChar": 70
+      },
+      "revId": "c09d6f7cd4026d4fabe87424098ce9070360054c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef6acc98_bd267ead",
+        "filename": "tests/component/imgdiff_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-24T17:02:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t match the description at L452\n\nSimilarly for L466",
+      "range": {
+        "startLine": 457,
+        "startChar": 26,
+        "endLine": 457,
+        "endChar": 35
+      },
+      "revId": "c09d6f7cd4026d4fabe87424098ce9070360054c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
