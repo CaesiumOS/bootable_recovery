@@ -18,7 +18,7 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_PACKAGE_NAME := SystemUpdaterSample
-LOCAL_SDK_VERSION := system_current
+#LOCAL_SDK_VERSION := system_current
 LOCAL_MODULE_TAGS := samples
 
 # TODO: enable proguard and use proguard.flags file
@@ -27,6 +27,8 @@ LOCAL_PROGUARD_ENABLED := disabled
 LOCAL_SRC_FILES := $(call all-java-files-under, src)
 
 LOCAL_STATIC_JAVA_LIBRARIES += guava
+LOCAL_PRIVATE_PLATFORM_APIS := true
+
 
 LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/res
 
