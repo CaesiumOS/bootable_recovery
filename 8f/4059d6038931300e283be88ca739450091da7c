@@ -1,0 +1,10 @@
+Code-Review+1: Tao Bao <tbao@google.com>
+Code-Review+2: Zhomart Mukhamejanov <zhomart@google.com>
+Code-Review+1: Jiachen Zhao <zhaojiac@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Zhomart Mukhamejanov <zhomart@google.com>
+Submitted-by: Zhomart Mukhamejanov <zhomart@google.com>
+Submitted-at: Fri, 25 May 2018 18:03:15 +0000
+Reviewed-on: https://android-review.googlesource.com/691368
+Project: platform/bootable/recovery
+Branch: refs/heads/master
