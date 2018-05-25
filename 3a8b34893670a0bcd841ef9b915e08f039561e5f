@@ -22,6 +22,30 @@
       "revId": "3a8b34893670a0bcd841ef9b915e08f039561e5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26e8b89_740ebeaa",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-25T04:52:37Z",
+      "side": 0,
+      "message": "I tried to avoid the leftover between tests (for the same runner), so I moved last_command_file inside each test. https://android-review.googlesource.com/#/c/platform/bootable/recovery/+/693867 moved it back here, and added a cleanup rule.",
+      "parentUuid": "fd6f4a7b_68eca1d0",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "3a8b34893670a0bcd841ef9b915e08f039561e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
