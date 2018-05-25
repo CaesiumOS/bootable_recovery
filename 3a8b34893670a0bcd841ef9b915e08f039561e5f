@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd6f4a7b_68eca1d0",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-05-25T03:21:54Z",
+      "side": 0,
+      "message": "Looks like we need to set up the last command path for all update tests, otherwise the UpdaterTest.block_image_update_patch_data is flaky because some commands are skipped.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "3a8b34893670a0bcd841ef9b915e08f039561e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
