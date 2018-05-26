@@ -22,6 +22,30 @@
       "revId": "876231708f357cafe34c76a603400cbcf21c85d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d77fd397_06dfccf9",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-26T06:30:55Z",
+      "side": 1,
+      "message": "\"com.android.internal.util.Preconditions\" didn\u0027t work. Using guava\u0027s preconditions.",
+      "parentUuid": "f58ecb25_ae4da67c",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "876231708f357cafe34c76a603400cbcf21c85d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
