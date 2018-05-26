@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f58ecb25_ae4da67c",
+        "filename": "updater_sample/src/com/example/android/systemupdatersample/UpdateManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-26T03:27:26Z",
+      "side": 1,
+      "message": "should fix this in https://android-review.googlesource.com/c/platform/bootable/recovery/+/694483",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "876231708f357cafe34c76a603400cbcf21c85d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
