@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "179ac50e_a6596222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-05-29T18:05:01Z",
+      "side": 1,
+      "message": "\"update data\" sounds too general, and it\u0027s not a commonly used term elsewhere. But I don\u0027t have a better name in mind right now...",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "b34f7ea9a5318ecb917858e978ef984767f5f775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
