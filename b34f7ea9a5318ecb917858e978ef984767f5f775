@@ -22,6 +22,30 @@
       "revId": "b34f7ea9a5318ecb917858e978ef984767f5f775",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13e3c08_9d40716f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-29T20:16:45Z",
+      "side": 1,
+      "message": "It\u0027s used privately only in UpdateManager. It contains only PayloadSpec and ExtraProperties list. Could not come up with more specific name too.",
+      "parentUuid": "179ac50e_a6596222",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "b34f7ea9a5318ecb917858e978ef984767f5f775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
