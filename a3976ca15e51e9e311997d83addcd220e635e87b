@@ -22,6 +22,30 @@
       "revId": "a3976ca15e51e9e311997d83addcd220e635e87b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b0e73e_6bd93cf0",
+        "filename": "updater_sample/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-05-30T20:23:28Z",
+      "side": 1,
+      "message": "Oh yeah, we don\u0027t need it anymore. Thanks for noticing.",
+      "parentUuid": "58f0d4ec_2106cca7",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "a3976ca15e51e9e311997d83addcd220e635e87b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
