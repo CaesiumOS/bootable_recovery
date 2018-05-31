@@ -65,6 +65,30 @@ purpose only.
 6. Push OTA packages to the device.
 
 
+## Sample App UI
+
+### Text fields
+
+- `Current Build:` - shows current active build.
+- `Updater state:` - SystemUpdaterSample app state.
+- `Engine status:` - last reported update_engine status.
+- `Engine error:` - last reported payload application error.
+
+### Buttons
+
+- `Reload` - reloads update configs from device storage.
+- `View config` - shows selected update config.
+- `Apply` - applies selected update config.
+- `Stop` - cancel running update, calls `UpdateEngine#cancel`.
+- `Reset` - reset update, calls `UpdateEngine#resetStatus`, can be called
+            only when update is not running.
+- `Suspend` - suspend running update, uses `UpdateEngine#cancel`.
+- `Resume` - resumes suspended update, uses `UpdateEngine#applyPayload`.
+- `Switch Slot` - if `ab_config.force_switch_slot` config set true,
+            this button will be enabled after payload is applied,
+            to switch A/B slot on next reboot.
+
+
 ## Sample App State vs UpdateEngine Status
 
 UpdateEngine provides status for different stages of update application
@@ -84,12 +108,14 @@ This creates two problems:
    tracking suspended state properly.
 
 To solve these problems sample app implements its own separate update
-state - `UpdaterState`. To solve the first problem, sample app persists
+state - `UpdaterState`. To solve the first problem, sample app
+"persists" (currently state is on memory, if MainActivity is destroyed, state is lost)
 `UpdaterState` on a device. When app is resumed, it checks if `UpdaterState`
 matches the update_engine's status (as onStatusUpdate is guaranteed to be called).
 If they doesn't match, sample app calls `applyPayload` again with the same
 parameters, and handles update completion properly using `onPayloadApplicationCompleted`
 callback. The second problem is solved by adding `PAUSED` updater state.
+
 
 ## Sending HTTP headers from UpdateEngine
 
@@ -156,10 +182,12 @@ Called whenever an update attempt is completed.
 - [x] Deferred switch slot demo
 - [x] Add UpdateManager; extract update logic from MainActivity
 - [x] Add Sample app update state (separate from update_engine status)
-- [-] Add smart update completion detection using onStatusUpdate
-- [ ] Add pause/resume demo
+- [x] Add smart update completion detection using onStatusUpdate
+- [x] Add pause/resume demo
 - [ ] Add demo for passing NETWORK_ID to `UpdateEngine#applyPayload`
 - [ ] Verify system partition checksum for package
+      TODO: implement it when update_engine checksum verification features
+            goes public.
 - [?] Add non-A/B updates demo
 
 
