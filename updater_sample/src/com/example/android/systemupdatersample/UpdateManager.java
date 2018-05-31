@@ -201,6 +201,24 @@ public class UpdateManager {
     }
 
     /**
+     * Suspend running update.
+     */
+    public synchronized void suspend() throws UpdaterState.InvalidTransitionException {
+        Log.d(TAG, "suspend invoked");
+        setUpdaterState(UpdaterState.PAUSED);
+        mUpdateEngine.cancel();
+    }
+
+    /**
+     * Resume suspended update.
+     */
+    public synchronized void resume() throws UpdaterState.InvalidTransitionException {
+        Log.d(TAG, "resume invoked");
+        setUpdaterState(UpdaterState.RUNNING);
+        updateEngineReApplyPayload();
+    }
+
+    /**
      * Updates {@link this.mState} and if state is changed,
      * it also notifies {@link this.mOnStateChangeCallback}.
      */
@@ -240,10 +258,6 @@ public class UpdateManager {
     /**
      * Requests update engine to stop any ongoing update. If an update has been applied,
      * leave it as is.
-     *
-     * <p>Sometimes it's possible that the
-     * update engine would throw an error when the method is called, and the only way to
-     * handle it is to catch the exception.</p>
      */
     public synchronized void cancelRunningUpdate() throws UpdaterState.InvalidTransitionException {
         Log.d(TAG, "cancelRunningUpdate invoked");
@@ -253,10 +267,6 @@ public class UpdateManager {
 
     /**
      * Resets update engine to IDLE state. If an update has been applied it reverts it.
-     *
-     * <p>Sometimes it's possible that the
-     * update engine would throw an error when the method is called, and the only way to
-     * handle it is to catch the exception.</p>
      */
     public synchronized void resetUpdate() throws UpdaterState.InvalidTransitionException {
         Log.d(TAG, "resetUpdate invoked");
@@ -371,6 +381,9 @@ public class UpdateManager {
         }
     }
 
+    /**
+     * Re-applies {@link this.mLastUpdateData}.
+     */
     private void updateEngineReApplyPayload() {
         Log.d(TAG, "updateEngineReApplyPayload invoked");
         UpdateData lastUpdate;
@@ -423,6 +436,9 @@ public class UpdateManager {
 
     /**
      * Verifies if mUpdaterState matches mUpdateEngineStatus.
+     *
+     * It's expected to called once when sample app is bound to UpdateEngine.
+     *
      * If they don't match, runs applyPayload to trigger onPayloadApplicationComplete
      * callback, which updates mUpdaterState.
      */
@@ -500,9 +516,9 @@ public class UpdateManager {
      */
     private void onStatusUpdate(int status, float progress) {
         Log.d(TAG, String.format(
-                "onStatusUpdate invoked, status=%s, progress=%.2f",
-                status,
-                progress));
+                        "onStatusUpdate invoked, status=%s, progress=%.2f",
+                        status,
+                        progress));
 
         int previousStatus = mUpdateEngineStatus.get();
         mUpdateEngineStatus.set(status);
