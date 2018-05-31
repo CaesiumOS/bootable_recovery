@@ -52,10 +52,12 @@ public class UpdaterState {
      */
     private static final ImmutableMap<Integer, ImmutableSet<Integer>> TRANSITIONS =
             ImmutableMap.of(
-                    IDLE, ImmutableSet.of(RUNNING),
-                    RUNNING, ImmutableSet.of(ERROR, PAUSED, REBOOT_REQUIRED, SLOT_SWITCH_REQUIRED),
-                    PAUSED, ImmutableSet.of(RUNNING),
-                    SLOT_SWITCH_REQUIRED, ImmutableSet.of(ERROR)
+                    IDLE, ImmutableSet.of(ERROR, RUNNING),
+                    RUNNING, ImmutableSet.of(
+                            ERROR, PAUSED, REBOOT_REQUIRED, SLOT_SWITCH_REQUIRED, IDLE),
+                    PAUSED, ImmutableSet.of(ERROR, RUNNING, IDLE),
+                    SLOT_SWITCH_REQUIRED, ImmutableSet.of(ERROR, IDLE),
+                    ERROR, ImmutableSet.of()
             );
 
     private AtomicInteger mState;
