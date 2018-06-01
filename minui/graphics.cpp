@@ -359,7 +359,10 @@ int gr_init() {
 
   gr_rotate(DEFAULT_ROTATION);
 
-  if (gr_draw->pixel_bytes != 4) {
+  if (!gr_draw) {
+    printf("gr_init: gr_draw becomes nullptr after gr_flip\n");
+    return -1;
+  } else if (gr_draw->pixel_bytes != 4) {
     printf("gr_init: Only 4-byte pixel formats supported\n");
   }
 
