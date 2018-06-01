@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e79c26f_e8165fe2",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-01T02:43:27Z",
+      "side": 1,
+      "message": "not a sentence",
+      "range": {
+        "startLine": 331,
+        "startChar": 12,
+        "endLine": 331,
+        "endChar": 89
+      },
+      "revId": "0b48943bfea87c6861fcf9170d0f119d0fc7881e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ebc9d7_142e2ed7",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-01T02:43:27Z",
+      "side": 1,
+      "message": "put them in a separate line proceeding the declaration",
+      "range": {
+        "startLine": 69,
+        "startChar": 55,
+        "endLine": 69,
+        "endChar": 87
+      },
+      "revId": "0b48943bfea87c6861fcf9170d0f119d0fc7881e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
