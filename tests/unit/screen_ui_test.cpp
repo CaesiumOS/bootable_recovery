@@ -30,6 +30,7 @@
 
 #include "common/test_constants.h"
 #include "device.h"
+#include "minui/minui.h"
 #include "otautil/paths.h"
 #include "private/resources.h"
 #include "screen_ui.h"
@@ -274,18 +275,29 @@ class ScreenRecoveryUITest : public ::testing::Test {
   const std::string kTestRtlLocaleWithSuffix = "ar-EG";
 
   void SetUp() override {
-    ui_ = std::make_unique<TestableScreenRecoveryUI>();
+    has_graphics_ = gr_init() == 0;
+    gr_exit();
+
+    if (has_graphics_) {
+      ui_ = std::make_unique<TestableScreenRecoveryUI>();
+    }
 
     testdata_dir_ = from_testdata_base("");
     Paths::Get().set_resource_dir(testdata_dir_);
     res_set_resource_dir(testdata_dir_);
   }
 
+  bool has_graphics_;
   std::unique_ptr<TestableScreenRecoveryUI> ui_;
   std::string testdata_dir_;
 };
 
 TEST_F(ScreenRecoveryUITest, Init) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   ASSERT_EQ(kTestLocale, ui_->GetLocale());
   ASSERT_FALSE(ui_->GetRtlLocale());
@@ -299,6 +311,11 @@ TEST_F(ScreenRecoveryUITest, dtor_NotCallingInit) {
 }
 
 TEST_F(ScreenRecoveryUITest, ShowText) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   ASSERT_FALSE(ui_->IsTextVisible());
   ui_->ShowText(true);
@@ -311,16 +328,31 @@ TEST_F(ScreenRecoveryUITest, ShowText) {
 }
 
 TEST_F(ScreenRecoveryUITest, RtlLocale) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestRtlLocale));
   ASSERT_TRUE(ui_->GetRtlLocale());
 }
 
 TEST_F(ScreenRecoveryUITest, RtlLocaleWithSuffix) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestRtlLocaleWithSuffix));
   ASSERT_TRUE(ui_->GetRtlLocale());
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   ui_->SetKeyBuffer({
       KeyCode::UP,
@@ -347,6 +379,11 @@ TEST_F(ScreenRecoveryUITest, ShowMenu) {
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu_NotMenuOnly) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   ui_->SetKeyBuffer({
       KeyCode::MAGIC,
@@ -358,6 +395,11 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_NotMenuOnly) {
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   ui_->SetKeyBuffer({
       KeyCode::TIMEOUT,
@@ -366,6 +408,11 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut) {
 }
 
 TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut_TextWasEverVisible) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   ui_->ShowText(true);
   ui_->ShowText(false);
@@ -382,6 +429,11 @@ TEST_F(ScreenRecoveryUITest, ShowMenu_TimedOut_TextWasEverVisible) {
 }
 
 TEST_F(ScreenRecoveryUITest, LoadAnimation) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   // Make a few copies of loop00000.png from testdata.
   std::string image_data;
@@ -410,6 +462,11 @@ TEST_F(ScreenRecoveryUITest, LoadAnimation) {
 }
 
 TEST_F(ScreenRecoveryUITest, LoadAnimation_MissingAnimation) {
+  if (!has_graphics_) {
+    GTEST_LOG_(INFO) << "Test skipped due to no available graphics device";
+    return;
+  }
+
   ASSERT_TRUE(ui_->Init(kTestLocale));
   TemporaryDir resource_dir;
   Paths::Get().set_resource_dir(resource_dir.path);
