@@ -78,7 +78,9 @@ RecoveryUI::RecoveryUI()
 RecoveryUI::~RecoveryUI() {
   ev_exit();
   input_thread_stopped_ = true;
-  input_thread_.join();
+  if (input_thread_.joinable()) {
+    input_thread_.join();
+  }
 }
 
 void RecoveryUI::OnKeyDetected(int key_code) {
@@ -160,13 +162,15 @@ bool RecoveryUI::Init(const std::string& /* locale */) {
   }
 
   // Create a separate thread that handles input events.
-  input_thread_ = std::thread([this]() {
-    while (!this->input_thread_stopped_) {
-      if (!ev_wait(500)) {
-        ev_dispatch();
+  if (!threading_disabled()) {
+    input_thread_ = std::thread([this]() {
+      while (!this->input_thread_stopped_) {
+        if (!ev_wait(500)) {
+          ev_dispatch();
+        }
       }
-    }
-  });
+    });
+  }
 
   return true;
 }
@@ -344,8 +348,10 @@ void RecoveryUI::ProcessKey(int key_code, int updown) {
       ++key_down_count;
       key_last_down = key_code;
       key_long_press = false;
-      std::thread time_key_thread(&RecoveryUI::TimeKey, this, key_code, key_down_count);
-      time_key_thread.detach();
+      if (!threading_disabled()) {
+        std::thread time_key_thread(&RecoveryUI::TimeKey, this, key_code, key_down_count);
+        time_key_thread.detach();
+      }
     } else {
       if (key_last_down == key_code) {
         long_press = key_long_press;
@@ -550,4 +556,9 @@ void RecoveryUI::KeyLongPress(int) {
 void RecoveryUI::SetEnableReboot(bool enabled) {
   std::lock_guard<std::mutex> lg(key_queue_mutex);
   enable_reboot = enabled;
+}
+
+void RecoveryUI::DisableThreadingForTesting() {
+  LOG(INFO) << "Threading disabled per request";
+  threading_disabled_ = true;
 }

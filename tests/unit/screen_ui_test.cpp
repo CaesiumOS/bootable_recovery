@@ -275,6 +275,7 @@ class ScreenRecoveryUITest : public ::testing::Test {
 
   void SetUp() override {
     ui_ = std::make_unique<TestableScreenRecoveryUI>();
+    ui_->DisableThreadingForTesting();
 
     testdata_dir_ = from_testdata_base("");
     Paths::Get().set_resource_dir(testdata_dir_);

@@ -155,6 +155,10 @@ class RecoveryUI {
  protected:
   void EnqueueKey(int key_code);
 
+  bool threading_disabled() const {
+    return threading_disabled_;
+  };
+
   // The normal and dimmed brightness percentages (default: 50 and 25, which means 50% and 25% of
   // the max_brightness). Because the absolute values may vary across devices. These two values can
   // be configured via subclassing. Setting brightness_normal_ to 0 to disable screensaver.
@@ -167,6 +171,8 @@ class RecoveryUI {
   bool touch_screen_allowed_;
 
  private:
+  friend class ScreenRecoveryUITest;
+
   enum class ScreensaverState {
     DISABLED,
     NORMAL,
@@ -187,6 +193,9 @@ class RecoveryUI {
   bool IsUsbConnected();
 
   bool InitScreensaver();
+
+  // Disables the threading in gtest (death test doesn't work well in a threaded context).
+  void DisableThreadingForTesting();
 
   // Key event input queue
   std::mutex key_queue_mutex;
@@ -226,6 +235,9 @@ class RecoveryUI {
   // brightness_dimmed_ respectively.
   unsigned int brightness_normal_value_;
   unsigned int brightness_dimmed_value_;
+
+  // Whether threading has been disabled for running tests (default: false).
+  bool threading_disabled_{ false };
 };
 
 #endif  // RECOVERY_UI_H

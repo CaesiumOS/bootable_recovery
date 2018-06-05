@@ -173,7 +173,9 @@ ScreenRecoveryUI::ScreenRecoveryUI(bool scrollable_menu)
 
 ScreenRecoveryUI::~ScreenRecoveryUI() {
   progress_thread_stopped_ = true;
-  progress_thread_.join();
+  if (progress_thread_.joinable()) {
+    progress_thread_.join();
+  }
 }
 
 GRSurface* ScreenRecoveryUI::GetCurrentFrame() const {
@@ -747,7 +749,9 @@ bool ScreenRecoveryUI::Init(const std::string& locale) {
   LoadAnimation();
 
   // Keep the progress bar updated, even when the process is otherwise busy.
-  progress_thread_ = std::thread(&ScreenRecoveryUI::ProgressThreadLoop, this);
+  if (!threading_disabled()) {
+    progress_thread_ = std::thread(&ScreenRecoveryUI::ProgressThreadLoop, this);
+  }
 
   return true;
 }
