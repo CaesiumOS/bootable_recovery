@@ -77,17 +77,7 @@ LOCAL_MODULE := recovery_component_test
 LOCAL_COMPATIBILITY_SUITE := device-tests
 LOCAL_C_INCLUDES := bootable/recovery
 LOCAL_SRC_FILES := \
-    component/applypatch_test.cpp \
-    component/bootloader_message_test.cpp \
-    component/edify_test.cpp \
-    component/imgdiff_test.cpp \
-    component/install_test.cpp \
-    component/resources_test.cpp \
-    component/sideload_test.cpp \
-    component/uncrypt_test.cpp \
-    component/updater_test.cpp \
-    component/update_verifier_test.cpp \
-    component/verifier_test.cpp
+    component/applypatch_test.cpp
 
 LOCAL_SHARED_LIBRARIES := \
     libhidlbase
@@ -187,7 +177,6 @@ LOCAL_STATIC_LIBRARIES := \
     $(librecovery_static_libraries) \
     $(libupdate_verifier_static_libraries) \
     $(libupdater_static_libraries) \
-    libBionicGtestMain
 
 LOCAL_TEST_DATA := \
     $(call find-test-data-in-subdirs, $(LOCAL_PATH), "*", testdata) \
