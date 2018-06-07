@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2c12942_01d63abf",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2018-06-07T21:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e8721c9_e40d7c30",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 12
+      },
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5dc763c_005c5635",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e1fab7e3_3c41dac0",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2018-06-07T21:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5dc763c_005c5635",
+      "range": {
+        "startLine": 390,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 10
+      },
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "530ff38e_a8805204",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2018-06-07T18:05:45Z",
       "side": 1,
       "message": "Per man page (http://manpages.ubuntu.com/manpages/trusty/man3/drmHandleEvent.3.html), this function should be called after the DRM file-descriptor has polled readable. We should do the polling instead of the busy loop here?",
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e602f77f_9ec47a5a",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2018-06-07T21:19:42Z",
+      "side": 1,
+      "message": "Yeah you are right.  For the record, it was not a busy loop as the read is blocking.  But it does not hurt to call poll and also if someone make a change later on, opening with a O_NONBLOCK flag it will be helpful.",
+      "parentUuid": "530ff38e_a8805204",
       "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -85,6 +151,30 @@
       "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69ee5b7_b8a6a2b3",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1051574
+      },
+      "writtenOn": "2018-06-07T21:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b65ebfd7_c64145a1",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 52
+      },
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
