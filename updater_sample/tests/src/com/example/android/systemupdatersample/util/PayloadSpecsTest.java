@@ -112,7 +112,10 @@ public class PayloadSpecsTest {
     }
 
     private File createMockPropertiesFile() throws IOException {
-        File propertiesFile = new File(mTestDir, PackageFiles.PAYLOAD_PROPERTIES_FILE_NAME);
+        File propertiesFile = File.createTempFile(
+                PackageFiles.PAYLOAD_PROPERTIES_FILE_NAME,
+                null,
+                mTargetContext.getCacheDir());
         Files.asCharSink(propertiesFile, Charsets.UTF_8).write(PROPERTIES_CONTENTS);
         return propertiesFile;
     }
