@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e8721c9_e40d7c30",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-07T18:05:45Z",
+      "side": 1,
+      "message": "prefer C++ casting: static_cast\u003cbool*\u003e(user_data)",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 12
+      },
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5dc763c_005c5635",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-07T18:05:45Z",
+      "side": 1,
+      "message": "move into L393 (we have been moved to c++14...)",
+      "range": {
+        "startLine": 390,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 10
+      },
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "530ff38e_a8805204",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-07T18:05:45Z",
+      "side": 1,
+      "message": "Per man page (http://manpages.ubuntu.com/manpages/trusty/man3/drmHandleEvent.3.html), this function should be called after the DRM file-descriptor has polled readable. We should do the polling instead of the busy loop here?",
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b65ebfd7_c64145a1",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-07T18:05:45Z",
+      "side": 1,
+      "message": "should also break in this case?",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 52
+      },
+      "revId": "71c9830b4f12e601aca549c7cec350593cdeb077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
