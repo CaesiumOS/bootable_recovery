@@ -1629,8 +1629,8 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   }
 
   std::vector<std::string> lines = android::base::Split(transfer_list_value->data, "\n");
-  if (lines.size() < 2) {
-    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zd]",
+  if (lines.size() < 4) {
+    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zu]",
                lines.size());
     return StringValue("");
   }
@@ -1652,12 +1652,6 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
 
   if (total_blocks == 0) {
     return StringValue("t");
-  }
-
-  if (lines.size() < 4) {
-    ErrorAbort(state, kArgsParsingFailure, "too few lines in the transfer list [%zu]",
-               lines.size());
-    return StringValue("");
   }
 
   // Third line is how many stash entries are needed simultaneously.
