@@ -45,7 +45,10 @@
 #include "otautil/paths.h"
 #include "otautil/print_sha1.h"
 
+#include "bsdiff/bspatch.h"
+
 using namespace std::string_literals;
+
 
 // TODO(b/67849209) Remove after debug the flakiness.
 static void DecompressAndDumpRecoveryImage(const std::string& image_path) {
@@ -608,4 +611,135 @@ TEST_F(FreeCacheTest, FreeCacheLogsOtherFiles) {
   // Non log files in /cache/recovery won't be deleted.
   std::vector<std::string> expected = { "block.map", "command", "last_install" };
   ASSERT_EQ(expected, FindFilesInDir(mock_log_dir.path));
+}
+
+TEST(BspatchTest, BspatchRepeatTest) {
+  std::string source_file = from_testdata_base("bspatch_source");
+  std::string source_content;
+  ASSERT_TRUE(android::base::ReadFileToString(source_file, &source_content));
+  std::vector<uint8_t> source_bytes(source_content.begin(), source_content.end());
+
+
+  std::string patch_file = from_testdata_base("bspatch_patch");
+  std::string patch_content;
+  ASSERT_TRUE(android::base::ReadFileToString(patch_file, &patch_content));
+  std::vector<uint8_t> patch_bytes(patch_content.begin(), patch_content.end());
+
+  std::string target_file = from_testdata_base("bspatch_target");
+  std::string target_content;
+  ASSERT_TRUE(android::base::ReadFileToString(target_file, &target_content));
+
+
+  for (size_t it = 0; it < 5000; it++) {
+    std::string memory_sink_str;  // Don't need to reserve space.
+    SinkFn sink = [&memory_sink_str](const unsigned char* data, size_t len) {
+
+      memory_sink_str.append(reinterpret_cast<const char*>(data), len);
+      return len;
+    };
+
+    ASSERT_EQ(0, bsdiff::bspatch(source_bytes.data(), source_bytes.size(), patch_bytes.data(),
+                                 patch_bytes.size(), sink));
+
+    uint8_t digest[SHA_DIGEST_LENGTH];
+    SHA1(reinterpret_cast<const unsigned char*>(memory_sink_str.data()),
+         memory_sink_str.size(), digest);
+    std::string short_sha = short_sha1(digest);
+    printf("short sha: %s\n", short_sha.c_str());
+
+    if (short_sha != "11359dba") {
+      printf("iteration: %zu, patched size %zu\n", it, memory_sink_str.size());
+      for (size_t i = 0; i < target_content.size(); i++) {
+        if (target_content[i] != memory_sink_str[i]) {
+          printf("%zu:%x:%x ", i, target_content[i], memory_sink_str[i]);
+        }
+      }
+      FAIL();
+    }
+  }
+}
+
+TEST(BspatchTest, BspatchRepeatTestFF) {
+  std::string source_file = from_testdata_base("bspatch_source_ff");
+  std::string source_content;
+  ASSERT_TRUE(android::base::ReadFileToString(source_file, &source_content));
+  std::vector<uint8_t> source_bytes(source_content.begin(), source_content.end());
+
+
+  std::string patch_file = from_testdata_base("bspatch_patch2");
+  std::string patch_content;
+  ASSERT_TRUE(android::base::ReadFileToString(patch_file, &patch_content));
+  std::vector<uint8_t> patch_bytes(patch_content.begin(), patch_content.end());
+
+  std::string target_file = from_testdata_base("bspatch_target_ff");
+  std::string target_content;
+  ASSERT_TRUE(android::base::ReadFileToString(target_file, &target_content));
+
+
+  for (size_t it = 0; it < 2500; it++) {
+    std::string memory_sink_str;  // Don't need to reserve space.
+    SinkFn sink = [&memory_sink_str](const unsigned char* data, size_t len) {
+
+      memory_sink_str.append(reinterpret_cast<const char*>(data), len);
+      return len;
+    };
+
+    ASSERT_EQ(0, bsdiff::bspatch(source_bytes.data(), source_bytes.size(), patch_bytes.data(),
+                                 patch_bytes.size(), sink));
+
+    uint8_t digest[SHA_DIGEST_LENGTH];
+    SHA1(reinterpret_cast<const unsigned char*>(memory_sink_str.data()),
+         memory_sink_str.size(), digest);
+    std::string short_sha = short_sha1(digest);
+    printf("short sha: %s\n", short_sha.c_str());
+
+    if (short_sha != "8de3c794") {
+      printf("patched size %zu\n", memory_sink_str.size());
+      for (size_t i = 0; i < target_content.size(); i++) {
+        if (target_content[i] != memory_sink_str[i]) {
+          printf("%zu:%x:%x ", i, target_content[i], memory_sink_str[i]);
+        }
+      }
+      FAIL();
+    }
+  }
+}
+
+TEST(BspatchTest, BspatchRepeatTestMock) {
+  const size_t kArraySize = 13852672;
+
+  const size_t bufferSize = 1024*1024;
+  std::vector<uint8_t> buffer1(bufferSize);
+  std::vector<uint8_t> buffer2(bufferSize);
+  for (size_t it = 0; it < 2500; it++) {
+    size_t chunk_size = kArraySize;
+    std::vector<uint8_t> result;
+    while (chunk_size > 0) {
+      size_t random_num = 64 * (rand() % 30) + 5;
+      size_t to_read = std::min(100 + random_num, chunk_size);
+      to_read = std::min(to_read, bufferSize);
+
+      std::fill(buffer1.begin(), buffer1.begin() + to_read, 0xff);
+      std::fill(buffer2.begin(), buffer2.begin() + to_read, 0);
+      for (size_t m = 0; m < to_read; m++) {
+        buffer1[m] += buffer2[m];
+      }
+      result.insert(result.end(), buffer1.begin(), buffer1.begin() + to_read);
+
+      chunk_size -= to_read;
+    }
+
+    ASSERT_EQ(kArraySize, result.size());
+    bool valid= true;
+    for (size_t j = 0; j < kArraySize; j++) {
+      if (result[j] != 0xff) {
+        GTEST_LOG_(ERROR) << it << " iteration, " << j << " :" << int(result[j]);
+        valid = false;
+      }
+    }
+    ASSERT_TRUE(valid);
+
+  }
+
+
 }
