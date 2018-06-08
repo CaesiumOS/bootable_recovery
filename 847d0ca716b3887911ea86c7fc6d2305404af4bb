@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ece4f7e_44204835",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T19:52:02Z",
+      "side": 1,
+      "message": "initialize to false, since it\u0027s not always set in LoadSourceBlocks (when source is \"-\")?",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 15
+      },
+      "revId": "847d0ca716b3887911ea86c7fc6d2305404af4bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
