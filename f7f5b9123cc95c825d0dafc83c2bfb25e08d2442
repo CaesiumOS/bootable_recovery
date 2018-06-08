@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "5618aaea_aed9f4a9",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done..hope to add other image generators other than fonts..",
+      "parentUuid": "455b4ba1_3fb1a053",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ac8c9ca_ec180037",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a074adb9_746018c5",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac8c9ca_ec180037",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ba4bc743_a9933639",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e65d14_b22bdd2d",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01b45b50_01054a21",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -114,6 +186,30 @@
       "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521e4989_6e9d59bc",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b45b50_01054a21",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "6742cfa8_a2865990",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c620612_68e45a21",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a71eda37_45c48f9b",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -160,6 +280,30 @@
       "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601f1e8d_56181360",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71eda37_45c48f9b",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "c488eaad_a5758781",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe2664ff_f6f9e384",
+      "range": {
+        "startLine": 112,
+        "startChar": 10,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e599853_d4bbf521",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -206,6 +374,30 @@
       "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df683b98_c01527a0",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e599853_d4bbf521",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "ff5054c2_bcc73957",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc64db91_e86821c3",
+      "range": {
+        "startLine": 136,
+        "startChar": 31,
+        "endLine": 136,
+        "endChar": 54
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81ee2d30_60f73085",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "182ac2df_e86c95cc",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ee2d30_60f73085",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 73
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef3276a_c735c09a",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -266,6 +506,30 @@
       "writtenOn": "2018-06-06T19:38:45Z",
       "side": 1,
       "message": "why not using char directly?",
+      "range": {
+        "startLine": 150,
+        "startChar": 9,
+        "endLine": 150,
+        "endChar": 12
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951cc6d7_7ed644f3",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "sadly the \u0027del\u0027 is not printable...",
+      "parentUuid": "1ef3276a_c735c09a",
       "range": {
         "startLine": 150,
         "startChar": 9,
@@ -301,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "bcea4267_317a3551",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4171e501_c7790cf2",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 46
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "240ca0d1_57e0c922",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "cb4bdf29_839c4e00",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240ca0d1_57e0c922",
+      "range": {
+        "startLine": 155,
+        "startChar": 56,
+        "endLine": 155,
+        "endChar": 62
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfa75e60_5de50f22",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -335,6 +647,30 @@
       "writtenOn": "2018-06-06T19:38:45Z",
       "side": 1,
       "message": "I can understand a value of \"6\", but what does \"36 / 6\" mean?",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 38
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8842cfca_286fa6f3",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "intuitively the adjust increases with the fontSize, we can later parameterize the numbers",
+      "parentUuid": "cfa75e60_5de50f22",
       "range": {
         "startLine": 158,
         "startChar": 26,
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "1d7962f6_b7b5af98",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35269ab_582ba34a",
+      "range": {
+        "startLine": 161,
+        "startChar": 26,
+        "endLine": 161,
+        "endChar": 73
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eea3f7e_ab70c47d",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -390,6 +750,30 @@
       "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2fc1e86_b3c58122",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eea3f7e_ab70c47d",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 163,
+        "endChar": 42
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -416,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "819d45c0_4c59a89d",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a70e3ed_ae59d33c",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 5
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f0c09f1_0a959b30",
         "filename": "tools/recovery_image_generator/FontImageGenerator.java",
         "patchSetId": 2
@@ -436,6 +844,30 @@
       "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e92c4175_4d494196",
+        "filename": "tools/recovery_image_generator/FontImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-08T00:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f0c09f1_0a959b30",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 5
+      },
+      "revId": "f7f5b9123cc95c825d0dafc83c2bfb25e08d2442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
