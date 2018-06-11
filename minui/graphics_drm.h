@@ -47,6 +47,7 @@ class MinuiBackendDrm : public MinuiBackend {
   void DrmDestroySurface(GRSurfaceDrm* surface);
   void DisableNonMainCrtcs(int fd, drmModeRes* resources, drmModeCrtc* main_crtc);
   drmModeConnector* FindMainMonitor(int fd, drmModeRes* resources, uint32_t* mode_index);
+  int WaitForVBlank();
 
   GRSurfaceDrm* GRSurfaceDrms[2];
   int current_buffer;
