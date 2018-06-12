@@ -45,6 +45,8 @@
 #include "otautil/paths.h"
 #include "otautil/print_sha1.h"
 
+#include "bsdiff/bspatch.h"
+
 using namespace std::string_literals;
 
 // TODO(b/67849209) Remove after debug the flakiness.
@@ -608,4 +610,50 @@ TEST_F(FreeCacheTest, FreeCacheLogsOtherFiles) {
   // Non log files in /cache/recovery won't be deleted.
   std::vector<std::string> expected = { "block.map", "command", "last_install" };
   ASSERT_EQ(expected, FindFilesInDir(mock_log_dir.path));
+}
+
+TEST(BspatchTest, BspatchRepeatTest) {
+  std::string source_file = from_testdata_base("bspatch_source");
+  std::string source_content;
+  ASSERT_TRUE(android::base::ReadFileToString(source_file, &source_content));
+  std::vector<uint8_t> source_bytes(source_content.begin(), source_content.end());
+
+
+  std::string patch_file = from_testdata_base("bspatch_patch");
+  std::string patch_content;
+  ASSERT_TRUE(android::base::ReadFileToString(patch_file, &patch_content));
+  std::vector<uint8_t> patch_bytes(patch_content.begin(), patch_content.end());
+
+  std::string target_file = from_testdata_base("bspatch_target");
+  std::string target_content;
+  ASSERT_TRUE(android::base::ReadFileToString(target_file, &target_content));
+
+
+  for (size_t it = 0; it < 2500; it++) {
+    std::string memory_sink_str;  // Don't need to reserve space.
+    SinkFn sink = [&memory_sink_str](const unsigned char* data, size_t len) {
+
+      memory_sink_str.append(reinterpret_cast<const char*>(data), len);
+      return len;
+    };
+
+    ASSERT_EQ(0, bsdiff::bspatch(source_bytes.data(), source_bytes.size(), patch_bytes.data(),
+                                 patch_bytes.size(), sink));
+
+    uint8_t digest[SHA_DIGEST_LENGTH];
+    SHA1(reinterpret_cast<const unsigned char*>(memory_sink_str.data()),
+         memory_sink_str.size(), digest);
+    std::string short_sha = short_sha1(digest);
+    printf("short sha: %s\n", short_sha.c_str());
+
+    if (short_sha != "11359dba") {
+      printf("iteration: %zu, patched size %zu\n", it, memory_sink_str.size());
+      for (size_t i = 0; i < target_content.size(); i++) {
+        if (target_content[i] != memory_sink_str[i]) {
+          printf("%zu:%x:%x ", i, target_content[i], memory_sink_str[i]);
+        }
+      }
+      FAIL();
+    }
+  }
 }
