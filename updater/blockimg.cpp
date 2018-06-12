@@ -1502,6 +1502,9 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   if (state->is_retry) {
     is_retry = true;
     LOG(INFO) << "This update is a retry.";
+    if (dryrun) {
+      return StringValue("t");
+    }
   }
   if (argv.size() != 4) {
     ErrorAbort(state, kArgsParsingFailure, "block_image_update expects 4 arguments, got %zu",
