@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cea6e02_1192701b",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-13T20:33:21Z",
+      "side": 1,
+      "message": "Also added the const here, although not mentioned in the commit message (because this function is not part of the API).",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "9f4263346bb93424efab2d69082c78b456f9db58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
