@@ -52,19 +52,6 @@ Config files can be generated using `tools/gen_update_config.py`.
 Running `./tools/gen_update_config.py --help` shows usage of the script.
 
 
-## Running on a device
-
-The commands expected to be run from `$ANDROID_BUILD_TOP` and for demo
-purpose only.
-
-1. Compile the app `$ mmma bootable/recovery/updater_sample`.
-2. Install the app to the device using `$ adb install <APK_PATH>`.
-3. Change permissions on `/data/ota_package/` to `0777` on the device.
-4. Set SELinux mode to permissive. See instructions below.
-5. Add update config files.
-6. Push OTA packages to the device.
-
-
 ## Sample App State vs UpdateEngine Status
 
 UpdateEngine provides status for different stages of update application
@@ -165,7 +152,52 @@ except when update_engine fails to initialize.
 
 ### Callback: onPayloadApplicationComplete
 
-Called whenever an update attempt is completed.
+Called whenever an update attempt is completed or failed.
+
+
+## Running on a device
+
+The commands expected to be run from `$ANDROID_BUILD_TOP` and for demo
+purpose only.
+
+### Without system permissions
+
+1. Compile the app `$ mmma -j bootable/recovery/updater_sample`.
+2. Install the app to the device using `$ adb install <APK_PATH>`.
+3. Change permissions on `/data/ota_package/` to `0777` on the device.
+4. Set SELinux mode to permissive. See instructions below.
+5. Add update config files; look above at `## Update Config file`.
+6. Push OTA packages to the device.
+7. Run the sample app.
+
+### As a privileged system app
+
+To run sample app as a privileged system app, it needs be in `/system/priv-app/`.
+This directory expected to be read-only, disallowing anything `adb push ...` to there.
+
+Another way to put an app in `/system/priv-app/` is to include the app
+in android image and flash the device with this image.
+
+1. [Prepare to build](https://source.android.com/setup/build/building)
+2. Include app to the android build by appending `SystemUpdaterSample` to variable `PRODUCT_PACKAGES`.
+   e.g. add a line containing `PRODUCT_PACKAGES += SystemUpdaterSample`
+   to `device/google/marlin/device-common.mk`.
+3. [Whitelist the sample app](https://source.android.com/devices/tech/config/perms-whitelist)
+   * Add
+   ```
+    <privapp-permissions package="com.example.android.systemupdatersample">
+        <permission name="android.permission.ACCESS_CACHE_FILESYSTEM"/>
+    </privapp-permissions>
+   ```
+   to `frameworks/base/data/etc/privapp-permissions-platform.xml`
+4. Build android `$ make -j`
+5. [Flash the device](https://source.android.com/setup/build/running)
+6. Add update config files; look above at `## Update Config file`;
+   `$ adb root` might be required.
+7. Push OTA packages to the device if there is no server to stream packages from;
+   changing of labels of OTA packages directory might be required
+   `chcon -R u:object_r:ota_package_file:s0 /data/my-sample-ota-builds-dir`
+8. Run the sample app.
 
 
 ## Development
@@ -214,13 +246,7 @@ Called whenever an update attempt is completed.
 
 ## Getting read/write access to `/data/ota_package/`
 
-Following must be included in `AndroidManifest.xml`:
-
-```xml
-    <uses-permission android:name="android.permission.ACCESS_CACHE_FILESYSTEM" />
-```
-
-Note: access to cache filesystem is granted only to system apps.
+Access to cache filesystem is granted only to system apps.
 
 
 ## Setting SELinux mode to permissive (0)
