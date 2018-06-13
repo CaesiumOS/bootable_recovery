@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dc737b5_69c32754",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-06-13T22:06:53Z",
+      "side": 1,
+      "message": "just \"No-op if\" ... it\u0027s not a no-op if gr_init *was* called :-)",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 15
+      },
+      "revId": "002725645cee9a677494efb696dba8215252777d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
