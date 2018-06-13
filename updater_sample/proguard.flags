@@ -20,4 +20,5 @@
 # Keep, used in tests.
 -keep public class com.example.android.systemupdatersample.UpdateConfig {
    public <init>(java.lang.String, java.lang.String, int);
+}
 
