@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21b1d5d6_83b67ab4",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "nit: \"are\"?",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 13
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0b5d8c_72acc906",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "nit: drop \"$ \"",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 22
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba44d81_7b52f45a",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "Use the following format to link to the section.\n\n[Update Config file](#Update-Config-file)",
+      "range": {
+        "startLine": 169,
+        "startChar": 42,
+        "endLine": 169,
+        "endChar": 65
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7af9b13_a3f1b886",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "to be installed in",
+      "range": {
+        "startLine": 175,
+        "startChar": 55,
+        "endLine": 175,
+        "endChar": 61
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b324778e_a2e9eeca",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "This directory is expected to be read-only, unless explicitly remounted.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 86
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ae26bf_983ca350",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "The goal should be marking the app as privileged app, instead of putting it under \"/system/priv-app/\". Maybe reword as follows:\n\nThe recommended way to run a system updater app is to build and install it as a privileged system app, so it\u0027s granted the required permissions to access update_engine service as well as OTA package files. Detailed steps are as follows.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 54
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c12eda0_79b3d40b",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "Add the module (SystemUpdaterSample) to the PRODUCT_PACKAGES list for the lunch target.",
+      "range": {
+        "startLine": 182,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 102
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463b6d13_b5d1e85a",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "an Android\n\n(We should prefer \"Android\" in text. Same below.)",
+      "range": {
+        "startLine": 182,
+        "startChar": 18,
+        "endLine": 182,
+        "endChar": 29
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2f0349_eac62cbc",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "SELinux labels",
+      "range": {
+        "startLine": 198,
+        "startChar": 15,
+        "endLine": 198,
+        "endChar": 21
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a3ded3_7780ed64",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-14T22:10:19Z",
+      "side": 1,
+      "message": "Seems there\u0027re multiple dirs mentioned in this doc and code.\n\n/data/sample-ota-packages\n/data/my-sample-ota-builds-dir\n/data/sample-builds\n\nCan we consolidate them?",
+      "range": {
+        "startLine": 199,
+        "startChar": 44,
+        "endLine": 199,
+        "endChar": 74
+      },
+      "revId": "4132112cc5ae09e4ce873984efe98f4cc6a0a1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
