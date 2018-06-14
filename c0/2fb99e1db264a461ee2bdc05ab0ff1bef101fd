@@ -1,0 +1,6 @@
+Build-Cop-Override+1: Ian Pedowitz <ijpedowitz@google.com>
+Submitted-by: Ian Pedowitz <ijpedowitz@google.com>
+Submitted-at: Thu, 14 Jun 2018 06:37:09 +0000
+Reviewed-on: https://android-review.googlesource.com/705124
+Project: platform/bootable/recovery
+Branch: refs/heads/master
