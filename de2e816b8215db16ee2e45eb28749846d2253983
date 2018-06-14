@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aea5d1b_762b0db2",
+        "filename": "tests/unit/screen_ui_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-06-14T05:08:20Z",
+      "side": 1,
+      "message": "#define RETURN_IF_NO_GRAPHICS ... ?",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "de2e816b8215db16ee2e45eb28749846d2253983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
