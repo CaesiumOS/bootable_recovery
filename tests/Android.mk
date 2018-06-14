@@ -53,6 +53,7 @@ LOCAL_STATIC_LIBRARIES := \
     libpng \
     libziparchive \
     libutils \
+    libfilemap \
     libz \
     libselinux \
     libbase \
@@ -133,6 +134,7 @@ libupdater_static_libraries := \
     libotautil \
     libbootloader_message \
     libutils \
+    libfilemap \
     libotafault \
     libext4_utils \
     libfec \
@@ -191,6 +193,7 @@ librecovery_static_libraries := \
     libziparchive \
     libbase \
     libutils \
+    libfilemap \
     libcutils \
     liblog \
     libselinux \
@@ -227,6 +230,7 @@ LOCAL_STATIC_LIBRARIES := \
     libbspatch \
     libziparchive \
     libutils \
+    libfilemap \
     libbase \
     libcrypto \
     libbrotli \
