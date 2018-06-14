@@ -31,6 +31,7 @@ updater_common_static_libraries := \
     libbspatch \
     libziparchive \
     libutils \
+    libfilemap \
     libext4_utils \
     libfec \
     libfec_rs \

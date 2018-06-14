@@ -146,6 +146,7 @@ librecovery_static_libraries := \
     libziparchive \
     libbase \
     libutils \
+    libfilemap \
     libcutils \
     liblog \
     libselinux \
