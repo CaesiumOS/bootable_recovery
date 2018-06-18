@@ -21,6 +21,8 @@
 #include "otautil/rangeset.h"
 #include "private/commands.h"
 
+static constexpr size_t BLOCKSIZE = 4096;
+
 TEST(CommandsTest, ParseType) {
   ASSERT_EQ(Command::Type::ZERO, Command::ParseType("zero"));
   ASSERT_EQ(Command::Type::NEW, Command::ParseType("new"));
@@ -330,4 +332,39 @@ TEST(CommandsTest, Parse_ZERO) {
   ASSERT_EQ(SourceInfo(), command.source());
   ASSERT_EQ(StashInfo(), command.stash());
   ASSERT_EQ(PatchInfo(), command.patch());
+}
+
+TEST(SourceInfoTest, Overlaps) {
+  ASSERT_FALSE(SourceInfo().Overlaps(TargetInfo()));
+
+  ASSERT_TRUE(SourceInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                         RangeSet({ { 566779, 566799 }, { 591946, 592043 } }), {}, {})
+                  .Overlaps(TargetInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                                       RangeSet({ { 569884, 569904 }, { 591946, 592043 } }))));
+
+  ASSERT_TRUE(SourceInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                         RangeSet({ { 566779, 566799 }, { 591946, 592043 } }), {}, {})
+                  .Overlaps(TargetInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                                       RangeSet({ { 566779, 566799 }, { 591946, 592043 } }))));
+
+  ASSERT_FALSE(SourceInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                          RangeSet({ { 566779, 566799 }, { 591946, 592043 } }), {}, {})
+                   .Overlaps(TargetInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                                        RangeSet({ { 566799, 591946 } }))));
+
+  // TODO: With stashes.
+}
+
+TEST(SourceInfoTest, ReadAll) {
+  auto block_reader = [](const RangeSet&, std::vector<uint8_t>*) -> int { return 0; };
+  auto stash_reader = [](const std::string&, std::vector<uint8_t>*) -> int { return 0; };
+  SourceInfo source("1d74d1a60332fd38cf9405f1bae67917888da6cb",
+                    RangeSet({ { 566779, 566799 }, { 591946, 592043 } }), {}, {});
+
+  std::vector<uint8_t> buffer;
+  ASSERT_TRUE(source.ReadAll(&buffer, block_reader, stash_reader));
+  ASSERT_EQ(source.blocks() * BLOCKSIZE, buffer.size());
+
+  auto failing_block_reader = [](const RangeSet&, std::vector<uint8_t>*) -> int { return -1; };
+  ASSERT_FALSE(source.ReadAll(&buffer, failing_block_reader, stash_reader));
 }
