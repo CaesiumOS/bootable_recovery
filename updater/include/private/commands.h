@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <functional>
 #include <ostream>
 #include <string>
 #include <vector>
@@ -110,6 +111,20 @@ class SourceInfo {
       blocks_ += stash.ranges().blocks();
     }
   }
+
+  // Reads all the data specified by the this SourceInfo object into the given buffer, by calling
+  // the given readers.
+  bool ReadAll(
+      std::vector<uint8_t>* buffer,
+      const std::function<int(const RangeSet&, std::vector<uint8_t>*)>& block_reader,
+      const std::function<int(const std::string&, std::vector<uint8_t>*)>& stash_reader) const;
+
+  // Whether this SourceInfo overlaps with the given TargetInfo object.
+  bool Overlaps(const TargetInfo& target) const;
+
+  // Dumps the hashes in hex for the given buffer that's loaded from this SourceInfo object
+  // (excluding the stashed blocks which are handled separately).
+  void DumpBuffer(const std::vector<uint8_t>& buffer) const;
 
   const std::string& hash() const {
     return hash_;
