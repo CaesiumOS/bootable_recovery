@@ -1,0 +1,8 @@
+Code-Review+2: Zhomart Mukhamejanov <zhomart@google.com>
+Verified+1: Zhomart Mukhamejanov <zhomart@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Zhomart Mukhamejanov <zhomart@google.com>
+Submitted-at: Tue, 19 Jun 2018 00:04:43 +0000
+Reviewed-on: https://android-review.googlesource.com/705559
+Project: platform/bootable/recovery
+Branch: refs/heads/master
