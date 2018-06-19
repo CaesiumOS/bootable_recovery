@@ -76,7 +76,7 @@ int ParseSha1(const char* str, uint8_t* digest);
 int applypatch(const char* source_filename, const char* target_filename,
                const char* target_sha1_str, size_t target_size,
                const std::vector<std::string>& patch_sha1s,
-               const std::vector<std::unique_ptr<Value>>& patch_data, const Value* bonus_data);
+               const std::vector<std::unique_ptr<Value>>& patch_data, const Value& bonus_data);
 
 // Returns 0 if the contents of the file or the cached file match any of the given SHA-1's. Returns
 // nonzero otherwise.
@@ -112,7 +112,7 @@ int ApplyBSDiffPatch(const unsigned char* old_data, size_t old_size, const Value
 // the optional bonus data. Writes the patched output through the given 'sink'. Returns 0 on
 // success.
 int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const Value& patch, SinkFn sink,
-                    const Value* bonus_data);
+                    const Value& bonus_data);
 
 // freecache.cpp
 
