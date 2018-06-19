@@ -22,6 +22,7 @@ LOCAL_CFLAGS := -Wall -Werror
 LOCAL_MODULE := recovery_unit_test
 LOCAL_COMPATIBILITY_SUITE := device-tests
 LOCAL_STATIC_LIBRARIES := \
+    libedify \
     libverifier \
     librecovery_ui \
     libminui \
@@ -39,6 +40,7 @@ LOCAL_SRC_FILES := \
     unit/asn1_decoder_test.cpp \
     unit/commands_test.cpp \
     unit/dirutil_test.cpp \
+    unit/edify_test.cpp \
     unit/locale_test.cpp \
     unit/rangeset_test.cpp \
     unit/screen_ui_test.cpp \
