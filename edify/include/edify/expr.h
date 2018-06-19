@@ -53,19 +53,24 @@ struct State {
   bool is_retry = false;
 };
 
-enum ValueType {
-    VAL_INVALID = -1,
-    VAL_STRING = 1,
-    VAL_BLOB = 2,
-};
-
 struct Value {
-    ValueType type;
-    std::string data;
+  enum class Type {
+    INVALID = 0,
+    STRING = 1,
+    BLOB = 2,
+  };
 
-    Value(ValueType type, const std::string& str) :
-        type(type),
-        data(str) {}
+  Value() = default;
+
+  Value(Type type, const std::string& str) : type(type), data(str) {}
+
+  // Whether it contains a valid value.
+  explicit operator bool() const {
+    return type != Type::INVALID;
+  }
+
+  Type type{ Type::INVALID };
+  std::string data;
 };
 
 struct Expr;

@@ -191,7 +191,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
                         zip_path.c_str(), buffer.size(), ErrorCodeString(ret));
     }
 
-    return new Value(VAL_BLOB, buffer);
+    return new Value(Value::Type::BLOB, buffer);
   }
 }
 
@@ -238,10 +238,10 @@ Value* ApplyPatchFn(const char* name, State* state,
   }
 
   for (int i = 0; i < patchcount; ++i) {
-    if (arg_values[i * 2]->type != VAL_STRING) {
+    if (arg_values[i * 2]->type != Value::Type::STRING) {
       return ErrorAbort(state, kArgsParsingFailure, "%s(): sha-1 #%d is not string", name, i * 2);
     }
-    if (arg_values[i * 2 + 1]->type != VAL_BLOB) {
+    if (arg_values[i * 2 + 1]->type != Value::Type::BLOB) {
       return ErrorAbort(state, kArgsParsingFailure, "%s(): patch #%d is not blob", name, i * 2 + 1);
     }
   }
@@ -254,7 +254,7 @@ Value* ApplyPatchFn(const char* name, State* state,
   }
 
   int result = applypatch(source_filename.c_str(), target_filename.c_str(), target_sha1.c_str(),
-                          target_size, patch_sha_str, patches, nullptr);
+                          target_size, patch_sha_str, patches, Value());
 
   return StringValue(result == 0 ? "t" : "");
 }
@@ -305,7 +305,7 @@ Value* Sha1CheckFn(const char* name, State* state, const std::vector<std::unique
     return nullptr;
   }
 
-  if (args[0]->type == VAL_INVALID) {
+  if (args[0]->type == Value::Type::INVALID) {
     return StringValue("");
   }
   uint8_t digest[SHA_DIGEST_LENGTH];
@@ -317,7 +317,7 @@ Value* Sha1CheckFn(const char* name, State* state, const std::vector<std::unique
 
   for (size_t i = 1; i < argv.size(); ++i) {
     uint8_t arg_digest[SHA_DIGEST_LENGTH];
-    if (args[i]->type != VAL_STRING) {
+    if (args[i]->type != Value::Type::STRING) {
       LOG(ERROR) << name << "(): arg " << i << " is not a string; skipping";
     } else if (ParseSha1(args[i]->data, arg_digest) != 0) {
       // Warn about bad args and skip them.
@@ -801,12 +801,11 @@ Value* ReadFileFn(const char* name, State* state, const std::vector<std::unique_
   }
   const std::string& filename = args[0];
 
-  Value* v = new Value(VAL_INVALID, "");
+  Value* v = new Value();
 
   FileContents fc;
   if (LoadFileContents(filename.c_str(), &fc) == 0) {
-    v->type = VAL_BLOB;
-    v->data = std::string(fc.data.begin(), fc.data.end());
+    *v = Value(Value::Type::BLOB, std::string(fc.data.begin(), fc.data.end()));
   }
   return v;
 }
