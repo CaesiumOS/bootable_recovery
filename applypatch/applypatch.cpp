@@ -47,7 +47,7 @@ static int LoadPartitionContents(const std::string& filename, FileContents* file
 static size_t FileSink(const unsigned char* data, size_t len, int fd);
 static int GenerateTarget(const FileContents& source_file, const std::unique_ptr<Value>& patch,
                           const std::string& target_filename,
-                          const uint8_t target_sha1[SHA_DIGEST_LENGTH], const Value* bonus_data);
+                          const uint8_t target_sha1[SHA_DIGEST_LENGTH], const Value& bonus_data);
 
 int LoadFileContents(const char* filename, FileContents* file) {
   // A special 'filename' beginning with "EMMC:" means to load the contents of a partition.
@@ -435,7 +435,7 @@ int CacheSizeCheck(size_t bytes) {
 int applypatch(const char* source_filename, const char* target_filename,
                const char* target_sha1_str, size_t /* target_size */,
                const std::vector<std::string>& patch_sha1s,
-               const std::vector<std::unique_ptr<Value>>& patch_data, const Value* bonus_data) {
+               const std::vector<std::unique_ptr<Value>>& patch_data, const Value& bonus_data) {
   printf("patch %s: ", source_filename);
 
   if (target_filename[0] == '-' && target_filename[1] == '\0') {
@@ -546,8 +546,8 @@ int applypatch_flash(const char* source_filename, const char* target_filename,
 
 static int GenerateTarget(const FileContents& source_file, const std::unique_ptr<Value>& patch,
                           const std::string& target_filename,
-                          const uint8_t target_sha1[SHA_DIGEST_LENGTH], const Value* bonus_data) {
-  if (patch->type != VAL_BLOB) {
+                          const uint8_t target_sha1[SHA_DIGEST_LENGTH], const Value& bonus_data) {
+  if (patch->type != Value::Type::BLOB) {
     printf("patch is not a blob\n");
     return 1;
   }
@@ -619,9 +619,9 @@ static int GenerateTarget(const FileContents& source_file, const std::unique_ptr
     printf("patch size %zu sha1 %s\n", patch->data.size(), short_sha1(patch_digest).c_str());
 
     uint8_t bonus_digest[SHA_DIGEST_LENGTH];
-    SHA1(reinterpret_cast<const uint8_t*>(bonus_data->data.data()), bonus_data->data.size(),
+    SHA1(reinterpret_cast<const uint8_t*>(bonus_data.data.data()), bonus_data.data.size(),
          bonus_digest);
-    printf("bonus size %zu sha1 %s\n", bonus_data->data.size(), short_sha1(bonus_digest).c_str());
+    printf("bonus size %zu sha1 %s\n", bonus_data.data.size(), short_sha1(bonus_digest).c_str());
 
     // TODO(b/67849209) Remove after debugging the unit test flakiness.
     if (android::base::GetMinimumLogSeverity() <= android::base::LogSeverity::DEBUG) {
