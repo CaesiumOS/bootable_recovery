@@ -60,10 +60,10 @@ int ParseSha1(const char* str, uint8_t* digest);
 //   successfully.
 //
 // - Otherwise, if the SHA-1 hash of <source_filename> is one of the entries in <patch_sha1_str>,
-//   the corresponding patch from <patch_data> (which must be a VAL_BLOB) is applied to produce a
-//   new file (the type of patch is automatically detected from the blob data). If that new file
-//   has SHA-1 hash <target_sha1_str>, moves it to replace <target_filename>, and exits
-//   successfully. Note that if <source_filename> and <target_filename> are not the same,
+//   the corresponding patch from <patch_data> (which must be a Value::Type::BLOB) is applied to
+//   produce a new file (the type of patch is automatically detected from the blob data). If that
+//   new file has SHA-1 hash <target_sha1_str>, moves it to replace <target_filename>, and exits
+//   successfully.  Note that if <source_filename> and <target_filename> are not the same,
 //   <source_filename> is NOT deleted on success. <target_filename> may be the string "-" to mean
 //   "the same as <source_filename>".
 //
@@ -73,13 +73,10 @@ int ParseSha1(const char* str, uint8_t* digest);
 // the LoadPartitionContents() function above for the format of such a filename. <target_size> has
 // become obsolete since we have dropped the support for patching non-EMMC targets (EMMC targets
 // have the size embedded in the filename).
-int applypatch(const char* source_filename,
-               const char* target_filename,
-               const char* target_sha1_str,
-               size_t target_size,
+int applypatch(const char* source_filename, const char* target_filename,
+               const char* target_sha1_str, size_t target_size,
                const std::vector<std::string>& patch_sha1_str,
-               const std::vector<std::unique_ptr<Value>>& patch_data,
-               const Value* bonus_data);
+               const std::vector<std::unique_ptr<Value>>& patch_data, const Value& bonus_data);
 
 // Returns 0 if the contents of the file or the cached file match any of the given SHA-1's. Returns
 // nonzero otherwise.
@@ -115,7 +112,7 @@ int ApplyBSDiffPatch(const unsigned char* old_data, size_t old_size, const Value
 // the optional bonus data. Writes the patched output through the given 'sink'. Returns 0 on
 // success.
 int ApplyImagePatch(const unsigned char* old_data, size_t old_size, const Value& patch, SinkFn sink,
-                    const Value* bonus_data);
+                    const Value& bonus_data);
 
 // freecache.cpp
 
