@@ -1,0 +1,184 @@
+//
+// Copyright (C) 2018 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+cc_test {
+    name: "recovery_unit_test",
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    test_suites: ["device-tests"],
+ 
+    srcs: [
+        "unit/asn1_decoder_test.cpp",
+        "unit/applypatch_test.cpp",
+        "unit/commands_test.cpp",
+        "unit/dirutil_test.cpp",
+        "unit/locale_test.cpp",
+        "unit/rangeset_test.cpp",
+        "unit/screen_ui_test.cpp",
+        "unit/sysutil_test.cpp",
+        "unit/zip_test.cpp",
+    ],
+    
+    static_libs: [
+        "libverifier",
+        "librecovery_ui",
+        "libminui",
+        "libadf",
+        "libdrm",
+        "libsync_recovery",
+        "libotautil",
+        "libupdater",
+        "libpng",
+        "libziparchive",
+        "libutils",
+        "libz",
+        "libselinux",
+        "libbase",
+        "libBionicGtestMain",
+    ],
+    
+    shared_libs: [
+        "liblog",
+    ],
+
+    include_dirs: ["bootable/recovery"],
+    
+    data: ["testdata/*"],
+}
+
+cc_test {
+    name: "recovery_manual_test",
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    test_suites: ["device-tests"],
+ 
+    srcs: [
+        "manual/recovery_test.cpp",
+    ],
+
+    static_libs: [
+        "libbase",
+        "libBionicGtestMain",
+    ],
+
+    shared_libs: [
+        "liblog",
+    ],
+}
+
+cc_test {
+    name: "recovery_component_test",
+    defaults: ["librecovery_libs"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-D_FILE_OFFSET_BITS=64",
+    ],
+    test_suites: ["device-tests"],
+ 
+    srcs: [
+        "component/bootloader_message_test.cpp",
+        "component/edify_test.cpp",
+        "component/imgdiff_test.cpp",
+        "component/install_test.cpp",
+        "component/resources_test.cpp",
+        "component/sideload_test.cpp",
+        "component/uncrypt_test.cpp",
+        "component/updater_test.cpp",
+        "component/update_verifier_test.cpp",
+        "component/verifier_test.cpp",
+    ],
+
+    static_libs: [
+        "libapplypatch_modes",
+        "libapplypatch",
+        "libedify",
+        "libimgdiff",
+        "libimgpatch",
+        "libotafault",
+        "libbsdiff",
+        "libbspatch",
+        "libdivsufsort",
+        "libdivsufsort64",
+    
+        "libext2_com_err",
+        "libext2_blkid",
+        "libext2_quota",
+        "libext2_uuid",
+        "libext2_e2p",
+        "libext2fs",
+    
+        "libupdater",
+        "libtune2fs",
+        "libbrotli",
+        "libbz",
+        "libupdate_verifier",
+        "libBionicGtestMain",
+        
+        "librecovery",
+    ],
+
+    include_dirs: ["bootable/recovery"],
+    
+    data: [
+        "testdata/*",
+        "res-*/images/*_text.png",
+    ],
+}
+
+cc_test_host {
+    name: "recovery_host_test", 
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    
+    srcs: [
+        "component/imgdiff_test.cpp",
+    ],
+
+    static_libs: [
+        "libimgdiff",
+        "libimgpatch",
+        "libotautil",
+        "libbsdiff",
+        "libbspatch",
+        "libziparchive",
+        "libutils",
+        "libbase",
+        "libcrypto",
+        "libbrotli",
+        "libbz",
+        "libdivsufsort64",
+        "libdivsufsort",
+        "libz",
+        "libBionicGtestMain",
+    ],
+
+    shared_libs: [
+        "liblog",
+    ],
+    
+    include_dirs: ["bootable/recovery"],
+    
+    data: ["testdata/*"],
+}
