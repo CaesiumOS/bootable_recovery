@@ -22,6 +22,30 @@
       "revId": "f4e3199dfee3b10a74e51203e2de0023da8da346",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0332fe7e_5370bd43",
+        "filename": "updater/commands.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-06-25T20:41:06Z",
+      "side": 1,
+      "message": "Cannot assert that directly since some tokens are consumed by ParseTargetInfoAndSourceInfo(). Uploaded https://android-review.googlesource.com/c/platform/bootable/recovery/+/709450 to address this comment.",
+      "parentUuid": "04c43010_c57f8db5",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 8
+      },
+      "revId": "f4e3199dfee3b10a74e51203e2de0023da8da346",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
