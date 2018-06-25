@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c43010_c57f8db5",
+        "filename": "updater/commands.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-06-25T03:16:11Z",
+      "side": 1,
+      "message": "check pos \u003d\u003d tokens.size()?",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 8
+      },
+      "revId": "f4e3199dfee3b10a74e51203e2de0023da8da346",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
