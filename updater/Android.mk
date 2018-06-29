@@ -29,6 +29,7 @@ updater_common_static_libraries := \
     libotautil \
     libbspatch \
     libziparchive \
+    libverity_tree \
     libutils \
     libgtest_prod \
     liblog \
@@ -39,6 +40,8 @@ updater_common_static_libraries := \
     libcrypto \
     libcrypto_utils \
     libbrotli \
+    hash_tree_arguments-protos \
+    libprotobuf-cpp-lite
 
 updater_android_static_libraries := \
     libbootloader_message \
@@ -70,7 +73,8 @@ LOCAL_C_INCLUDES := \
 
 LOCAL_CFLAGS := \
     -Wall \
-    -Werror
+    -Werror \
+    -D_FILE_OFFSET_BITS=64
 
 LOCAL_EXPORT_C_INCLUDE_DIRS := \
     $(LOCAL_PATH)/include

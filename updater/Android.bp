@@ -1,0 +1,16 @@
+cc_library_static {
+
+    name: "hash_tree_arguments-protos",
+    host_supported: true,
+
+    srcs: [
+		"hash_tree_arguments.proto",
+    ],
+
+    cflags: ["-Wall", "-Werror"],
+
+    proto: {
+        export_proto_headers: true,
+        type: "lite",
+    },
+}
