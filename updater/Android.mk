@@ -29,6 +29,7 @@ updater_common_static_libraries := \
     libotautil \
     libbspatch \
     libziparchive \
+    libverity_tree \
     libutils \
     liblog \
     libsparse \

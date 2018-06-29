@@ -319,6 +319,10 @@ bool UpdaterSimulator::ExtractSourceImages(
     LOG(INFO) << "Mounted " << mount_point << "\nMapping: " << blockdev_name << " to "
               << temp_files_.back().path;
 
+    if (mount_point == "/system") {
+      temp_files_.back().DoNotRemove();
+    }
+
     blockdev_map_.emplace(blockdev_name,
                           MockBlockDevice(blockdev_name, mount_point, temp_files_.back().path));
     mounted_partitions.emplace(mount_point);
