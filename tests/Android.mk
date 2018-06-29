@@ -137,6 +137,7 @@ libupdater_static_libraries := \
     libext4_utils \
     libfec \
     libfec_rs \
+    libverity_tree \
     libfs_mgr \
     libgtest_prod \
     liblog \
@@ -151,6 +152,8 @@ libupdater_static_libraries := \
     libcutils \
     libtune2fs \
     libbrotli \
+    hash_tree_arguments-protos \
+    libprotobuf-cpp-lite \
     $(tune2fs_static_libraries)
 
 librecovery_static_libraries := \
