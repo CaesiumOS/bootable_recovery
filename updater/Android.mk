@@ -30,6 +30,7 @@ updater_common_static_libraries := \
     libotautil \
     libbspatch \
     libziparchive \
+    libverity_tree \
     libutils \
     libext4_utils \
     libfec \
@@ -48,6 +49,8 @@ updater_common_static_libraries := \
     libcutils \
     libtune2fs \
     libbrotli \
+    hash_tree_arguments-protos \
+    libprotobuf-cpp-lite \
     $(tune2fs_static_libraries)
 
 # libupdater (static library)
@@ -66,6 +69,7 @@ LOCAL_C_INCLUDES := \
     external/e2fsprogs/misc
 
 LOCAL_CFLAGS := \
+    -D_FILE_OFFSET_BITS=64 \
     -Wall \
     -Werror
 
@@ -90,6 +94,7 @@ LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/include
 
 LOCAL_CFLAGS := \
+    -D_FILE_OFFSET_BITS=64 \
     -Wall \
     -Werror
 

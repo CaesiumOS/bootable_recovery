@@ -42,6 +42,7 @@
 
 #include "common/test_constants.h"
 #include "edify/expr.h"
+#include "hash_tree_arguments.pb.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
 #include "otautil/print_sha1.h"
@@ -50,6 +51,7 @@
 #include "updater/blockimg.h"
 #include "updater/install.h"
 #include "updater/updater.h"
+#include "verity/hash_tree_builder.h"
 
 using namespace std::string_literals;
 
@@ -102,11 +104,8 @@ static void BuildUpdatePackage(const PackageEntries& entries, int fd) {
   ASSERT_EQ(0, fclose(zip_file_ptr));
 }
 
-static void RunBlockImageUpdate(bool is_verify, const PackageEntries& entries,
-                                const std::string& image_file, const std::string& result,
-                                CauseCode cause_code = kNoCause) {
-  CHECK(entries.find("transfer_list") != entries.end());
-
+static void RunUpdateScript(const PackageEntries& entries, const std::string& script,
+                            const std::string& result, CauseCode cause_code = kNoCause) {
   // Build the update package.
   TemporaryFile zip_file;
   BuildUpdatePackage(entries, zip_file.release());
@@ -124,14 +123,23 @@ static void RunBlockImageUpdate(bool is_verify, const PackageEntries& entries,
   updater_info.package_zip_addr = map.addr;
   updater_info.package_zip_len = map.length;
 
-  std::string new_data = entries.find("new_data.br") != entries.end() ? "new_data.br" : "new_data";
-  std::string script = is_verify ? "block_image_verify" : "block_image_update";
-  script += R"((")" + image_file + R"(", package_extract_file("transfer_list"), ")" + new_data +
-            R"(", "patch_data"))";
   expect(result.c_str(), script, cause_code, &updater_info);
 
   ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
   CloseArchive(handle);
+}
+
+static void RunBlockImageUpdate(bool is_verify, const PackageEntries& entries,
+                                const std::string& image_file, const std::string& result,
+                                CauseCode cause_code = kNoCause) {
+  CHECK(entries.find("transfer_list") != entries.end());
+
+  std::string new_data = entries.find("new_data.br") != entries.end() ? "new_data.br" : "new_data";
+  std::string script = is_verify ? "block_image_verify" : "block_image_update";
+  script += R"((")" + image_file + R"(", package_extract_file("transfer_list"), ")" + new_data +
+            R"(", "patch_data"))";
+
+  RunUpdateScript(entries, script, result, cause_code);
 }
 
 static std::string get_sha1(const std::string& content) {
@@ -189,6 +197,18 @@ class UpdaterTest : public ::testing::Test {
     std::string updated_marker{ temp_stash_base_.path };
     updated_marker += "/" + get_sha1(image_temp_file_.path) + ".UPDATED";
     ASSERT_TRUE(android::base::RemoveFileIfExists(updated_marker));
+  }
+
+  std::string ConstructHashTreeArguments(
+      const std::unordered_map<std::string, std::string>& arguments) {
+    Updater::HashTreeArguments hash_tree_aguments;
+    hash_tree_aguments.set_block_device(arguments.at("block_device"));
+    hash_tree_aguments.set_source_ranges(arguments.at("source_ranges"));
+    hash_tree_aguments.set_hash_tree_ranges(arguments.at("hash_tree_ranges"));
+    hash_tree_aguments.set_hash_algorithm(arguments.at("hash_algorithm"));
+    hash_tree_aguments.set_salt_hex(arguments.at("salt_hex"));
+    hash_tree_aguments.set_root_hash(arguments.at("root_hash"));
+    return hash_tree_aguments.SerializeAsString();
   }
 
   TemporaryFile temp_saved_source_;
@@ -387,6 +407,57 @@ TEST_F(UpdaterTest, read_file) {
   // It should fail gracefully when read fails.
   script = "read_file(\"/doesntexist\")";
   expect("", script, kNoCause);
+}
+
+TEST_F(UpdaterTest, compute_hash_tree) {
+  // compute_hash_tree expects one blob argument
+  expect("", R""(compute_hash_tree("arg0"))"", kArgsParsingFailure);
+  expect("", R""(compute_hash_tree("arg0", "arg1"))"", kArgsParsingFailure);
+
+  std::string data;
+  for (size_t i = 0; i < 128; i++) {
+    data += std::string(4096, i);
+  }
+  // Appends an additional block for verity data.
+  data += std::string(4096, 0);
+  ASSERT_EQ(129 * 4096, data.size());
+  ASSERT_TRUE(android::base::WriteStringToFile(data, image_file_));
+
+  std::string salt = "aee087a5be3b982978c923f566a94613496b417f2af592639bc80d141e34dfe7";
+  std::string expected_root_hash =
+      "7e0a8d8747f54384014ab996f5b2dc4eb7ff00c630eede7134c9e3f05c0dd8ca";
+  // block_device, source_ranges, hash_tree_ranges, hash_algorithm, salt_hex, root_hash
+  std::unordered_map<std::string, std::string> arguments_map = {
+    { "block_device", image_file_ },
+    { "source_ranges", "2,0,128" },
+    { "hash_tree_ranges", "2,128,129" },
+    { "hash_algorithm", "sha256" },
+    { "salt_hex", salt },
+    { "root_hash", expected_root_hash },
+  };
+  std::string arguments = ConstructHashTreeArguments(arguments_map);
+
+  PackageEntries entries{
+    { "hash_tree_arguments.pb", arguments },
+  };
+  std::string script = R""(compute_hash_tree(package_extract_file("hash_tree_arguments.pb"));)"";
+  RunUpdateScript(entries, script, "t", kNoCause);
+
+  std::string updated;
+  ASSERT_TRUE(android::base::ReadFileToString(image_file_, &updated));
+  ASSERT_EQ(129 * 4096, updated.size());
+  ASSERT_EQ(data.substr(0, 128 * 4096), updated.substr(0, 128 * 4096));
+
+  // Computes the SHA256 of the salt + hash_tree_data and expects the result to match with the
+  // root_hash.
+  std::vector<unsigned char> salt_bytes;
+  ASSERT_TRUE(HashTreeBuilder::ParseBytesArrayFromString(salt, &salt_bytes));
+  std::vector<unsigned char> hash_tree = std::move(salt_bytes);
+  hash_tree.insert(hash_tree.end(), updated.begin() + 128 * 4096, updated.end());
+
+  std::vector<unsigned char> digest(SHA256_DIGEST_LENGTH);
+  SHA256(hash_tree.data(), hash_tree.size(), digest.data());
+  ASSERT_EQ(expected_root_hash, HashTreeBuilder::BytesArrayToString(digest));
 }
 
 TEST_F(UpdaterTest, write_value) {
