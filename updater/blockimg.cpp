@@ -52,6 +52,7 @@
 #include <ziparchive/zip_archive.h>
 
 #include "edify/expr.h"
+#include "hash_tree_arguments.pb.h"
 #include "otafault/ota_io.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
@@ -60,6 +61,7 @@
 #include "private/commands.h"
 #include "updater/install.h"
 #include "updater/updater.h"
+#include "verity/hash_tree_builder.h"
 
 // Set this to 0 to interpret 'erase' transfers to mean do a
 // BLKDISCARD ioctl (the normal behavior).  Set to 1 to interpret
@@ -1991,6 +1993,133 @@ Value* RangeSha1Fn(const char* name, State* state, const std::vector<std::unique
   return StringValue(print_sha1(digest));
 }
 
+Value* ComputeHashTreeFn(const char* name, State* state,
+                         const std::vector<std::unique_ptr<Expr>>& argv) {
+  if (argv.size() != 1) {
+    ErrorAbort(state, kArgsParsingFailure, "%s expects 1 argument, got %zu", name, argv.size());
+    return StringValue("");
+  }
+
+  std::vector<std::unique_ptr<Value>> args;
+  if (!ReadValueArgs(state, argv, &args)) {
+    return nullptr;
+  }
+
+  const std::unique_ptr<Value>& argument_proto = args[0];
+  if (argument_proto->type != Value::Type::BLOB) {
+    ErrorAbort(state, kArgsParsingFailure, "Argument 0 to %s must be string", name);
+    return StringValue("");
+  }
+
+  Updater::HashTreeArguments hash_tree_arguments;
+  if (!hash_tree_arguments.ParseFromString(argument_proto->data)) {
+    LOG(ERROR) << "Failed to build arguments for hashtree builder";
+    return StringValue("");
+  }
+
+  // Parses and validates the hash_tree computation arguments.
+  std::string block_device = hash_tree_arguments.block_device();
+  if (block_device.empty()) {
+    LOG(ERROR) << "Unexpected block device";
+    return StringValue("");
+  }
+
+  RangeSet source_ranges = RangeSet::Parse(hash_tree_arguments.source_ranges());
+  if (!source_ranges) {
+    ErrorAbort(state, kArgsParsingFailure, "Failed to parse ranges in %s",
+               hash_tree_arguments.source_ranges().c_str());
+    return StringValue("");
+  }
+  RangeSet hash_tree_ranges = RangeSet::Parse(hash_tree_arguments.hash_tree_ranges());
+  if (!hash_tree_ranges) {
+    ErrorAbort(state, kArgsParsingFailure, "Failed to parse ranges in %s",
+               hash_tree_arguments.hash_tree_ranges().c_str());
+    return StringValue("");
+  }
+
+  auto hash_function = HashTreeBuilder::HashFunction(hash_tree_arguments.hash_algorithm().c_str());
+  if (hash_function == nullptr) {
+    ErrorAbort(state, kArgsParsingFailure, "Unexpected hash algorithm %s",
+               hash_tree_arguments.hash_algorithm().c_str());
+    return StringValue("");
+  }
+
+  std::vector<unsigned char> salt;
+  std::string salt_hex = hash_tree_arguments.salt_hex();
+  if (salt_hex.empty() || !HashTreeBuilder::ParseBytesArrayFromString(salt_hex, &salt)) {
+    ErrorAbort(state, kArgsParsingFailure, "Failed to parse salt in %s", salt_hex.c_str());
+    return StringValue("");
+  }
+
+  std::string expected_root_hash = hash_tree_arguments.root_hash();
+  if (expected_root_hash.empty()) {
+    ErrorAbort(state, kArgsParsingFailure, "Unexpected empty root hash");
+    return StringValue("");
+  }
+
+  android::base::unique_fd fd(ota_open(block_device.c_str(), O_RDWR));
+  if (fd == -1) {
+    ErrorAbort(state, kFileOpenFailure, "Failed to open %s: %s", block_device.c_str(),
+               strerror(errno));
+    return StringValue("");
+  }
+
+  // Starts the hash_tree computation.
+  HashTreeBuilder builder(BLOCKSIZE, hash_function);
+  if (!builder.Initialize(source_ranges.blocks() * BLOCKSIZE, salt)) {
+    ErrorAbort(state, kHashTreeComputationFailure,
+               "Failed to initialize hash tree computation, "
+               "source: %s, salt: %s",
+               source_ranges.ToString().c_str(), salt_hex.c_str());
+    return StringValue("");
+  }
+
+  for (const auto& range : source_ranges) {
+    uint8_t buffer[BLOCKSIZE];
+    if (!check_lseek(fd, static_cast<off64_t>(range.first) * BLOCKSIZE, SEEK_SET)) {
+      ErrorAbort(state, kLseekFailure, "Failed to seek %s: %s", block_device.c_str(),
+                 strerror(errno));
+      return StringValue("");
+    }
+
+    for (size_t i = range.first; i < range.second; i++) {
+      if (read_all(fd, buffer, BLOCKSIZE) == -1) {
+        ErrorAbort(state, kFreadFailure, "Failed to read %s: %s", block_device.c_str(),
+                   strerror(errno));
+        return StringValue("");
+      }
+
+      if (!builder.Update(reinterpret_cast<unsigned char*>(buffer), BLOCKSIZE)) {
+        ErrorAbort(state, kFreadFailure, "Failed to update builder");
+        return StringValue("");
+      }
+    }
+  }
+
+  if (!builder.BuildHashTree()) {
+    ErrorAbort(state, kHashTreeComputationFailure, "Failed to build hash tree");
+    return StringValue("");
+  }
+
+  std::string root_hash_hex = HashTreeBuilder::BytesArrayToString(builder.root_hash());
+  if (root_hash_hex != expected_root_hash) {
+    ErrorAbort(state, kHashTreeComputationFailure,
+               "Root hash of the verity hash tree doesn't "
+               "match the expected value. Expected: %s, actual: %s",
+               expected_root_hash.c_str(), root_hash_hex.c_str());
+    return StringValue("");
+  }
+
+  uint64_t write_offset = hash_tree_ranges.GetBlockNumber(0) * BLOCKSIZE;
+  if (!builder.WriteHashTreeToFd(fd, write_offset)) {
+    ErrorAbort(state, kFwriteFailure, "Failed to write hash tree to output");
+    return StringValue("");
+  }
+  // TODO(xunchang) validates the written bytes
+
+  return StringValue("t");
+}
+
 // This function checks if a device has been remounted R/W prior to an incremental
 // OTA update. This is an common cause of update abortion. The function reads the
 // 1st block of each partition and check for mounting time/count. It return string "t"
@@ -2139,4 +2268,5 @@ void RegisterBlockImageFunctions() {
   RegisterFunction("block_image_recover", BlockImageRecoverFn);
   RegisterFunction("check_first_block", CheckFirstBlockFn);
   RegisterFunction("range_sha1", RangeSha1Fn);
+  RegisterFunction("compute_hash_tree", ComputeHashTreeFn);
 }
