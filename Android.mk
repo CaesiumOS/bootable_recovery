@@ -179,7 +179,7 @@ LOCAL_HAL_STATIC_LIBRARIES := libhealthd
 LOCAL_REQUIRED_MODULES := \
     e2fsdroid.recovery \
     mke2fs.recovery \
-    mke2fs.conf
+    mke2fs.conf_recovery
 
 ifeq ($(TARGET_USERIMAGES_USE_F2FS),true)
 ifeq ($(HOST_OS),linux)
