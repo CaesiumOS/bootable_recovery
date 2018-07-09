@@ -756,7 +756,7 @@ Value* ReadFileFn(const char* name, State* state, const std::vector<std::unique_
 
   FileContents fc;
   if (LoadFileContents(filename.c_str(), &fc) == 0) {
-    return new Value(Value::Type::BLOB, std::string(fc.data.cbegin(), fc.data.cend()));
+    return new Value(Value::Type::STRING, std::string(fc.data.cbegin(), fc.data.cend()));
   }
 
   // Leave it to caller to handle the failure.
