@@ -104,6 +104,7 @@ cc_defaults {
     ],
 
     shared_libs: [
+        "android.hardware.health@2.0",
         "libasyncio",
         "libbase",
         "libbootloader_message",
@@ -113,6 +114,8 @@ cc_defaults {
         "libext4_utils",
         "libfs_mgr",
         "libfusesideload",
+        "libhidlbase",
+        "libhidltransport",
         "libhidl-gen-utils",
         "liblog",
         "libpng",
@@ -127,22 +130,11 @@ cc_defaults {
     static_libs: [
         "libminadbd",
         "libminui",
+        "libhealthhalutils",
         "libverifier",
         "libotautil",
         "libvintf_recovery",
         "libvintf",
-
-        // TODO(b/80132328): Remove the dependency on static health HAL.
-        "libhealthd.default",
-        "android.hardware.health@2.0-impl",
-        "android.hardware.health@2.0",
-        "android.hardware.health@1.0",
-        "android.hardware.health@1.0-convert",
-        "libhealthstoragedefault",
-        "libhidltransport",
-        "libhidlbase",
-        "libhwbinder_noltopgo",
-        "libbatterymonitor",
     ],
 }
 
