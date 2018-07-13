@@ -24,5 +24,5 @@
 // See the comments to applypatch_modes() function.
 
 int main(int argc, char** argv) {
-    return applypatch_modes(argc, const_cast<const char**>(argv));
+  return applypatch_modes(argc, argv);
 }
