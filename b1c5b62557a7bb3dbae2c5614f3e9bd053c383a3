@@ -22,6 +22,30 @@
       "revId": "b1c5b62557a7bb3dbae2c5614f3e9bd053c383a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960c18f5_1808422b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-13T16:40:32Z",
+      "side": 1,
+      "message": "I found b/62342925 once attempted for this. Commented on that bug and see if we can change it.",
+      "parentUuid": "a7806e30_d2c36b55",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "b1c5b62557a7bb3dbae2c5614f3e9bd053c383a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
