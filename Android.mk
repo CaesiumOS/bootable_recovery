@@ -102,6 +102,9 @@ librecovery_static_libraries := \
     libbootloader_message \
     libfusesideload \
     libminadbd \
+    libadbd \
+    libavb_user \
+    libdiagnose_usb \
     librecovery_ui \
     libminui \
     libverifier \
@@ -112,6 +115,10 @@ librecovery_static_libraries := \
     libcrypto \
     libext4_utils \
     libfs_mgr \
+    libfec \
+    libfec_rs \
+    libsquashfs_utils \
+    liblogwrap \
     libpng \
     libsparse \
     libvintf_recovery \
