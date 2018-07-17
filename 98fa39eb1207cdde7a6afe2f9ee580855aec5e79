@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0445b617_7acd493a",
+        "filename": "Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-17T23:55:41Z",
+      "side": 1,
+      "message": "Can you move these external dependencies down below L112? For the external modules, preferred to be in sorted order (unless infeasible due to dependency)\n\nWe also have a copy of librecovery_static_libraries in tests/Android.mk. Can you apply the changes there as well?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "98fa39eb1207cdde7a6afe2f9ee580855aec5e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
