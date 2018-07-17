@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e91aa88b_05ea58ba",
+        "filename": "recovery.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-17T18:39:07Z",
+      "side": 1,
+      "message": "Sorry, the code to handle this is part of aosp/707890. I will move the same here.",
+      "parentUuid": "f9217c02_0f78bb21",
+      "range": {
+        "startLine": 760,
+        "startChar": 11,
+        "endLine": 760,
+        "endChar": 22
+      },
+      "revId": "80a17e6876c35d67291b8a44e478ddf7e1efc32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "865fb17d_ebdc17ea",
         "filename": "ui.cpp",
         "patchSetId": 8
