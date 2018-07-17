@@ -162,12 +162,19 @@ librecovery_static_libraries := \
     libminui \
     libverifier \
     libotautil \
+    libadbd \
     libasyncio \
+    libavb_user \
+    libdiagnose_usb \
     libbatterymonitor \
     libcrypto_utils \
     libcrypto \
     libext4_utils \
     libfs_mgr \
+    libfec \
+    libfec_rs \
+    libsquashfs_utils \
+    liblogwrap \
     libpng \
     libsparse \
     libvintf_recovery \
