@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9217c02_0f78bb21",
+        "filename": "recovery.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-17T18:17:38Z",
+      "side": 1,
+      "message": "I think the handling of -1 is missing (which is actually the major user of that timeout).",
+      "range": {
+        "startLine": 760,
+        "startChar": 11,
+        "endLine": 760,
+        "endChar": 22
+      },
+      "revId": "80a17e6876c35d67291b8a44e478ddf7e1efc32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "865fb17d_ebdc17ea",
+        "filename": "ui.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-17T18:17:38Z",
+      "side": 1,
+      "message": "When screensaver is active (i.e. dimmed display), the display may remain dimmed on interruption.",
+      "range": {
+        "startLine": 422,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 5
+      },
+      "revId": "80a17e6876c35d67291b8a44e478ddf7e1efc32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
