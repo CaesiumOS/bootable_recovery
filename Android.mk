@@ -102,6 +102,7 @@ librecovery_static_libraries := \
     libbootloader_message \
     libfusesideload \
     libminadbd \
+    libadbd \
     librecovery_ui \
     libminui \
     libverifier \
@@ -112,6 +113,7 @@ librecovery_static_libraries := \
     libcrypto \
     libext4_utils \
     libfs_mgr \
+    liblogwrap \
     libpng \
     libsparse \
     libvintf_recovery \
