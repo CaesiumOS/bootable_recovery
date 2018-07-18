@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e335ccbf_a410a7a2",
+        "filename": "minui/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2018-07-18T01:30:30Z",
+      "side": 0,
+      "message": "we are loosing these. should be externalized as well...",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "11835658fd3ee1020e9d30036734290b55ab7ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
