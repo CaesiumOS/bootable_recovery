@@ -22,6 +22,29 @@
       "revId": "4b839afcffeec78752f02e58d79b54161805da25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbee92d_9bf3dd89",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-18T21:12:06Z",
+      "side": 1,
+      "message": "Can you put b/80132328 here so that I remember to clean it up?",
+      "range": {
+        "startLine": 196,
+        "startChar": 20,
+        "endLine": 196,
+        "endChar": 27
+      },
+      "revId": "4b839afcffeec78752f02e58d79b54161805da25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
