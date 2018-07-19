@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1b7cb63_251ef6df",
+        "filename": "applypatch/applypatch_modes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-19T20:15:59Z",
+      "side": 1,
+      "message": "This part might be confusing for users. Because we are actually flashing \"source_file\" to \"target_file\"; and this size \u0026 sha1 is the value after flashing. (And we don\u0027t actually need it in the target name, but only for consistency) It makes more sense if the value comes from the source_file.",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 98
+      },
+      "revId": "7baffb3bd2138b0a8c2581516ab92dec2159740f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
