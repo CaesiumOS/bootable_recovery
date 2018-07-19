@@ -22,6 +22,30 @@
       "revId": "7baffb3bd2138b0a8c2581516ab92dec2159740f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08392f90_2632a99f",
+        "filename": "applypatch/applypatch_modes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-19T21:28:25Z",
+      "side": 1,
+      "message": "When applypatch_flash() loads the target partition contents (for early exit case), we will need the size/SHA info for target.\n\nI want to consider the size and SHA for regular files as self-contained (from stat(2) or the file contents). We can additionally assert the sizes being identical between the actual source file size and this target size arg - currently it only asserts the file SHA vs target SHA.\n\n(I wanted to drop these two parameters since they overlap with target_emmc, but didn\u0027t do that to avoid further expanding this L-sized change...)",
+      "parentUuid": "b1b7cb63_251ef6df",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 98
+      },
+      "revId": "7baffb3bd2138b0a8c2581516ab92dec2159740f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
