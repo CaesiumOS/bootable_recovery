@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2f52001_69a805dc",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-19T16:58:07Z",
+      "side": 1,
+      "message": "This changes the behavior of enforcing an ongoing update/wipe to finish.\n\nrecovery sets the flag in bootloader message when starting some work, and will clear only upon finishing (either succeeded or failed). Even if user forces to boot into fastboot mode, bootloader should keep the flags, and boot back into recovery when attempting another boot. This allows resuming an interrupted update, as well as enforcing a data wipe to complete.",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "81b563fd56b6b25f56a16220a8d828da45cb3802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
