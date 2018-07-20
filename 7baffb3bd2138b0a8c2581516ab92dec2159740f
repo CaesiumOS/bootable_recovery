@@ -46,6 +46,29 @@
       "revId": "7baffb3bd2138b0a8c2581516ab92dec2159740f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbac4056_e352a7eb",
+        "filename": "applypatch/applypatch_modes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-20T01:12:22Z",
+      "side": 1,
+      "message": "BTW, this only logs to the logcat and users will not get the helper message when running applypatch in the shell.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "7baffb3bd2138b0a8c2581516ab92dec2159740f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
