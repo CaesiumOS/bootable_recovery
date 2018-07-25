@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3c543726_b9c20926",
+        "filename": "recovery.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-25T21:50:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91aa88b_05ea58ba",
+      "range": {
+        "startLine": 760,
+        "startChar": 11,
+        "endLine": 760,
+        "endChar": 22
+      },
+      "revId": "80a17e6876c35d67291b8a44e478ddf7e1efc32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "865fb17d_ebdc17ea",
         "filename": "ui.cpp",
         "patchSetId": 8
@@ -60,6 +84,30 @@
       "writtenOn": "2018-07-17T18:17:38Z",
       "side": 1,
       "message": "When screensaver is active (i.e. dimmed display), the display may remain dimmed on interruption.",
+      "range": {
+        "startLine": 422,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 5
+      },
+      "revId": "80a17e6876c35d67291b8a44e478ddf7e1efc32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41179953_dffc0ec1",
+        "filename": "ui.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-25T21:50:45Z",
+      "side": 1,
+      "message": "Agree, I have fixed this in the latest PS.",
+      "parentUuid": "865fb17d_ebdc17ea",
       "range": {
         "startLine": 422,
         "startChar": 4,
