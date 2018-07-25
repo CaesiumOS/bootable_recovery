@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4efcbadf_7fbde5d2",
+        "filename": "tests/component/update_verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-25T21:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ab14be_e477f0f9",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6a9f3e4_3d12b7c2",
         "filename": "tests/component/update_verifier_test.cpp",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e5ca005_3985197e",
+        "filename": "tests/component/update_verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-25T21:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a9f3e4_3d12b7c2",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "253b35eb_01cb0e28",
+        "filename": "tests/component/update_verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-25T21:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2f1bb9_c59277d1",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83a850a9_5e052589",
         "filename": "update_verifier/Android.bp",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fc7f33e1_7d52d04f",
+        "filename": "update_verifier/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-25T21:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a850a9_5e052589",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1387536_94c70d63",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e070abd6_efe6fabf",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-25T21:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1387536_94c70d63",
+      "range": {
+        "startLine": 232,
+        "startChar": 20,
+        "endLine": 232,
+        "endChar": 62
+      },
+      "revId": "c84e2ac4e5bf9fc9fe80b8f77f5e75344254edf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
