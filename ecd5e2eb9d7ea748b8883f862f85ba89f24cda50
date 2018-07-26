@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdbb8b14_15811124",
+        "filename": "etc/init.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-26T20:42:49Z",
+      "side": 1,
+      "message": "we don\u0027t need this change yet, right?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "ecd5e2eb9d7ea748b8883f862f85ba89f24cda50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
