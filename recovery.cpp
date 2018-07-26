@@ -558,6 +558,21 @@ static bool wipe_ab_device(size_t wipe_package_size) {
   return true;
 }
 
+static void log_sideload() {
+  const std::string& install_file = Paths::Get().temporary_install_file();
+  android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(install_file.c_str(), O_WRONLY | O_APPEND)));
+  if (fd == -1) {
+    return;
+  }
+
+  std::string sideload_info = "sideload: 1";
+  if (!android::base::WriteStringToFd(sideload_info, fd)) {
+    PLOG(ERROR) << "Failed to write to" << install_file;
+  }
+
+  LOG(INFO) << sideload_info;
+}
+
 static void choose_recovery_file(Device* device) {
   std::vector<std::string> entries;
   if (has_cache) {
@@ -792,6 +807,9 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
             if (!wipe_cache(false, device)) {
               status = INSTALL_ERROR;
             }
+          }
+          if (modified_flash) {
+            log_sideload();
           }
 
           if (status != INSTALL_SUCCESS) {
@@ -1180,6 +1198,9 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
       if (!wipe_cache(false, device)) {
         status = INSTALL_ERROR;
       }
+    }
+    if (modified_flash) {
+      log_sideload();
     }
     ui->Print("\nInstall from ADB complete (status: %d).\n", status);
     if (sideload_auto_reboot) {
