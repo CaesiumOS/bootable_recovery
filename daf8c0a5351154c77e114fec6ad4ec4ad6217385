@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7500e22f_e5f064da",
+        "filename": "boot_control/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T22:49:37Z",
+      "side": 1,
+      "message": "nit: sort shared_libs",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "daf8c0a5351154c77e114fec6ad4ec4ad6217385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

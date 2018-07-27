@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce6a407_d3bb5ad6",
+        "filename": "boot_control/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T22:49:37Z",
+      "side": 0,
+      "message": "Hridya: I think you\u0027re more familiar with this part than I do :) This symlink won\u0027t be necessary, right? Because I\u0027m also seeing bootctl.msm8996/bootctl.msm8998/... all without symlinks to \"default\". Will the dynamic linker search all of them with a matching prefix? Or is there a place that explicitly says \"use bootctrl.xyz for this device\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 59,
+        "endLine": 32,
+        "endChar": 78
+      },
+      "revId": "cfb3c92302356c9078fc175c04be06074a106f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
