@@ -39,9 +39,12 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <private/android_logger.h> /* private pmsg functions */
 
 #include "logging.h"
+
+using namespace std::literals;
 
 static const char *LAST_LOG_FILE = "/data/misc/recovery/last_log";
 static const char *LAST_PMSG_FILE = "/sys/fs/pstore/pmsg-ramoops-0";
@@ -147,6 +150,12 @@ int main(int argc, char **argv) {
             return 0;
         }
     }
+
+    if (!android::base::WaitForProperty("sys.recovery-persist.ready", "true", 60s)) {
+      LOG(INFO) << "sys.recovery-persist.ready timeout";
+      return 0;
+    }
+
 
     /* Is there something in pmsg? */
     if (access(LAST_PMSG_FILE, R_OK)) {
