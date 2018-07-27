@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "359d3246_f756e8a5",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-07-27T18:56:12Z",
+      "side": 1,
+      "message": "(i didn\u0027t realize this was a signed int. that will be something else tbao will need to fix as part of his work to support 4GiB updates...)",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "038c4a11db2652bc9a212ab9c375bbb6d1a80a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
