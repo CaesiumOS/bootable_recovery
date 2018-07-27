@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c8e768e_e549298f",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-07-27T16:08:11Z",
+      "side": 1,
+      "message": "is there a reason to do this first, rather than just return if ReadFileToString returns false?",
+      "revId": "88685af8d7d08f6899c1510589cc4cb1739db14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
