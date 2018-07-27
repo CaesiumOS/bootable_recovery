@@ -39,15 +39,19 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
+#include <android-base/strings.h>
+#include <metricslogger/metrics_logger.h>
 #include <private/android_logger.h> /* private pmsg functions */
 
 #include "logging.h"
 
-static const char *LAST_LOG_FILE = "/data/misc/recovery/last_log";
-static const char *LAST_PMSG_FILE = "/sys/fs/pstore/pmsg-ramoops-0";
-static const char *LAST_KMSG_FILE = "/data/misc/recovery/last_kmsg";
-static const char *LAST_CONSOLE_FILE = "/sys/fs/pstore/console-ramoops-0";
-static const char *ALT_LAST_CONSOLE_FILE = "/sys/fs/pstore/console-ramoops";
+const constexpr char* LAST_LOG_FILE = "/data/misc/recovery/last_log";
+const constexpr char* LAST_INSTALL_FILE = "/data/misc/recovery/last_install";
+const constexpr char* LAST_PMSG_FILE = "/sys/fs/pstore/pmsg-ramoops-0";
+const constexpr char* LAST_KMSG_FILE = "/data/misc/recovery/last_kmsg";
+const constexpr char* LAST_CONSOLE_FILE = "/sys/fs/pstore/console-ramoops-0";
+const constexpr char* ALT_LAST_CONSOLE_FILE = "/sys/fs/pstore/console-ramoops";
 
 // close a file, log an error if the error indicator is set
 static void check_and_fclose(FILE *fp, const char *name) {
@@ -73,6 +77,31 @@ static void copy_file(const char* source, const char* destination) {
       check_and_fclose(source_fp, source);
     }
     check_and_fclose(dest_fp, destination);
+  }
+}
+
+// This function reports the sideload metrics; and deletes the last install file since it will
+// not be rotated.
+static void parse_and_delete_last_install() {
+  if (access(LAST_INSTALL_FILE, F_OK) != 0) {
+    return;
+  }
+
+  std::string content;
+  if (!android::base::ReadFileToString(LAST_INSTALL_FILE, &content)) {
+    PLOG(ERROR) << "Failed to read " << LAST_INSTALL_FILE;
+    return;
+  }
+  // LAST_INSTALL starts with "/sideload/package.zip" after a sideload.
+  if (!android::base::StartsWith(content, "/sideload")) {
+    return;
+  }
+
+  int type = (android::base::GetProperty("ro.build.type", "") == "user") ? 1 : 0;
+  android::metricslogger::LogHistogram("ota_ab_sideload", type);
+
+  if (unlink(LAST_INSTALL_FILE) == -1) {
+    PLOG(ERROR) << "Failed to unlink " << LAST_INSTALL_FILE;
   }
 }
 
@@ -156,6 +185,8 @@ int main(int argc, char **argv) {
     // Take last pmsg file contents and send it off to the logsave
     __android_log_pmsg_file_read(
         LOG_ID_SYSTEM, ANDROID_LOG_INFO, "recovery/", logsave, NULL);
+
+    parse_and_delete_last_install();
 
     /* Is there a last console log too? */
     if (rotated) {
