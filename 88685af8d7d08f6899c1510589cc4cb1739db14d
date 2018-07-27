@@ -16,6 +16,24 @@
       "revId": "88685af8d7d08f6899c1510589cc4cb1739db14d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33287467_9958a382",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-07-27T23:28:31Z",
+      "side": 1,
+      "message": "switch to F_OK, this saves us a plog..",
+      "parentUuid": "7c8e768e_e549298f",
+      "revId": "88685af8d7d08f6899c1510589cc4cb1739db14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
