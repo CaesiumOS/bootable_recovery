@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5044d28_ec15ab5a",
+        "filename": "device.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "KEY_INTERRUPTED?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4acd4263_75df8fbc",
+        "filename": "recovery.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "I would also explicitly list Device::KEY_INTERRUPT here to express the logic.",
+      "range": {
+        "startLine": 781,
+        "startChar": 6,
+        "endLine": 781,
+        "endChar": 37
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9f3502_2070c4c9",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "no cast in need",
+      "range": {
+        "startLine": 420,
+        "startChar": 15,
+        "endLine": 420,
+        "endChar": 31
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0af4eb5_8b8ac3c3",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 929,
+        "startChar": 19,
+        "endLine": 929,
+        "endChar": 35
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb892268_0b7f6fea",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "same here and L1035",
+      "range": {
+        "startLine": 1032,
+        "startChar": 15,
+        "endLine": 1032,
+        "endChar": 31
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa739a54_526bc1bc",
+        "filename": "tests/unit/screen_ui_test.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "no casting",
+      "range": {
+        "startLine": 268,
+        "startChar": 11,
+        "endLine": 268,
+        "endChar": 27
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc54fc60_243fd7f2",
+        "filename": "ui.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "not casting",
+      "range": {
+        "startLine": 460,
+        "startChar": 13,
+        "endLine": 460,
+        "endChar": 29
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6268a23f_a5259a99",
+        "filename": "ui.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "not casting",
+      "range": {
+        "startLine": 484,
+        "startChar": 12,
+        "endLine": 484,
+        "endChar": 28
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9453a52a_ce7fe9a5",
+        "filename": "ui.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T23:05:17Z",
+      "side": 1,
+      "message": "nit: INTERRUPTED\n\n(and L111/L160)",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
