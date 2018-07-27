@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8230f53d_bbee2f8b",
+        "filename": "recovery.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 0,
+      "message": "I\u0027m not sure if this CL would change any existing logic (feels like prompt_and_wait shouldn\u0027t return NO_ACTION based on the current code). Shall we add a new Device action code and return that from L765 instead? Then the logic here would remain the same.",
+      "range": {
+        "startLine": 1220,
+        "startChar": 4,
+        "endLine": 1222,
+        "endChar": 5
+      },
+      "revId": "860b457a15ec5dd995429d0b94d0741b8a74760e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

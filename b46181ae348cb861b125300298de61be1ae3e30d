@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6c5c5c5_ce9896db",
+        "filename": "recovery.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "Should be RecoveryUI",
+      "range": {
+        "startLine": 330,
+        "startChar": 43,
+        "endLine": 330,
+        "endChar": 59
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2c86d7_582b9c6b",
+        "filename": "recovery.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "Maybe name list a regular function (ResetXyz)",
+      "range": {
+        "startLine": 1094,
+        "startChar": 6,
+        "endLine": 1094,
+        "endChar": 32
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c441a5_409183a6",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "nit: doesn\u0027t look more useful than the code below",
+      "range": {
+        "startLine": 420,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 39
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c659896_a3f461b6",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 930,
+        "startChar": 8,
+        "endLine": 930,
+        "endChar": 43
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce1d7ff_43936579",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "nit: prefer \"//\" to be consistent with the rest of this file",
+      "range": {
+        "startLine": 1024,
+        "startChar": 2,
+        "endLine": 1024,
+        "endChar": 4
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a29bf42_726d6e69",
+        "filename": "ui.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "how about\n\nenum class KeyCode : int {\n  TIMED_OUT \u003d -1;\n  INTERRUPTED \u003d -2;\n};",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb12e1be_b62a23bc",
+        "filename": "ui.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "mark const",
+      "range": {
+        "startLine": 171,
+        "startChar": 28,
+        "endLine": 171,
+        "endChar": 29
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ff8230_7c1b100f",
+        "filename": "ui.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "nit: Move below constants (e.g. L211)",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 51
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b17b50_45d51ec3",
+        "filename": "ui.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-07-27T16:56:51Z",
+      "side": 1,
+      "message": "or just key_interrupted?\n\nwe should also add underscore suffix (fine to leave other key_* family members as is in this CL), then getter can have the matching name.",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "b46181ae348cb861b125300298de61be1ae3e30d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
