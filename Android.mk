@@ -100,6 +100,7 @@ include $(BUILD_STATIC_LIBRARY)
 librecovery_static_libraries := \
     $(TARGET_RECOVERY_UI_LIB) \
     libbootloader_message \
+    libfastbootd \
     libfusesideload \
     libminadbd \
     librecovery_ui \
