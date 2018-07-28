@@ -126,6 +126,7 @@ health_hal_static_libraries := \
 
 librecovery_static_libraries := \
     libbootloader_message \
+    libfastbootd \
     libfusesideload \
     libminui \
     libverifier \
