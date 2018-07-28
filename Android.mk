@@ -155,6 +155,7 @@ include $(BUILD_STATIC_LIBRARY)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := \
+    fastboot/fastboot.cpp \
     logging.cpp \
     recovery_main.cpp \
 
