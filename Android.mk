@@ -125,6 +125,7 @@ health_hal_static_libraries := \
     libbatterymonitor
 
 librecovery_static_libraries := \
+    librecovery_fastboot \
     libfusesideload \
     libminadbd \
     libminui \
