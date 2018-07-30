@@ -22,6 +22,30 @@
       "revId": "cfb3c92302356c9078fc175c04be06074a106f91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6faf5b_13dbe780",
+        "filename": "boot_control/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-30T19:15:11Z",
+      "side": 0,
+      "message": "Actually, although HIDL HALs don\u0027t need it, libardware looks for legacy HAL implementations with the default.so suffix. Since the default boot control HAL implementation(in hardware/interfaces) wraps over the legacy HAL, I will rename the same to bootctrl.default.so.",
+      "parentUuid": "9ce6a407_d3bb5ad6",
+      "range": {
+        "startLine": 32,
+        "startChar": 59,
+        "endLine": 32,
+        "endChar": 78
+      },
+      "revId": "cfb3c92302356c9078fc175c04be06074a106f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
