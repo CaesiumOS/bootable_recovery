@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1cd539a0_b4c46692",
+        "filename": "device.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-30T19:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5044d28_ec15ab5a",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4acd4263_75df8fbc",
         "filename": "recovery.cpp",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a20ea707_08231383",
+        "filename": "recovery.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-30T19:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4acd4263_75df8fbc",
+      "range": {
+        "startLine": 781,
+        "startChar": 6,
+        "endLine": 781,
+        "endChar": 37
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a9f3502_2070c4c9",
         "filename": "screen_ui.cpp",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2018-07-27T23:05:17Z",
       "side": 1,
       "message": "no cast in need",
+      "range": {
+        "startLine": 420,
+        "startChar": 15,
+        "endLine": 420,
+        "endChar": 31
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b50d926_5e7c11df",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-30T19:09:32Z",
+      "side": 1,
+      "message": "That is what I thought too but surprisingly enum class does not allow implicit conversion even to the underlying type.",
+      "parentUuid": "8a9f3502_2070c4c9",
       "range": {
         "startLine": 420,
         "startChar": 15,
@@ -206,6 +278,30 @@
       "revId": "334254e983fa08e3bf608187a06108716e2f3332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd687d79_bf5631ce",
+        "filename": "ui.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-07-30T19:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9453a52a_ce7fe9a5",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "334254e983fa08e3bf608187a06108716e2f3332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
