@@ -30,6 +30,7 @@ updater_common_static_libraries := \
     libotautil \
     libbspatch \
     libziparchive \
+    libverity_tree \
     libutils \
     libext4_utils \
     libfec \
