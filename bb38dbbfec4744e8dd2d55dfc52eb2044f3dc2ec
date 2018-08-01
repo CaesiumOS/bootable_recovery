@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af7d8a0f_5bcde4be",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T15:18:50Z",
+      "side": 1,
+      "message": "\"constexpr const char*\" looks more readable to me",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "bb38dbbfec4744e8dd2d55dfc52eb2044f3dc2ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea28caa1_534d9e13",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T15:18:50Z",
+      "side": 1,
+      "message": "\"/sideload/package.zip\" (or FUSE_SIDELOAD_HOST_PATHNAME) as your comment says?",
+      "range": {
+        "startLine": 96,
+        "startChar": 42,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "bb38dbbfec4744e8dd2d55dfc52eb2044f3dc2ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
