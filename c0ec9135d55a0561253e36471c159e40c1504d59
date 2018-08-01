@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c05fec2a_74394bd8",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-08-01T22:44:44Z",
+      "side": 1,
+      "message": "launch ?",
+      "range": {
+        "startLine": 183,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 8
+      },
+      "revId": "c0ec9135d55a0561253e36471c159e40c1504d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
