@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c910c72_44019457",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T14:44:58Z",
+      "side": 1,
+      "message": "\u003cverity/...\u003e\n\nIt\u0027s external dependency",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "00c9e155f94e79a8a08ad7fa26f78e78873098de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711f5d9d_35ef7508",
+        "filename": "updater/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T14:44:58Z",
+      "side": 1,
+      "message": "bpfmt",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "00c9e155f94e79a8a08ad7fa26f78e78873098de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a61719b_f6a72199",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T14:44:58Z",
+      "side": 1,
+      "message": "Having to have clients explicitly defining this looks bad. Shall use change the libverity_tree API to take uint64_t instead of off_t?",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "00c9e155f94e79a8a08ad7fa26f78e78873098de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35125cc7_a40df9a5",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T14:44:58Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 2005,
+        "startChar": 0,
+        "endLine": 2005,
+        "endChar": 5
+      },
+      "revId": "00c9e155f94e79a8a08ad7fa26f78e78873098de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b2e3e1_57239610",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-01T14:44:58Z",
+      "side": 1,
+      "message": "Should this be implemented as an Edify function, or an updater command? These blocks are part of an image. It looks like a new command type to me, in additional to new/bsdiff/etc. The sanity check logic in generator script can remain consistent (e.g. all the cared blocks in an image will be touched once and only once). Also the hash computation can be safely skipped when resuming (as part of block_image_update), if the update to the image has been finished.",
+      "range": {
+        "startLine": 2283,
+        "startChar": 2,
+        "endLine": 2283,
+        "endChar": 59
+      },
+      "revId": "00c9e155f94e79a8a08ad7fa26f78e78873098de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
