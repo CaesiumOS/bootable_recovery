@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1883d5a1_4113e89a",
+        "filename": "etc/init.rc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-02T23:24:26Z",
+      "side": 1,
+      "message": "Should these be `stop fastbootd; start adbd` and the inverse?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80bcb290_8b0e8678",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-02T23:24:26Z",
+      "side": 1,
+      "message": "default constructor initializes it to -1, you don\u0027t need to do it explicitly.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 45
+      },
+      "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
