@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cddb4ce7_38766622",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "nit: declare as char?",
+      "range": {
+        "startLine": 396,
+        "startChar": 30,
+        "endLine": 396,
+        "endChar": 31
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef24df3_b569cdcd",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "nit: use direct-list-initialization",
+      "range": {
+        "startLine": 407,
+        "startChar": 33,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877a0a71_a2eed5c1",
+        "filename": "updater/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "nit: the location should be consistent as in tests/Android.mk",
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466ac3a9_f6f81217",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "nit: not yet",
+      "range": {
+        "startLine": 1499,
+        "startChar": 41,
+        "endLine": 1499,
+        "endChar": 46
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcb64d9_07b065c9",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "static_cast\u003cuint64_t\u003e(...) to avoid potential overflow with `size_t` * `size_t`.",
+      "range": {
+        "startLine": 1587,
+        "startChar": 26,
+        "endLine": 1587,
+        "endChar": 60
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca2744f_608146e2",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "separated with one space, then align other lines with this",
+      "range": {
+        "startLine": 2002,
+        "startChar": 4,
+        "endLine": 2002,
+        "endChar": 73
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62435042_0fd04054",
+        "filename": "updater/include/private/commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-04T16:42:00Z",
+      "side": 1,
+      "message": "Add the format to the comment above (L215). Add the parsing code and matching unit test (unless you\u0027ve planned to do that in a separate CL, in which case you should put a TODO)",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
