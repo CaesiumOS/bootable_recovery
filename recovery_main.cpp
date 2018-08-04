@@ -348,7 +348,7 @@ int main(int argc, char** argv) {
 
   Device* device;
   if (make_device_func == nullptr) {
-    printf("Falling back to the default device instead\n");
+    printf("Falling back to the default make_device() instead\n");
     device = make_device();
   } else {
     printf("Loading make_device from %s\n", kDefaultLibRecoveryUIExt);
