@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23dfba22_e797efe2",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-08-06T18:22:43Z",
+      "side": 1,
+      "message": "(personally, i\u0027d be tempted to never call dlclose... there are a variety of potential gotchas if `make_device` has handed out pointers to code or static [or thread-local] data and doesn\u0027t collect them all back in on dlclose. rprichard can tell you plenty of sad stories if you\u0027re interested.)",
+      "range": {
+        "startLine": 335,
+        "startChar": 50,
+        "endLine": 335,
+        "endChar": 57
+      },
+      "revId": "f96333664f094d36136debe7220ed716eff8b8b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
