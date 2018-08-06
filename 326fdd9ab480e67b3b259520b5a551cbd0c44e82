@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ffdcf6ae_0306999d",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "I remembered there\u0027s a confusion about the range of char, switch to unsigned char instead.",
+      "parentUuid": "cddb4ce7_38766622",
+      "range": {
+        "startLine": 396,
+        "startChar": 30,
+        "endLine": 396,
+        "endChar": 31
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef24df3_b569cdcd",
         "filename": "tests/component/updater_test.cpp",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dc69a2e4_72d067ed",
+        "filename": "tests/component/updater_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef24df3_b569cdcd",
+      "range": {
+        "startLine": 407,
+        "startChar": 33,
+        "endLine": 407,
+        "endChar": 37
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "877a0a71_a2eed5c1",
         "filename": "updater/Android.mk",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bba4504_11adb93a",
+        "filename": "updater/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877a0a71_a2eed5c1",
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6cd45dc2_0d6ccef1",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466ac3a9_f6f81217",
+      "range": {
+        "startLine": 1499,
+        "startChar": 41,
+        "endLine": 1499,
+        "endChar": 46
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afcb64d9_07b065c9",
         "filename": "updater/blockimg.cpp",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c11a7bed_c1aae4b3",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcb64d9_07b065c9",
+      "range": {
+        "startLine": 1587,
+        "startChar": 26,
+        "endLine": 1587,
+        "endChar": 60
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "31179909_f27a11ff",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca2744f_608146e2",
+      "range": {
+        "startLine": 2002,
+        "startChar": 4,
+        "endLine": 2002,
+        "endChar": 73
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62435042_0fd04054",
         "filename": "updater/include/private/commands.h",
         "patchSetId": 2
@@ -145,6 +283,30 @@
       "writtenOn": "2018-08-04T16:42:00Z",
       "side": 1,
       "message": "Add the format to the comment above (L215). Add the parsing code and matching unit test (unless you\u0027ve planned to do that in a separate CL, in which case you should put a TODO)",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "326fdd9ab480e67b3b259520b5a551cbd0c44e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb12bd5_d96772cf",
+        "filename": "updater/include/private/commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-06T19:25:55Z",
+      "side": 1,
+      "message": "will add a hash_tree_info class in the next cl",
+      "parentUuid": "62435042_0fd04054",
       "range": {
         "startLine": 224,
         "startChar": 4,
