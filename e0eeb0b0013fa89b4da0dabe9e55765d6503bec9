@@ -45,6 +45,29 @@
       "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736d67dd_13f958a4",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-06T18:07:54Z",
+      "side": 1,
+      "message": "This should probably be android::base::WaitForProperty(\"sys.usb.state\", state)?\n\nAlso, tomcherry mentions that this should probably be using some sort of USB hal that badhri is working on/already did?",
+      "range": {
+        "startLine": 293,
+        "startChar": 54,
+        "endLine": 299,
+        "endChar": 3
+      },
+      "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
