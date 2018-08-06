@@ -114,7 +114,6 @@ include $(BUILD_STATIC_LIBRARY)
 librecovery_static_libraries := \
     libbootloader_message \
     libfusesideload \
-    libminadbd \
     libminui \
     libverifier \
     libotautil \
@@ -157,6 +156,10 @@ LOCAL_CFLAGS := $(recovery_common_cflags)
 
 LOCAL_MODULE := librecovery
 
+LOCAL_SHARED_LIBRARIES := \
+    libadbd \
+    libminadbd_services \
+
 LOCAL_STATIC_LIBRARIES := \
     $(librecovery_static_libraries)
 
@@ -186,6 +189,8 @@ LOCAL_STATIC_LIBRARIES := \
     $(librecovery_static_libraries)
 
 LOCAL_SHARED_LIBRARIES := \
+    libadbd \
+    libminadbd_services \
     librecovery_ui \
 
 LOCAL_HAL_STATIC_LIBRARIES := libhealthd
@@ -222,8 +227,11 @@ LOCAL_REQUIRED_MODULES += \
 # TODO(b/110380063): Explicitly install the following shared libraries to recovery, until `recovery`
 # module is built with Soong (with `recovery: true` flag).
 LOCAL_REQUIRED_MODULES += \
+    libadbd.recovery \
     libbase.recovery \
+    libcrypto.recovery \
     liblog.recovery \
+    libminadbd_service.recovery \
     libpng.recovery \
     libz.recovery \
 
