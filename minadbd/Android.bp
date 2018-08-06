@@ -44,9 +44,6 @@ cc_library {
         "libadbd",
         "libbase",
         "libcrypto",
-    ],
-
-    static_libs: [
         "libfusesideload",
     ],
 }
@@ -64,6 +61,7 @@ cc_test {
 
     static_libs: [
         "libminadbd_services",
+        "libfusesideload",
         "libadbd",
         "libBionicGtestMain",
     ],
