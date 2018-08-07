@@ -1128,6 +1128,14 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
 
   ui->Print("Supported API: %d\n", kRecoveryApiVersion);
 
+  // TODO: HACK
+  int required_battery_level;
+  if (is_battery_ok(&required_battery_level)) {
+    ui->Print("battery capacity is not enough for installing package: %d%% needed\n",
+              required_battery_level);
+  }
+  // TODO: HACK
+
   int status = INSTALL_SUCCESS;
 
   if (update_package != nullptr) {
