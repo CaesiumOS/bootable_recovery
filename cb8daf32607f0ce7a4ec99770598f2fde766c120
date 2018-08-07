@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9db91c86_34aaa371",
+        "filename": "Android.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "Can we build this into a separate module? This allows possibly adding tests in future, such as the part that replaces `boot-fastboot` command.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43daf6a6_e12ca9cd",
         "filename": "etc/init.rc",
         "patchSetId": 11
@@ -48,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "f2d28af8_91a1555c",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "nit: ordering (and possibly needing \u003cvector\u003e / \u003cstring\u003e / \"device.h\")",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05e9e84_1cfb6352",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "Can we merge the two as in device.cpp (then we don\u0027t need to worry about items being mismatching)? Also mark as static if applicable",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb74f61_33bc9a9d",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "This ro.secure seems different from the \"Secure boot\" on bootloader screen? `ro.secure` comes from the build (e.g. user vs userdebug, or overridable at build time), but \"Secure boot\" on bootloader screen looks irrelevant to that state.",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bbb9698_c612ea78",
         "filename": "fastboot/fastboot.cpp",
         "patchSetId": 11
@@ -71,6 +163,98 @@
     },
     {
       "key": {
+        "uuid": "c6d5a762_bee31e0e",
+        "filename": "fastboot/fastboot.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "I\u0027ve never figured out the naming convention for such macros... Use `#pragma once` instead?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1d80aa_3c39ec0e",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "nit: Use CamelCase for functions since this is new code",
+      "range": {
+        "startLine": 167,
+        "startChar": 12,
+        "endLine": 167,
+        "endChar": 34
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cdff9a_d427f603",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "nit: \"Failed to ...\"",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb48ff5_5454a8a6",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "This declaration can be moved into the block below?",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 41
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d11d89c0_2c7acf2e",
         "filename": "recovery_main.cpp",
         "patchSetId": 11
@@ -87,6 +271,115 @@
         "startChar": 14,
         "endLine": 185,
         "endChar": 52
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef40e09_20f4301f",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "ssize_t",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 7
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037c7bf4_da70859d",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "same nits (naming, static)",
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be7ab15_669ef181",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "#include \u003catomic\u003e, same for the thread below",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 13
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47c0e2b_2da8debd",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "merge into L426",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 0
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98d7129_a9c4e8c2",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-07T20:33:44Z",
+      "side": 1,
+      "message": "is_ro_debuggable()",
+      "range": {
+        "startLine": 415,
+        "startChar": 19,
+        "endLine": 415,
+        "endChar": 73
       },
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
