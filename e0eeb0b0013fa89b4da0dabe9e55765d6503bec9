@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c73f971_d1a62bed",
+        "filename": "etc/init.rc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T16:25:27Z",
+      "side": 1,
+      "message": "Actually, sys.usb.config is always set to \"none\" before the switch, which is why fastbootd is not stopped before starting adbd here and vice-versa. https://android-review.googlesource.com/c/platform/bootable/recovery/+/707890/10/recovery_main.cpp#422",
+      "parentUuid": "1883d5a1_4113e89a",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80bcb290_8b0e8678",
         "filename": "recovery_main.cpp",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e834f4d2_e4b4fe0e",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T16:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80bcb290_8b0e8678",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 45
+      },
+      "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736d67dd_13f958a4",
         "filename": "recovery_main.cpp",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-06T18:07:54Z",
       "side": 1,
       "message": "This should probably be android::base::WaitForProperty(\"sys.usb.state\", state)?\n\nAlso, tomcherry mentions that this should probably be using some sort of USB hal that badhri is working on/already did?",
+      "range": {
+        "startLine": 293,
+        "startChar": 54,
+        "endLine": 299,
+        "endChar": 3
+      },
+      "revId": "e0eeb0b0013fa89b4da0dabe9e55765d6503bec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7303fa56_fbf2cbdf",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T16:25:27Z",
+      "side": 1,
+      "message": "Modified this to WaitProperty instead. I will talk to Badhri about the new USB HAL and make the modification in a follow up CL if required as well.",
+      "parentUuid": "736d67dd_13f958a4",
       "range": {
         "startLine": 293,
         "startChar": 54,
