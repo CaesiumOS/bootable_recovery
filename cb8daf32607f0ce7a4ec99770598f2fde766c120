@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acdb31be_5ef2d560",
+        "filename": "Android.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9db91c86_34aaa371",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43daf6a6_e12ca9cd",
         "filename": "etc/init.rc",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687e7ce2_2b1a88ad",
+        "filename": "etc/init.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Yes, it specifies strings in English.",
+      "parentUuid": "43daf6a6_e12ca9cd",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "45454a21_6bb4bc98",
+        "filename": "etc/init.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Actually, looks like this is the correct format. Will move everything to use \u00270x\u0027 prefix and capital letters.",
+      "parentUuid": "605211dd_a07740be",
+      "range": {
+        "startLine": 140,
+        "startChar": 52,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2d28af8_91a1555c",
         "filename": "fastboot/fastboot.cpp",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796ff00b_d18e1c32",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d28af8_91a1555c",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b57ebd55_63995bd2",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05e9e84_1cfb6352",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cb74f61_33bc9a9d",
         "filename": "fastboot/fastboot.cpp",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c8b37a_fb7fd6b0",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Oh ok, I will remove this now in that case and bring it back once fastboot HAL is integrated into fastbootd since we plan to get this information from the HAL.",
+      "parentUuid": "1cb74f61_33bc9a9d",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "db6528f1_41036436",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbb9698_c612ea78",
+      "range": {
+        "startLine": 61,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6d5a762_bee31e0e",
         "filename": "fastboot/fastboot.h",
         "patchSetId": 11
@@ -183,6 +351,30 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8835efbd_cfe7012c",
+        "filename": "fastboot/fastboot.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d5a762_bee31e0e",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "23de9ee7_da123530",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1d80aa_3c39ec0e",
+      "range": {
+        "startLine": 167,
+        "startChar": 12,
+        "endLine": 167,
+        "endChar": 34
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68cdff9a_d427f603",
         "filename": "recovery_main.cpp",
         "patchSetId": 11
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "fcbd60a3_e3ec49cd",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cdff9a_d427f603",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efb48ff5_5454a8a6",
         "filename": "recovery_main.cpp",
         "patchSetId": 11
@@ -252,6 +492,30 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab05608_cca72352",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb48ff5_5454a8a6",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 41
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +565,54 @@
     },
     {
       "key": {
+        "uuid": "a40193d6_2a99d57c",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d11d89c0_2c7acf2e",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 185,
+        "endChar": 52
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6647f894_82a9057d",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef40e09_20f4301f",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 7
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "037c7bf4_da70859d",
         "filename": "recovery_main.cpp",
         "patchSetId": 11
@@ -315,6 +627,24 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1318a5c7_89e4d66d",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037c7bf4_da70859d",
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -341,6 +671,30 @@
     },
     {
       "key": {
+        "uuid": "1795ce6d_09233d34",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be7ab15_669ef181",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 13
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b47c0e2b_2da8debd",
         "filename": "recovery_main.cpp",
         "patchSetId": 11
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "d4b5722f_6702ae73",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47c0e2b_2da8debd",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 0
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f98d7129_a9c4e8c2",
         "filename": "recovery_main.cpp",
         "patchSetId": 11
@@ -384,6 +762,30 @@
       "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff12d78d_51836b29",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-07T23:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f98d7129_a9c4e8c2",
+      "range": {
+        "startLine": 415,
+        "startChar": 19,
+        "endLine": 415,
+        "endChar": 73
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
