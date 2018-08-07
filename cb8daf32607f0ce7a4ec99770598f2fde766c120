@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43daf6a6_e12ca9cd",
+        "filename": "etc/init.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-07T19:50:47Z",
+      "side": 1,
+      "message": "Does this have special meaning?",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605211dd_a07740be",
+        "filename": "etc/init.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-07T19:50:47Z",
+      "side": 1,
+      "message": "It seems odd that idProduct is formatted this way when idVendor is written as 18D1 above. Is this correct? (Also, nit: 0x4ee0 should match the capitalization here)",
+      "range": {
+        "startLine": 140,
+        "startChar": 52,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bbb9698_c612ea78",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-07T19:50:47Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 61,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11d89c0_2c7acf2e",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2018-08-07T19:50:47Z",
+      "side": 1,
+      "message": "This should probably be wrapped in TEMP_FAILURE_RETRY to handle signal interruption",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 185,
+        "endChar": 52
+      },
+      "revId": "cb8daf32607f0ce7a4ec99770598f2fde766c120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
