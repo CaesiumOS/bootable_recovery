@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a59908e1_86ee7104",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-08T06:30:16Z",
+      "side": 1,
+      "message": "nit \u003calgorithm\u003e",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "16ff184baee30b6d501672fe01e11fbae15ac001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a87c9e2_ef95418f",
+        "filename": "recovery.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-08T06:30:16Z",
+      "side": 1,
+      "message": "nit: sort",
+      "range": {
+        "startLine": 1013,
+        "startChar": 7,
+        "endLine": 1013,
+        "endChar": 15
+      },
+      "revId": "16ff184baee30b6d501672fe01e11fbae15ac001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966585d5_bccb3fdd",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-08T06:30:16Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 426,
+        "startChar": 38,
+        "endLine": 426,
+        "endChar": 46
+      },
+      "revId": "16ff184baee30b6d501672fe01e11fbae15ac001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6929420d_39fa8cd9",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-08T06:30:16Z",
+      "side": 1,
+      "message": "nit: give it a meaningful name, \"listener_thread\"?",
+      "range": {
+        "startLine": 435,
+        "startChar": 14,
+        "endLine": 435,
+        "endChar": 15
+      },
+      "revId": "16ff184baee30b6d501672fe01e11fbae15ac001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
