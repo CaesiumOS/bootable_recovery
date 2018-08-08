@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e040da4e_eff51728",
+        "filename": "Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-08T02:54:58Z",
+      "side": 1,
+      "message": "I realized a side effect of mixing the make/soong. This module `libfusessideload.so` along with the `libminadbd_services.so` (from an earlier merged change) are unintentionally installed to system image. This violates the check with `build/soong/build_test.bash --dist` (which tries to prevent vendor modules from installing files to /system, http://b/112318375#comment4).\n\nSo it\u0027s okay to use the shared libraries that already exist in /system, but not for the ones specific to recovery, until `recovery` is built with Soong.\n\nI\u0027ll upload another CL that uses libfusesideload and libminadbd_services as static libraries, then rebase this CL on top of that.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 19
+      },
+      "revId": "cad6eeae33a569bbf29cabebe13c53f6e1fbf386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
