@@ -47,8 +47,8 @@ LOCAL_WHOLE_STATIC_LIBRARIES := \
     $(TARGET_RECOVERY_UI_LIB)
 
 LOCAL_SHARED_LIBRARIES := \
-    libbase \
-    liblog \
+    libbase.recovery \
+    liblog.recovery \
     librecovery_ui
 
 include $(BUILD_SHARED_LIBRARY)
@@ -80,9 +80,9 @@ LOCAL_STATIC_LIBRARIES := \
     libotautil \
 
 LOCAL_SHARED_LIBRARIES := \
-    libbase \
-    libpng \
-    libz \
+    libbase.recovery \
+    libpng.recovery \
+    libz.recovery \
 
 include $(BUILD_SHARED_LIBRARY)
 
@@ -105,9 +105,9 @@ LOCAL_STATIC_LIBRARIES := \
     libotautil \
 
 LOCAL_SHARED_LIBRARIES := \
-    libbase \
-    libpng \
-    libz \
+    libbase.recovery \
+    libpng.recovery \
+    libz.recovery \
 
 include $(BUILD_STATIC_LIBRARY)
 
@@ -170,7 +170,7 @@ LOCAL_CFLAGS := $(recovery_common_cflags)
 LOCAL_MODULE := librecovery
 
 LOCAL_SHARED_LIBRARIES := \
-    libminadbd_services \
+    libminadbd_services.recovery \
 
 LOCAL_STATIC_LIBRARIES := \
     $(librecovery_static_libraries)
@@ -201,7 +201,7 @@ LOCAL_STATIC_LIBRARIES := \
     $(librecovery_static_libraries)
 
 LOCAL_SHARED_LIBRARIES := \
-    libminadbd_services \
+    libminadbd_services.recovery \
     librecovery_ui \
 
 LOCAL_HAL_STATIC_LIBRARIES := libhealthd
