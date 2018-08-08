@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3bfdcea_22127b45",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-08T00:12:35Z",
+      "side": 0,
+      "message": "after talking with Yifan, it should just be static, and then we should switch to getService once that\u0027s working",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "cad6eeae33a569bbf29cabebe13c53f6e1fbf386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
