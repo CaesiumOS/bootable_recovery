@@ -22,6 +22,30 @@
       "revId": "cad6eeae33a569bbf29cabebe13c53f6e1fbf386",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac977df_564e34e2",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-08T00:15:11Z",
+      "side": 0,
+      "message": "Thanks, Steven! I\u0027ll switch back to static and add TODO(b/80132328) for Yifan.",
+      "parentUuid": "f3bfdcea_22127b45",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "cad6eeae33a569bbf29cabebe13c53f6e1fbf386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
