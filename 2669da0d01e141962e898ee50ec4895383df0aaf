@@ -22,6 +22,30 @@
       "revId": "2669da0d01e141962e898ee50ec4895383df0aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c02738_4650067b",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2018-08-10T15:20:58Z",
+      "side": 1,
+      "message": "We should not move forward in that case.",
+      "parentUuid": "746bf777_85888c38",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "2669da0d01e141962e898ee50ec4895383df0aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
