@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17607be8_d42e925f",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-10T21:19:40Z",
+      "side": 1,
+      "message": "When thinking about the code here and the ones at system/core/fastboot, this module is only to trigger the start and stop of fastbootd, which belongs to the logic of recovery (instead of being compiled into fastbootd). So something like librecovery_fastboot might be better.",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76b5fdc_907e7907",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-10T21:19:40Z",
+      "side": 1,
+      "message": "Make this module as recovery_available",
+      "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3152db2e_ffcc604f",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-10T21:19:40Z",
+      "side": 1,
+      "message": "Use shared libs for these",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

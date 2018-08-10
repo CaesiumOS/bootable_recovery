@@ -187,6 +187,30 @@
       "revId": "16ff184baee30b6d501672fe01e11fbae15ac001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4e0c8f2_f0f96a8c",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-10T21:19:40Z",
+      "side": 1,
+      "message": "I meant the variable name of \"t\" should be more meaningful...",
+      "parentUuid": "a803ef61_0290aa3f",
+      "range": {
+        "startLine": 435,
+        "startChar": 14,
+        "endLine": 435,
+        "endChar": 15
+      },
+      "revId": "16ff184baee30b6d501672fe01e11fbae15ac001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
