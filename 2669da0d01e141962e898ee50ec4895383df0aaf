@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "746bf777_85888c38",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1079098
+      },
+      "writtenOn": "2018-08-10T14:48:08Z",
+      "side": 1,
+      "message": "What\u0027s the possible return value of F2FS_IOC_SET_PIN_FILE?\nIt could be F2FS_I(inode)-\u003ei_gc_failure which is \u003e 0 and lead to uncryptIoctlError",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "2669da0d01e141962e898ee50ec4895383df0aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
