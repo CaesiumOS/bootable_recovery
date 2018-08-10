@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ca4f557_1f303d14",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-10T22:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17607be8_d42e925f",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b76b5fdc_907e7907",
         "filename": "Android.bp",
         "patchSetId": 14
@@ -39,6 +63,24 @@
       "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "751fd5f0_e7899518",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-10T22:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76b5fdc_907e7907",
+      "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09dd99d5_5e826f93",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-08-10T22:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3152db2e_ffcc604f",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "936e79757931350c0a4e97b18ef84375d7d0997f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
