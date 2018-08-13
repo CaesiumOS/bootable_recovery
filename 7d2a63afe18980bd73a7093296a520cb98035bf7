@@ -22,6 +22,30 @@
       "revId": "7d2a63afe18980bd73a7093296a520cb98035bf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf725013_736b8ea4",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-13T22:04:54Z",
+      "side": 1,
+      "message": "This relates to our current test setup:\na) one claim is that we should use statically linked libs when building tests, so that they don\u0027t have missing dependency (e.g. as a matter of fact, we don\u0027t have /system/lib/libadbd.so on Pixel devices, but only the 64-bit versions).\nb) we\u0027re actively running some 32-bit test binaries on these devices (e.g. recovery_{unit,component}_test in presubmit). I don\u0027t know there it\u0027s also the case for minadbd_test though.\n\nFor b), potentially there\u0027re some benefits for doing that, as we get (some) additional coverage for 32-bit behavior. If we could clean up our internal tests, such as only running 64-bit tests on Pixel devices, we can use shared libs for these tests (which would also make the build rules cleaner).",
+      "parentUuid": "d218d8be_2c0b181a",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "7d2a63afe18980bd73a7093296a520cb98035bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
