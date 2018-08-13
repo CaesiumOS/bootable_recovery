@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ced649da_2fc4ec85",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-13T21:46:33Z",
+      "side": 1,
+      "message": "oops ur right",
+      "parentUuid": "15e89b81_9c2279e7",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40667fb5_3010e4db",
         "filename": "Android.bp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-13T21:06:55Z",
       "side": 1,
       "message": "nit: can you move it below L135, to indicate it\u0027s an external dependency?",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b63b59b_172fd23f",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-13T21:46:33Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "40667fb5_3010e4db",
       "range": {
         "startLine": 133,
         "startChar": 8,
