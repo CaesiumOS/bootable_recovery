@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e89b81_9c2279e7",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-13T21:06:55Z",
+      "side": 1,
+      "message": "nit: should be below L119 (\u0027-\u0027 \u003c \u0027b\u0027)",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40667fb5_3010e4db",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-13T21:06:55Z",
+      "side": 1,
+      "message": "nit: can you move it below L135, to indicate it\u0027s an external dependency?",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c607ee3_ebce279a",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-13T21:06:55Z",
+      "side": 1,
+      "message": "LOG(INFO) or LOG(WARNING). ui_print would otherwise print such info to UI (and confuse user / QA each time when they actually look for something else).",
+      "range": {
+        "startLine": 893,
+        "startChar": 6,
+        "endLine": 893,
+        "endChar": 14
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
