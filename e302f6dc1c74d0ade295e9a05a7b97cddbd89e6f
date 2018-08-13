@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "60d6fc8c_3920b7e0",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-13T21:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced649da_2fc4ec85",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40667fb5_3010e4db",
         "filename": "Android.bp",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed5e149_3a85b0f9",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-13T21:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b63b59b_172fd23f",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +212,30 @@
       "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34360039_334f988f",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-13T21:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a352f95_5c229a5e",
+      "range": {
+        "startLine": 893,
+        "startChar": 6,
+        "endLine": 893,
+        "endChar": 14
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
