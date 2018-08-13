@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d218d8be_2c0b181a",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-13T21:48:28Z",
+      "side": 1,
+      "message": "why doesn\u0027t the test use shared library also",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "7d2a63afe18980bd73a7093296a520cb98035bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
