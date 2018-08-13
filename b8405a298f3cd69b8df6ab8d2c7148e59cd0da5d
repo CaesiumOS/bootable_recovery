@@ -22,6 +22,30 @@
       "revId": "b8405a298f3cd69b8df6ab8d2c7148e59cd0da5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b7feef_548db264",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-13T22:14:46Z",
+      "side": 1,
+      "message": "Done\n\nSorry missed it :P",
+      "parentUuid": "7ab904a7_7e40f74c",
+      "range": {
+        "startLine": 920,
+        "startChar": 45,
+        "endLine": 920,
+        "endChar": 53
+      },
+      "revId": "b8405a298f3cd69b8df6ab8d2c7148e59cd0da5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
