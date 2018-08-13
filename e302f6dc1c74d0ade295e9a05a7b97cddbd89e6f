@@ -140,6 +140,30 @@
       "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a352f95_5c229a5e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-13T21:52:33Z",
+      "side": 1,
+      "message": "Yes, that should be changed as well.",
+      "parentUuid": "74b985ea_4a31f74d",
+      "range": {
+        "startLine": 893,
+        "startChar": 6,
+        "endLine": 893,
+        "endChar": 14
+      },
+      "revId": "e302f6dc1c74d0ade295e9a05a7b97cddbd89e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
