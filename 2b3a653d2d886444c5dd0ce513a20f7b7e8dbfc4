@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca31f808_d08e9fc3",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-13T23:13:00Z",
+      "side": 1,
+      "message": "(it must be my just landed CL causing this conflict...)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 7
+      },
+      "revId": "2b3a653d2d886444c5dd0ce513a20f7b7e8dbfc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
