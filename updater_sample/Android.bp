@@ -24,10 +24,9 @@ android_app {
     ],
 
     optimize: {
-        // TODO(b/112462307): proguard_flags_files is not picked up by Soong.
-        // proguard_flags_files: [
-        //     "proguard.flags",
-        // ],
+        proguard_flags_files: [
+            "proguard.flags",
+        ],
         enabled: false,
     },
 
