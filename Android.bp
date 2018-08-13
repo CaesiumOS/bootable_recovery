@@ -104,6 +104,7 @@ cc_defaults {
     ],
 
     shared_libs: [
+        "libadbd",
         "libasyncio",
         "libbase",
         "libbootloader_message",
@@ -115,6 +116,7 @@ cc_defaults {
         "libfusesideload",
         "libhidl-gen-utils",
         "liblog",
+        "libminadbd_services",
         "libpng",
         "libselinux",
         "libsparse",
@@ -125,7 +127,6 @@ cc_defaults {
     ],
 
     static_libs: [
-        "libminadbd",
         "libminui",
         "libverifier",
         "libotautil",
