@@ -22,6 +22,30 @@
       "revId": "125fda9a84991632f9155348d76cba44b30c2a9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8e9163_20ba1fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-15T19:03:42Z",
+      "side": 1,
+      "message": "not at all to my eyes...",
+      "parentUuid": "b73bd6d1_22c56d02",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "125fda9a84991632f9155348d76cba44b30c2a9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
