@@ -46,6 +46,30 @@
       "revId": "125fda9a84991632f9155348d76cba44b30c2a9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93705999_9e12062d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-08-15T19:04:40Z",
+      "side": 1,
+      "message": "sgtm then, but you should probably say that. \"not very\" implies that you could actually see a difference but that you don\u0027t care :-)",
+      "parentUuid": "7e8e9163_20ba1fe3",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "125fda9a84991632f9155348d76cba44b30c2a9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
