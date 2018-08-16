@@ -22,6 +22,30 @@
       "revId": "c7cc34d93b6c89c6f4789cd80eb2d62baebaa854",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a844343_f247dc42",
+        "filename": "update_verifier/care_map_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-16T22:14:39Z",
+      "side": 1,
+      "message": "Done. Do we need to fix the plain text parsing code in update_verifier also..",
+      "parentUuid": "03947fcb_d39ccc25",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "c7cc34d93b6c89c6f4789cd80eb2d62baebaa854",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
