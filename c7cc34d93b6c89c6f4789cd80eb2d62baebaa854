@@ -46,6 +46,30 @@
       "revId": "c7cc34d93b6c89c6f4789cd80eb2d62baebaa854",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd28e3d9_9048acda",
+        "filename": "update_verifier/care_map_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-16T22:25:30Z",
+      "side": 1,
+      "message": "We should be able to just remove all the plain text parsing code in Q? Because we won\u0027t sign an old Q build with the new Q script (which is the only way to have an old update_verifier seeing protobuf care_map.txt).",
+      "parentUuid": "0a844343_f247dc42",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "c7cc34d93b6c89c6f4789cd80eb2d62baebaa854",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
