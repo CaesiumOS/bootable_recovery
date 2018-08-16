@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03947fcb_d39ccc25",
+        "filename": "update_verifier/care_map_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-16T22:00:06Z",
+      "side": 1,
+      "message": "With the landing of https://android-review.googlesource.com/c/platform/build/+/550719 this morning, len(lines) could be up to 10 now. Can we just change it to assert an even number?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "c7cc34d93b6c89c6f4789cd80eb2d62baebaa854",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
