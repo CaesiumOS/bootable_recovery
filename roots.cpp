@@ -41,22 +41,20 @@
 
 #include "otautil/mounts.h"
 
-static struct fstab* fstab = nullptr;
+static std::unique_ptr<struct fstab> fstab;
 
 extern struct selabel_handle* sehandle;
 
 void load_volume_table() {
-  fstab = fs_mgr_read_fstab_default();
+  fstab.reset(fs_mgr_read_fstab_default());
   if (!fstab) {
     LOG(ERROR) << "Failed to read default fstab";
     return;
   }
 
-  int ret = fs_mgr_add_entry(fstab, "/tmp", "ramdisk", "ramdisk");
+  int ret = fs_mgr_add_entry(fstab.get(), "/tmp", "ramdisk", "ramdisk");
   if (ret == -1) {
     LOG(ERROR) << "Failed to add /tmp entry to fstab";
-    fs_mgr_free_fstab(fstab);
-    fstab = nullptr;
     return;
   }
 
@@ -70,7 +68,7 @@ void load_volume_table() {
 }
 
 Volume* volume_for_mount_point(const std::string& mount_point) {
-  return fs_mgr_get_entry_for_mount_point(fstab, mount_point);
+  return fs_mgr_get_entry_for_mount_point(fstab.get(), mount_point);
 }
 
 // Finds the volume specified by the given path. fs_mgr_get_entry_for_mount_point() does exact match
@@ -81,7 +79,7 @@ static Volume* volume_for_path(const char* path) {
   if (path == nullptr || path[0] == '\0') return nullptr;
   std::string str(path);
   while (true) {
-    Volume* result = fs_mgr_get_entry_for_mount_point(fstab, str);
+    Volume* result = fs_mgr_get_entry_for_mount_point(fstab.get(), str);
     if (result != nullptr || str == "/") {
       return result;
     }
