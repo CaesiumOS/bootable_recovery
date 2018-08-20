@@ -30,26 +30,11 @@
 // Abstract class for controlling the user interface during recovery.
 class RecoveryUI {
  public:
-  enum Icon {
-    NONE,
-    INSTALLING_UPDATE,
-    ERASING,
-    NO_COMMAND,
-    ERROR
-  };
+  enum Icon { NONE, INSTALLING_UPDATE, ERASING, NO_COMMAND, ERROR };
 
-  enum ProgressType {
-    EMPTY,
-    INDETERMINATE,
-    DETERMINATE
-  };
+  enum ProgressType { EMPTY, INDETERMINATE, DETERMINATE };
 
-  enum KeyAction {
-    ENQUEUE,
-    TOGGLE,
-    REBOOT,
-    IGNORE
-  };
+  enum KeyAction { ENQUEUE, TOGGLE, REBOOT, IGNORE };
 
   enum class KeyError : int {
     TIMED_OUT = -1,
@@ -207,12 +192,7 @@ class RecoveryUI {
   bool fastbootd_logo_enabled_;
 
  private:
-  enum class ScreensaverState {
-    DISABLED,
-    NORMAL,
-    DIMMED,
-    OFF
-  };
+  enum class ScreensaverState { DISABLED, NORMAL, DIMMED, OFF };
 
   // The sensitivity when detecting a swipe.
   const int touch_low_threshold_;

@@ -20,4 +20,3 @@
 Device* make_device() {
   return new Device(new WearRecoveryUI);
 }
-
