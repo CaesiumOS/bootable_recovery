@@ -22,6 +22,30 @@
       "revId": "76e6f2d70144c49fca33b31de0e6eb9ee621f35e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d03259_c8f59dcb",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2018-08-21T23:05:47Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t mean to include that change.",
+      "parentUuid": "52200ce9_a71ef100",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "76e6f2d70144c49fca33b31de0e6eb9ee621f35e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
