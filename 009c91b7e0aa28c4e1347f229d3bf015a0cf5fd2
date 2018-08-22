@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7cb241bc_6daadf42",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-08-22T19:18:02Z",
+      "side": 1,
+      "message": "it\u0027s not clear _which_ parts of this change are under this license. any non-APL code should at the very least be in a separate file, with a corresponding NOTICE file.\n\nthat said, assuming that https://github.com/CPFL/drm/blob/master/tests/modetest/modetest.c is the original source of this, it\u0027s not obvious to me that any of this code comes from there?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "009c91b7e0aa28c4e1347f229d3bf015a0cf5fd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64affc31_3560c517",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 3
@@ -64,6 +87,29 @@
       "writtenOn": "2018-05-15T17:27:07Z",
       "side": 1,
       "message": "carrying forward to make sure you follow up:\n\n\u003e AS: nit, population all properties when all you need are a few seems overkill but don\u0027t feel too strongly on this\n\u003e ST: I\u0027m not sure if there\u0027s a way to specify which properties to get.\n\nFrom atomic_add_prop_to_plane() and find_plane_prop_id(). A suggestion would be to keep an array with interesting properties:\n\n enum {\n  PLANE_PROP_FB_ID,\n  PLANE_PROP_CRTC_X,\n  ...\n  PLANE_PROP_MAX\n };\n\n uint32_t plane_properties[PLANE_PROP_MAX];\n\n\n drmModeObjectProperties *props \u003d drmModeObjectGetProperties(...);\n\n for (j \u003d 0; j \u003c obj-\u003eprops-\u003ecount_props; ++j) {\n  drmPropertyPtr prop_info \u003d drmModeGetProperty(drm_fd, props[j]);\n\n  if (!strcmp(\"FB_ID\", prop_info-\u003ename))\n     plane_properties[PLANE_PROP_FB_ID] \u003d prop_info-\u003eprop_id;\n  else if (!strcmp(\"CRTC_X\", prop_info-\u003ename))\n     plane_properties[PLANE_PROP_CRTC_X] \u003d prop_info-\u003eprop_id;\n  ...\n  drmModeFreeProperty(prop_info);\n }\n\n drmModeFreeObjectProperties(props);\n\nYou can then use:\n\n prop_id \u003d plane_properties[PLANE_PROP_FB_ID];\n if (prop_id !\u003d 0) \n   drmModeAtomicAddProperty(req, obj_id, prop_id, value);",
+      "revId": "009c91b7e0aa28c4e1347f229d3bf015a0cf5fd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f15eda_3d393d66",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-08-22T19:18:02Z",
+      "side": 1,
+      "message": "prefer to just leave copyright dates at the original commit.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
       "revId": "009c91b7e0aa28c4e1347f229d3bf015a0cf5fd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
