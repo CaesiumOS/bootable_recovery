@@ -16,12 +16,17 @@
 
 package com.example.android.systemupdatersample;
 
+import static com.example.android.systemupdatersample.util.PackageFiles.OTA_PACKAGE_DIR;
+import static com.example.android.systemupdatersample.util.PackageFiles.PAYLOAD_METADATA_FILENAME;
+
 import android.content.Context;
 import android.os.UpdateEngine;
 import android.os.UpdateEngineCallback;
 import android.util.Log;
 
 import com.example.android.systemupdatersample.services.PrepareStreamingService;
+import com.example.android.systemupdatersample.util.FileDownloader;
+import com.example.android.systemupdatersample.util.PackageFiles;
 import com.example.android.systemupdatersample.util.PayloadSpecs;
 import com.example.android.systemupdatersample.util.UpdateEngineErrorCodes;
 import com.example.android.systemupdatersample.util.UpdateEngineProperties;
@@ -30,7 +35,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.AtomicDouble;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -276,6 +285,9 @@ public class UpdateManager {
      *
      * <p>UpdateEngine works asynchronously. This method doesn't wait until
      * end of the update.</p>
+     *
+     * TODO: verifyPayloadMetadata takes several seconds to finish. UI might freeze because of that.
+     *       Run this method in a service.
      */
     public synchronized void applyUpdate(Context context, UpdateConfig config)
             throws UpdaterState.InvalidTransitionException {
@@ -293,10 +305,54 @@ public class UpdateManager {
             mManualSwitchSlotRequired.set(false);
         }
 
+        if (config.getAbConfig().getVerifyPayloadMetadata() && !verifyPayloadMetadata(config)) {
+            Log.w(TAG, "Invalid payload, aborting the update");
+            setUpdaterState(UpdaterState.ERROR);
+            return;
+        }
+
         if (config.getInstallType() == UpdateConfig.AB_INSTALL_TYPE_NON_STREAMING) {
             applyAbNonStreamingUpdate(config);
         } else {
             applyAbStreamingUpdate(context, config);
+        }
+    }
+
+    /**
+     * Downloads only payload_metadata.bin and verifies with UpdateEngine.
+     * Returns {@code true} if the payload is verified or the result is unknown because of
+     * exception from UpdateEngine.
+     */
+    private boolean verifyPayloadMetadata(UpdateConfig config) {
+        Optional<UpdateConfig.PackageFile> metadataPackageFile =
+                Arrays.stream(config.getAbConfig().getPropertyFiles())
+                        .filter(p -> p.getFilename().equals(PackageFiles.PAYLOAD_METADATA_FILENAME))
+                        .findFirst();
+        if (!metadataPackageFile.isPresent()) {
+            Log.w(TAG, String.format("ab_config.property_files doesn't contain %s",
+                    PAYLOAD_METADATA_FILENAME));
+            return true;
+        }
+        Path metadataPath = Paths.get(OTA_PACKAGE_DIR, PAYLOAD_METADATA_FILENAME);
+        try {
+            Files.deleteIfExists(metadataPath);
+            FileDownloader d = new FileDownloader(
+                    config.getUrl(),
+                    metadataPackageFile.get().getOffset(),
+                    metadataPackageFile.get().getSize(),
+                    metadataPath.toFile());
+            d.download();
+        } catch (IOException e) {
+            Log.w(TAG, String.format("Downloading %s from %s failed",
+                            PAYLOAD_METADATA_FILENAME,
+                            config.getUrl()), e);
+            return true;
+        }
+        try {
+            return mUpdateEngine.verifyPayloadMetadata(metadataPath.toAbsolutePath().toString());
+        } catch (Exception e) {
+            Log.w(TAG, "UpdateEngine#verifyPayloadMetadata failed", e);
+            return true;
         }
     }
 
@@ -308,7 +364,7 @@ public class UpdateManager {
         try {
             builder.setPayload(mPayloadSpecs.forNonStreaming(config.getUpdatePackageFile()));
         } catch (IOException e) {
-            Log.e(TAG, "Error creating payload spec", e);
+            Log.e(TAG, "Creating payload spec failed", e);
             setUpdaterState(UpdaterState.ERROR);
             return;
         }

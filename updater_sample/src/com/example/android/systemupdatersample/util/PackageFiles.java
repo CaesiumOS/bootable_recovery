@@ -40,7 +40,7 @@ public final class PackageFiles {
      * To avoid extra network request in {@code update_engine}, this file has to be
      * downloaded and put in {@code OTA_PACKAGE_DIR}.
      */
-    public static final String PAYLOAD_METADATA_FILE_NAME = "payload_metadata.bin";
+    public static final String PAYLOAD_METADATA_FILENAME = "payload_metadata.bin";
 
     public static final String PAYLOAD_PROPERTIES_FILE_NAME = "payload_properties.txt";
 

@@ -17,6 +17,7 @@
 package com.example.android.systemupdatersample;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
@@ -74,6 +75,7 @@ public class UpdateConfigTest {
                 UpdateConfig.AB_INSTALL_TYPE_NON_STREAMING,
                 config.getInstallType());
         assertEquals("url is parsed", "file:///my-builds/a.zip", config.getUrl());
+        assertFalse(config.getAbConfig().getVerifyPayloadMetadata());
     }
 
     @Test
@@ -87,6 +89,7 @@ public class UpdateConfigTest {
         assertEquals(195, config.getAbConfig().getPropertyFiles()[0].getOffset());
         assertEquals(8, config.getAbConfig().getPropertyFiles()[0].getSize());
         assertTrue(config.getAbConfig().getForceSwitchSlot());
+        assertTrue(config.getAbConfig().getVerifyPayloadMetadata());
     }
 
     @Test
