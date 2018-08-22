@@ -126,10 +126,21 @@ public class UpdateConfig implements Parcelable {
         this.mRawJson = in.readString();
     }
 
-    public UpdateConfig(String name, String url, int installType) {
-        this.mName = name;
-        this.mUrl = url;
-        this.mAbInstallType = installType;
+    private UpdateConfig(Builder b) {
+        this.mName = b.mName;
+        this.mUrl = b.mUrl;
+        this.mAbInstallType = b.mAbInstallType;
+        this.mAbConfig = b.mAbConfig;
+        this.mRawJson = b.mRawJson;
+    }
+
+    /** Returns {@link Builder} that has the values copied from this object. */
+    public Builder toBuilder() {
+        return new Builder()
+                .setName(mName)
+                .setUrl(mUrl)
+                .setAbInstallType(mAbInstallType)
+                .setAbConfig(mAbConfig);
     }
 
     public String getName() {
@@ -268,6 +279,50 @@ public class UpdateConfig implements Parcelable {
 
         public Optional<String> getAuthorization() {
             return mAuthorization == null ? Optional.empty() : Optional.of(mAuthorization);
+        }
+    }
+
+    /** Builder for {@link UpdateConfig}. */
+    public static class Builder {
+        private String mName;
+        private String mUrl;
+        private int mAbInstallType;
+        private AbConfig mAbConfig;
+        private String mRawJson;
+
+        /** Sets name. */
+        public Builder setName(String name) {
+            mName = name;
+            return this;
+        }
+
+        /** Sets url. */
+        public Builder setUrl(String url) {
+            mUrl = url;
+            return this;
+        }
+
+        /** Sets A/B Install Type. */
+        public Builder setAbInstallType(int abInstallType) {
+            mAbInstallType = abInstallType;
+            return this;
+        }
+
+        /** Sets A/B Config. */
+        public Builder setAbConfig(AbConfig abConfig) {
+            mAbConfig = abConfig;
+            return this;
+        }
+
+        /** Sets Raw JSON. */
+        public Builder setRawJson(String rawJson) {
+            mRawJson = rawJson;
+            return this;
+        }
+
+        /** Builds {@link UpdateConfig}. */
+        public UpdateConfig build() {
+            return new UpdateConfig(this);
         }
     }
 

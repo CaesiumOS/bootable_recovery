@@ -5,10 +5,14 @@
     "name": "SAMPLE-cake-release BUILD-12345",
     "url": "http://foo.bar/builds/ota-001.zip",
     "ab_install_type": "NON_STREAMING",
-    "ab_streaming_metadata": {
-        "__": "streaming_metadata is required only for streaming update",
-        "__property_files": "name, offset and size of files",
+    "ab_config": {
+        "__": "A/B (seamless) update configurations",
         "__authorization": "it will be sent to OTA package server as value of HTTP header - Authorization",
+        "__force_switch_slot": "if set true device will boot to a new slot, otherwise user manually switches slot on the screen",
+        "__property_files": "name, offset and size of files",
+        "__verify_payload_metadata": "if set true the app will verify compatibility without download whole update package",
+        "force_switch_slot": false,
+        "authorization": "Basic my-secret-token",
         "property_files": [
             {
                 "__filename": "name of the file in package",
@@ -17,13 +21,13 @@
                 "filename": "payload.bin",
                 "offset": 531,
                 "size": 5012323
+            },
+            {
+                "filename": "payload_metadata.bin",
+                "offset": 531,
+                "size": 600
             }
         ],
-        "authorization": "Basic my-secret-token"
-    },
-    "ab_config": {
-        "__": "A/B (seamless) update configurations",
-        "__force_switch_slot": "if set true device will boot to a new slot, otherwise user manually switches slot on the screen",
-        "force_switch_slot": false
+        "verify_payload_metadata": false
     }
 }
