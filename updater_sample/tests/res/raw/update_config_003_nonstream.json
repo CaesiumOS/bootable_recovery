@@ -8,6 +8,11 @@
                 "filename": "payload.bin",
                 "offset": 195,
                 "size": 8
+            },
+            {
+                "filename": "payload_metadata.bin",
+                "offset": 195,
+                "size": 2
             }
         ]
     },

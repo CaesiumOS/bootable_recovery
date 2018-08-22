@@ -43,9 +43,14 @@ public class UpdateConfigsTest {
 
     @Test
     public void configsToNames_extractsNames() {
+        UpdateConfig config = new UpdateConfig.Builder()
+                .setName("blah")
+                .setUrl("http://")
+                .setAbInstallType(UpdateConfig.AB_INSTALL_TYPE_STREAMING)
+                .build();
         List<UpdateConfig> configs = Arrays.asList(
-                new UpdateConfig("blah", "http://", UpdateConfig.AB_INSTALL_TYPE_NON_STREAMING),
-                new UpdateConfig("blah 2", "http://", UpdateConfig.AB_INSTALL_TYPE_STREAMING)
+                config,
+                config.toBuilder().setName("blah 2").build()
         );
         String[] names = UpdateConfigs.configsToNames(configs);
         assertArrayEquals(new String[] {"blah", "blah 2"}, names);

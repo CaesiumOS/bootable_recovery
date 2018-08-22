@@ -18,7 +18,10 @@ package com.example.android.systemupdatersample;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -46,6 +49,8 @@ import org.mockito.junit.MockitoRule;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 /**
  * Tests for {@link UpdateManager}
@@ -62,12 +67,14 @@ public class UpdateManagerTest {
     @Mock
     private PayloadSpecs mPayloadSpecs;
     private UpdateManager mSubject;
-    private Context mContext;
+    private Context mTestContext;
+    private Context mTargetContext;
     private UpdateConfig mNonStreamingUpdate003;
 
     @Before
     public void setUp() throws Exception {
-        mContext = InstrumentationRegistry.getContext();
+        mTestContext = InstrumentationRegistry.getContext();
+        mTargetContext = InstrumentationRegistry.getTargetContext();
         mSubject = new UpdateManager(mUpdateEngine, mPayloadSpecs);
         mNonStreamingUpdate003 =
                 UpdateConfig.fromJson(readResource(R.raw.update_config_003_nonstream));
@@ -118,7 +125,7 @@ public class UpdateManagerTest {
         mSubject.unbind();
         mSubject.bind(); // re-bind - now it should re-apply last update
 
-        assertEquals(mSubject.getUpdaterState(), UpdaterState.RUNNING);
+        assertEquals(UpdaterState.RUNNING, mSubject.getUpdaterState());
         // it should be called 2 times
         verify(mUpdateEngine, times(2)).applyPayload(
                 "file://blah",
@@ -127,6 +134,31 @@ public class UpdateManagerTest {
                 new String[] {
                         "SWITCH_SLOT_ON_REBOOT=0" // ab_config.force_switch_slot = false
                 });
+    }
+
+    @Test
+    public void invalidPayloadMetadata_abortsTheUpdate() throws Exception {
+        File packageFile = Paths
+                .get(mTargetContext.getCacheDir().getAbsolutePath(), "ota.zip")
+                .toFile();
+        UpdateConfig config =
+                UpdateConfig.fromJson(readResource(R.raw.update_config_002_stream)).toBuilder()
+                        .setUrl("file://" + packageFile.getAbsolutePath())
+                        .build();
+        Files.deleteIfExists(packageFile.toPath());
+        Files.copy(mTestContext.getResources().openRawResource(R.raw.ota_002_package),
+                packageFile.toPath());
+        PayloadSpec payload = buildMockPayloadSpec();
+        when(mPayloadSpecs.forNonStreaming(any(File.class))).thenReturn(payload);
+        // When invalid payload metadata, UpdateEngine returns false.
+        when(mUpdateEngine.verifyPayloadMetadata(any(String.class))).thenReturn(Boolean.FALSE);
+
+        mSubject.bind();
+        mSubject.applyUpdate(null, config);
+
+        assertEquals(UpdaterState.ERROR, mSubject.getUpdaterState());
+        verify(mUpdateEngine).verifyPayloadMetadata(anyString());
+        verify(mUpdateEngine, never()).applyPayload(anyString(), anyLong(), anyLong(), any());
     }
 
     private PayloadSpec buildMockPayloadSpec() {
@@ -140,7 +172,7 @@ public class UpdateManagerTest {
 
     private String readResource(int id) throws IOException {
         return CharStreams.toString(new InputStreamReader(
-                mContext.getResources().openRawResource(id)));
+                mTestContext.getResources().openRawResource(id)));
     }
 
 }
