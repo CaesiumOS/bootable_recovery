@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6310499e_7731e420",
+        "filename": "applypatch/applypatch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-27T22:47:46Z",
+      "side": 0,
+      "message": "Is it safe to drop this? It seems android::base::ReadFully is fine with zero length. Not sure about the behavior of SHA1_Update(..., 0).",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "102d14d6d1496865e460d53697a6ebb857d2a7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4336423_325da5a0",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-27T22:47:46Z",
+      "side": 0,
+      "message": "Since we\u0027re still calling fsync/unlink/..., this header should stay.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "102d14d6d1496865e460d53697a6ebb857d2a7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1398e19_9af5bdbe",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-27T22:47:46Z",
+      "side": 0,
+      "message": "We can still explicitly call such functions: close(fd.release())",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "102d14d6d1496865e460d53697a6ebb857d2a7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcd6e97_66943a5e",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-08-27T22:47:46Z",
+      "side": 0,
+      "message": "This looks like a regression if removed entirely. Shall we do something similar to L208, i.e. check and set a special cause code on errno \u003d\u003d EIO (e.g. kFreadEioFailure), then retry_update on that? Probably sufficient to change updater/blockimg.cpp only.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "102d14d6d1496865e460d53697a6ebb857d2a7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
