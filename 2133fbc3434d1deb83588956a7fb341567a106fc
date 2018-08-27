@@ -22,6 +22,30 @@
       "revId": "2133fbc3434d1deb83588956a7fb341567a106fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1c19e3_35c75741",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-27T19:07:25Z",
+      "side": 1,
+      "message": "that code is there for a while. I guess it\u0027s doing some sanity check which seems unnecessary.",
+      "parentUuid": "08a5eb48_a8caf5e0",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 0
+      },
+      "revId": "2133fbc3434d1deb83588956a7fb341567a106fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
