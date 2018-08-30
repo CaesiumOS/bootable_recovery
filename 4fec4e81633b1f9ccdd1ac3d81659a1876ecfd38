@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7820c599_bd4ac77a",
+        "filename": "applypatch/applypatch_modes.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-30T23:54:06Z",
+      "side": 1,
+      "message": "same as contents in L73?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "4fec4e81633b1f9ccdd1ac3d81659a1876ecfd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa006284_4cfad544",
+        "filename": "applypatch/include/applypatch/applypatch.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-08-30T23:54:06Z",
+      "side": 1,
+      "message": "missing a :",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "4fec4e81633b1f9ccdd1ac3d81659a1876ecfd38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
