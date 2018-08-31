@@ -26,6 +26,7 @@ cc_library_static {
     srcs: [
         "paths.cpp",
         "rangeset.cpp",
+        "sysutil.cpp",
     ],
 
     shared_libs: [
@@ -41,7 +42,6 @@ cc_library_static {
             srcs: [
                 "dirutil.cpp",
                 "mounts.cpp",
-                "sysutil.cpp",
                 "thermalutil.cpp",
             ],
 
