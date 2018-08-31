@@ -24,19 +24,12 @@ tune2fs_static_libraries := \
 
 updater_common_static_libraries := \
     libapplypatch \
-    libbootloader_message \
     libbspatch \
     libedify \
     libotautil \
-    libext4_utils \
-    libdm \
-    libfec \
-    libfec_rs \
     libverity_tree \
-    libfs_mgr \
     libgtest_prod \
     liblog \
-    liblp \
     libselinux \
     libsparse \
     libsquashfs_utils \
@@ -47,8 +40,19 @@ updater_common_static_libraries := \
     libbase \
     libcrypto \
     libcrypto_utils \
+    libbrotli \
+    libutils
+
+updater_android_static_libraries := \
+    libbootloader_message \
+    libext4_utils \
+    libdm \
+    libfec \
+    libfec_rs \
+    libfs_mgr \
+    liblp \
+    libsquashfs_utils \
     libcutils \
-    libutils \
     libtune2fs \
     $(tune2fs_static_libraries)
 
@@ -72,7 +76,8 @@ LOCAL_STATIC_LIBRARIES := \
     libupdater \
     $(TARGET_RECOVERY_UPDATER_LIBS) \
     $(TARGET_RECOVERY_UPDATER_EXTRA_LIBS) \
-    $(updater_common_static_libraries)
+    $(updater_common_static_libraries) \
+    $(updater_android_static_libraries)
 
 # Each library in TARGET_RECOVERY_UPDATER_LIBS should have a function
 # named "Register_<libname>()".  Here we emit a little C function that
@@ -104,3 +109,48 @@ inc :=
 LOCAL_FORCE_STATIC_EXECUTABLE := true
 
 include $(BUILD_EXECUTABLE)
+
+# updater_host_simulator (static executable)
+# ===============================
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := updater_host_simulator
+
+LOCAL_MODULE_HOST_OS := linux
+
+LOCAL_SRC_FILES := \
+    updater_host_simulator_main.cpp
+
+LOCAL_C_INCLUDES := \
+    $(LOCAL_PATH)/.. \
+    $(LOCAL_PATH)/include
+
+LOCAL_CFLAGS := \
+    -Wall \
+    -Werror
+
+LOCAL_STATIC_LIBRARIES := \
+    libupdaterhost \
+    $(TARGET_RECOVERY_UPDATER_LIBS) \
+    $(TARGET_RECOVERY_UPDATER_EXTRA_LIBS) \
+    $(updater_common_static_libraries)
+
+LOCAL_MODULE_CLASS := EXECUTABLES
+inc := $(call local-generated-sources-dir)/register.inc
+
+$(inc) : libs := $(TARGET_RECOVERY_UPDATER_LIBS)
+$(inc) :
+	$(hide) mkdir -p $(dir $@)
+	$(hide) echo "" > $@
+	$(hide) $(foreach lib,$(libs),echo "extern void Register_$(lib)(void);" >> $@;)
+	$(hide) echo "void RegisterDeviceExtensions() {" >> $@
+	$(hide) $(foreach lib,$(libs),echo "  Register_$(lib)();" >> $@;)
+	$(hide) echo "}" >> $@
+
+LOCAL_GENERATED_SOURCES := $(inc)
+
+inc :=
+
+LOCAL_FORCE_STATIC_EXECUTABLE := true
+
+include $(BUILD_HOST_EXECUTABLE)
