@@ -17,6 +17,10 @@
 #ifndef _ADB_INSTALL_H
 #define _ADB_INSTALL_H
 
+#include <stdlib.h>
+#include <string>
+
+bool SetUsbConfig(const std::string& state);
 int apply_from_adb(bool* wipe_cache);
 
 #endif
