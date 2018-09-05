@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9baff338_d76c40c8",
+        "filename": "adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-05T23:28:10Z",
+      "side": 1,
+      "message": "(Copied from internal gerrit)\n\n\u003e Unfortunately, we do need this since minadb seems to require /sys/class/android_usb/android0/enable set before it is initialized for android_usb devices.\n\nDo you know where the behavior comes from? I checked minadbd and adb but couldn\u0027t find any clue. Also tried removing L44, and it was still working in my test run (aosp_marlin-user).\n\n\u003e For configfs usb_gadget devices, the config switch can only happen after minadb is up though since SetUsbConfig will only return when sys.usb.ffs.ready is set. We can modify this behavior for usb_gadget devices in etc/init.rc by splitting https://cs.corp.google.com/android/bootable/recovery/etc/init.rc?l\u003d162 (and also the same for fastboot and sideload).\n\nIt means we may run into similar issue with userspace fastboot on -user build? Because recovery_main.cpp will wait for SetUsbConfig(\"fastboot\") to return, which won\u0027t happen until fastboot is started and sets sys.usb.ffs.ready\u003d1?\nhttps://cs.corp.google.com/android/system/core/fastboot/device/usb_client.cpp?q\u003dsys.usb.ffs.ready\u0026sq\u003dpackage:android\u0026g\u003d0\u0026l\u003d218",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "613499598236234dff343338c0c85b9e196dc538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc7db713_578aeb93",
+        "filename": "adb_install.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-05T23:28:10Z",
+      "side": 1,
+      "message": "nit: no longer needed",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "613499598236234dff343338c0c85b9e196dc538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
