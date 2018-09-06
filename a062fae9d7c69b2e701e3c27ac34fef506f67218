@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a2f0deb_b72b13d2",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-06T21:38:23Z",
+      "side": 0,
+      "message": "we should be able to remove the matching SELinux rules as part of this change:\nhttps://cs.corp.google.com/android/system/sepolicy/public/recovery.te?rcl\u003db92ce307ea4f68855b5e6cf386543f7c0dbf4bd4\u0026l\u003d112",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 49
+      },
+      "revId": "a062fae9d7c69b2e701e3c27ac34fef506f67218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
