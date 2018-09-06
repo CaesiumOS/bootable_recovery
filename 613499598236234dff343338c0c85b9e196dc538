@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f150f7be_b8e15787",
+        "filename": "adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-06T19:28:58Z",
+      "side": 1,
+      "message": "I can\u0027t seem to repro the behaviour either now(tried ~20 runs) so its likely I made a mistake earlier, I will fix the same :( . Regarding fastboot, that should be ok since fastbootd is started by an init trigger right? When the config is set to \"fastboot\", fastbootd is started by init, it sets sys.usb.ffs.ready\u003d1 and recovery can then return from the SetUsbConfig() call.",
+      "parentUuid": "9baff338_d76c40c8",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "613499598236234dff343338c0c85b9e196dc538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc7db713_578aeb93",
         "filename": "adb_install.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "613499598236234dff343338c0c85b9e196dc538",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02210cc_4c647cb0",
+        "filename": "adb_install.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-06T19:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7db713_578aeb93",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "613499598236234dff343338c0c85b9e196dc538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
