@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7e9f13ef_0856e206",
+        "filename": "adb_install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8117f972_45fa6d00",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "613499598236234dff343338c0c85b9e196dc538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc7db713_578aeb93",
         "filename": "adb_install.h",
         "patchSetId": 1

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "254a4fbf_a7389204",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae0ed177_732c7e81",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0e65d8_5da0c124",
         "filename": "adb_install.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10deae79_5aa20e6f",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0e65d8_5da0c124",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "71c23d7f_38a161d7",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06318740_23d286bd",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb8dc5b3_7317a630",
         "filename": "adb_install.cpp",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af09fcb8_9ef41eef",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8dc5b3_7317a630",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "9057ee62_4bb9c4c4",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6498ac10_cd0def9d",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "259201ff_608079e3",
         "filename": "adb_install.cpp",
         "patchSetId": 2
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "ec1638b3_fdba8921",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259201ff_608079e3",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6907bb49_7f935fd1",
         "filename": "adb_install.cpp",
         "patchSetId": 2
@@ -184,6 +328,30 @@
       "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63de88c3_73e9cb75",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6907bb49_7f935fd1",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

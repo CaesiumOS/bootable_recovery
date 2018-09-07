@@ -22,6 +22,30 @@
       "revId": "a062fae9d7c69b2e701e3c27ac34fef506f67218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e324286_90c247ce",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-07T22:02:53Z",
+      "side": 0,
+      "message": "Done! aosp/751154",
+      "parentUuid": "9a2f0deb_b72b13d2",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 49
+      },
+      "revId": "a062fae9d7c69b2e701e3c27ac34fef506f67218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
