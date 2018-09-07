@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "9dfe7177_e19b3822",
+        "filename": "adb_install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-07T19:29:33Z",
+      "side": 1,
+      "message": "(Please ignore the part for ui-\u003ePrint. Realized LOG(ERROR) would trigger ui-\u003ePrint anyway from the recovery-specific logger. The error out should be still addeded.)",
+      "parentUuid": "6498ac10_cd0def9d",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "cbfd8fcb5c2daa6e0a0e9cf3dc2719d25bc87ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "259201ff_608079e3",
         "filename": "adb_install.cpp",
         "patchSetId": 2
