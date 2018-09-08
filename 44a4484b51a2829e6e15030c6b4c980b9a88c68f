@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83f2b170_ead0feb2",
+        "filename": "otautil/include/otautil/parse_install_logs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "ParseNonAbUpdateMetrics",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c61a910_247fdf05",
+        "filename": "otautil/include/otautil/parse_install_logs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "\u003cstdint.h\u003e",
+      "range": {
+        "startLine": 25,
+        "startChar": 55,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61492105_8248018a",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "kMiB\n\nand use unsigned type?",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196652e4_d21a58c5",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "use std::optional\u003cuint64_t\u003e to better express the logic here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a55f5735_4c1a1b6f",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "Even with \"sideload_only\", other stats could be useful, e.g. from/to builds (if available), install result, time cost etc. Shall we distinguish between A/B and non-A/B, instead of sideload only?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579b466d_02353e50",
+        "filename": "tests/unit/parse_install_logs_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "ASSERT_TRUE",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

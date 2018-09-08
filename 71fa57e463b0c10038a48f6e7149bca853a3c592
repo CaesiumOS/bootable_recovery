@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb0f73de_f1086769",
+        "filename": "Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "nit: it only looks meaningful in the context of this change, but not as a general comment.\n\n# On A/B devices, recovery-persists does ... (copying + parsing?); on non-A/B devices, it does ...",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 88
+      },
+      "revId": "71fa57e463b0c10038a48f6e7149bca853a3c592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5649969_5ca0818f",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-08T00:30:25Z",
+      "side": 1,
+      "message": "move into parse_install_logs.h",
+      "revId": "71fa57e463b0c10038a48f6e7149bca853a3c592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
