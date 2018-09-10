@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d53e8e54_79cd8f55",
+        "filename": "otautil/include/otautil/parse_install_logs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f2b170_ead0feb2",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c61a910_247fdf05",
         "filename": "otautil/include/otautil/parse_install_logs.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8750032e_37e5fb06",
+        "filename": "otautil/include/otautil/parse_install_logs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c61a910_247fdf05",
+      "range": {
+        "startLine": 25,
+        "startChar": 55,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e69d6e20_afa604b2",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61492105_8248018a",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "196652e4_d21a58c5",
         "filename": "otautil/parse_install_logs.cpp",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "22a289d1_50fe0587",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "Done, leave it to be int64_t since the metric reporter expects int.",
+      "parentUuid": "196652e4_d21a58c5",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a55f5735_4c1a1b6f",
         "filename": "recovery-persist.cpp",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2018-09-08T00:30:25Z",
       "side": 1,
       "message": "Even with \"sideload_only\", other stats could be useful, e.g. from/to builds (if available), install result, time cost etc. Shall we distinguish between A/B and non-A/B, instead of sideload only?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "44a4484b51a2829e6e15030c6b4c980b9a88c68f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74a0dc1_6908a9a0",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "In that case, we just need to report all the contents in the last_install; since UMA always has the device info by default.",
+      "parentUuid": "a55f5735_4c1a1b6f",
       "range": {
         "startLine": 123,
         "startChar": 2,

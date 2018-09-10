@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35accd31_6923956e",
+        "filename": "Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0f73de_f1086769",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 88
+      },
+      "revId": "71fa57e463b0c10038a48f6e7149bca853a3c592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5649969_5ca0818f",
         "filename": "recovery-persist.cpp",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "71fa57e463b0c10038a48f6e7149bca853a3c592",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322e4178_c18d0477",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-10T19:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5649969_5ca0818f",
+      "revId": "71fa57e463b0c10038a48f6e7149bca853a3c592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
