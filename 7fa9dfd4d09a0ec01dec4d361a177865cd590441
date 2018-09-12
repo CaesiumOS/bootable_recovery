@@ -22,6 +22,30 @@
       "revId": "7fa9dfd4d09a0ec01dec4d361a177865cd590441",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90cf29b_02fd5ff7",
+        "filename": "install.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2018-09-12T21:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba773320_777482c9",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "7fa9dfd4d09a0ec01dec4d361a177865cd590441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
