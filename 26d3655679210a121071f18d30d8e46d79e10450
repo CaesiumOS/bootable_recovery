@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "294b2f5b_9eb43b5a",
+        "filename": "uncrypt/uncrypt.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-12T17:41:22Z",
+      "side": 1,
+      "message": "are you sure this ioctl sets errno (note it\u0027s not the return value \"error\") to negative?\n\nhttp://man7.org/linux/man-pages/man3/errno.3.html says \"Valid error numbers are all positive numbers.\"",
+      "range": {
+        "startLine": 338,
+        "startChar": 21,
+        "endLine": 338,
+        "endChar": 58
+      },
+      "revId": "26d3655679210a121071f18d30d8e46d79e10450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
