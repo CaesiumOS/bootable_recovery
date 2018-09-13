@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea22acce_4969b1bf",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T20:17:34Z",
+      "side": 1,
+      "message": "not to rename, but to have two named variables instead of .first and .second.\n\nhttps://en.cppreference.com/w/cpp/language/structured_binding",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "a46c20f7c058ddccc9a8ff5d1607b2e94b74e4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7724c0_b787e749",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T20:17:34Z",
+      "side": 1,
+      "message": "it sounds like event.second is the \"max\"\n\nbetter with something like:\nevent \u003c\u003c \"(\" \u003c\u003c value \u003c\u003c \") exceeds integer max\"",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 77
+      },
+      "revId": "a46c20f7c058ddccc9a8ff5d1607b2e94b74e4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
