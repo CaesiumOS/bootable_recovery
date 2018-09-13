@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9773fa2_e182a925",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T16:56:30Z",
+      "side": 1,
+      "message": "bytes_written_in_mib.value_or(0) + parsed_num / kMiB",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782b3ff3_c842f36d",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T16:56:30Z",
+      "side": 1,
+      "message": "It looks cleaner to have these error cases to return {}.\n\nAnd have ParseRecoveryUpdateMetrics() returning std::map\u003cstd::string, int64_t\u003e.\n\nauto metrics \u003d ParseRecoveryUpdateMetrics(lines);\nmetrics.emplace(OTA_SIDELOAD_METRICS, type);",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bce7582_7cacc4d0",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T16:56:30Z",
+      "side": 1,
+      "message": "Seems this line has become the only user, then move the declaration out of header",
+      "range": {
+        "startLine": 107,
+        "startChar": 20,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad82690_3cdf4373",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T16:56:30Z",
+      "side": 1,
+      "message": "nit: [event, value] to be more readable",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a98e330_725f6c60",
+        "filename": "tests/unit/parse_install_logs_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-13T16:56:30Z",
+      "side": 1,
+      "message": "ASSERT_EQ(expected_result, metrics) should suffice?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
