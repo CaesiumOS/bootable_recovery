@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92df96cf_1cec2143",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-13T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9773fa2_e182a925",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "782b3ff3_c842f36d",
         "filename": "otautil/parse_install_logs.cpp",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bfebe6f0_62e2fc2f",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-13T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782b3ff3_c842f36d",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bce7582_7cacc4d0",
         "filename": "otautil/parse_install_logs.cpp",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb0728e_30562ca1",
+        "filename": "otautil/parse_install_logs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-13T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bce7582_7cacc4d0",
+      "range": {
+        "startLine": 107,
+        "startChar": 20,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "20388f7fd8434a7da4e58b18a15582147ad2434d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
