@@ -76,10 +76,11 @@ static int dm_name_filter(const dirent* de) {
   return 0;
 }
 
-static bool read_blocks(const std::string& partition, const std::string& range_str) {
+static UpdateVerifierResult read_blocks(const std::string& partition,
+                                        const std::string& range_str) {
   if (partition != "system" && partition != "vendor" && partition != "product") {
     LOG(ERROR) << "Invalid partition name \"" << partition << "\"";
-    return false;
+    return UpdateVerifierResult::SKIPPED;
   }
   // Iterate the content of "/sys/block/dm-X/dm/name". If it matches one of "system", "vendor" or
   // "product", then dm-X is a dm-wrapped device for that target. We will later read all the
@@ -89,11 +90,11 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
   int n = scandir(DM_PATH_PREFIX, &namelist, dm_name_filter, alphasort);
   if (n == -1) {
     PLOG(ERROR) << "Failed to scan dir " << DM_PATH_PREFIX;
-    return false;
+    return UpdateVerifierResult::FAILURE;
   }
   if (n == 0) {
     LOG(ERROR) << "dm block device not found for " << partition;
-    return false;
+    return UpdateVerifierResult::FAILURE;
   }
 
   static constexpr auto DM_PATH_SUFFIX = "/dm/name";
@@ -124,7 +125,7 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
 
   if (dm_block_device.empty()) {
     LOG(ERROR) << "Failed to find dm block device for " << partition;
-    return false;
+    return UpdateVerifierResult::FAILURE;
   }
 
   // For block range string, first integer 'count' equals 2 * total number of valid ranges,
@@ -134,7 +135,7 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
   RangeSet ranges = RangeSet::Parse(range_str);
   if (!ranges) {
     LOG(ERROR) << "Error parsing RangeSet string " << range_str;
-    return false;
+    return UpdateVerifierResult::SKIPPED;
   }
 
   // RangeSet::Split() splits the ranges into multiple groups with same number of blocks (except for
@@ -187,10 +188,10 @@ static bool read_blocks(const std::string& partition, const std::string& range_s
   }
   LOG(INFO) << "Finished reading blocks on " << dm_block_device << " with " << thread_num
             << " threads.";
-  return ret;
+  return ret ? UpdateVerifierResult::SUCCESS : UpdateVerifierResult::FAILURE;
 }
 
-static bool process_care_map_plain_text(const std::string& care_map_contents) {
+static UpdateVerifierResult process_care_map_plain_text(const std::string& care_map_contents) {
   // care_map file has up to six lines, where every two lines make a pair. Within each pair, the
   // first line has the partition name (e.g. "system"), while the second line holds the ranges of
   // all the blocks to verify.
@@ -199,7 +200,7 @@ static bool process_care_map_plain_text(const std::string& care_map_contents) {
   if (lines.size() != 2 && lines.size() != 4 && lines.size() != 6) {
     LOG(ERROR) << "Invalid lines in care_map: found " << lines.size()
                << " lines, expecting 2 or 4 or 6 lines.";
-    return false;
+    return UpdateVerifierResult::SKIPPED;
   }
 
   for (size_t i = 0; i < lines.size(); i += 2) {
@@ -207,35 +208,37 @@ static bool process_care_map_plain_text(const std::string& care_map_contents) {
     // update_verifier (the last few metadata blocks can't be read via device mapper).
     if (android::base::StartsWith(lines[i], "/dev/block/")) {
       LOG(WARNING) << "Found legacy care_map.txt; skipped.";
-      return true;
+      return UpdateVerifierResult::SKIPPED;
     }
-    if (!read_blocks(lines[i], lines[i+1])) {
-      return false;
+
+    auto read_result = read_blocks(lines[i], lines[i + 1]);
+    if (read_result != UpdateVerifierResult::SUCCESS) {
+      return read_result;
     }
   }
 
-  return true;
+  return UpdateVerifierResult::SUCCESS;
 }
 
-bool verify_image(const std::string& care_map_name) {
+UpdateVerifierResult verify_image(const std::string& care_map_name) {
   android::base::unique_fd care_map_fd(TEMP_FAILURE_RETRY(open(care_map_name.c_str(), O_RDONLY)));
   // If the device is flashed before the current boot, it may not have care_map.txt in
   // /data/ota_package. To allow the device to continue booting in this situation, we should
   // print a warning and skip the block verification.
   if (care_map_fd.get() == -1) {
     PLOG(WARNING) << "Failed to open " << care_map_name;
-    return true;
+    return UpdateVerifierResult::SKIPPED;
   }
 
   std::string file_content;
   if (!android::base::ReadFdToString(care_map_fd.get(), &file_content)) {
     PLOG(ERROR) << "Failed to read " << care_map_name;
-    return false;
+    return UpdateVerifierResult::SKIPPED;
   }
 
   if (file_content.empty()) {
     LOG(ERROR) << "Unexpected empty care map";
-    return false;
+    return UpdateVerifierResult::SKIPPED;
   }
 
   UpdateVerifier::CareMap care_map;
@@ -247,18 +250,20 @@ bool verify_image(const std::string& care_map_name) {
   for (const auto& partition : care_map.partitions()) {
     if (partition.name().empty()) {
       LOG(ERROR) << "Unexpected empty partition name.";
-      return false;
+      return UpdateVerifierResult::SKIPPED;
     }
     if (partition.ranges().empty()) {
       LOG(ERROR) << "Unexpected block ranges for partition " << partition.name();
-      return false;
+      return UpdateVerifierResult::SKIPPED;
     }
-    if (!read_blocks(partition.name(), partition.ranges())) {
-      return false;
+
+    auto read_result = read_blocks(partition.name(), partition.ranges());
+    if (read_result != UpdateVerifierResult::SUCCESS) {
+      return read_result;
     }
   }
 
-  return true;
+  return UpdateVerifierResult::SUCCESS;
 }
 
 static int reboot_device() {
@@ -309,9 +314,12 @@ int update_verifier(int argc, char** argv) {
 
     if (!skip_verification) {
       static constexpr auto CARE_MAP_FILE = "/data/ota_package/care_map.txt";
-      if (!verify_image(CARE_MAP_FILE)) {
+      auto verification_result = verify_image(CARE_MAP_FILE);
+      if (verification_result == UpdateVerifierResult::FAILURE) {
         LOG(ERROR) << "Failed to verify all blocks in care map file.";
         return reboot_device();
+      } else if (verification_result == UpdateVerifierResult::SKIPPED) {
+        LOG(WARNING) << "Failed to verify all blocks due to a format error in care_map.";
       }
     }
 
