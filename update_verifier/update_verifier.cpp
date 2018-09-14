@@ -224,19 +224,23 @@ bool UpdateVerifier::ParseCareMapPlainText(const std::string& content) {
   return true;
 }
 
-bool UpdateVerifier::ParseCareMap(const std::string& file_name) {
-  partition_map_.clear();
-
-  std::string care_map_name = file_name;
-  if (care_map_name.empty()) {
-    std::string care_map_prefix = "/data/ota_package/care_map";
-    care_map_name = care_map_prefix + ".pb";
-    if (access(care_map_name.c_str(), R_OK) == -1) {
-      LOG(WARNING) << care_map_name
-                   << " doesn't exist, falling back to read the care_map in plain text format.";
-      care_map_name = care_map_prefix + ".txt";
-    }
+bool UpdateVerifier::ParseCareMap() {
+  std::string care_map_prefix = "/data/ota_package/care_map";
+  std::string care_map_name = care_map_prefix + ".pb";
+  if (access(care_map_name.c_str(), R_OK) == -1) {
+    LOG(WARNING) << care_map_name
+                 << " doesn't exist, falling back to read the care_map in plain text format.";
+    care_map_name = care_map_prefix + ".txt";
   }
+
+  return ParseCareMap(care_map_name,
+                      [](const std::string& id) { return android::base::GetProperty(id, ""); });
+}
+
+bool UpdateVerifier::ParseCareMap(
+    const std::string& care_map_name,
+    std::function<std::string(const std::string&)> fingerprint_getter) {
+  partition_map_.clear();
 
   android::base::unique_fd care_map_fd(TEMP_FAILURE_RETRY(open(care_map_name.c_str(), O_RDONLY)));
   // If the device is flashed before the current boot, it may not have care_map.txt in
@@ -283,7 +287,21 @@ bool UpdateVerifier::ParseCareMap(const std::string& file_name) {
       return false;
     }
 
-    // TODO(xunchang) compare the fingerprint of the partition.
+    // Continues to check other partitions if there is a fingerprint mismatch.
+    if (partition.id().empty() || partition.id() == "unknown") {
+      LOG(WARNING) << "Skip reading partition " << partition.name()
+                   << ", property_id is not provided to get fingerprint.";
+      continue;
+    }
+
+    std::string fingerprint = fingerprint_getter(partition.id());
+    if (fingerprint != partition.fingerprint()) {
+      LOG(WARNING) << "Skip reading partition " << partition.name() << ", fingerprint "
+                   << fingerprint << " doesn't match the expected value "
+                   << partition.fingerprint();
+      continue;
+    }
+
     partition_map_.emplace(partition.name(), ranges);
   }
 
