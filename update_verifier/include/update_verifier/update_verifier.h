@@ -18,10 +18,19 @@
 
 #include <string>
 
+enum class UpdateVerifierResult {
+  SUCCESS,
+  FAILURE,
+  SKIPPED,
+};
+
 int update_verifier(int argc, char** argv);
 
-// Returns true to indicate a passing verification (or the error should be ignored); Otherwise
-// returns false on fatal errors, where we should reject the current boot and trigger a fallback.
+// Returns UpdateVerifierResult::SUCCESS to indicate a passing verification; Otherwise returns
+// UpdateVerifierResult::SKIPPED if the failure happens in the format of care_map.txt; and
+// UpdateVerifierResult::FAILURE if the failure occurs when we are reading the blocks. Upon read
+// failures, we should reject the current boot and trigger a fallback.
+//
 // This function tries to process the care_map.txt as protobuf message; and falls back to use the
 // plain text format if the parse failed.
 //
@@ -29,4 +38,4 @@ int update_verifier(int argc, char** argv);
 // releases, which could otherwise fail to boot into the new release. For example, we've changed
 // the care_map format between N and O. An O update_verifier would fail to work with N care_map.txt.
 // This could be a result of sideloading an O OTA while the device having a pending N update.
-bool verify_image(const std::string& care_map_name);
+UpdateVerifierResult verify_image(const std::string& care_map_name);
