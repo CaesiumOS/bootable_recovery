@@ -257,6 +257,21 @@ UpdateVerifierResult verify_image(const std::string& care_map_name) {
       return UpdateVerifierResult::SKIPPED;
     }
 
+    // Continue to verify other partitions if there's a fingerprint mismatch.
+    if (partition.id().empty() || partition.id() == "unknown") {
+      LOG(WARNING) << "Skip reading partition " << partition.name()
+                   << ", unknown fingerprint property id";
+      continue;
+    }
+
+    std::string fingerprint = android::base::GetProperty(partition.id(), "");
+    if (fingerprint != partition.fingerprint()) {
+      LOG(WARNING) << "Skip reading partition " << partition.name() << ", fingerprint "
+                   << fingerprint << " doesn't match the expected value "
+                   << partition.fingerprint();
+      continue;
+    }
+
     auto read_result = read_blocks(partition.name(), partition.ranges());
     if (read_result != UpdateVerifierResult::SUCCESS) {
       return read_result;
