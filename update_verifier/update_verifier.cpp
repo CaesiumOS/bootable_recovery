@@ -241,10 +241,19 @@ UpdateVerifierResult verify_image(const std::string& care_map_name) {
     return UpdateVerifierResult::SKIPPED;
   }
 
+  if (android::base::EndsWith(care_map_name, ".txt")) {
+    return process_care_map_plain_text(file_content);
+  }
+
+  if (!android::base::EndsWith(care_map_name, ".proto")) {
+    LOG(ERROR) << "Unrecongnized care map suffix " << care_map_name;
+    return UpdateVerifierResult::SKIPPED;
+  }
+
   UpdateVerifier::CareMap care_map;
   // Falls back to use the plain text version if we cannot parse the file as protobuf message.
   if (!care_map.ParseFromString(file_content)) {
-    return process_care_map_plain_text(file_content);
+    return UpdateVerifierResult::SKIPPED;
   }
 
   for (const auto& partition : care_map.partitions()) {
