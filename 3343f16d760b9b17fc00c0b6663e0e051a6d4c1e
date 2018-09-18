@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dbedc64_6a86c429",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-18T22:16:53Z",
+      "side": 1,
+      "message": "It becomes increasingly harder to follow different cases here and there. I think we should separate the parsing out of the actual verification. There shouldn\u0027t be a third result from this read_blocks() function.\n\nAlso I think this file should be refactored into an UpdateVerifier class, with Parse, Verify, .... The newly added UpdateVerifierResult should be included into this class.",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 41
+      },
+      "revId": "3343f16d760b9b17fc00c0b6663e0e051a6d4c1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
