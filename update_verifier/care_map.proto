@@ -16,7 +16,7 @@
 
 syntax = "proto3";
 
-package UpdateVerifier;
+package care_map_pb2;
 option optimize_for = LITE_RUNTIME;
 
 message CareMap {
