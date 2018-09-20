@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "746116dd_568e90d6",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T21:31:48Z",
+      "side": 1,
+      "message": "_pb2 seems to be the filename suffix appended by protobuf compiler when generating intermediate .py files. It shouldn\u0027t be part of the proto package name.\n\nI think it\u0027s better to go with update_verifier (or recovery.update_verifier if needed) as the package name. That way update_verifier can have other protos in future, all under the same package name.",
+      "parentUuid": "fa0e4b1d_de70dcab",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2972a1f8_3a3eb0b6",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 4
