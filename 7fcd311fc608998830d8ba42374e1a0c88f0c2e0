@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "cf4526b9_29d5b80d",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T22:23:44Z",
+      "side": 1,
+      "message": "renamed to recovery_update_verifier to avoid the conflict with main function.",
+      "parentUuid": "746116dd_568e90d6",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2972a1f8_3a3eb0b6",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 4
