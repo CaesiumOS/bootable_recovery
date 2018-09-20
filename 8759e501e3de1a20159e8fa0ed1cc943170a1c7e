@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af7abbac_92db4c69",
+        "filename": "sample_updater/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1299481
+      },
+      "writtenOn": "2018-09-20T20:35:07Z",
+      "side": 1,
+      "message": "It\u0027s a copy/paste. I got it from packages/apps/Email/Android.mk",
+      "parentUuid": "64bca6a2_b912e3d6",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "8759e501e3de1a20159e8fa0ed1cc943170a1c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a256ae1_1e3bb61b",
         "filename": "sample_updater/AndroidManifest.xml",
         "patchSetId": 6
