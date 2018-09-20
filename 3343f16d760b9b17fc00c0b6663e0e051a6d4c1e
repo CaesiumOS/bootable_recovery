@@ -22,6 +22,30 @@
       "revId": "3343f16d760b9b17fc00c0b6663e0e051a6d4c1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1116fe_07f5c194",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T00:12:22Z",
+      "side": 1,
+      "message": "Done, in that case we doesn\u0027t need the UpdateVerifierResult at all..",
+      "parentUuid": "7dbedc64_6a86c429",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 41
+      },
+      "revId": "3343f16d760b9b17fc00c0b6663e0e051a6d4c1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
