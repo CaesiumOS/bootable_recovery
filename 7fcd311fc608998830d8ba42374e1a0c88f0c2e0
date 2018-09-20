@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbc5ed78_7dd8e3e8",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "This is not the actual behavior.",
+      "range": {
+        "startLine": 76,
+        "startChar": 83,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5989416c_5b8b35f9",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "std::map\u003cstd::string, std::string\u003e PartitionVerifier::FindDmPartitions() {\n}",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 94
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693486b3_37233c41",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "for (const auto\u0026 [partition_name, ranges] : partition_map_)",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbda7523_820b20b1",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "nit: auto",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419383c7_4c30cd7c",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "WARNING since it\u0027s no longer fatal\n\nsame for all the occurrences below in ParseCareMap*",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263bc5df_b00d3066",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "nit: \"X doesn\u0027t exist, fall back to ...\" isn\u0027t grammarly correct. Similarly for L349.",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 47
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f421f6b8_354b0956",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "I guess this is the reason of having \"PartitionVerifier\"? If so, we should rename the package name in CareMap.proto - it should follow the naming convention for namespace anyway, i.e. not in CamelCase style. Then UpdateVerifier class can reclaim the name.",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2972a1f8_3a3eb0b6",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "protobuf",
+      "range": {
+        "startLine": 268,
+        "startChar": 62,
+        "endLine": 268,
+        "endChar": 64
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8ca5f1_103b28cc",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "Even with a parameter name of \"care_map_prefix\", it looks unnatural to expect callers passing a name that doesn\u0027t exist on device. Move the path inside ParseCareMap(), and make the call without any arg here?\n\nFor testing purpose (if applicable), it can take an optional std::string, and will use that string as the filename if supplied. Or to provide additional functions that allow overriding the search dir.",
+      "range": {
+        "startLine": 348,
+        "startChar": 20,
+        "endLine": 348,
+        "endChar": 49
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44442ab8_af7584af",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-20T04:58:07Z",
+      "side": 1,
+      "message": "WARNING",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 17
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
