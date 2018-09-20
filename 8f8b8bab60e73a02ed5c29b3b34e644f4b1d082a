@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "840ee5c3_5eba2faa",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-09-20T15:04:36Z",
+      "side": 1,
+      "message": "this only fixes 64-bit devices. you\u0027ll want to use uint64_t to get a 64-bit integer on 32-bit devices.\n\n(note that you actually only need uint32_t to get to 4GiB. my understanding is that we need to support a whole new zip format to cope with \u003e 4GiB anyway.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "8f8b8bab60e73a02ed5c29b3b34e644f4b1d082a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e77f9419_737dec9b",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-09-20T15:04:36Z",
+      "side": 1,
+      "message": "for types that differ between LP32 and LP64, you\u0027ll want to use SCNd64 (for scanf) and PRId64 (for printf) instead.",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "8f8b8bab60e73a02ed5c29b3b34e644f4b1d082a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
