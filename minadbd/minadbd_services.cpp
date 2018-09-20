@@ -33,14 +33,14 @@
 #include "sysdeps.h"
 
 static void sideload_host_service(unique_fd sfd, const std::string& args) {
-    int file_size;
-    int block_size;
-    if (sscanf(args.c_str(), "%d:%d", &file_size, &block_size) != 2) {
-        printf("bad sideload-host arguments: %s\n", args.c_str());
-        exit(1);
+  long file_size;
+  int block_size;
+  if (sscanf(args.c_str(), "%ld:%d", &file_size, &block_size) != 2) {
+    printf("bad sideload-host arguments: %s\n", args.c_str());
+    exit(1);
     }
 
-    printf("sideload-host file size %d block size %d\n", file_size, block_size);
+    printf("sideload-host file size %ld block size %d\n", file_size, block_size);
 
     int result = run_adb_fuse(sfd, file_size, block_size);
 
