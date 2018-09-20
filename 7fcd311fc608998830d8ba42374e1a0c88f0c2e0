@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "88de1edd_8c515fee",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc5ed78_7dd8e3e8",
+      "range": {
+        "startLine": 76,
+        "startChar": 83,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5989416c_5b8b35f9",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1221ff9a_65b57c8a",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5989416c_5b8b35f9",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 94
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aaacb572_41c55b43",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done, c++17 was not enabled for update_verifier.",
+      "parentUuid": "693486b3_37233c41",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbda7523_820b20b1",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9b11e2_b7ad273f",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbda7523_820b20b1",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "db9257f5_08ee2f39",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419383c7_4c30cd7c",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "263bc5df_b00d3066",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "65009ab9_0cd63a0a",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263bc5df_b00d3066",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 47
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f421f6b8_354b0956",
         "filename": "update_verifier/update_verifier.cpp",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2018-09-20T04:58:07Z",
       "side": 1,
       "message": "I guess this is the reason of having \"PartitionVerifier\"? If so, we should rename the package name in CareMap.proto - it should follow the naming convention for namespace anyway, i.e. not in CamelCase style. Then UpdateVerifier class can reclaim the name.",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa0e4b1d_de70dcab",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "done, renamed the CareMap package to care_map_pb2, same as python",
+      "parentUuid": "f421f6b8_354b0956",
       "range": {
         "startLine": 266,
         "startChar": 2,
@@ -183,6 +351,30 @@
       "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7125bd7_0524e77c",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2972a1f8_3a3eb0b6",
+      "range": {
+        "startLine": 268,
+        "startChar": 62,
+        "endLine": 268,
+        "endChar": 64
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +421,30 @@
       "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c5795f_e6c971c4",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-09-20T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44442ab8_af7584af",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 17
+      },
+      "revId": "7fcd311fc608998830d8ba42374e1a0c88f0c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
