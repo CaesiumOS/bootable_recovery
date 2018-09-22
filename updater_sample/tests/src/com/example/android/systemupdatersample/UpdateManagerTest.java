@@ -63,14 +63,11 @@ public class UpdateManagerTest {
     private PayloadSpecs mPayloadSpecs;
     private UpdateManager mSubject;
     private Context mContext;
-    private UpdateConfig mNonStreamingUpdate003;
 
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         mContext = InstrumentationRegistry.getContext();
         mSubject = new UpdateManager(mUpdateEngine, mPayloadSpecs);
-        mNonStreamingUpdate003 =
-                UpdateConfig.fromJson(readResource(R.raw.update_config_003_nonstream));
     }
 
     @Test
@@ -88,7 +85,10 @@ public class UpdateManagerTest {
         });
 
         mSubject.bind();
-        mSubject.applyUpdate(null, mNonStreamingUpdate003);
+        mSubject.applyUpdate(
+                null,
+                UpdateConfig.fromJson(readResource(R.raw.update_config_003_nonstream))
+        ).get();
 
         verify(mUpdateEngine).applyPayload(
                 "file://blah",
@@ -114,11 +114,16 @@ public class UpdateManagerTest {
         });
 
         mSubject.bind();
-        mSubject.applyUpdate(null, mNonStreamingUpdate003);
+        mSubject.applyUpdate(
+                null,
+                UpdateConfig.fromJson(readResource(R.raw.update_config_003_nonstream))
+        ).get();
         mSubject.unbind();
+
+        assertEquals(UpdaterState.RUNNING, mSubject.getUpdaterState());
+
         mSubject.bind(); // re-bind - now it should re-apply last update
 
-        assertEquals(mSubject.getUpdaterState(), UpdaterState.RUNNING);
         // it should be called 2 times
         verify(mUpdateEngine, times(2)).applyPayload(
                 "file://blah",
