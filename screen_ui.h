@@ -31,14 +31,33 @@
 // From minui/minui.h.
 struct GRSurface;
 
-// This class maintains the menu selection and display of the screen ui.
+enum UIElement { HEADER, MENU, MENU_SEL_BG, MENU_SEL_BG_ACTIVE, MENU_SEL_FG, LOG, TEXT_FILL, INFO };
+
+class ScreenRecoveryUI;
+
 class Menu {
+ public:
+  virtual size_t selection() const = 0;
+
+  virtual int Select(int sel) = 0;
+
+  virtual int DrawHeader(int x, int y) = 0;
+
+  virtual int DrawItems(int x, int y) = 0;
+
+  virtual ~Menu() = 0;
+};
+
+// This class maintains the menu selection and display of the screen ui.
+class TextMenu : public Menu {
  public:
   // Constructs a Menu instance with the given |headers|, |items| and properties. Sets the initial
   // selection to |initial_selection|.
-  Menu(bool scrollable, size_t max_items, size_t max_length,
-       const std::vector<std::string>& headers, const std::vector<std::string>& items,
-       size_t initial_selection);
+  TextMenu(bool scrollable, size_t max_items, size_t max_length,
+           const std::vector<std::string>& headers, const std::vector<std::string>& items,
+           size_t initial_selection, const ScreenRecoveryUI* screen_ui);
+
+  ~TextMenu() override = default;
 
   bool scrollable() const {
     return scrollable_;
@@ -77,7 +96,11 @@ class Menu {
 
   // Sets the current selection to |sel|. Handle the overflow cases depending on if the menu is
   // scrollable.
-  int Select(int sel);
+  int Select(int sel) override;
+
+  int DrawHeader(int x, int y) override;
+
+  int DrawItems(int x, int y) override;
 
  private:
   // The menu is scrollable to display more items. Used on wear devices who have smaller screens.
@@ -94,23 +117,54 @@ class Menu {
   size_t menu_start_;
   // Current menu selection.
   size_t selection_;
+
+  const ScreenRecoveryUI* screen_ui_;
+};
+
+// This class maintains the menu selection and display of the screen ui.
+class GraphicMenu : public Menu {
+ public:
+  // Constructs a Menu instance with the given |headers|, |items| and properties. Sets the initial
+  // selection to |initial_selection|.
+  GraphicMenu(bool scrollable, size_t max_width, size_t max_height, size_t initial_selection,
+              const ScreenRecoveryUI* screen_ui);
+
+  ~GraphicMenu() override = default;
+
+  size_t selection() const {
+    return selection_;
+  }
+
+  // Sets the current selection to |sel|. Handle the overflow cases depending on if the menu is
+  // scrollable.
+  int Select(int sel) override;
+
+  int DrawHeader(int x, int y) override;
+
+  int DrawItems(int x, int y) override;
+
+ private:
+  bool ValidateGraphicSurface(int x, int y, const GRSurface* surface) const;
+
+  const size_t max_width_;
+
+  const size_t max_height_;
+
+  // Pointers to the menu headers and items in graphic icons. This class does not have the ownership
+  // of the these objects.
+  GRSurface* graphic_headers_;
+  std::vector<GRSurface*> graphic_items_;
+
+  // Current menu selection.
+  size_t selection_;
+
+  const ScreenRecoveryUI* screen_ui_;
 };
 
 // Implementation of RecoveryUI appropriate for devices with a screen
 // (shows an icon + a progress bar, text logging, menu, etc.)
 class ScreenRecoveryUI : public RecoveryUI {
  public:
-  enum UIElement {
-    HEADER,
-    MENU,
-    MENU_SEL_BG,
-    MENU_SEL_BG_ACTIVE,
-    MENU_SEL_FG,
-    LOG,
-    TEXT_FILL,
-    INFO
-  };
-
   ScreenRecoveryUI();
   explicit ScreenRecoveryUI(bool scrollable_menu);
   ~ScreenRecoveryUI() override;
@@ -271,7 +325,7 @@ class ScreenRecoveryUI : public RecoveryUI {
   std::vector<std::string> title_lines_;
 
   bool scrollable_menu_;
-  std::unique_ptr<Menu> menu_;
+  std::unique_ptr<TextMenu> menu_;
 
   // An alternate text screen, swapped with 'text_' when we're viewing a log file.
   char** file_viewer_text_;
@@ -298,6 +352,8 @@ class ScreenRecoveryUI : public RecoveryUI {
   std::mutex updateMutex;
 
  private:
+  friend class TextMenu;
+  friend class GraphicMenu;
   void SetLocale(const std::string&);
 
   // Display the background texts for "erasing", "error", "no_command" and "installing" for the
