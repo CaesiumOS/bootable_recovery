@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2767789e_a3ce50c3",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-26T23:11:13Z",
+      "side": 1,
+      "message": "Use `int64_t` to actually match the specifiers below (SCNd64 and PRId64) and the sideload-host message.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "6fbeba7f65e26c497111c40c6b37264ed51d3ebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58135f98_0878308f",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-09-26T23:11:13Z",
+      "side": 1,
+      "message": "Additionally check for negative values, since run_adb_fuse actually takes unsigned values.\n  sscan(...) !\u003d 2 || file_size \u003c\u003d 0 || block_size \u003c\u003d 0",
+      "range": {
+        "startLine": 38,
+        "startChar": 74,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "6fbeba7f65e26c497111c40c6b37264ed51d3ebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
