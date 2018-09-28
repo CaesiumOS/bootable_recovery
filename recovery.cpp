@@ -837,18 +837,21 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         }
         break;
 
-      case Device::VIEW_RECOVERY_LOGS:
-        choose_recovery_file(device);
-        break;
+        case Device::VIEW_RECOVERY_LOGS: {
+          ScreenRecoveryUI* screen_ui = static_cast<ScreenRecoveryUI*>(ui);
+          screen_ui->PromptAndShowRescueParty(std::bind(
+              &Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
+          break;
+        }
+        case Device::RUN_GRAPHICS_TEST:
+          choose_recovery_file(device);
+          run_graphics_test();
+          break;
 
-      case Device::RUN_GRAPHICS_TEST:
-        run_graphics_test();
-        break;
-
-      case Device::RUN_LOCALE_TEST: {
-        ScreenRecoveryUI* screen_ui = static_cast<ScreenRecoveryUI*>(ui);
-        screen_ui->CheckBackgroundTextImages();
-        break;
+        case Device::RUN_LOCALE_TEST: {
+          ScreenRecoveryUI* screen_ui = static_cast<ScreenRecoveryUI*>(ui);
+          screen_ui->CheckBackgroundTextImages();
+          break;
       }
       case Device::MOUNT_SYSTEM:
         // the system partition is mounted at /mnt/system

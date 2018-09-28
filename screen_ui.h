@@ -31,31 +31,63 @@
 // From minui/minui.h.
 struct GRSurface;
 
-// This class maintains the menu selection and display of the screen ui.
 class Menu {
+ public:
+  virtual ~Menu() = 0;
+
+  virtual bool scrollable() const = 0;
+
+  virtual bool graphic_menu() const = 0;
+
+  virtual size_t selection() const = 0;
+
+  virtual int Select(int sel) = 0;
+
+  virtual size_t MenuStart() const = 0;
+
+  virtual size_t MenuEnd() const = 0;
+
+  virtual bool ItemsOverflow(std::string* message) const = 0;
+
+  virtual std::vector<std::string> text_headers() const = 0;
+
+  virtual std::string TextItem(size_t index) const = 0;
+
+  virtual GRSurface* graphic_headers() const = 0;
+
+  virtual GRSurface* GraphicItem(size_t index) const = 0;
+
+  virtual bool Validate() const = 0;
+};
+
+// This class maintains the menu selection and display of the screen ui.
+class TextMenu : public Menu {
  public:
   // Constructs a Menu instance with the given |headers|, |items| and properties. Sets the initial
   // selection to |initial_selection|.
-  Menu(bool scrollable, size_t max_items, size_t max_length,
-       const std::vector<std::string>& headers, const std::vector<std::string>& items,
-       size_t initial_selection);
+  TextMenu(bool scrollable, size_t max_items, size_t max_length,
+           const std::vector<std::string>& headers, const std::vector<std::string>& items,
+           size_t initial_selection);
 
-  bool scrollable() const {
+  ~TextMenu() override = default;
+
+  bool graphic_menu() const override {
+    return false;
+  }
+
+  bool scrollable() const override {
     return scrollable_;
   }
 
-  size_t selection() const {
+  size_t selection() const override {
     return selection_;
   }
 
-  // Returns count of menu items.
-  size_t ItemsCount() const;
-
   // Returns the index of the first menu item.
-  size_t MenuStart() const;
+  size_t MenuStart() const override;
 
   // Returns the index of the last menu item + 1.
-  size_t MenuEnd() const;
+  size_t MenuEnd() const override;
 
   // Menu example:
   // info:                           Android Recovery
@@ -68,16 +100,31 @@ class Menu {
   //                                 /cache/recovery/last_log.1
   //                                 /cache/recovery/last_log.2
   //                                 ...
-  const std::vector<std::string>& text_headers() const;
-  std::string TextItem(size_t index) const;
+  std::vector<std::string> text_headers() const override;
+  std::string TextItem(size_t index) const override;
 
   // Checks if the menu items fit vertically on the screen. Returns true and set the
   // |cur_selection_str| if the items exceed the screen limit.
-  bool ItemsOverflow(std::string* cur_selection_str) const;
+  bool ItemsOverflow(std::string* cur_selection_str) const override;
 
   // Sets the current selection to |sel|. Handle the overflow cases depending on if the menu is
   // scrollable.
-  int Select(int sel);
+  int Select(int sel) override;
+
+  GRSurface* graphic_headers() const override {
+    return nullptr;
+  }
+
+  GRSurface* GraphicItem(size_t /* index */) const override {
+    return nullptr;
+  }
+
+  bool Validate() const override {
+    return true;
+  }
+
+  // Returns count of menu items.
+  size_t ItemsCount() const;
 
  private:
   // The menu is scrollable to display more items. Used on wear devices who have smaller screens.
@@ -92,6 +139,67 @@ class Menu {
   std::vector<std::string> text_items_;
   // The first item to display on the screen.
   size_t menu_start_;
+  // Current menu selection.
+  size_t selection_;
+};
+
+class GraphicMenu : public Menu {
+ public:
+  GraphicMenu(int max_width, int max_height, GRSurface* graphic_headers,
+              const std::vector<GRSurface*>& graphic_items, size_t initial_selection);
+
+  ~GraphicMenu() override = default;
+
+  bool graphic_menu() const override {
+    return true;
+  }
+
+  bool scrollable() const override {
+    return false;
+  }
+
+  size_t selection() const override {
+    return selection_;
+  }
+
+  size_t MenuStart() const override;
+
+  size_t MenuEnd() const override;
+
+  std::vector<std::string> text_headers() const override {
+    return {};
+  }
+
+  std::string TextItem(size_t /* index */) const override {
+    return "";
+  }
+
+  bool ItemsOverflow(std::string* /* message */) const override {
+    return false;
+  }
+
+  int Select(int sel) override;
+
+  GRSurface* graphic_headers() const override {
+    return graphic_headers_;
+  }
+
+  GRSurface* GraphicItem(size_t index) const override;
+
+  bool Validate() const override;
+
+ private:
+  bool ValidateGraphicSurface(int y, const GRSurface* surface) const;
+
+  const int max_width_;
+
+  const int max_height_;
+
+  // Pointers to the menu headers and items in graphic icons. This class does not have the ownership
+  // of the these objects.
+  GRSurface* graphic_headers_;
+  std::vector<GRSurface*> graphic_items_;
+
   // Current menu selection.
   size_t selection_;
 };
@@ -154,6 +262,8 @@ class ScreenRecoveryUI : public RecoveryUI {
   // Checks the background text image, for debugging purpose. It iterates the locales embedded in
   // the on-device resource files and shows the localized text, for manual inspection.
   void CheckBackgroundTextImages();
+
+  bool PromptAndShowRescueParty(const std::function<int(int, bool)>& key_handler);
 
  protected:
   // The margin that we don't want to use for showing texts (e.g. round screen, or screen with
@@ -230,6 +340,17 @@ class ScreenRecoveryUI : public RecoveryUI {
   // keeps symmetrical margins of 'x' at each end of a line. Returns the offset it should be moving
   // along Y-axis.
   int DrawWrappedTextLines(int x, int y, const std::vector<std::string>& lines) const;
+
+  int DrawTextMenuLocked(int x, int y);
+  int DrawGraphicMenuLocked(int x, int y);
+
+  size_t WaitForMenuSelection(size_t initial_selection, bool menu_only,
+                              const std::function<int(int, bool)>& key_handler);
+
+  bool StartMenu(GRSurface* header, const std::vector<GRSurface*>& items, size_t initial_selection);
+
+  size_t ShowMenu(GRSurface* header, const std::vector<GRSurface*> items, size_t initial_selection,
+                  const std::function<int(int, bool)>& key_handler);
 
   Icon currentIcon;
 

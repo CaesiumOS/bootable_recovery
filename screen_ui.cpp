@@ -54,9 +54,11 @@ static double now() {
   return tv.tv_sec + tv.tv_usec / 1000000.0;
 }
 
-Menu::Menu(bool scrollable, size_t max_items, size_t max_length,
-           const std::vector<std::string>& headers, const std::vector<std::string>& items,
-           size_t initial_selection)
+Menu::~Menu() = default;
+
+TextMenu::TextMenu(bool scrollable, size_t max_items, size_t max_length,
+                   const std::vector<std::string>& headers, const std::vector<std::string>& items,
+                   size_t initial_selection)
     : scrollable_(scrollable),
       max_display_items_(max_items),
       max_item_length_(max_length),
@@ -74,29 +76,29 @@ Menu::Menu(bool scrollable, size_t max_items, size_t max_length,
   CHECK(!text_items_.empty());
 }
 
-const std::vector<std::string>& Menu::text_headers() const {
+std::vector<std::string> TextMenu::text_headers() const {
   return text_headers_;
 }
 
-std::string Menu::TextItem(size_t index) const {
+std::string TextMenu::TextItem(size_t index) const {
   CHECK_LT(index, text_items_.size());
 
   return text_items_[index];
 }
 
-size_t Menu::MenuStart() const {
+size_t TextMenu::MenuStart() const {
   return menu_start_;
 }
 
-size_t Menu::MenuEnd() const {
+size_t TextMenu::MenuEnd() const {
   return std::min(ItemsCount(), menu_start_ + max_display_items_);
 }
 
-size_t Menu::ItemsCount() const {
+size_t TextMenu::ItemsCount() const {
   return text_items_.size();
 }
 
-bool Menu::ItemsOverflow(std::string* cur_selection_str) const {
+bool TextMenu::ItemsOverflow(std::string* cur_selection_str) const {
   if (!scrollable_ || ItemsCount() <= max_display_items_) {
     return false;
   }
@@ -107,7 +109,7 @@ bool Menu::ItemsOverflow(std::string* cur_selection_str) const {
 }
 
 // TODO(xunchang) modify the function parameters to button up & down.
-int Menu::Select(int sel) {
+int TextMenu::Select(int sel) {
   CHECK_LE(ItemsCount(), static_cast<size_t>(std::numeric_limits<int>::max()));
   int count = ItemsCount();
 
@@ -138,6 +140,88 @@ int Menu::Select(int sel) {
   }
 
   return selection_;
+}
+
+GraphicMenu::GraphicMenu(int max_width, int max_height, GRSurface* graphic_headers,
+                         const std::vector<GRSurface*>& graphic_items, size_t initial_selection)
+    : max_width_(max_width),
+      max_height_(max_height),
+      graphic_headers_(graphic_headers),
+      graphic_items_(graphic_items),
+      selection_(initial_selection) {}
+
+size_t GraphicMenu::MenuStart() const {
+  return 0;
+}
+
+size_t GraphicMenu::MenuEnd() const {
+  return graphic_items_.size();
+}
+
+int GraphicMenu::Select(int sel) {
+  CHECK_LE(graphic_items_.size(), static_cast<size_t>(std::numeric_limits<int>::max()));
+  int count = graphic_items_.size();
+
+  // Wraps the selection at boundary if the menu is not scrollable.
+  if (sel < 0) {
+    selection_ = count - 1;
+  } else if (sel >= count) {
+    selection_ = 0;
+  } else {
+    selection_ = sel;
+  }
+
+  return selection_;
+}
+
+GRSurface* GraphicMenu::GraphicItem(size_t index) const {
+  if (index >= graphic_items_.size()) {
+    return nullptr;
+  }
+
+  return graphic_items_[index];
+}
+
+bool GraphicMenu::ValidateGraphicSurface(int y, const GRSurface* surface) const {
+  if (!surface) {
+    fprintf(stderr, "Graphic surface can not be null\n");
+    return false;
+  }
+
+  if (surface->pixel_bytes != 1 || surface->width != surface->row_bytes) {
+    fprintf(stderr,
+            "Invalid graphic surface, pixel bytes: %d, width: %d,"
+            " row_bytes: %d\n",
+            surface->pixel_bytes, surface->width, surface->row_bytes);
+    return false;
+  }
+
+  if (surface->width > max_width_ || surface->height > max_height_ - y) {
+    fprintf(stderr,
+            "Graphic surface doesn't fit into the screen. width: %d, height: %d,"
+            " max_width: %d, max_height: %d, vertical offset: %d\n",
+            surface->width, surface->height, max_width_, max_height_, y);
+    return false;
+  }
+
+  return true;
+}
+
+bool GraphicMenu::Validate() const {
+  int offset = 0;
+  if (!ValidateGraphicSurface(offset, graphic_headers_)) {
+    return false;
+  }
+  offset += graphic_headers_->height;
+
+  for (const auto& item : graphic_items_) {
+    if (!ValidateGraphicSurface(offset, item)) {
+      return false;
+    }
+    offset += item->height;
+  }
+
+  return true;
 }
 
 ScreenRecoveryUI::ScreenRecoveryUI() : ScreenRecoveryUI(false) {}
@@ -539,6 +623,82 @@ void ScreenRecoveryUI::draw_screen_locked() {
   draw_menu_and_text_buffer_locked(HasThreeButtons() ? REGULAR_HELP : LONG_PRESS_HELP);
 }
 
+int ScreenRecoveryUI::DrawTextMenuLocked(int x, int y) {
+  int offset = 0;
+  // Draw menu header.
+  SetColor(HEADER);
+  if (!menu_->scrollable()) {
+    offset += DrawWrappedTextLines(x, y + offset, menu_->text_headers());
+  } else {
+    offset += DrawTextLines(x, y + offset, menu_->text_headers());
+    // Show the current menu item number in relation to total number if items don't fit on the
+    // screen.
+    std::string cur_selection_str;
+    if (menu_->ItemsOverflow(&cur_selection_str)) {
+      offset += DrawTextLine(x, y + offset, cur_selection_str, true);
+    }
+  }
+
+  // Draw menu items.
+  SetColor(MENU);
+  // Do not draw the horizontal rule for wear devices.
+  if (!menu_->scrollable()) {
+    offset += DrawHorizontalRule(y + offset) + 4;
+  }
+  for (size_t i = menu_->MenuStart(); i < menu_->MenuEnd(); ++i) {
+    bool bold = false;
+    if (i == static_cast<size_t>(menu_->selection())) {
+      // Draw the highlight bar.
+      SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
+
+      int bar_height = char_height_ + 4;
+      DrawHighlightBar(0, y + offset - 2, ScreenWidth(), bar_height);
+
+      // Bold white text for the selected item.
+      SetColor(MENU_SEL_FG);
+      bold = true;
+    }
+
+    offset += DrawTextLine(x, y + offset, menu_->TextItem(i), bold);
+
+    SetColor(MENU);
+  }
+  offset += DrawHorizontalRule(y + offset);
+
+  return offset;
+}
+
+int ScreenRecoveryUI::DrawGraphicMenuLocked(int x, int y) {
+  int offset = 0;
+  // Draw menu header.
+  SetColor(HEADER);
+  DrawTextIcon(x, y + offset, menu_->graphic_headers());
+  offset += menu_->graphic_headers()->height;
+
+  // Draw menu items.
+  SetColor(MENU);
+  offset += DrawHorizontalRule(y + offset) + 4;
+
+  for (size_t i = menu_->MenuStart(); i < menu_->MenuEnd(); ++i) {
+    auto item = menu_->GraphicItem(i);
+    if (i == static_cast<size_t>(menu_->selection())) {
+      SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
+
+      int bar_height = item->height + 4;
+      DrawHighlightBar(0, y + offset - 2, ScreenWidth(), bar_height);
+
+      SetColor(MENU_SEL_FG);
+    }
+    DrawTextIcon(x, y + offset, item);
+    offset += item->height;
+
+    SetColor(MENU);
+  }
+  offset += DrawHorizontalRule(y + offset);
+
+  return offset;
+};
+
 // Draws the menu and text buffer on the screen. Should only be called with updateMutex locked.
 void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
     const std::vector<std::string>& help_message) {
@@ -555,45 +715,11 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
 
     y += DrawTextLines(x, y, help_message);
 
-    // Draw menu header.
-    SetColor(HEADER);
-    if (!menu_->scrollable()) {
-      y += DrawWrappedTextLines(x, y, menu_->text_headers());
+    if (menu_->graphic_menu()) {
+      y += DrawGraphicMenuLocked(x, y);
     } else {
-      y += DrawTextLines(x, y, menu_->text_headers());
-      // Show the current menu item number in relation to total number if items don't fit on the
-      // screen.
-      std::string cur_selection_str;
-      if (menu_->ItemsOverflow(&cur_selection_str)) {
-        y += DrawTextLine(x, y, cur_selection_str, true);
-      }
+      y += DrawTextMenuLocked(x, y);
     }
-
-    // Draw menu items.
-    SetColor(MENU);
-    // Do not draw the horizontal rule for wear devices.
-    if (!menu_->scrollable()) {
-      y += DrawHorizontalRule(y) + 4;
-    }
-    for (size_t i = menu_->MenuStart(); i < menu_->MenuEnd(); ++i) {
-      bool bold = false;
-      if (i == static_cast<size_t>(menu_->selection())) {
-        // Draw the highlight bar.
-        SetColor(IsLongPress() ? MENU_SEL_BG_ACTIVE : MENU_SEL_BG);
-
-        int bar_height = char_height_ + 4;
-        DrawHighlightBar(0, y - 2, ScreenWidth(), bar_height);
-
-        // Bold white text for the selected item.
-        SetColor(MENU_SEL_FG);
-        bold = true;
-      }
-
-      y += DrawTextLine(x, y, menu_->TextItem(i), bold);
-
-      SetColor(MENU);
-    }
-    y += DrawHorizontalRule(y);
   }
 
   // Display from the bottom up, until we hit the top of the screen, the bottom of the menu, or
@@ -992,8 +1118,8 @@ void ScreenRecoveryUI::StartMenu(const std::vector<std::string>& headers,
                                  const std::vector<std::string>& items, size_t initial_selection) {
   std::lock_guard<std::mutex> lg(updateMutex);
   if (text_rows_ > 0 && text_cols_ > 1) {
-    menu_ = std::make_unique<Menu>(scrollable_menu_, text_rows_, text_cols_ - 1, headers, items,
-                                   initial_selection);
+    menu_ = std::make_unique<TextMenu>(scrollable_menu_, text_rows_, text_cols_ - 1, headers, items,
+                                       initial_selection);
     update_screen_locked();
   }
 }
@@ -1019,19 +1145,8 @@ void ScreenRecoveryUI::EndMenu() {
   }
 }
 
-size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
-                                  const std::vector<std::string>& items, size_t initial_selection,
-                                  bool menu_only,
-                                  const std::function<int(int, bool)>& key_handler) {
-  // Throw away keys pressed previously, so user doesn't accidentally trigger menu items.
-  FlushKeys();
-
-  // If there is a key interrupt in progress, return KeyError::INTERRUPTED without starting the
-  // menu.
-  if (IsKeyInterrupted()) return static_cast<size_t>(KeyError::INTERRUPTED);
-
-  StartMenu(headers, items, initial_selection);
-
+size_t ScreenRecoveryUI::WaitForMenuSelection(size_t initial_selection, bool menu_only,
+                                              const std::function<int(int, bool)>& key_handler) {
   int selected = initial_selection;
   int chosen_item = -1;
   while (chosen_item < 0) {
@@ -1070,8 +1185,83 @@ size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
     }
   }
 
+  return chosen_item;
+};
+
+size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
+                                  const std::vector<std::string>& items, size_t initial_selection,
+                                  bool menu_only,
+                                  const std::function<int(int, bool)>& key_handler) {
+  // Throw away keys pressed previously, so user doesn't accidentally trigger menu items.
+  FlushKeys();
+
+  // If there is a key interrupt in progress, return KeyError::INTERRUPTED without starting the
+  // menu.
+  if (IsKeyInterrupted()) return static_cast<size_t>(KeyError::INTERRUPTED);
+
+  StartMenu(headers, items, initial_selection);
+
+  size_t chosen_item = WaitForMenuSelection(initial_selection, menu_only, key_handler);
+
   EndMenu();
   return chosen_item;
+}
+
+size_t ScreenRecoveryUI::ShowMenu(GRSurface* header, const std::vector<GRSurface*> items,
+                                  size_t initial_selection,
+                                  const std::function<int(int, bool)>& key_handler) {
+  FlushKeys();
+  if (IsKeyInterrupted()) return static_cast<size_t>(KeyError::INTERRUPTED);
+
+  StartMenu(header, items, initial_selection);
+
+  size_t chosen_item = WaitForMenuSelection(initial_selection, true, key_handler);
+  EndMenu();
+
+  return chosen_item;
+}
+
+bool ScreenRecoveryUI::StartMenu(GRSurface* header, const std::vector<GRSurface*>& items,
+                                 size_t initial_selection) {
+  menu_ = std::make_unique<GraphicMenu>(ScreenWidth(), ScreenHeight() - 4, header, items,
+                                        initial_selection);
+
+  if (!menu_->Validate()) return false;
+
+  std::lock_guard<std::mutex> lg(updateMutex);
+  update_screen_locked();
+
+  return true;
+}
+
+bool ScreenRecoveryUI::PromptAndShowRescueParty(const std::function<int(int, bool)>& key_handler) {
+  GRSurface* text_image = nullptr;
+  res_create_alpha_surface("rescue_text", &text_image);
+
+  std::vector<GRSurface*> items = { text_image, text_image, text_image, text_image,
+                                    text_image, text_image, text_image };
+
+  size_t chosen_item = ShowMenu(text_image, items, 0, key_handler);
+
+  if (chosen_item == 0) {
+    return false;
+  }
+
+  std::vector<GRSurface*> items2 = { error_text, erasing_text, installing_text };
+  chosen_item = ShowMenu(text_image, items2, 0, key_handler);
+
+  if (chosen_item == 0) {
+    return false;
+  }
+
+  std::vector<GRSurface*> items3 = { installing_text, error_text, erasing_text };
+  chosen_item = ShowMenu(text_image, items3, 0, key_handler);
+
+  if (chosen_item == 0) {
+    return false;
+  }
+
+  return true;
 }
 
 bool ScreenRecoveryUI::IsTextVisible() {
