@@ -31,53 +31,105 @@
 // From minui/minui.h.
 struct GRSurface;
 
-// This class maintains the menu selection and display of the screen ui.
+// Interface for classes that maintains the menu selection and display of the screen ui.
 class Menu {
+ public:
+  virtual ~Menu() = 0;
+  virtual bool scrollable() const = 0;
+
+  // Returns true if the menu uses GRSurface as header and items.
+  virtual bool graphic_menu() const = 0;
+
+  // Returns the current selected menu item.
+  virtual size_t selection() const = 0;
+
+  // Sets the current selection to |sel|. Handle the overflow cases depending on if the menu is
+  // scrollable.
+  virtual int Select(int sel) = 0;
+
+  // Returns the index of the first menu item.
+  virtual size_t MenuStart() const = 0;
+
+  // Returns the index of the last menu item + 1.
+  virtual size_t MenuEnd() const = 0;
+
+  // Checks if the menu items fit vertically on the screen. Returns true and set the
+  // |cur_selection_str| if the items exceed the screen limit.
+  virtual bool ItemsOverflow(std::string* cur_selection_str) const = 0;
+
+  // Returns the header's text if the menu uses strings as headers; otherwise returns empty
+  // content.
+  virtual std::vector<std::string> text_headers() const = 0;
+
+  // Returns ith item in the menu if uses text as items; otherwise returns empty string.
+  virtual std::string TextItem(size_t index) const = 0;
+
+  // Returns the GRSurface used as menu header if applicable; otherwise returns nullptr.
+  virtual GRSurface* graphic_headers() const = 0;
+
+  // Returns ith item in the menu if it uses GRSurface as items; otherwise returns nullptr.
+  virtual GRSurface* GraphicItem(size_t index) const = 0;
+
+  // Returns true if we are able to display the menu on the screen.
+  virtual bool Validate() const = 0;
+};
+
+// Text Menu example:
+// info:                           Android Recovery
+//                                 ....
+// help messages:                  Swipe up/down to move
+//                                 Swipe left/right to select
+// empty line (horizontal rule):
+// menu headers:                   Select file to view
+// menu items:                     /cache/recovery/last_log
+//                                 /cache/recovery/last_log.1
+//                                 /cache/recovery/last_log.2
+//                                 ...
+class TextMenu : public Menu {
  public:
   // Constructs a Menu instance with the given |headers|, |items| and properties. Sets the initial
   // selection to |initial_selection|.
-  Menu(bool scrollable, size_t max_items, size_t max_length,
-       const std::vector<std::string>& headers, const std::vector<std::string>& items,
-       size_t initial_selection);
+  TextMenu(bool scrollable, size_t max_items, size_t max_length,
+           const std::vector<std::string>& headers, const std::vector<std::string>& items,
+           size_t initial_selection);
 
-  bool scrollable() const {
+  ~TextMenu() override = default;
+
+  bool graphic_menu() const override {
+    return false;
+  }
+
+  bool scrollable() const override {
     return scrollable_;
   }
 
-  size_t selection() const {
+  size_t selection() const override {
     return selection_;
+  }
+
+  size_t MenuStart() const override;
+  size_t MenuEnd() const override;
+
+  std::vector<std::string> text_headers() const override;
+  std::string TextItem(size_t index) const override;
+  bool ItemsOverflow(std::string* cur_selection_str) const override;
+
+  int Select(int sel) override;
+
+  GRSurface* graphic_headers() const override {
+    return nullptr;
+  }
+
+  GRSurface* GraphicItem(size_t /* index */) const override {
+    return nullptr;
+  }
+
+  bool Validate() const override {
+    return true;
   }
 
   // Returns count of menu items.
   size_t ItemsCount() const;
-
-  // Returns the index of the first menu item.
-  size_t MenuStart() const;
-
-  // Returns the index of the last menu item + 1.
-  size_t MenuEnd() const;
-
-  // Menu example:
-  // info:                           Android Recovery
-  //                                 ....
-  // help messages:                  Swipe up/down to move
-  //                                 Swipe left/right to select
-  // empty line (horizontal rule):
-  // menu headers:                   Select file to view
-  // menu items:                     /cache/recovery/last_log
-  //                                 /cache/recovery/last_log.1
-  //                                 /cache/recovery/last_log.2
-  //                                 ...
-  const std::vector<std::string>& text_headers() const;
-  std::string TextItem(size_t index) const;
-
-  // Checks if the menu items fit vertically on the screen. Returns true and set the
-  // |cur_selection_str| if the items exceed the screen limit.
-  bool ItemsOverflow(std::string* cur_selection_str) const;
-
-  // Sets the current selection to |sel|. Handle the overflow cases depending on if the menu is
-  // scrollable.
-  int Select(int sel);
 
  private:
   // The menu is scrollable to display more items. Used on wear devices who have smaller screens.
@@ -92,6 +144,70 @@ class Menu {
   std::vector<std::string> text_items_;
   // The first item to display on the screen.
   size_t menu_start_;
+  // Current menu selection.
+  size_t selection_;
+};
+
+// This class uses GRSurface as menu header and items.
+class GraphicMenu : public Menu {
+ public:
+  GraphicMenu(int max_width, int max_height, GRSurface* graphic_headers,
+              const std::vector<GRSurface*>& graphic_items, size_t initial_selection);
+
+  ~GraphicMenu() override = default;
+
+  bool graphic_menu() const override {
+    return true;
+  }
+
+  // Graphic menu is not scrollable.
+  bool scrollable() const override {
+    return false;
+  }
+
+  size_t selection() const override {
+    return selection_;
+  }
+
+  size_t MenuStart() const override;
+  size_t MenuEnd() const override;
+
+  std::vector<std::string> text_headers() const override {
+    return {};
+  }
+  std::string TextItem(size_t /* index */) const override {
+    return "";
+  }
+  bool ItemsOverflow(std::string* /* message */) const override {
+    return false;
+  }
+
+  int Select(int sel) override;
+
+  GRSurface* graphic_headers() const override {
+    return graphic_headers_;
+  }
+
+  GRSurface* GraphicItem(size_t index) const override;
+
+  // Checks if all the header and items are valid GRSurfaces; and that they can fit in the area
+  // defined by |max_width_| and |max_height_|.
+  bool Validate() const override;
+
+ private:
+  bool ValidateGraphicSurface(int y, const GRSurface* surface) const;
+
+  // The maximum number of pixels one GRSurface can have horizontally.
+  const int max_width_;
+
+  // The total sum of pixels all the GRSurfaces can have vertically.
+  const int max_height_;
+
+  // Pointers to the menu headers and items in graphic icons. This class does not have the ownership
+  // of the these objects.
+  GRSurface* graphic_headers_;
+  std::vector<GRSurface*> graphic_items_;
+
   // Current menu selection.
   size_t selection_;
 };
@@ -230,6 +346,12 @@ class ScreenRecoveryUI : public RecoveryUI {
   // keeps symmetrical margins of 'x' at each end of a line. Returns the offset it should be moving
   // along Y-axis.
   int DrawWrappedTextLines(int x, int y, const std::vector<std::string>& lines) const;
+
+  int DrawTextMenuLocked(int x, int y);
+  int DrawGraphicMenuLocked(int x, int y);
+
+  size_t WaitForMenuSelection(size_t initial_selection, bool menu_only,
+                              const std::function<int(int, bool)>& key_handler);
 
   Icon currentIcon;
 
