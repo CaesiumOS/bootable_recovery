@@ -70,6 +70,10 @@ int verify_file(const unsigned char* addr, size_t length, const std::vector<Cert
 
 bool load_keys(const char* filename, std::vector<Certificate>& certs);
 
+// Parses a x509.pem certificate in memory and update the |cert| correspondingly. Returns false
+// if there is a parsing failure or the signature's encryption algorithm is not supported.
+bool load_cert_from_pem(const std::vector<uint8_t>& pem_content, Certificate* cert);
+
 #define VERIFY_SUCCESS        0
 #define VERIFY_FAILURE        1
 
