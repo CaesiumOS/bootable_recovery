@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43ab2524_89fed434",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T20:10:09Z",
+      "side": 1,
+      "message": "spell it out:\n\nVerifyPackageWithCertificate",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf1c2d9_34a5b9a3",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T20:10:09Z",
+      "side": 1,
+      "message": "remove\n\nverify_file has default value for this parameter",
+      "range": {
+        "startLine": 57,
+        "startChar": 77,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcad0cb_6cb4e696",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T20:10:09Z",
+      "side": 1,
+      "message": "TEST(VerifierTest, LoadCertificateFromBuffer_something)\n\nRemove LoadKeysTest class and move the members as file-scope static functions.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b69e83_01e27a69",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T20:10:09Z",
+      "side": 1,
+      "message": "std::move() to express the move intent (as opposed to doing so in the callee)\n\n(Or just make VerifyPackageWithCert() accepting const Certificate\u0026. It doesn\u0027t seem worth worrying about the cost here.)",
+      "range": {
+        "startLine": 67,
+        "startChar": 74,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007e4104_02e2ca25",
+        "filename": "verifier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T20:10:09Z",
+      "side": 1,
+      "message": "Parses a PEM-encoded x509 certificate from the given buffer and saves it into |cert|.",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 81
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88dbd74_beb809a1",
+        "filename": "verifier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T20:10:09Z",
+      "side": 1,
+      "message": "LoadCertificateFromBuffer (or ParseCertificateFromBuffer)",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
