@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9502813_e3b2a91a",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T19:30:04Z",
+      "side": 1,
+      "message": "nit: maintain",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "9cff34a36c9161a1307d0ecab58b32c9121db745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40adafc_9372cfcc",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T19:30:04Z",
+      "side": 1,
+      "message": "\u003d default",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "9cff34a36c9161a1307d0ecab58b32c9121db745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e721818_0baf09bb",
+        "filename": "screen_ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-11T19:30:04Z",
+      "side": 1,
+      "message": "These lines along with the condition at https://android-review.googlesource.com/c/platform/bootable/recovery/+/768959/4/screen_ui.cpp#718 make the class relationships less clean.\n\nDefine this Menu() as a base class, instead of interface. scrollable, graphic_menu, selection, etc could become the member variables of this class (may not need getters even).\n\nRemove L60-L71, and declare the following instead:\n\nclass Menu {\n  ...\n  virtual void DrawHeaders() const \u003d 0;\n  virtual void DrawItems() const \u003d 0; // or DrawItem(size_t index)\n};\n\nScreenRecoveryUI::DrawMenuLocked() calls the above functions accordingly. The Draw*() functions in ScreenRecoveryUI should be abstracted into an interface (i.e. the contract between ScreenRecoveryUI and Menu).\n\nclass DrawInterface {\n  // Draws a highlight bar at (x, y) - (x + width, y + height).\n  virtual void DrawHighlightBar(int x, int y, int width, int height) const \u003d 0;\n  ...\n};\n\nclass ScreenRecoveryUI : public RecoveryUI, public DrawInterface {\n  virtual void DrawHighlightBar(int x, int y, int width, int height) const override;\n  ...\n};\n\nScreenRecoveryUI::DrawMenuLocked() {\n  SetColor();\n  menu_-\u003eDrawHeaders();\n  ...\n  menu_-\u003eDrawItems;\n}\n\nScreenRecoveryUI::StartMenu() {\n  menu_ \u003d std::make_unique\u003cTextMenu\u003e(..., this);\n}\n\nMenu::Menu(const DrawInterface* draw_funcs) : draw_funcs_(draw_funcs) {\n}\n\nMenu::DrawHeaders() {\n  draw_funcs_-\u003eDrawSomething();\n}",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "9cff34a36c9161a1307d0ecab58b32c9121db745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
