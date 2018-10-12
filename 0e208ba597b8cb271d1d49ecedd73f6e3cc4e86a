@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a06a39a_1f074bf7",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T18:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf9778a_61315c37",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "0e208ba597b8cb271d1d49ecedd73f6e3cc4e86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de1c6323_571f8047",
         "filename": "tests/component/verifier_test.cpp",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d6843ebf_075ee866",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T18:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de1c6323_571f8047",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "0e208ba597b8cb271d1d49ecedd73f6e3cc4e86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c604448_7874d794",
         "filename": "verifier.h",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "0e208ba597b8cb271d1d49ecedd73f6e3cc4e86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796769d7_1561db14",
+        "filename": "verifier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T18:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c604448_7874d794",
+      "range": {
+        "startLine": 75,
+        "startChar": 49,
+        "endLine": 75,
+        "endChar": 56
+      },
+      "revId": "0e208ba597b8cb271d1d49ecedd73f6e3cc4e86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
