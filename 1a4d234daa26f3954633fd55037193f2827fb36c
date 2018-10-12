@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a7b2e1e_1ffff85e",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T20:59:43Z",
+      "side": 0,
+      "message": "we can keep this?",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 359,
+        "endChar": 12
+      },
+      "revId": "1a4d234daa26f3954633fd55037193f2827fb36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

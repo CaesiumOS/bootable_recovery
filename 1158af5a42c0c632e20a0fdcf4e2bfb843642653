@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31672c11_e9fab2c6",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T20:59:43Z",
+      "side": 1,
+      "message": "there\u0027s no errno to be dumped here. why not using LOG(ERROR)? it\u0027s already the one being used in this file, e.g. L820.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "1158af5a42c0c632e20a0fdcf4e2bfb843642653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc3c05b_5cb8f69f",
+        "filename": "screen_ui.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T20:59:43Z",
+      "side": 1,
+      "message": "mark as const?\n\nsame for DrawItems",
+      "range": {
+        "startLine": 91,
+        "startChar": 38,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "1158af5a42c0c632e20a0fdcf4e2bfb843642653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a760fe6_8dd2f9a9",
+        "filename": "screen_ui.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T20:59:43Z",
+      "side": 1,
+      "message": "nit: override",
+      "range": {
+        "startLine": 173,
+        "startChar": 27,
+        "endLine": 173,
+        "endChar": 28
+      },
+      "revId": "1158af5a42c0c632e20a0fdcf4e2bfb843642653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d9569e2_908233a5",
+        "filename": "screen_ui.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T20:59:43Z",
+      "side": 1,
+      "message": "Feels like these two members should be owned by the base class: all the Menus should be provided an instance of DrawInterface, in order to DrawHeader() and DrawItems(). We can define protected Menu::Menu(const DrawInterface*) for such purpose.\n\nselection_ should be moved into base to match the getter naming in base class. Otherwise base class should name it as a regular member function (e.g. CurrentSelection()) and leave the impl details to subclasses.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "1158af5a42c0c632e20a0fdcf4e2bfb843642653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
