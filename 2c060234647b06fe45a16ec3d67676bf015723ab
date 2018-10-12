@@ -22,6 +22,30 @@
       "revId": "2c060234647b06fe45a16ec3d67676bf015723ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bba49813_9c9d5694",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T22:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71350155_2036e265",
+      "range": {
+        "startLine": 386,
+        "startChar": 40,
+        "endLine": 386,
+        "endChar": 66
+      },
+      "revId": "2c060234647b06fe45a16ec3d67676bf015723ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
