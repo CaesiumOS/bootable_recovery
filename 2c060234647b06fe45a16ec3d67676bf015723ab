@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71350155_2036e265",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T22:44:38Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 386,
+        "startChar": 40,
+        "endLine": 386,
+        "endChar": 66
+      },
+      "revId": "2c060234647b06fe45a16ec3d67676bf015723ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
