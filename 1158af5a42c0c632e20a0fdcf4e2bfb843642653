@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8611f9c_435b4f26",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T21:06:44Z",
+      "side": 1,
+      "message": "Because the current Log function calls ui-\u003eprint, which tries to acquire the update screen lock. L820 is fine since it\u0027s not inside a draw function. But I still want to clean up a bit.",
+      "parentUuid": "31672c11_e9fab2c6",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "1158af5a42c0c632e20a0fdcf4e2bfb843642653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fc3c05b_5cb8f69f",
         "filename": "screen_ui.h",
         "patchSetId": 6
