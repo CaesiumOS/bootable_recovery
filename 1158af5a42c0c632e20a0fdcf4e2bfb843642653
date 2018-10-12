@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "42f8d281_1fa4d068",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T21:10:24Z",
+      "side": 1,
+      "message": "(Unrelated to the logging. Why do we want to allow nullptr draw_funcs_? Shall we move it to const\u0026? It seems the only user is from test, which should use a stub impl anyway?)",
+      "parentUuid": "a8611f9c_435b4f26",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "1158af5a42c0c632e20a0fdcf4e2bfb843642653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fc3c05b_5cb8f69f",
         "filename": "screen_ui.h",
         "patchSetId": 6
