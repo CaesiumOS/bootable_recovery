@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce273b9_5edaaaf1",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T22:23:11Z",
+      "side": 1,
+      "message": "nit: ImageGenerator should suffice...",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 45
+      },
+      "revId": "4bb774de86d603d93cd0c77427ba6859421acc8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1b89ab_7275cf18",
+        "filename": "tools/image_generator/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T22:23:11Z",
+      "side": 1,
+      "message": "remove (or increase the indentation for L8 / L11)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "4bb774de86d603d93cd0c77427ba6859421acc8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6730a7f8_a85bf08f",
+        "filename": "tools/image_generator/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-12T22:23:11Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "4bb774de86d603d93cd0c77427ba6859421acc8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
