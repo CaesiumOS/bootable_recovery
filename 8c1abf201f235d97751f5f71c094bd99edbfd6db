@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7097ff4b_1eeeb165",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T06:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ab2524_89fed434",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cf1c2d9_34a5b9a3",
         "filename": "tests/component/verifier_test.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9881ab_91575215",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T06:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf1c2d9_34a5b9a3",
+      "range": {
+        "startLine": 57,
+        "startChar": 77,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1041a4aa_19f4136c",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T06:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcad0cb_6cb4e696",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9b69e83_01e27a69",
         "filename": "tests/component/verifier_test.cpp",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-11T20:10:09Z",
       "side": 1,
       "message": "std::move() to express the move intent (as opposed to doing so in the callee)\n\n(Or just make VerifyPackageWithCert() accepting const Certificate\u0026. It doesn\u0027t seem worth worrying about the cost here.)",
+      "range": {
+        "startLine": 67,
+        "startChar": 74,
+        "endLine": 67,
+        "endChar": 79
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98444ee5_069d643d",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T06:41:50Z",
+      "side": 1,
+      "message": "it cannot be copied due to the unique ptrs. Switch to use a rvalue argument instead.",
+      "parentUuid": "c9b69e83_01e27a69",
       "range": {
         "startLine": 67,
         "startChar": 74,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "214328f0_fb0247dc",
+        "filename": "verifier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T06:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007e4104_02e2ca25",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 81
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e88dbd74_beb809a1",
         "filename": "verifier.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76cf58a1_0b45f5eb",
+        "filename": "verifier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-12T06:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88dbd74_beb809a1",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "8c1abf201f235d97751f5f71c094bd99edbfd6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
