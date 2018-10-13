@@ -22,6 +22,30 @@
       "revId": "1a4d234daa26f3954633fd55037193f2827fb36c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7025367_68f5600f",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-13T00:35:05Z",
+      "side": 0,
+      "message": "IDE says all cases are covered...",
+      "parentUuid": "2a7b2e1e_1ffff85e",
+      "range": {
+        "startLine": 357,
+        "startChar": 4,
+        "endLine": 359,
+        "endChar": 12
+      },
+      "revId": "1a4d234daa26f3954633fd55037193f2827fb36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
