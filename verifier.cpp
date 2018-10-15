@@ -34,6 +34,7 @@
 #include <openssl/obj_mac.h>
 #include <openssl/pem.h>
 #include <openssl/rsa.h>
+#include <ziparchive/zip_archive.h>
 
 #include "asn1_decoder.h"
 #include "otautil/print_sha1.h"
@@ -443,6 +444,55 @@ std::unique_ptr<EC_KEY, ECKEYDeleter> parse_ec_key(FILE* file) {
     }
 
     return key;
+}
+
+std::vector<Certificate> LoadKeysFromZipfile(const std::string& zip_name) {
+  ZipArchiveHandle handle;
+  int open_status = OpenArchive(zip_name.c_str(), &handle);
+  if (open_status != 0) {
+    LOG(ERROR) << "Failed to open " << zip_name << ", error: " << ErrorCodeString(open_status);
+    return {};
+  }
+
+  void* cookie;
+  ZipString suffix("x509.pem");
+  int iter_status = StartIteration(handle, &cookie, nullptr, &suffix);
+  if (iter_status != 0) {
+    LOG(ERROR) << "Failed to iterate over entries in " << zip_name
+               << ", error: " << ErrorCodeString(iter_status);
+    CloseArchive(handle);
+    return {};
+  }
+
+  std::vector<Certificate> result;
+
+  ZipString name;
+  ZipEntry entry;
+  while ((iter_status = Next(cookie, &entry, &name)) == 0) {
+    std::vector<uint8_t> pem_content(entry.uncompressed_length);
+    int extract_status = ExtractToMemory(handle, &entry, pem_content.data(), pem_content.size());
+    if (extract_status != 0) {
+      LOG(ERROR) << "Failed to extract " << reinterpret_cast<const char*>(name.name);
+      CloseArchive(handle);
+      return {};
+    }
+
+    result.emplace_back(0, Certificate::KEY_TYPE_RSA, nullptr, nullptr);
+    if (!LoadCertificateFromBuffer(pem_content, &result.back())) {
+      LOG(ERROR) << "Failed to load keys from " << reinterpret_cast<const char*>(name.name);
+      CloseArchive(handle);
+      return {};
+    }
+  }
+
+  if (iter_status != -1) {
+    LOG(ERROR) << "Error while iterating over zip entries: " << ErrorCodeString(iter_status);
+    CloseArchive(handle);
+    return {};
+  }
+
+  CloseArchive(handle);
+  return result;
 }
 
 bool LoadCertificateFromBuffer(const std::vector<uint8_t>& pem_content, Certificate* cert) {
