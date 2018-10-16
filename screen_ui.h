@@ -238,7 +238,14 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
   // the on-device resource files and shows the localized text, for manual inspection.
   void CheckBackgroundTextImages();
 
+  // Displays the localized rescue party menu with pre-generated graphs. If there's an issue
+  // with the graphs, falls back to use the backup string headers and items instead.
+  size_t PromptAndShowRescueParty(const std::vector<std::string>& backup_headers,
+                                  const std::vector<std::string>& backup_items,
+                                  const std::function<int(int, bool)>& key_handler);
+
  protected:
+  static constexpr int kMenuIndent = 4;
   // The margin that we don't want to use for showing texts (e.g. round screen, or screen with
   // rounded corners).
   const int margin_width_;
@@ -252,10 +259,30 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
 
   virtual bool InitTextParams();
 
+  virtual bool LoadRescuePartyText();
+
+  // Creates a GraphicMenu with |graphic_header| and |graphic_items|. If the GraphicMenu isn't
+  // valid or it doesn't fit on the screen; falls back to create a TextMenu instead. If succeeds,
+  // returns a unique pointer to the created menu; otherwise returns nullptr.
+  virtual std::unique_ptr<Menu> CreateMenu(GRSurface* graphic_header,
+                                           const std::vector<GRSurface*>& graphic_items,
+                                           const std::vector<std::string>& text_headers,
+                                           const std::vector<std::string>& text_items,
+                                           size_t initial_selection);
+
+  // Creates a TextMenu with |text_headers| and |text_items|; and sets the menu selection to
+  // |initial_selection|.
+  virtual std::unique_ptr<Menu> CreateMenu(const std::vector<std::string>& text_headers,
+                                           const std::vector<std::string>& text_items,
+                                           size_t initial_selection);
+
+  // Takes the ownership of |menu| and displays it.
+  virtual size_t ShowMenu(std::unique_ptr<Menu>&& menu, bool menu_only,
+                          const std::function<int(int, bool)>& key_handler);
+
   // Displays some header text followed by a menu of items, which appears at the top of the screen
   // (in place of any scrolling ui_print() output, if necessary).
-  virtual void StartMenu(const std::vector<std::string>& headers,
-                         const std::vector<std::string>& items, size_t initial_selection);
+  virtual void StartMenu(std::unique_ptr<Menu>&& menu);
 
   // Sets the menu highlight to the given index, wrapping if necessary. Returns the actual item
   // selected.
@@ -317,6 +344,11 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
   GRSurface* error_text;
   GRSurface* installing_text;
   GRSurface* no_command_text;
+
+  // Graphs for the rescue party menu
+  GRSurface* rescue_party_header_text;
+  GRSurface* reboot_text;
+  GRSurface* wipe_data_text;
 
   GRSurface** introFrames;
   GRSurface** loopFrames;
