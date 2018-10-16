@@ -223,6 +223,7 @@ int GraphicMenu::Select(int sel) {
 }
 
 int GraphicMenu::DrawHeader(int x, int y) const {
+  draw_funcs_.SetColor(UIElement::HEADER);
   draw_funcs_.DrawTextIcon(x, y, graphic_headers_);
   return graphic_headers_->height;
 }
@@ -1104,14 +1105,38 @@ void ScreenRecoveryUI::ShowFile(const std::string& filename) {
   text_row_ = old_text_row;
 }
 
-void ScreenRecoveryUI::StartMenu(const std::vector<std::string>& headers,
-                                 const std::vector<std::string>& items, size_t initial_selection) {
-  std::lock_guard<std::mutex> lg(updateMutex);
-  if (text_rows_ > 0 && text_cols_ > 1) {
-    menu_ = std::make_unique<TextMenu>(scrollable_menu_, text_rows_, text_cols_ - 1, headers, items,
-                                       initial_selection, char_height_, *this);
-    update_screen_locked();
+std::unique_ptr<Menu> ScreenRecoveryUI::CreateMenu(GRSurface* graphic_header,
+                                                   const std::vector<GRSurface*>& graphic_items,
+                                                   const std::vector<std::string>& text_headers,
+                                                   const std::vector<std::string>& text_items,
+                                                   size_t initial_selection) {
+  std::unique_ptr<GraphicMenu> graphic_menu = std::make_unique<GraphicMenu>(
+      ScreenWidth(), ScreenHeight() - 4, graphic_header, graphic_items, initial_selection, *this);
+
+  if (graphic_menu && graphic_menu->Validate()) {
+    return std::unique_ptr<Menu>(std::move(graphic_menu));
   }
+
+  fprintf(stderr, "Failed to initialize graphic menu, falling back to use the text menu.\n");
+
+  return CreateMenu(text_headers, text_items, initial_selection);
+}
+
+std::unique_ptr<Menu> ScreenRecoveryUI::CreateMenu(const std::vector<std::string>& text_headers,
+                                                   const std::vector<std::string>& text_items,
+                                                   size_t initial_selection) {
+  if (text_rows_ > 0 && text_cols_ > 1) {
+    return std::make_unique<TextMenu>(scrollable_menu_, text_rows_, text_cols_ - 1, text_headers,
+                                      text_items, initial_selection, char_height_, *this);
+  }
+
+  return nullptr;
+}
+
+void ScreenRecoveryUI::StartMenu(std::unique_ptr<Menu>&& menu) {
+  std::lock_guard<std::mutex> lg(updateMutex);
+  menu_ = std::move(menu);
+  update_screen_locked();
 }
 
 int ScreenRecoveryUI::SelectMenu(int sel) {
@@ -1135,9 +1160,7 @@ void ScreenRecoveryUI::EndMenu() {
   }
 }
 
-size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
-                                  const std::vector<std::string>& items, size_t initial_selection,
-                                  bool menu_only,
+size_t ScreenRecoveryUI::ShowMenu(std::unique_ptr<Menu>&& menu, bool menu_only,
                                   const std::function<int(int, bool)>& key_handler) {
   // Throw away keys pressed previously, so user doesn't accidentally trigger menu items.
   FlushKeys();
@@ -1146,9 +1169,9 @@ size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
   // menu.
   if (IsKeyInterrupted()) return static_cast<size_t>(KeyError::INTERRUPTED);
 
-  StartMenu(headers, items, initial_selection);
+  StartMenu(std::move(menu));
 
-  int selected = initial_selection;
+  int selected = menu_->selection();
   int chosen_item = -1;
   while (chosen_item < 0) {
     int key = WaitKey();
@@ -1188,6 +1211,38 @@ size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
 
   EndMenu();
   return chosen_item;
+}
+
+size_t ScreenRecoveryUI::ShowMenu(const std::vector<std::string>& headers,
+                                  const std::vector<std::string>& items, size_t initial_selection,
+                                  bool menu_only,
+                                  const std::function<int(int, bool)>& key_handler) {
+  return ShowMenu(CreateMenu(headers, items, initial_selection), menu_only, key_handler);
+}
+
+size_t ScreenRecoveryUI::PromptAndShowRescueParty(
+    const std::function<int(int, bool)>& key_handler) {
+  std::vector<std::string> rescue_party_text_headers{
+    "Can't load Android system. Your data may be corrupt. "
+    "If you continue to get this message, you may need to "
+    "perform a factory data reset and erase all user data "
+    "stored on this device.",
+  };
+  // clang-format off
+  std::vector<std::string> rescue_party_text_items {
+    "Try again",
+    "Factory data reset",
+  };
+
+
+  GRSurface* text_image = nullptr;
+  res_create_alpha_surface("rescue_text", &text_image);
+
+  std::vector<GRSurface*> items = { text_image, text_image, text_image, text_image,
+                                    text_image, text_image, text_image };
+  std::unique_ptr<Menu> rescue_menu = CreateMenu(text_image, items, rescue_party_text_headers, rescue_party_text_items, 0);
+
+  return ShowMenu(std::move(rescue_menu), true, key_handler);
 }
 
 bool ScreenRecoveryUI::IsTextVisible() {
