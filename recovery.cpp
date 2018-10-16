@@ -408,12 +408,10 @@ static InstallResult prompt_and_wipe_data(Device* device) {
     "Try again",
     "Factory data reset",
   };
-  // clang-format on
-  for (;;) {
-    size_t chosen_item = ui->ShowMenu(
-        headers, items, 0, true,
-        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
 
+  for (;;) {
+    size_t chosen_item = static_cast<ScreenRecoveryUI*>(ui)->PromptAndShowRescueParty(headers, items,
+        std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
     // If ShowMenu() returned RecoveryUI::KeyError::INTERRUPTED, WaitKey() was interrupted.
     if (chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED)) {
       return INSTALL_KEY_INTERRUPTED;
@@ -421,6 +419,8 @@ static InstallResult prompt_and_wipe_data(Device* device) {
     if (chosen_item != 1) {
       return INSTALL_SUCCESS;  // Just reboot, no wipe; not a failure, user asked for it
     }
+
+    // TODO(xunchang) localized the confirmation texts also.
     if (ask_to_wipe_data(device)) {
       if (wipe_data(device)) {
         return INSTALL_SUCCESS;
