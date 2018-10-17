@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6fbe8fa_6a04ee50",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-17T21:57:53Z",
+      "side": 1,
+      "message": "we shouldn\u0027t keep calling this rescue party? it\u0027s only one of the callers (init/vold/rescue party) to trigger this path. use a neutral name instead?",
+      "range": {
+        "startLine": 400,
+        "startChar": 27,
+        "endLine": 400,
+        "endChar": 39
+      },
+      "revId": "59fafabaaa81b5293965033f16c39189168d295f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55324e3e_4d8b901f",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-17T21:57:53Z",
+      "side": 1,
+      "message": "It doesn\u0027t look safe to have this cast, e.g. ui being an instance of StubRecoveryUI?",
+      "range": {
+        "startLine": 413,
+        "startChar": 25,
+        "endLine": 413,
+        "endChar": 59
+      },
+      "revId": "59fafabaaa81b5293965033f16c39189168d295f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b3dc23_031dce22",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-17T21:57:53Z",
+      "side": 1,
+      "message": "nit: don\u0027t use non-existent names",
+      "range": {
+        "startLine": 839,
+        "startChar": 72,
+        "endLine": 839,
+        "endChar": 80
+      },
+      "revId": "59fafabaaa81b5293965033f16c39189168d295f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76291998_43e72154",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-17T21:57:53Z",
+      "side": 1,
+      "message": "It looks weird to have a created GraphicMenu but later found it couldn\u0027t be used.\n\nCan we move Validate() to be a static method?",
+      "range": {
+        "startLine": 1128,
+        "startChar": 2,
+        "endLine": 1133,
+        "endChar": 3
+      },
+      "revId": "59fafabaaa81b5293965033f16c39189168d295f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
