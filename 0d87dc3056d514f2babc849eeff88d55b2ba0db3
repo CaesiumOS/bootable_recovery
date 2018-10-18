@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5289170_0fba9170",
+        "filename": "verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-18T16:05:07Z",
+      "side": 1,
+      "message": "nit: may look cleaner to move the iterating part into a separate function, which takes const ZipArchiveHandle\u0026, so that caller takes care of CloseArchive.",
+      "range": {
+        "startLine": 485,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 16
+      },
+      "revId": "0d87dc3056d514f2babc849eeff88d55b2ba0db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ddb5d20_5c72f26f",
+        "filename": "verifier.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-18T16:05:07Z",
+      "side": 1,
+      "message": "this should be an error case",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 493,
+        "endChar": 16
+      },
+      "revId": "0d87dc3056d514f2babc849eeff88d55b2ba0db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
