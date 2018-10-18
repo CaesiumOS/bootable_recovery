@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ea9ff8_2bbb0bec",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-18T01:13:55Z",
+      "side": 1,
+      "message": "int32_t (and could be moved into L473)",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 7
+      },
+      "revId": "169ccb9d7252ac568ef893b047463cd8eba8903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c95830_2709ccb4",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-18T01:13:55Z",
+      "side": 1,
+      "message": "Feels like the function shouldn\u0027t be conservative to allow \"corrupt zipfile\" or \"unrecognized certificate\". We don\u0027t have backward compatibility issue here (recovery parses the zip and certs from the same build), and we\u0027ve been actively rejecting similar cases in past (load_keys).",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 18
+      },
+      "revId": "169ccb9d7252ac568ef893b047463cd8eba8903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec570ab1_5d4a27af",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-18T01:13:55Z",
+      "side": 1,
+      "message": "nit: remove\n\n(you actually fixed the other occurrence in PS3)",
+      "range": {
+        "startLine": 475,
+        "startChar": 74,
+        "endLine": 475,
+        "endChar": 82
+      },
+      "revId": "169ccb9d7252ac568ef893b047463cd8eba8903f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
