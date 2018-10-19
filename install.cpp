@@ -695,13 +695,13 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
 }
 
 bool verify_package(const unsigned char* package_data, size_t package_size) {
-  static constexpr const char* PUBLIC_KEYS_FILE = "/res/keys";
-  std::vector<Certificate> loadedKeys;
-  if (!load_keys(PUBLIC_KEYS_FILE, loadedKeys)) {
+  static constexpr const char* PUBLIC_KEYS_CERTIFICATE_FILE = "/res/otacerts.zip";
+  std::vector<Certificate> loadedKeys = LoadKeysFromZipfile(PUBLIC_KEYS_CERTIFICATE_FILE);
+  if (loadedKeys.empty()) {
     LOG(ERROR) << "Failed to load keys";
     return false;
   }
-  LOG(INFO) << loadedKeys.size() << " key(s) loaded from " << PUBLIC_KEYS_FILE;
+  LOG(INFO) << loadedKeys.size() << " key(s) loaded from " << PUBLIC_KEYS_CERTIFICATE_FILE;
 
   // Verify package.
   ui->Print("Verifying update package...\n");
