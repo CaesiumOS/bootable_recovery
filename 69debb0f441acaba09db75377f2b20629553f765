@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "767f083c_829d2935",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-20T22:22:14Z",
+      "side": 1,
+      "message": "This function used to create a menu that\u0027s possibly specific to RecoveryUI variants. Since it no longer handles the menu creation (but using the given Menu as is), it becomes less useful to be exposed.\n\nMove StartMenu() and EndMenu() as private, or even merge them into ShowMenu()? The latter might be better, as it would clearly tell the life cycle of the incoming menu (and menu_).",
+      "range": {
+        "startLine": 1148,
+        "startChar": 23,
+        "endLine": 1148,
+        "endChar": 32
+      },
+      "revId": "69debb0f441acaba09db75377f2b20629553f765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ee83ef_7f21d6a6",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-20T22:22:14Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/bootable/recovery/+/791337/6/screen_ui.h#264 (and L1145) allows returning a nullptr for the created menu. Need to handle that case explicitly.",
+      "range": {
+        "startLine": 1186,
+        "startChar": 17,
+        "endLine": 1186,
+        "endChar": 24
+      },
+      "revId": "69debb0f441acaba09db75377f2b20629553f765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
