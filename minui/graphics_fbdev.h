@@ -14,13 +14,25 @@
  * limitations under the License.
  */
 
-#ifndef _GRAPHICS_FBDEV_H_
-#define _GRAPHICS_FBDEV_H_
+#pragma once
 
 #include <linux/fb.h>
+#include <stdint.h>
 
 #include "graphics.h"
 #include "minui/minui.h"
+
+class GRSurfaceFbdev : public GRSurface {
+ public:
+  uint8_t* data() override {
+    return data_;
+  }
+
+ private:
+  friend class MinuiBackendFbdev;
+
+  uint8_t* data_;
+};
 
 class MinuiBackendFbdev : public MinuiBackend {
  public:
@@ -33,12 +45,10 @@ class MinuiBackendFbdev : public MinuiBackend {
  private:
   void SetDisplayedFramebuffer(unsigned n);
 
-  GRSurface gr_framebuffer[2];
+  GRSurfaceFbdev gr_framebuffer[2];
   bool double_buffered;
-  GRSurface* gr_draw;
+  GRSurfaceFbdev* gr_draw;
   int displayed_buffer;
   fb_var_screeninfo vi;
   int fb_fd;
 };
-
-#endif  // _GRAPHICS_FBDEV_H_
