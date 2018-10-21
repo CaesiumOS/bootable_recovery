@@ -25,11 +25,21 @@
 #include "minui/minui.h"
 
 class GRSurfaceDrm : public GRSurface {
+ public:
+  uint8_t* data() override {
+    return data_;
+  }
+
+  const uint8_t* data() const override {
+    return data_;
+  }
+
  private:
+  friend class MinuiBackendDrm;
+
   uint32_t fb_id;
   uint32_t handle;
-
-  friend class MinuiBackendDrm;
+  uint8_t* data_;
 };
 
 class MinuiBackendDrm : public MinuiBackend {

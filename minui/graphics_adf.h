@@ -22,13 +22,24 @@
 #include "graphics.h"
 
 class GRSurfaceAdf : public GRSurface {
+ public:
+  uint8_t* data() override {
+    return data_;
+  }
+
+  const uint8_t* data() const override {
+    return data_;
+  }
+
  private:
+  friend class MinuiBackendAdf;
+
   int fence_fd;
   int fd;
   __u32 offset;
   __u32 pitch;
 
-  friend class MinuiBackendAdf;
+  uint8_t* data_;
 };
 
 class MinuiBackendAdf : public MinuiBackend {
