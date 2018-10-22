@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81bb361c_b476d27d",
+        "filename": "minui/graphics_adf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-22T15:35:50Z",
+      "side": 1,
+      "message": "or in the base class you could implement one in terms of the other + const_cast, and only need to override one member function in the subclasses?",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efea07e4_f52fc4ad",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-22T15:35:50Z",
+      "side": 1,
+      "message": "`#pragma once` this too while you\u0027re here?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4904310a_461a1605",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-22T15:35:50Z",
+      "side": 1,
+      "message": "return `std::unique_ptr`? (jmgao asked me the same question on friday when i had a static \"create\" function that returned a raw pointer :-) )",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74dd6b30_98a58645",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-22T15:35:50Z",
+      "side": 1,
+      "message": "oh, did you mean this to be protected so the subclasses use the same `data_` and you don\u0027t need to override `data` at all?",
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc93bc7_8560e0e4",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-22T15:35:50Z",
+      "side": 1,
+      "message": "use `std::unique_ptr` instead? (in a later CL if you only want to change one thing at a time.)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
