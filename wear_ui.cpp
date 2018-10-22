@@ -51,20 +51,20 @@ void WearRecoveryUI::draw_background_locked() {
   gr_color(0, 0, 0, 255);
   gr_fill(0, 0, gr_fb_width(), gr_fb_height());
 
-  if (currentIcon != NONE) {
-    GRSurface* frame = GetCurrentFrame();
-    int frame_width = gr_get_width(frame);
-    int frame_height = gr_get_height(frame);
+  if (current_icon_ != NONE) {
+    const auto& frame = GetCurrentFrame();
+    int frame_width = gr_get_width(frame.get());
+    int frame_height = gr_get_height(frame.get());
     int frame_x = (gr_fb_width() - frame_width) / 2;
     int frame_y = (gr_fb_height() - frame_height) / 2;
-    gr_blit(frame, 0, 0, frame_width, frame_height, frame_x, frame_y);
+    gr_blit(frame.get(), 0, 0, frame_width, frame_height, frame_x, frame_y);
 
     // Draw recovery text on screen above progress bar.
-    GRSurface* text = GetCurrentText();
-    int text_x = (ScreenWidth() - gr_get_width(text)) / 2;
-    int text_y = GetProgressBaseline() - gr_get_height(text) - 10;
+    const auto& text = GetCurrentText();
+    int text_x = (ScreenWidth() - gr_get_width(text.get())) / 2;
+    int text_y = GetProgressBaseline() - gr_get_height(text.get()) - 10;
     gr_color(255, 255, 255, 255);
-    gr_texticon(text_x, text_y, text);
+    gr_texticon(text_x, text_y, text.get());
   }
 }
 
