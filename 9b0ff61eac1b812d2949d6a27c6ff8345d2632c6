@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9804c32_061c8d7a",
+        "filename": "screen_ui.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:57:00Z",
+      "side": 1,
+      "message": "maybe it\u0027s better to handle the nullptr case here, and return initial_selection. inside CreateMenu(), we can just abort.\n\n(similarly for L1240)",
+      "range": {
+        "startLine": 1230,
+        "startChar": 2,
+        "endLine": 1230,
+        "endChar": 8
+      },
+      "revId": "9b0ff61eac1b812d2949d6a27c6ff8345d2632c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1495021a_c2207fe5",
+        "filename": "ui.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:57:00Z",
+      "side": 1,
+      "message": "Also mentioned the default initial_selection value.",
+      "range": {
+        "startLine": 166,
+        "startChar": 83,
+        "endLine": 166,
+        "endChar": 84
+      },
+      "revId": "9b0ff61eac1b812d2949d6a27c6ff8345d2632c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
