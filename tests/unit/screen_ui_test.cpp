@@ -51,10 +51,10 @@ class MockDrawFunctions : public DrawInterface {
                    bool /* bold */) const override {
     return 0;
   }
-  void DrawSurface(const GRSurface* /* surface */, int /* sx */, int /* sy */, int /* w */,
-                   int /* h */, int /* dx */, int /* dy */) const override {}
+  void DrawSurface(const Image& /* surface */, int /* sx */, int /* sy */, int /* w */, int /* h */,
+                   int /* dx */, int /* dy */) const override {}
   void DrawFill(int /* x */, int /* y */, int /* w */, int /* h */) const override {}
-  void DrawTextIcon(int /* x */, int /* y */, const GRSurface* /* surface */) const override {}
+  void DrawTextIcon(int /* x */, int /* y */, const Image& /* surface */) const override {}
   int DrawTextLines(int /* x */, int /* y */,
                     const std::vector<std::string>& /* lines */) const override {
     return 0;
@@ -231,14 +231,13 @@ TEST_F(ScreenUITest, WearMenuSelectItemsOverflow) {
 }
 
 TEST_F(ScreenUITest, GraphicMenuSelection) {
-  auto header = GRSurface::Create(50, 50, 50, 1, 50 * 50);
-  auto item = GRSurface::Create(50, 50, 50, 1, 50 * 50);
-  std::vector<GRSurface*> items = {
-    item.get(),
-    item.get(),
-    item.get(),
-  };
-  GraphicMenu menu(header.get(), items, 0, draw_funcs_);
+  auto image = GRSurface::Create(50, 50, 50, 1, 50 * 50);
+  auto header = image->Clone();
+  std::vector<Image> items;
+  items.emplace_back(image->Clone());
+  items.emplace_back(image->Clone());
+  items.emplace_back(image->Clone());
+  GraphicMenu menu(header, items, 0, draw_funcs_);
 
   ASSERT_EQ(0, menu.selection());
 
@@ -258,23 +257,22 @@ TEST_F(ScreenUITest, GraphicMenuSelection) {
 }
 
 TEST_F(ScreenUITest, GraphicMenuValidate) {
-  auto header = GRSurface::Create(50, 50, 50, 1, 50 * 50);
-  auto item = GRSurface::Create(50, 50, 50, 1, 50 * 50);
-  std::vector<GRSurface*> items = {
-    item.get(),
-    item.get(),
-    item.get(),
-  };
+  auto image = GRSurface::Create(50, 50, 50, 1, 50 * 50);
+  auto header = image->Clone();
+  std::vector<Image> items;
+  items.emplace_back(image->Clone());
+  items.emplace_back(image->Clone());
+  items.emplace_back(image->Clone());
 
-  ASSERT_TRUE(GraphicMenu::Validate(200, 200, header.get(), items));
+  ASSERT_TRUE(GraphicMenu::Validate(200, 200, header, items));
 
   // Menu exceeds the horizontal boundary.
   auto wide_surface = GRSurface::Create(300, 50, 300, 1, 300 * 50);
-  ASSERT_FALSE(GraphicMenu::Validate(299, 200, wide_surface.get(), items));
+  ASSERT_FALSE(GraphicMenu::Validate(299, 200, wide_surface, items));
 
   // Menu exceeds the vertical boundary.
-  items.push_back(item.get());
-  ASSERT_FALSE(GraphicMenu::Validate(200, 249, header.get(), items));
+  items.emplace_back(GRSurface::Create(50, 50, 50, 1, 50 * 50));
+  ASSERT_FALSE(GraphicMenu::Validate(200, 249, header, items));
 }
 
 static constexpr int kMagicAction = 101;
@@ -539,8 +537,8 @@ TEST_F(ScreenRecoveryUITest, LoadAnimation) {
 
   ui_->LoadAnimation();
 
-  ASSERT_EQ(2u, ui_->intro_frames);
-  ASSERT_EQ(3u, ui_->loop_frames);
+  ASSERT_EQ(2u, ui_->intro_frames_.size());
+  ASSERT_EQ(3u, ui_->loop_frames_.size());
 
   for (const auto& name : tempfiles) {
     ASSERT_EQ(0, unlink(name.c_str()));
