@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9caa05b_153e1735",
+        "filename": "minui/graphics_adf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81bb361c_b476d27d",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efea07e4_f52fc4ad",
         "filename": "minui/include/minui/minui.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba01838_c76a5770",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efea07e4_f52fc4ad",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d26aa9ed_ae4cc162",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:14:10Z",
+      "side": 1,
+      "message": "Done\n\n(And I did find a potential leak in GRSurface::Create, if not using std::unique_ptr...)",
+      "parentUuid": "4904310a_461a1605",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74dd6b30_98a58645",
         "filename": "minui/include/minui/minui.h",
         "patchSetId": 3
@@ -82,6 +154,24 @@
       "writtenOn": "2018-10-22T15:35:50Z",
       "side": 1,
       "message": "oh, did you mean this to be protected so the subclasses use the same `data_` and you don\u0027t need to override `data` at all?",
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4cef5b_0f92a65f",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:14:10Z",
+      "side": 1,
+      "message": "i thought about this option, but found that each derived class needs to explicitly clear data_ (otherwise GRSurface::~GRSurface() would try to free that). so hiding the implementation seems cleaner.",
+      "parentUuid": "74dd6b30_98a58645",
       "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -108,6 +198,30 @@
       "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2e35fa_2a5e0c0b",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-22T21:14:10Z",
+      "side": 1,
+      "message": "i\u0027ll go with a later CL, as it requires additional changes due to the deleted copy ctor",
+      "parentUuid": "5bc93bc7_8560e0e4",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "cf2d63f1adf8e913559f29887362550b7648ffc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
