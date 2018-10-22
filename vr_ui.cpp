@@ -34,15 +34,15 @@ int VrRecoveryUI::ScreenHeight() const {
   return gr_fb_height();
 }
 
-void VrRecoveryUI::DrawSurface(const GRSurface* surface, int sx, int sy, int w, int h, int dx,
+void VrRecoveryUI::DrawSurface(const Image& surface, int sx, int sy, int w, int h, int dx,
                                int dy) const {
-  gr_blit(surface, sx, sy, w, h, dx + stereo_offset_, dy);
-  gr_blit(surface, sx, sy, w, h, dx - stereo_offset_ + ScreenWidth(), dy);
+  gr_blit(surface.get(), sx, sy, w, h, dx + stereo_offset_, dy);
+  gr_blit(surface.get(), sx, sy, w, h, dx - stereo_offset_ + ScreenWidth(), dy);
 }
 
-void VrRecoveryUI::DrawTextIcon(int x, int y, const GRSurface* surface) const {
-  gr_texticon(x + stereo_offset_, y, surface);
-  gr_texticon(x - stereo_offset_ + ScreenWidth(), y, surface);
+void VrRecoveryUI::DrawTextIcon(int x, int y, const Image& surface) const {
+  gr_texticon(x + stereo_offset_, y, surface.get());
+  gr_texticon(x - stereo_offset_ + ScreenWidth(), y, surface.get());
 }
 
 int VrRecoveryUI::DrawTextLine(int x, int y, const std::string& line, bool bold) const {
