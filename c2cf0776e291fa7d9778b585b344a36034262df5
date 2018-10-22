@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3c9f378_5c5207c8",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-22T20:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aa3397c_f3c5e6d9",
+      "range": {
+        "startLine": 698,
+        "startChar": 31,
+        "endLine": 698,
+        "endChar": 59
+      },
+      "revId": "c2cf0776e291fa7d9778b585b344a36034262df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c891633d_e09fdab4",
         "filename": "install.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "c2cf0776e291fa7d9778b585b344a36034262df5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0bc1cc9_4ce35f25",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-22T20:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c891633d_e09fdab4",
+      "range": {
+        "startLine": 699,
+        "startChar": 27,
+        "endLine": 699,
+        "endChar": 37
+      },
+      "revId": "c2cf0776e291fa7d9778b585b344a36034262df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
