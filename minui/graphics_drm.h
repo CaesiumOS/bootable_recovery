@@ -28,7 +28,6 @@
 
 class GRSurfaceDrm : public GRSurface {
  public:
-  explicit GRSurfaceDrm(int drm_fd) : drm_fd_(drm_fd) {}
   ~GRSurfaceDrm() override;
 
   // Creates a GRSurfaceDrm instance.
@@ -40,6 +39,9 @@ class GRSurfaceDrm : public GRSurface {
 
  private:
   friend class MinuiBackendDrm;
+
+  GRSurfaceDrm(int width, int height, int row_bytes, int pixel_bytes, int drm_fd)
+      : GRSurface(width, height, row_bytes, pixel_bytes), drm_fd_(drm_fd) {}
 
   const int drm_fd_;
 

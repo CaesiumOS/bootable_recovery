@@ -25,12 +25,20 @@
 
 class GRSurfaceAdf : public GRSurface {
  public:
+  ~GRSurfaceAdf() override;
+
+  static std::unique_ptr<GRSurfaceAdf> Create(int intf_fd, const drm_mode_modeinfo* mode,
+                                              __u32 format, int* err);
+
   uint8_t* data() override {
     return mmapped_buffer_;
   }
 
  private:
   friend class MinuiBackendAdf;
+
+  GRSurfaceAdf(int width, int height, int row_bytes, int pixel_bytes, __u32 offset, __u32 pitch)
+      : GRSurface(width, height, row_bytes, pixel_bytes), offset(offset), pitch(pitch) {}
 
   int fence_fd;
   int fd;
@@ -49,10 +57,8 @@ class MinuiBackendAdf : public MinuiBackend {
   MinuiBackendAdf();
 
  private:
-  int SurfaceInit(const drm_mode_modeinfo* mode, GRSurfaceAdf* surf);
   int InterfaceInit();
   int DeviceInit(adf_device* dev);
-  void SurfaceDestroy(GRSurfaceAdf* surf);
   void Sync(GRSurfaceAdf* surf);
 
   int intf_fd;
@@ -61,5 +67,5 @@ class MinuiBackendAdf : public MinuiBackend {
   adf_device dev;
   unsigned int current_surface;
   unsigned int n_surfaces;
-  GRSurfaceAdf surfaces[2];
+  std::unique_ptr<GRSurfaceAdf> surfaces[2];
 };
