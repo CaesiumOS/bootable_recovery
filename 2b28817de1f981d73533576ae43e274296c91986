@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e86983a1_8c0968ab",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-24T16:47:20Z",
+      "side": 1,
+      "message": "it seems fb_id and handle are separate resources to be freed. added a comment indicating an intentional fallthrough",
+      "parentUuid": "17ff3945_db141ce6",
+      "revId": "2b28817de1f981d73533576ae43e274296c91986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf4b5972_18c4d89d",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "2b28817de1f981d73533576ae43e274296c91986",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7794f67a_17b4c154",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-24T16:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4b5972_18c4d89d",
+      "revId": "2b28817de1f981d73533576ae43e274296c91986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
