@@ -25,6 +25,10 @@
 
 class GRSurfaceAdf : public GRSurface {
  public:
+  GRSurfaceAdf() = default;
+
+  GRSurfaceAdf(const GRSurfaceAdf&) = default;
+
   uint8_t* data() override {
     return mmapped_buffer_;
   }

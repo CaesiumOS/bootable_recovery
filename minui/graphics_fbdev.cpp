@@ -96,6 +96,10 @@ GRSurface* MinuiBackendFbdev::Init() {
 
   memset(bits, 0, fi.smem_len);
 
+#if 0
+  gr_framebuffer[0] = GRSurfaceFbdev::Create(vi.xres, vi.yres, fi.line_length, vi.bits_per_pixel / 8, bits);
+#endif
+
   gr_framebuffer[0].width = vi.xres;
   gr_framebuffer[0].height = vi.yres;
   gr_framebuffer[0].row_bytes = fi.line_length;
@@ -111,7 +115,7 @@ GRSurface* MinuiBackendFbdev::Init() {
     gr_framebuffer[1].buffer_ =
         gr_framebuffer[0].buffer_ + gr_framebuffer[0].height * gr_framebuffer[0].row_bytes;
 
-    gr_draw = gr_framebuffer + 1;
+    gr_draw = &gr_framebuffer[1];
 
   } else {
     double_buffered = false;

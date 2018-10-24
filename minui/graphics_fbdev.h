@@ -24,6 +24,9 @@
 
 class GRSurfaceFbdev : public GRSurface {
  public:
+  GRSurfaceFbdev() = default;
+  GRSurfaceFbdev(const GRSurfaceFbdev& surface) : GRSurface(other), buffer_(nullptr) {}
+
   uint8_t* data() override {
     return buffer_;
   }
@@ -37,11 +40,12 @@ class GRSurfaceFbdev : public GRSurface {
 
 class MinuiBackendFbdev : public MinuiBackend {
  public:
+  MinuiBackendFbdev();
+  ~MinuiBackendFbdev() override;
+
   GRSurface* Init() override;
   GRSurface* Flip() override;
   void Blank(bool) override;
-  ~MinuiBackendFbdev() override;
-  MinuiBackendFbdev();
 
  private:
   void SetDisplayedFramebuffer(unsigned n);
