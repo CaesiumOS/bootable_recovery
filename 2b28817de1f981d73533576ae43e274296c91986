@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17ff3945_db141ce6",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-24T15:15:47Z",
+      "side": 1,
+      "message": "should there be a `return;` here?",
+      "revId": "2b28817de1f981d73533576ae43e274296c91986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4b5972_18c4d89d",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-10-24T15:15:47Z",
+      "side": 1,
+      "message": "(seems like this is only used as a boolean by callers?)",
+      "revId": "2b28817de1f981d73533576ae43e274296c91986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
