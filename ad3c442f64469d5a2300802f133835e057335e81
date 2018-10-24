@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66773522_93a26303",
+        "filename": "verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-24T23:14:29Z",
+      "side": 1,
+      "message": "nit: save it at L511?",
+      "range": {
+        "startLine": 512,
+        "startChar": 66,
+        "endLine": 512,
+        "endChar": 84
+      },
+      "revId": "ad3c442f64469d5a2300802f133835e057335e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e366db2_0ec80479",
+        "filename": "verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-24T23:14:29Z",
+      "side": 1,
+      "message": "nit: seems EC_GROUP_get_degree() returns unsigned. or just use auto?",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 5
+      },
+      "revId": "ad3c442f64469d5a2300802f133835e057335e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904b91fa_30590b00",
+        "filename": "verifier.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-24T23:14:29Z",
+      "side": 1,
+      "message": "nit: CheckRSAKey, CheckECKey",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "ad3c442f64469d5a2300802f133835e057335e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
