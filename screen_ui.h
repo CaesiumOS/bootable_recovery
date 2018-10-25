@@ -398,9 +398,10 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
  private:
   void SetLocale(const std::string&);
 
-  // Display the background texts for "erasing", "error", "no_command" and "installing" for the
-  // selected locale.
-  void SelectAndShowBackgroundText(const std::vector<std::string>& locales_entries, size_t sel);
+  // For the given locale, display the corresponding GRSurface for the texts in |text_name|; e.g.
+  // "erasing", "error", "installing".
+  void ShowRecoveryTextForSelectedLocale(const std::string& locale, size_t locale_count, size_t sel,
+                                         const std::vector<std::string>& text_name);
 };
 
 #endif  // RECOVERY_UI_H

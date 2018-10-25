@@ -513,11 +513,10 @@ void ScreenRecoveryUI::SetColor(UIElement e) const {
   }
 }
 
-void ScreenRecoveryUI::SelectAndShowBackgroundText(const std::vector<std::string>& locales_entries,
-                                                   size_t sel) {
-  SetLocale(locales_entries[sel]);
-  std::vector<std::string> text_name = { "erasing_text", "error_text", "installing_text",
-                                         "installing_security_text", "no_command_text" };
+void ScreenRecoveryUI::ShowRecoveryTextForSelectedLocale(
+    const std::string& locale, size_t locale_count, size_t sel,
+    const std::vector<std::string>& text_name) {
+  SetLocale(locale);
   std::unordered_map<std::string, std::unique_ptr<GRSurface, decltype(&free)>> surfaces;
   for (const auto& name : text_name) {
     GRSurface* text_image = nullptr;
@@ -540,8 +539,8 @@ void ScreenRecoveryUI::SelectAndShowBackgroundText(const std::vector<std::string
   SetColor(UIElement::INFO);
   std::string header = "Show background text image";
   text_y += DrawTextLine(text_x, text_y, header, true);
-  std::string locale_selection = android::base::StringPrintf(
-      "Current locale: %s, %zu/%zu", locales_entries[sel].c_str(), sel + 1, locales_entries.size());
+  std::string locale_selection = android::base::StringPrintf("Current locale: %s, %zu/%zu",
+                                                             locale.c_str(), sel + 1, locale_count);
   // clang-format off
   std::vector<std::string> instruction = {
     locale_selection,
@@ -570,22 +569,37 @@ void ScreenRecoveryUI::CheckBackgroundTextImages() {
     Print("Failed to load locales from the resource files\n");
     return;
   }
+
+  std::vector<std::string> background_texts = { "erasing_text", "error_text", "installing_text",
+                                                "installing_security_text", "no_command_text" };
+  std::vector<std::string> wipe_data_texts = { "erasing_text", "error_text", "installing_text",
+                                               "installing_security_text" };
+
   std::string saved_locale = locale_;
-  size_t selected = 0;
-  SelectAndShowBackgroundText(locales_entries, selected);
+  ShowRecoveryTextForSelectedLocale(locales_entries[0], locales_entries.size(), 0,
+                                    background_texts);
 
   FlushKeys();
+
+  size_t index = 0;
   while (true) {
     int key = WaitKey();
     if (key == static_cast<int>(KeyError::INTERRUPTED)) break;
     if (key == KEY_POWER || key == KEY_ENTER) {
       break;
     } else if (key == KEY_UP || key == KEY_VOLUMEUP) {
-      selected = (selected == 0) ? locales_entries.size() - 1 : selected - 1;
-      SelectAndShowBackgroundText(locales_entries, selected);
+      index = (index == 0) ? 2 * locales_entries.size() - 1 : index - 1;
     } else if (key == KEY_DOWN || key == KEY_VOLUMEDOWN) {
-      selected = (selected == locales_entries.size() - 1) ? 0 : selected + 1;
-      SelectAndShowBackgroundText(locales_entries, selected);
+      index = (index == 2 * locales_entries.size() - 1) ? 0 : index + 1;
+    }
+
+    size_t selected = index / 2;
+    if (index % 2 == 0) {
+      ShowRecoveryTextForSelectedLocale(locales_entries[selected], locales_entries.size(), selected,
+                                        background_texts);
+    } else {
+      ShowRecoveryTextForSelectedLocale(locales_entries[selected], locales_entries.size(), selected,
+                                        wipe_data_texts);
     }
   }
 
