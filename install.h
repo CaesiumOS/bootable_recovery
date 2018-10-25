@@ -50,4 +50,9 @@ bool read_metadata_from_package(ZipArchiveHandle zip, std::string* metadata);
 // entry doesn't exist.
 bool verify_package_compatibility(ZipArchiveHandle package_zip);
 
+// Checks if the the metadata in the OTA package has expected values. Returns 0 on success.
+// Mandatory checks: ota-type, pre-device and serial number(if presents)
+// AB OTA specific checks: pre-build version, fingerprint, timestamp.
+int check_package_metadata(ZipArchiveHandle zip, const std::string& ota_type);
+
 #endif  // RECOVERY_INSTALL_H_
