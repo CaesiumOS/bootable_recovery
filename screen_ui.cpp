@@ -272,21 +272,20 @@ bool GraphicMenu::Validate(size_t max_width, size_t max_height, GRSurface* graph
 bool GraphicMenu::ValidateGraphicSurface(size_t max_width, size_t max_height, int y,
                                          const GRSurface* surface) {
   if (!surface) {
-    fprintf(stderr, "Graphic surface can not be null");
+    LOG(ERROR) << "Graphic surface can not be null";
     return false;
   }
 
   if (surface->pixel_bytes != 1 || surface->width != surface->row_bytes) {
-    fprintf(stderr, "Invalid graphic surface, pixel bytes: %d, width: %d row_bytes: %d",
-            surface->pixel_bytes, surface->width, surface->row_bytes);
+    LOG(ERROR) << "Invalid graphic surface, pixel bytes: " << surface->pixel_bytes
+               << ", width: " << surface->width << ", row_bytes: " << surface->row_bytes;
     return false;
   }
 
   if (surface->width > max_width || surface->height > max_height - y) {
-    fprintf(stderr,
-            "Graphic surface doesn't fit into the screen. width: %d, height: %d, max_width: %zu,"
-            " max_height: %zu, vertical offset: %d\n",
-            surface->width, surface->height, max_width, max_height, y);
+    LOG(ERROR) << "Graphic surface doesn't fit into the screen. width: " << surface->width
+               << ", height: " << surface->height << ", max_width: " << max_width
+               << ", max_height: " << max_height << ", vertical offset: " << y;
     return false;
   }
 
@@ -987,15 +986,23 @@ void ScreenRecoveryUI::SetStage(int current, int max) {
   max_stage = max;
 }
 
+// Do not call LOG inside the Print() functions; otherwise there will be nested calls.
 void ScreenRecoveryUI::PrintV(const char* fmt, bool copy_to_stdout, va_list ap) {
   std::string str;
   android::base::StringAppendV(&str, fmt, ap);
+
+  // Writes the output to stdout if we fail to acquire the lock; e.g. LOG() called inside a draw
+  // function.
+  if (!updateMutex.try_lock()) {
+    fputs(str.c_str(), stdout);
+    return;
+  }
 
   if (copy_to_stdout) {
     fputs(str.c_str(), stdout);
   }
 
-  std::lock_guard<std::mutex> lg(updateMutex);
+  // Updates the screen with updateMutex locked.
   if (text_rows_ > 0 && text_cols_ > 0) {
     for (const char* ptr = str.c_str(); *ptr != '\0'; ++ptr) {
       if (*ptr == '\n' || text_col_ >= text_cols_) {
@@ -1008,6 +1015,7 @@ void ScreenRecoveryUI::PrintV(const char* fmt, bool copy_to_stdout, va_list ap) 
     text_[text_row_][text_col_] = '\0';
     update_screen_locked();
   }
+  updateMutex.unlock();
 }
 
 void ScreenRecoveryUI::Print(const char* fmt, ...) {
@@ -1129,7 +1137,7 @@ std::unique_ptr<Menu> ScreenRecoveryUI::CreateMenu(GRSurface* graphic_header,
     return std::make_unique<GraphicMenu>(graphic_header, graphic_items, initial_selection, *this);
   }
 
-  fprintf(stderr, "Failed to initialize graphic menu, falling back to use the text menu.\n");
+  LOG(WARNING) << "Failed to initialize graphic menu, falling back to use the text menu.";
 
   return CreateMenu(text_headers, text_items, initial_selection);
 }
@@ -1142,8 +1150,8 @@ std::unique_ptr<Menu> ScreenRecoveryUI::CreateMenu(const std::vector<std::string
                                       text_items, initial_selection, char_height_, *this);
   }
 
-  fprintf(stderr, "Failed to create text menu, text_rows %zu, text_cols %zu.\n", text_rows_,
-          text_cols_);
+  LOG(ERROR) << "Failed to create text menu, text_rows " << text_rows_ << ", text_cols "
+             << text_cols_;
   return nullptr;
 }
 
