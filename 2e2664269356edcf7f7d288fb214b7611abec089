@@ -22,6 +22,30 @@
       "revId": "2e2664269356edcf7f7d288fb214b7611abec089",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0dcab31_34d0bac8",
+        "filename": "tests/component/install_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-29T19:05:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2b91521_141ea19a",
+      "range": {
+        "startLine": 39,
+        "startChar": 67,
+        "endLine": 39,
+        "endChar": 68
+      },
+      "revId": "2e2664269356edcf7f7d288fb214b7611abec089",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
