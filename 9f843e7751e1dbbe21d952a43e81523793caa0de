@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed90280c_f2555efb",
+        "filename": "tools/recovery_l10n/res/values/strings.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-29T21:46:18Z",
+      "side": 1,
+      "message": "The checkbuild catches the issue that apostrophe needs escape; change the term to \"cannot\" so that we won\u0027t encounter \"\\\u0027\" during string parsing.",
+      "range": {
+        "startLine": 42,
+        "startChar": 48,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "9f843e7751e1dbbe21d952a43e81523793caa0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
