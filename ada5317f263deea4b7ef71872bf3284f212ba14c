@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fe24f8a_84edf529",
+        "filename": "tools/image_generator/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-29T16:17:56Z",
+      "side": 1,
+      "message": "run `bpfmt`",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "ada5317f263deea4b7ef71872bf3284f212ba14c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
