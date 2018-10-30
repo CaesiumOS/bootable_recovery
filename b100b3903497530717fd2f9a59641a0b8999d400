@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e2150796_56c37f0c",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-10-30T18:00:36Z",
+      "side": 1,
+      "message": "We really should do:\n\n        android::base::SetProperty(ANDROID_RB_PROPERTY, \"reboot,fastboot\");\n        break;\n\ninstead, the user wants fastbootd, telling him he can\u0027t is a bad message, especially since his response is a mix of actions (reboot back into recovery to terminate the mounted state of a logical partition, then enter fastboot).",
+      "range": {
+        "startLine": 482,
+        "startChar": 10,
+        "endLine": 482,
+        "endChar": 75
+      },
+      "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ad1a58a_e2e2ea06",
         "filename": "roots.cpp",
         "patchSetId": 1
@@ -13,6 +36,29 @@
       "writtenOn": "2018-10-30T17:48:53Z",
       "side": 1,
       "message": "Don\u0027t try again if you\u0027ve already set did_map_logical_partitions to true?",
+      "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc62e9b_55e088e1",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-10-30T18:00:36Z",
+      "side": 1,
+      "message": "The problem is only evident if you succeed to mount the partition, mapping it is not a problem for fastbootd. For example if we exited on line 140 below, fastbootd can still do its stuff.",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 38
+      },
       "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
