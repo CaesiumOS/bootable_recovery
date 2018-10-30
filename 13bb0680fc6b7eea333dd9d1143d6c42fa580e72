@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40d83761_dca838e6",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-10-30T20:26:06Z",
+      "side": 1,
+      "message": "This conditional probably needs to be changed.  If we\u0027ve already mapped logical partitions, but a subsequent one fails fs_mgr_update_logical_partition(), then there is no else case to handle it.",
+      "revId": "13bb0680fc6b7eea333dd9d1143d6c42fa580e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
