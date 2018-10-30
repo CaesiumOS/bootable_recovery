@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad1a58a_e2e2ea06",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-10-30T17:48:53Z",
+      "side": 1,
+      "message": "Don\u0027t try again if you\u0027ve already set did_map_logical_partitions to true?",
+      "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
