@@ -167,4 +167,11 @@ class SortedRangeSet : public RangeSet {
   // item in SortedRangeSet("1-9 15-19"). So its data can be found at offset 40970 (i.e. 4096 * 10
   // + 10) in a range represented by this SortedRangeSet.
   size_t GetOffsetInRangeSet(size_t old_offset) const;
+
+  // Given a contiguous range and a subset of it as care ranges, returns a list of
+  // std::pair<Range, bool>; so that the care ranges are marked as true, and don't care ranges (
+  // the complement of the care ranges) are marked as false. Thus, the ranges in the final list
+  // should be mutually exclusive and add up to the whole range.
+  static std::vector<std::pair<Range, bool>> MarkCareRanges(const SortedRangeSet& care_ranges,
+                                                            const Range& whole_range);
 };

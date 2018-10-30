@@ -20,6 +20,7 @@
 #include <stddef.h>
 
 #include <algorithm>
+#include <queue>
 #include <string>
 #include <utility>
 #include <vector>
@@ -260,4 +261,34 @@ size_t SortedRangeSet::GetOffsetInRangeSet(size_t old_offset) const {
   CHECK(false) << "block_start " << old_block_start
                << " exceeds the limit of current RangeSet: " << ToString();
   return 0;
+}
+
+std::vector<std::pair<Range, bool>> SortedRangeSet::MarkCareRanges(
+    const SortedRangeSet& care_ranges, const Range& whole_range) {
+  auto range_start = whole_range.first;
+  auto range_end = whole_range.second;
+
+  std::vector<std::pair<Range, bool>> result;
+  for (const auto& next_range : care_ranges) {
+    auto [next_range_start, next_range_end] = next_range;
+    CHECK_LE(range_start, next_range_start);
+
+    // Adds the holes between two care ranges.
+    if (range_start < next_range_start) {
+      Range zero_range = { range_start, next_range_start };
+      result.emplace_back(zero_range, false);
+    }
+
+    result.emplace_back(next_range, true);
+    range_start = next_range_end;
+  }
+
+  // Adds the remaining range as a single don't care range to the list.
+  CHECK_LE(range_start, range_end);
+  if (range_start < range_end) {
+    Range zero_range = { range_start, range_end };
+    result.emplace_back(zero_range, false);
+  }
+
+  return result;
 }

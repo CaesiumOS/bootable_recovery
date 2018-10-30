@@ -18,6 +18,7 @@
 #include <sys/types.h>
 
 #include <limits>
+#include <utility>
 #include <vector>
 
 #include <gtest/gtest.h>
@@ -289,4 +290,17 @@ TEST(SortedRangeSetTest, file_range) {
   ::testing::FLAGS_gtest_death_test_style = "threadsafe";
   // block#10 not in range.
   ASSERT_EXIT(rs.GetOffsetInRangeSet(40970), ::testing::KilledBySignal(SIGABRT), "");
+}
+
+TEST(SortedRangeSetTest, mark_care_ranges) {
+  SortedRangeSet rs({ { 1, 6 }, { 8, 15 }, { 16, 18 }, { 20, 22 } });
+
+  auto result = SortedRangeSet::MarkCareRanges(rs, { 0, 25 });
+  std::vector<std::pair<Range, bool>> expected = {
+    { { 0, 1 }, false },   { { 1, 6 }, true },    { { 6, 8 }, false },
+    { { 8, 15 }, true },   { { 15, 16 }, false }, { { 16, 18 }, true },
+    { { 18, 20 }, false }, { { 20, 22 }, true },  { { 22, 25 }, false },
+  };
+
+  ASSERT_EQ(expected, result);
 }
