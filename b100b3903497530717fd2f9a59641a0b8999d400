@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbbb2649_f2619f3b",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2018-10-30T20:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2150796_56c37f0c",
+      "range": {
+        "startLine": 482,
+        "startChar": 10,
+        "endLine": 482,
+        "endChar": 75
+      },
+      "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ad1a58a_e2e2ea06",
         "filename": "roots.cpp",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e2452b20_7cd0340f",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2018-10-30T20:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad1a58a_e2e2ea06",
+      "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc62e9b_55e088e1",
         "filename": "roots.cpp",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2018-10-30T18:00:36Z",
       "side": 1,
       "message": "The problem is only evident if you succeed to mount the partition, mapping it is not a problem for fastbootd. For example if we exited on line 140 below, fastbootd can still do its stuff.",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "b100b3903497530717fd2f9a59641a0b8999d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "077350db_ade86cd4",
+        "filename": "roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2018-10-30T20:19:27Z",
+      "side": 1,
+      "message": "fastbootd will error because it expects the existing partition to not be mapped. If we move it down, we\u0027ll need to unmap partitions somewhere (ideally when exiting recovery). But that would fail if any mounts succeeded. So just keeping it here and adding the reboot is probably simplest.",
+      "parentUuid": "1cc62e9b_55e088e1",
       "range": {
         "startLine": 130,
         "startChar": 4,
