@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6603e2_b497f732",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-30T04:22:20Z",
+      "side": 1,
+      "message": "nit: an",
+      "range": {
+        "startLine": 128,
+        "startChar": 59,
+        "endLine": 128,
+        "endChar": 60
+      },
+      "revId": "5e79702a796c8141bb94bc5406107373de284889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4a901c_cdd3ee78",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-30T04:22:20Z",
+      "side": 1,
+      "message": "Define and use a more specific type here? e.g. enum OtaType that explicitly lists the possible values (OtaType::{BLOCK,AB,BRICK}).",
+      "range": {
+        "startLine": 182,
+        "startChar": 49,
+        "endLine": 182,
+        "endChar": 67
+      },
+      "revId": "5e79702a796c8141bb94bc5406107373de284889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0c1549_67ae8793",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-30T04:22:20Z",
+      "side": 1,
+      "message": "Refactor these lines into read_metadata_from_package()? There\u0027re duplicates here and in read_source_target_build().",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 0
+      },
+      "revId": "5e79702a796c8141bb94bc5406107373de284889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9cf41dd_bfa43c97",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-30T04:22:20Z",
+      "side": 1,
+      "message": "Seems it has read metadata twice: once at L105 (via the call at L330), and the other one here.\n\nShall we move check_package_metadata out of this function, such as to L330...",
+      "range": {
+        "startLine": 235,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 34
+      },
+      "revId": "5e79702a796c8141bb94bc5406107373de284889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6b5043_6faabb5a",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-30T04:22:20Z",
+      "side": 1,
+      "message": "... so the code becomes:\n\nReadMetadataFromPackage();\nCheckPackageMetadata(\"BLOCK\"/\"AB\");\nLogSourceAndTargetBuilds();\nSetUp(Ab|NonAb)UpdateCommands();\n\nInside CheckPackageMetadata(), we can do early return for the OTA types that don\u0027t require checks right now (e.g. \"BLOCK\").",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 0
+      },
+      "revId": "5e79702a796c8141bb94bc5406107373de284889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c632e6_d1211298",
+        "filename": "install.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-30T04:22:20Z",
+      "side": 1,
+      "message": "We can name the new/touched functions in CamelStyle",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "5e79702a796c8141bb94bc5406107373de284889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
