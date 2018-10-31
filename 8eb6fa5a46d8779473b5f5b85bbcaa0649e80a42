@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f6c2287_a1c6448d",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-31T16:06:19Z",
+      "side": 1,
+      "message": "nit: Add a function like OtaTypeToString() that handles the mapping in one place",
+      "range": {
+        "startLine": 173,
+        "startChar": 23,
+        "endLine": 173,
+        "endChar": 27
+      },
+      "revId": "8eb6fa5a46d8779473b5f5b85bbcaa0649e80a42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a03b44_12248215",
+        "filename": "install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-10-31T16:06:19Z",
+      "side": 1,
+      "message": "nit: Also dump `type_string`",
+      "range": {
+        "startLine": 174,
+        "startChar": 41,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "8eb6fa5a46d8779473b5f5b85bbcaa0649e80a42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
