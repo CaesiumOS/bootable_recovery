@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22e8c00f_90789a23",
+        "filename": "tests/unit/minui_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-10-31T18:16:07Z",
+      "side": 1,
+      "message": "nit, 10, 1, 10, 1 makes more sense..",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "7ce51b55fc02db0ae4759a7925935a0038556fc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
