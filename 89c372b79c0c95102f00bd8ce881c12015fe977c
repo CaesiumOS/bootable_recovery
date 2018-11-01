@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c8fb19f_7bb1ea95",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-11-01T21:08:43Z",
+      "side": 1,
+      "message": "what does BreakIterator do for CJK? does it literally just break at the first character too many (which seems to be what Korean newspapers do), or does it try to be more intelligent?\n\n(either way, i think what you want to say here is \"break on arbitrary characters\".)",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 48
+      },
+      "revId": "89c372b79c0c95102f00bd8ce881c12015fe977c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
