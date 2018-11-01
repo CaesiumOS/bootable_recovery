@@ -22,6 +22,30 @@
       "revId": "89c372b79c0c95102f00bd8ce881c12015fe977c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b48e9c3_a9f2e2ea",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-11-01T22:57:56Z",
+      "side": 1,
+      "message": "I believe the BreakIterator should do something smarter there: https://cs.corp.google.com/aosp-master/external/icu/icu4j/main/classes/core/src/com/ibm/icu/text/CjkBreakEngine.java?l\u003d150\nBut I haven\u0027t found a way to use the icu libraries, so I\u0027ll just put a TODO there.\n\nMeanwhile I found some standards on the internet https://w3c.github.io/i18n-tests/results/word-break, where CJK can mostly break on each characters. While Korean can mix with Chinese words and seems to have some preference on the word break...",
+      "parentUuid": "4c8fb19f_7bb1ea95",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 48
+      },
+      "revId": "89c372b79c0c95102f00bd8ce881c12015fe977c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
