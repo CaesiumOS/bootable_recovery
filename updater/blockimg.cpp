@@ -1400,6 +1400,8 @@ static int PerformCommandDiff(CommandParameters& params) {
       // We expect the output of the patcher to fill the tgt ranges exactly.
       if (!writer.Finished()) {
         LOG(ERROR) << "range sink underrun?";
+        failure_type = kPatchApplicationFailure;
+        return -1;
       }
     } else {
       LOG(INFO) << "skipping " << blocks << " blocks already patched to " << tgt.blocks() << " ["
