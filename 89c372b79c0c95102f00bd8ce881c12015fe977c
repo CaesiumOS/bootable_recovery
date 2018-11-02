@@ -94,6 +94,30 @@
       "revId": "89c372b79c0c95102f00bd8ce881c12015fe977c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48a4af3_50ba6504",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-11-02T04:26:38Z",
+      "side": 1,
+      "message": "ah, okay. (iirc it did work on Android because we just used icu4c behind the scenes. doesn\u0027t help you here though!)",
+      "parentUuid": "081bfbd1_d1b21082",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 48
+      },
+      "revId": "89c372b79c0c95102f00bd8ce881c12015fe977c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
