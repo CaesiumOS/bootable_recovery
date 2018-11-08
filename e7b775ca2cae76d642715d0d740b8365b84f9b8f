@@ -22,6 +22,30 @@
       "revId": "e7b775ca2cae76d642715d0d740b8365b84f9b8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82af6723_b84a21a2",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-08T22:57:35Z",
+      "side": 1,
+      "message": "Ack. a number seems sufficient for now",
+      "parentUuid": "98f4d7c5_bdfbf46d",
+      "range": {
+        "startLine": 506,
+        "startChar": 69,
+        "endLine": 506,
+        "endChar": 85
+      },
+      "revId": "e7b775ca2cae76d642715d0d740b8365b84f9b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
