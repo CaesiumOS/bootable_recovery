@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98f4d7c5_bdfbf46d",
+        "filename": "install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-11-08T02:58:18Z",
+      "side": 1,
+      "message": "there\u0027s also `strsignal` if you want the name.",
+      "range": {
+        "startLine": 506,
+        "startChar": 69,
+        "endLine": 506,
+        "endChar": 85
+      },
+      "revId": "e7b775ca2cae76d642715d0d740b8365b84f9b8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
