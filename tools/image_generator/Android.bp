@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-java_library_host {
+
+
+java_binary_host {
     name: "RecoveryImageGenerator",
 
     manifest: "ImageGenerator.mf",
@@ -25,3 +27,24 @@ java_library_host {
         "ImageGenerator.java",
     ],
 }
+
+genrule {
+    name: "recovery_background_text_src",
+	tools : ["RecoveryImageGenerator"],
+	srcs: [":recovery_noto-fonts_dep", ":recovery_roboto-fonts_dep",],
+    cmd: "mkdir -p $(genDir)/fonts && " +
+	"res_dir=\"/usr/local/google/ssd/aosp/bootable/recovery/tools/recovery_l10n/res/\" && " +
+	"for i in $(in); do cp $$i $(genDir)/fonts/$$(basename $$i); done && " +
+	"($(location) --image_width 1070 --text_name recovery_installing --font_dir " +
+	"$(genDir)/fonts " +
+	"--resource_dir $$res_dir " +
+	"--output_file $(genDir)/installing_text.png)",
+    out: ["installing_text.png"],
+}
+
+prebuilt_etc {
+    name: "recovery_background_text",
+	src: ":recovery_background_text_src",
+    recovery_available: true,
+}
+
