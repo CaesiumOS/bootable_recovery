@@ -76,6 +76,8 @@ static constexpr size_t BLOCKSIZE = 4096;
 static constexpr mode_t STASH_DIRECTORY_MODE = 0700;
 static constexpr mode_t STASH_FILE_MODE = 0600;
 
+static constexpr size_t COMMAND_RETRY_COUNT = 3;
+
 std::string stash_directory_base = "/cache/recovery";
 
 static CauseCode failure_type = kNoCause;
@@ -1590,9 +1592,22 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
 
     const Command* cmd = cmd_map[params.cmdname];
 
-    if (cmd->f != nullptr && cmd->f(params) == -1) {
-      LOG(ERROR) << "failed to execute command [" << line << "]";
-      goto pbiudone;
+    if (cmd->f != nullptr) {
+      bool command_succeed = false;
+      size_t command_count = (std::string(cmd->name) == "bsdiff" ||
+          std::string(cmd->name) == "imgdiff") ? COMMAND_RETRY_COUNT : 1;
+      for (size_t i = 0; i < command_count; i++) {
+        params.cpos = 1;
+        if (cmd->f(params) == 0) {
+          command_succeed = true;
+          break;
+        }
+        LOG(WARNING) << "command " << cmd->name << " failed in attempt " << i;
+      }
+      if (!command_succeed) {
+        LOG(ERROR) << "failed to execute command [" << line << "]";
+        goto pbiudone;
+      }
     }
 
     if (params.canwrite) {
