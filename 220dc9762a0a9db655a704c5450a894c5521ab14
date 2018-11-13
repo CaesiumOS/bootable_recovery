@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11830ac8_72fb8e8c",
+        "filename": "tools/recovery_l10n/res/values/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-11-13T20:52:45Z",
+      "side": 1,
+      "message": "\"operating system\"?\n\ns/load/start/ while we\u0027re here?\n\n(how much work is it to support ASCII too? \"Cannot start Android\" does seems like the most obvious thing to say...)",
+      "range": {
+        "startLine": 42,
+        "startChar": 60,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "220dc9762a0a9db655a704c5450a894c5521ab14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
