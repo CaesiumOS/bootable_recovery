@@ -44,6 +44,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.TreeMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.imageio.ImageIO;
 import javax.xml.parsers.DocumentBuilder;
@@ -56,6 +58,8 @@ public class ImageGenerator {
     private static final int INITIAL_HEIGHT = 20000;
 
     private static final float DEFAULT_FONT_SIZE = 40;
+
+    private static final Logger LOGGER = Logger.getLogger(ImageGenerator.class.getName());
 
     // This is the canvas we used to draw texts.
     private BufferedImage mBufferedImage;
@@ -82,6 +86,9 @@ public class ImageGenerator {
 
     // Align the text in the center of the image.
     private final boolean mCenterAlignment;
+
+    // Parses and generates the images for text of white listed locales only.
+    private final boolean mCommonLocalesOnly;
 
     // An explicit map from language to the font name to use.
     // The map is extracted from frameworks/base/data/fonts/fonts.xml.
@@ -149,6 +156,39 @@ public class ImageGenerator {
                 }
             };
 
+    // This is a list of the most frequent locales appeared in the metrics collection. Locales are
+    // sorted by their frequency.
+    private static final Set<String> COMMON_LOCALES =
+            new HashSet<String>() {
+                {
+                    add("en-rAU");  // Used as default values for en.
+                    add("tr");
+                    add("ja");
+                    add("es");
+                    add("de");
+                    add("fr");
+                    add("ru");
+                    add("nl");
+                    add("zh-rCN");
+                    add("zh-rTW");
+                    add("it");
+                    add("ko");
+                    add("pt");
+                    add("sv");
+                    add("pl");
+                    add("in");
+                    add("ar");
+                    add("th");
+                    add("nb");
+                    add("da");
+                    add("vi");
+                    add("iw");
+                    add("fi");
+                    add("ro");
+                    add("cs");
+                }
+            };
+
     /** Exception to indicate the failure to find the translated text strings. */
     public static class LocalizedStringNotFoundException extends Exception {
         public LocalizedStringNotFoundException(String message) {
@@ -166,7 +206,8 @@ public class ImageGenerator {
             String textName,
             float fontSize,
             String fontDirPath,
-            boolean centerAlignment) {
+            boolean centerAlignment,
+            boolean commonLocalesOnly) {
         mImageWidth = initialImageWidth;
         mImageHeight = INITIAL_HEIGHT;
         mVerticalOffset = 0;
@@ -179,6 +220,7 @@ public class ImageGenerator {
         mFontDirPath = fontDirPath;
 
         mCenterAlignment = centerAlignment;
+        mCommonLocalesOnly = commonLocalesOnly;
     }
 
     /**
@@ -271,6 +313,12 @@ public class ImageGenerator {
         String[] nameList =
                 resourceDir.list((File file, String name) -> name.startsWith("values-"));
         for (String name : nameList) {
+            String locale_string = name.substring(7);
+            if (mCommonLocalesOnly && !COMMON_LOCALES.contains(locale_string)) {
+                LOGGER.info("Skip parsing text for locale " + locale_string);
+                continue;
+            }
+
             File textFile = new File(resourcePath, name + "/strings.xml");
             String localizedText;
             try {
@@ -432,7 +480,7 @@ public class ImageGenerator {
      */
     private void drawText(String text, Locale locale, String languageTag)
             throws IOException, FontFormatException {
-        System.out.println("Encoding \"" + locale + "\" as \"" + languageTag + "\": " + text);
+        LOGGER.info("Encoding \"" + locale + "\" as \"" + languageTag + "\": " + text);
 
         Graphics2D graphics = createGraphics(locale);
         FontMetrics fontMetrics = graphics.getFontMetrics();
@@ -587,6 +635,18 @@ public class ImageGenerator {
                         .hasArg(false)
                         .create());
 
+        options.addOption(
+                OptionBuilder.withLongOpt("verbose")
+                        .withDescription("Output the logging above info level.")
+                        .hasArg(false)
+                        .create());
+
+        options.addOption(
+                OptionBuilder.withLongOpt("common_locales_only")
+                        .withDescription("Process the text for common locales only.")
+                        .hasArg(false)
+                        .create());
+
         return options;
     }
 
@@ -606,13 +666,20 @@ public class ImageGenerator {
 
         int imageWidth = Integer.parseUnsignedInt(cmd.getOptionValue("image_width"));
 
+        if (cmd.hasOption("verbose")) {
+            LOGGER.setLevel(Level.INFO);
+        } else {
+            LOGGER.setLevel(Level.WARNING);
+        }
+
         ImageGenerator imageGenerator =
                 new ImageGenerator(
                         imageWidth,
                         cmd.getOptionValue("text_name"),
                         DEFAULT_FONT_SIZE,
                         cmd.getOptionValue("font_dir"),
-                        cmd.hasOption("center_alignment"));
+                        cmd.hasOption("center_alignment"),
+                        cmd.hasOption("common_locales_only"));
 
         Map<Locale, String> localizedStringMap =
                 imageGenerator.readLocalizedStringFromXmls(cmd.getOptionValue("resource_dir"));
