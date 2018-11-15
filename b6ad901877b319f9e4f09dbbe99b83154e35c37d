@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d0c2b5_595ae3a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-15T01:51:19Z",
+      "side": 1,
+      "message": "(I think you mean \"aggregation\")",
+      "revId": "b6ad901877b319f9e4f09dbbe99b83154e35c37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
