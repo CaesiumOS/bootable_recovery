@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ab0df6c_83124c3c",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-16T20:55:57Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 429,
+        "startChar": 47,
+        "endLine": 429,
+        "endChar": 65
+      },
+      "revId": "ecdeb5d1f45ee71c301380adf4343b6eee9831cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
