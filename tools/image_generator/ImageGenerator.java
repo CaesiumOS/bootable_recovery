@@ -169,6 +169,24 @@ public class ImageGenerator {
                 }
             };
 
+    private static final Set<String> IGNORE_LOCALES =
+            new HashSet<String>() {
+                {
+                    add("en-rCA"); // All english translations are identical.
+                    add("en-rGB");
+                    add("en-rIN");
+                    add("en-rXC");
+                    add("pt-rBR"); // Same as the default pt.
+                    add("zh-rHK"); // Close enough to zh-rTW.
+
+                    // We haven't handled the 'Android' in Khmer & Thai
+                    add("km");
+                    add("th");
+
+                }
+            };
+
+
     /** Exception to indicate the failure to find the translated text strings. */
     public static class LocalizedStringNotFoundException extends Exception {
         public LocalizedStringNotFoundException(String message) {
@@ -362,6 +380,12 @@ public class ImageGenerator {
             String localeString = name.substring(7);
             if (localesSet != null && !localesSet.contains(localeString)) {
                 LOGGER.info("Skip parsing text for locale " + localeString);
+                continue;
+            }
+
+            // Ignores the given locale if it presents in the blacklist and not required explicitly.
+            if (localesSet == null && IGNORE_LOCALES.contains(localeString)) {
+                LOGGER.info("Skip parsing text for ignored locale " + localeString);
                 continue;
             }
 
