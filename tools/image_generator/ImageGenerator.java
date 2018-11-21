@@ -91,7 +91,7 @@ public class ImageGenerator {
 
     // Some localized font cannot draw the word "Android" and some PUNCTUATIONS; we need to fall
     // back to use our default latin font instead.
-    private static final char[] PUNCTUATIONS = {',', ';', '.', '!' };
+    private static final char[] PUNCTUATIONS = {',', ';', '.', '!', '?' };
 
     private static final String ANDROID_STRING = "Android";
 
@@ -247,8 +247,9 @@ public class ImageGenerator {
                             index + ANDROID_STRING.length());
                 }
 
-                // Adds the attribute to use default font to draw the PUNCTUATIONS ", . !"
+                // Adds the attribute to use default font to draw the PUNCTUATIONS ", . ; ! ?"
                 for (char punctuation : PUNCTUATIONS) {
+                    // TODO (xunchang) handle the RTL language that has different directions for '?'
                     if (text.indexOf(punctuation) != -1 && !textFont.canDisplay(punctuation)) {
                         int index = 0;
                         while ((index = text.indexOf(punctuation, index)) != -1) {
@@ -261,6 +262,11 @@ public class ImageGenerator {
             }
 
             mWrappedLines.add(new LineInfo(attributedText, width));
+        }
+
+        /** Merges two WrappedTextInfo. */
+        public void addInfo(WrappedTextInfo other) {
+            mWrappedLines.addAll(other.mWrappedLines);
         }
     }
 
@@ -483,7 +489,8 @@ public class ImageGenerator {
     }
 
     /**
-     * Wraps the text with a maximum of mImageWidth pixels per line.
+     * Handles the special characters of the raw text embedded in the xml file; and wraps the text
+     * with a maximum of mImageWidth pixels per line.
      *
      * @param text the string representation of text to wrap
      * @param metrics the metrics of the Font used to draw the text; it gives the width in pixels of
@@ -491,12 +498,21 @@ public class ImageGenerator {
      * @return a WrappedTextInfo class with the width of each AttributedString smaller than
      *     mImageWidth pixels
      */
-    private WrappedTextInfo wrapText(String text, FontMetrics metrics, String language) {
-        if (LOGOGRAM_LANGUAGE.contains(language)) {
-            return wrapTextByCharacters(text, metrics);
+    private WrappedTextInfo processAndWrapText(String text, FontMetrics metrics, String language) {
+        // Apostrophe is escaped in the xml file.
+        String processed = text.replace("\\'", "'");
+        // The separator "/n/n" indicates a new line in the text.
+        String[] lines = processed.split("\\\\n\\\\n");
+        WrappedTextInfo result = new WrappedTextInfo();
+        for (String line : lines) {
+            if (LOGOGRAM_LANGUAGE.contains(language)) {
+                result.addInfo(wrapTextByCharacters(line, metrics));
+            } else {
+                result.addInfo(wrapTextByWords(line, metrics));
+            }
         }
 
-        return wrapTextByWords(text, metrics);
+        return result;
     }
 
     /**
@@ -540,7 +556,8 @@ public class ImageGenerator {
             throws IOException, FontFormatException {
         Graphics2D graphics = createGraphics(locale);
         FontMetrics fontMetrics = graphics.getFontMetrics();
-        WrappedTextInfo wrappedTextInfo = wrapText(text, fontMetrics, locale.getLanguage());
+        WrappedTextInfo wrappedTextInfo =
+                processAndWrapText(text, fontMetrics, locale.getLanguage());
 
         int textWidth = 0;
         for (WrappedTextInfo.LineInfo lineInfo : wrappedTextInfo.mWrappedLines) {
@@ -575,7 +592,8 @@ public class ImageGenerator {
 
         Graphics2D graphics = createGraphics(locale);
         FontMetrics fontMetrics = graphics.getFontMetrics();
-        WrappedTextInfo wrappedTextInfo = wrapText(text, fontMetrics, locale.getLanguage());
+        WrappedTextInfo wrappedTextInfo =
+                processAndWrapText(text, fontMetrics, locale.getLanguage());
 
         // Marks the start y offset for the text image of current locale; and reserves one line to
         // encode the image metadata.
