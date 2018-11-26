@@ -82,6 +82,8 @@ librecovery_static_libs = [
     "libhealthhalutils",
     "libvintf_recovery",
     "libvintf",
+    "librecovery_roots",
+    "libfs_mgr",
 
     "android.hardware.health@2.0",
     "android.hardware.health@1.0",

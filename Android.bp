@@ -157,8 +157,27 @@ cc_defaults {
 
         // external dependencies
         "libhealthhalutils",
-        "libvintf_recovery",
         "libvintf",
+    ],
+}
+
+cc_library_static {
+    name: "librecovery_roots",
+    recovery_available: true,
+    defaults: [
+        "librecovery_defaults",
+    ],
+
+    srcs: [
+        "roots.cpp",
+    ],
+
+    export_include_dirs: [
+        ".",
+    ],
+
+    include_dirs: [
+        "system/vold",
     ],
 }
 
@@ -176,11 +195,10 @@ cc_library_static {
         "fuse_sdcard_provider.cpp",
         "install.cpp",
         "recovery.cpp",
-        "roots.cpp",
     ],
 
-    include_dirs: [
-        "system/vold",
+    static_libs: [
+        "librecovery_roots",
     ],
 }
 
@@ -230,6 +248,10 @@ cc_binary {
     static_libs: [
         "librecovery",
         "librecovery_ui_default",
+        "librecovery_roots",
+
+        // external dependencies
+        "libvintf_recovery",
     ],
 
     required: [
