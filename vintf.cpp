@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "VintfObjectRecovery.h"
+#include "vintf.h"
 
 #include <sys/mount.h>
 #include <sys/stat.h>
@@ -24,8 +24,7 @@
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <fs_mgr.h>
-
-#include "utils.h"
+#include <vintf/VintfObject.h>
 
 namespace android {
 namespace vintf {
@@ -158,10 +157,8 @@ class RecoveryFileSystem : public FileSystem {
 // static
 int32_t VintfObjectRecovery::CheckCompatibility(const std::vector<std::string>& xmls,
                                                 std::string* error) {
-  auto propertyFetcher = std::make_unique<details::PropertyFetcherImpl>();
-  auto fileSystem = std::make_unique<details::RecoveryFileSystem>();
-  auto vintfObject = std::make_unique<VintfObject>(
-      std::move(fileSystem), nullptr /* runtime info factory */, std::move(propertyFetcher));
+  auto vintfObject =
+      VintfObject::Builder().setFileSystem(std::make_unique<details::RecoveryFileSystem>()).build();
   return vintfObject->checkCompatibility(xmls, error);
 }
 

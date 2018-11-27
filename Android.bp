@@ -157,7 +157,6 @@ cc_defaults {
 
         // external dependencies
         "libhealthhalutils",
-        "libvintf_recovery",
         "libvintf",
     ],
 }
@@ -177,6 +176,7 @@ cc_library_static {
         "install.cpp",
         "recovery.cpp",
         "roots.cpp",
+        "vintf.cpp",
     ],
 
     include_dirs: [

@@ -17,7 +17,9 @@
 #include <gtest/gtest.h>
 
 #include <android-base/logging.h>
-#include <vintf/VintfObjectRecovery.h>
+#include <vintf/VintfObject.h>
+
+#include "vintf.h"
 
 namespace android {
 namespace vintf {

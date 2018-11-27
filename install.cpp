@@ -44,7 +44,6 @@
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
-#include <vintf/VintfObjectRecovery.h>
 
 #include "common.h"
 #include "otautil/error_code.h"
@@ -55,6 +54,7 @@
 #include "roots.h"
 #include "ui.h"
 #include "verifier.h"
+#include "vintf.h"
 
 using namespace std::chrono_literals;
 
