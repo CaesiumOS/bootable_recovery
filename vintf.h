@@ -17,9 +17,10 @@
 #ifndef ANDROID_VINTF_VINTF_OBJECT_RECOVERY_H_
 #define ANDROID_VINTF_VINTF_OBJECT_RECOVERY_H_
 
-#include "VintfObject.h"
+#include <stdint.h>
 
-#include "utils/Errors.h"
+#include <string>
+#include <vector>
 
 namespace android {
 namespace vintf {
@@ -32,7 +33,7 @@ class VintfObjectRecovery {
   /**
    * Check compatibility, given a set of manifests / matrices in packageInfo.
    * They will be checked against the manifests / matrices on the device.
-   * Partitions (/system, /vendor) are mounted if necessary.
+   * Partitions (/system, /vendor, /odm) are mounted if necessary.
    * Note: this is NOT thread-safe.
    *
    * @param packageInfo a list of XMLs of HalManifest /

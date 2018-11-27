@@ -12,7 +12,7 @@ adb wait-for-recovery
 
 # There is no /data in recovery unless mounted.
 # Push test to /system directory in the recovery ramdisk
-adb push ${ANDROID_PRODUCT_OUT}/data/nativetest64/vintf_object_recovery_test/vintf_object_recovery_test \
-       /system/bin/vintf_object_recovery_test
+adb push ${ANDROID_PRODUCT_OUT}/data/nativetest64/recovery_vintf_test/recovery_vintf_test \
+       /system/bin/recovery_vintf_test
 
-adb shell /system/bin/vintf_object_recovery_test
+adb shell /system/bin/recovery_vintf_test
