@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99388dd2_feb55279",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-11-27T22:04:08Z",
+      "side": 1,
+      "message": "can we do this by comparing the text instead?\n\n(presumably the various German and Spanish locales are equally similar to one another?)",
+      "revId": "606976020841b0fae895722e9c05f902656a33f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
