@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89d35413_354d910d",
+        "filename": "minui/include/minui/minui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-11-27T21:59:15Z",
+      "side": 1,
+      "message": "is it the data size instead of the starting address?",
+      "range": {
+        "startLine": 41,
+        "startChar": 41,
+        "endLine": 41,
+        "endChar": 57
+      },
+      "revId": "dd78982d580aa61c39bfd13940140e5830f489b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
