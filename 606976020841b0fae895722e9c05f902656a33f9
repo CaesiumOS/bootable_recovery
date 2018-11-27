@@ -34,6 +34,24 @@
       "revId": "606976020841b0fae895722e9c05f902656a33f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84bd859_0ac00bc1",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2018-11-27T22:20:13Z",
+      "side": 1,
+      "message": "yeah, this seems like a pain to maintain because if they _do_ diverge we\u0027ll not notice.\n\npt-BR will fall back to pt rather than en, won\u0027t it?\n\nthe lack of a \"plain\" zh is unfortunate though.",
+      "parentUuid": "bcf1d80f_4ce8600b",
+      "revId": "606976020841b0fae895722e9c05f902656a33f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
