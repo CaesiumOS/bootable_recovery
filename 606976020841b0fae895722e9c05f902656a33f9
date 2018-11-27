@@ -16,6 +16,24 @@
       "revId": "606976020841b0fae895722e9c05f902656a33f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf1d80f_4ce8600b",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-11-27T22:08:56Z",
+      "side": 1,
+      "message": "Are you saying keep a set of strings for the scanned texts? Otherwise they\u0027re the only country variants here. The only other one is fr-rCA vs fr, which has a slight difference.\n\nAnd we are not able to collapse across locales, since the missing one will fall back to english in recovery code.",
+      "parentUuid": "99388dd2_feb55279",
+      "revId": "606976020841b0fae895722e9c05f902656a33f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
