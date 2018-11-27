@@ -87,6 +87,7 @@ librecovery_static_libs = [
     "libbootloader_message",
     "libext4_utils",
     "libfs_mgr",
+    "liblp",
     "libfusesideload",
     "libhidl-gen-utils",
     "libhidlbase",
