@@ -52,6 +52,24 @@
       "revId": "606976020841b0fae895722e9c05f902656a33f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c7ae14_2e0840d4",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-11-28T01:31:28Z",
+      "side": 1,
+      "message": "Done, the drawback is we can only skip the exact match now..",
+      "parentUuid": "d84bd859_0ac00bc1",
+      "revId": "606976020841b0fae895722e9c05f902656a33f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
