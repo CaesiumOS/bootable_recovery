@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb02586d_f9f41ebc",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-29T18:31:25Z",
+      "side": 1,
+      "message": "HashTree?",
+      "range": {
+        "startLine": 587,
+        "startChar": 52,
+        "endLine": 587,
+        "endChar": 59
+      },
+      "revId": "c4c7a598aa9e5f7c139c4b8fc84f71dde0c30fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b247564e_9779124f",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-29T18:31:25Z",
+      "side": 1,
+      "message": "I\u0027m not fully getting the idea here. fallbackLocaleMap will always pick up the last one? e.g. fallbackLocaleMap.get(\"en\") \u003d\u003d \"en-ZZ\" (because we don\u0027t have \"values-en\")",
+      "range": {
+        "startLine": 593,
+        "startChar": 16,
+        "endLine": 593,
+        "endChar": 68
+      },
+      "revId": "c4c7a598aa9e5f7c139c4b8fc84f71dde0c30fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
