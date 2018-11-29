@@ -45,6 +45,30 @@
       "revId": "c4c7a598aa9e5f7c139c4b8fc84f71dde0c30fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d49e5f2_52ad5f78",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-11-29T18:39:05Z",
+      "side": 1,
+      "message": "Yes it will always pick up the last one. The behavior should be the same as the old code. Because of the comparator in l330, \"en\" will be the last one if it appears in the resource.\n\nWe haven\u0027t done anything smarter yet, e.g. find the most frequently translations for a given language. But right now only a few languages have variants, i.e. en, fr, pt, zh",
+      "parentUuid": "b247564e_9779124f",
+      "range": {
+        "startLine": 593,
+        "startChar": 16,
+        "endLine": 593,
+        "endChar": 68
+      },
+      "revId": "c4c7a598aa9e5f7c139c4b8fc84f71dde0c30fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
