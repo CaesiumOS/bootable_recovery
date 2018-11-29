@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7191d89_7370369f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-29T02:26:51Z",
+      "side": 1,
+      "message": "Did you mean \"\\\" for all these escape characters? (here and in the code comment)",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "5283cfd6fbe3b302e716b4acebe5146cead164e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10cff66e_59414d9c",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-29T02:26:51Z",
+      "side": 1,
+      "message": "nit: any reason to leave a space here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 71,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "5283cfd6fbe3b302e716b4acebe5146cead164e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36bae1e_aa72717e",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-29T02:26:51Z",
+      "side": 1,
+      "message": "nit: addLines?",
+      "range": {
+        "startLine": 247,
+        "startChar": 20,
+        "endLine": 247,
+        "endChar": 27
+      },
+      "revId": "5283cfd6fbe3b302e716b4acebe5146cead164e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
