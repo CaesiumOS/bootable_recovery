@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "6efb4def_9698fff0",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-11-30T22:09:38Z",
+      "side": 1,
+      "message": "I am unsure about this though. I want init to use ensure_path_mounted_at for postinstall rc script (b/113182233, and see cppreopts.rc). Does it make sense for init to link to libotautil?",
+      "parentUuid": "faf275c1_7a559280",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 6
+      },
+      "revId": "677f34529b17b3c1c40b5d0e1595af0e6597818c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "068a5cb2_b7b1ce5a",
         "filename": "Android.bp",
         "patchSetId": 1
