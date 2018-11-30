@@ -179,6 +179,30 @@
     },
     {
       "key": {
+        "uuid": "02d2f685_0a9324bd",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-11-30T23:35:14Z",
+      "side": 1,
+      "message": "I talked to Tom, and we agreed that cppreopts should be done in native code. That way the native binary can link to libotautils. I can also move this to libfs_mgr if it makes sense there; but that will mean some changes to the logic inside roots.cpp too (e.g. it shouldn\u0027t keep a static fs_mgr instance).\n\nI think it is acceptable to keep it here. Mark / David?",
+      "parentUuid": "a913fe53_b0ee6d6a",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 6
+      },
+      "revId": "677f34529b17b3c1c40b5d0e1595af0e6597818c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "068a5cb2_b7b1ce5a",
         "filename": "Android.bp",
         "patchSetId": 1
