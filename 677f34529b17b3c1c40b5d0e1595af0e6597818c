@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d777364_ebbfef4e",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-30T22:06:29Z",
+      "side": 1,
+      "message": "default to \"recovery_defaults\"?",
+      "revId": "677f34529b17b3c1c40b5d0e1595af0e6597818c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c8ea57_dcddbd72",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-30T22:06:29Z",
+      "side": 1,
+      "message": "no dependency here?",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 19
+      },
+      "revId": "677f34529b17b3c1c40b5d0e1595af0e6597818c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62882d54_f5203f5f",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-30T22:06:29Z",
+      "side": 1,
+      "message": "How about moving roots.{cpp,h} into libotautil?",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 6
+      },
+      "revId": "677f34529b17b3c1c40b5d0e1595af0e6597818c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068a5cb2_b7b1ce5a",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-11-30T22:06:29Z",
+      "side": 1,
+      "message": "this can be removed",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 22
+      },
+      "revId": "677f34529b17b3c1c40b5d0e1595af0e6597818c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
