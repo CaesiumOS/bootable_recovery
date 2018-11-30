@@ -151,6 +151,7 @@ cc_defaults {
 
     static_libs: [
         "librecovery_fastboot",
+        "libroots",
         "libminui",
         "libverifier",
         "libotautil",
@@ -159,6 +160,36 @@ cc_defaults {
         "libhealthhalutils",
         "libvintf_recovery",
         "libvintf",
+    ],
+}
+
+cc_library_static {
+    name: "libroots",
+    recovery_available: true,
+
+
+    shared_libs: [
+        "libbase",
+        "libcrypto",
+        "libext4_utils",
+        "libfs_mgr",
+    ],
+
+    static_libs: [
+        "libotautil",
+        "libvintf",
+    ],
+
+    srcs: [
+        "roots.cpp",
+    ],
+
+    include_dirs: [
+        "system/vold",
+    ],
+
+    export_include_dirs: [
+        ".",
     ],
 }
 
@@ -176,7 +207,6 @@ cc_library_static {
         "fuse_sdcard_provider.cpp",
         "install.cpp",
         "recovery.cpp",
-        "roots.cpp",
     ],
 
     include_dirs: [
