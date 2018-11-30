@@ -42,13 +42,22 @@ cc_library_static {
                 "dirutil.cpp",
                 "mounts.cpp",
                 "parse_install_logs.cpp",
+                "roots.cpp",
                 "sysutil.cpp",
                 "thermalutil.cpp",
             ],
 
             shared_libs: [
+                "libbase",
+                "libcrypto",
                 "libcutils",
+                "libext4_utils",
+                "libfs_mgr",
                 "libselinux",
+            ],
+
+            include_dirs: [
+                "system/vold",
             ],
         },
     },

@@ -54,9 +54,9 @@
 #include "logging.h"
 #include "minadbd/minadbd.h"
 #include "otautil/paths.h"
+#include "otautil/roots.h"
 #include "otautil/sysutil.h"
 #include "recovery.h"
-#include "roots.h"
 #include "stub_ui.h"
 #include "ui.h"
 

@@ -49,10 +49,10 @@
 #include "common.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
+#include "otautil/roots.h"
 #include "otautil/sysutil.h"
 #include "otautil/thermalutil.h"
 #include "private/install.h"
-#include "roots.h"
 #include "ui.h"
 #include "verifier.h"
 
