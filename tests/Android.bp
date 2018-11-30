@@ -80,6 +80,7 @@ librecovery_static_libs = [
     "libotautil",
 
     "libhealthhalutils",
+    "liblp",
     "libvintf_recovery",
     "libvintf",
 

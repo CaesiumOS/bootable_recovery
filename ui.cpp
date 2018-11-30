@@ -38,8 +38,8 @@
 #include <android-base/strings.h>
 
 #include "minui/minui.h"
+#include "otautil/roots.h"
 #include "otautil/sysutil.h"
-#include "roots.h"
 
 using namespace std::chrono_literals;
 

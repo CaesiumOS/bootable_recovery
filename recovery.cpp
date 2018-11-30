@@ -63,8 +63,8 @@
 #include "otautil/dirutil.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
+#include "otautil/roots.h"
 #include "otautil/sysutil.h"
-#include "roots.h"
 #include "screen_ui.h"
 #include "ui.h"
 

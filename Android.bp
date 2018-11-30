@@ -176,11 +176,6 @@ cc_library_static {
         "fuse_sdcard_provider.cpp",
         "install.cpp",
         "recovery.cpp",
-        "roots.cpp",
-    ],
-
-    include_dirs: [
-        "system/vold",
     ],
 }
 
