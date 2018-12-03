@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40787db0_bede3a1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T22:30:17Z",
+      "side": 1,
+      "message": "functionalities",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "b8df86ff992affd4c4d4047467a210ece85b3067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f16cd95_4c3e762f",
+        "filename": "roots.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T22:30:17Z",
+      "side": 1,
+      "message": "notused",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "b8df86ff992affd4c4d4047467a210ece85b3067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6bb85d_166a33a2",
+        "filename": "roots.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T22:30:17Z",
+      "side": 1,
+      "message": "This feels like something that belongs with the other ensure functions ...",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 1
+      },
+      "revId": "b8df86ff992affd4c4d4047467a210ece85b3067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
