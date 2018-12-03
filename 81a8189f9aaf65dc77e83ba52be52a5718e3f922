@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fe18793_b6fe2ce2",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "ditto b/c fstab can read /proc/mounts",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 76
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8594e920_68eb24cb",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "std::unique_ptr\u003cfstab, decltype(\u0026fs_mgr_free_fstab)\u003e fstab(fs_mgr_read_fstab(\"/proc/mounts\"),\n                                                           fs_mgr_free_fstab);\nMountedVolume* mv \u003d fs_mgr_get_entry_for_mount_point(fstab, v-\u003emount_point);",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 73
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b7c3092_0ea47915",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "fs_mgr_do_format() with some minor adjustments (Add directory option)?\n\nWe have a (much simpler b/c only for some backing storage out of a dynamic partition) command setup sequence in fs_mgr/fs_mgr_overlayfs.cpp inside fs_mgr_overlayfs_setup_scratch() that could probably benefit from a (more generic?) version of fs_mgr_dor_format(). Alas scratch does _not_ have an fstab entry so probably not worth merging them if this was moved into fs_mgr library?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 62
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2132123f_3c6f158c",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "But not this ..., fs_mgr_do_format() does not wipe, so an fs_mgr_do_format with a directory option would follow at this point?",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 0
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93f519d1_30970447",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "probably the only real difference between fs_mgr_do_format\u0027s mke2fs command?",
+      "range": {
+        "startLine": 309,
+        "startChar": 28,
+        "endLine": 309,
+        "endChar": 32
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6e4027d_a9c35ce6",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "fs_mgr_do_format uses android_fork_execvp_ext() (logwrap) instead.",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 25
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "650b9fb1_8065121f",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "Another difference to fs_mgr_do_format, in part if directory is null, drops the -f \u003cdirectory\u003e and performs the command anyways.",
+      "range": {
+        "startLine": 331,
+        "startChar": 39,
+        "endLine": 331,
+        "endChar": 55
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66c0d1ae_09e1b180",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2018-12-03T16:55:11Z",
+      "side": 1,
+      "message": "fs_mgr_do_format() does not call sload.f2fs ...",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 3
+      },
+      "revId": "81a8189f9aaf65dc77e83ba52be52a5718e3f922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
