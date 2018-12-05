@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3bbe7f8_f649297d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2018-12-05T01:52:31Z",
+      "side": 1,
+      "message": "specify Merged-In to prevent this commit from being re-merged into internal tree.",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "54d268e73f509c4c134317406850fd7ad938facd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6999749_778be41d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2018-12-05T01:52:31Z",
+      "side": 1,
+      "message": "use git cherry-pick with -x option to indicate this is a cherry-picked commit.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "54d268e73f509c4c134317406850fd7ad938facd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
