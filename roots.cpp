@@ -191,7 +191,7 @@ int format_volume(const std::string& volume, const std::string& directory) {
   if (v->fs_type == "ext4") {
     static constexpr int kBlockSize = 4096;
     std::vector<std::string> mke2fs_args = {
-      "/system/bin/mke2fs", "-F", "-t", "ext4", "-b", std::to_string(kBlockSize),
+      "/system/bin/mke2fs", "-F", "-t", "ext4", "-b", std::to_string(kBlockSize), "-O", "verity",
     };
 
     int raid_stride = v->logical_blk_size / kBlockSize;
