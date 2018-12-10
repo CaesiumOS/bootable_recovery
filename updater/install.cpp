@@ -457,7 +457,7 @@ Value* FormatFn(const char* name, State* state, const std::vector<std::unique_pt
 
   if (fs_type == "ext4") {
     std::vector<std::string> mke2fs_args = {
-      "/system/bin/mke2fs", "-t", "ext4", "-b", "4096", location
+      "/system/bin/mke2fs", "-t", "ext4", "-b", "4096", location, "-O", "verity"
     };
     if (size != 0) {
       mke2fs_args.push_back(std::to_string(size / 4096LL));
