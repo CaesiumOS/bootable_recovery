@@ -28,6 +28,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.RecoverySystem;
 import android.os.ResultReceiver;
+import android.os.UpdateEngine;
 import android.util.Log;
 
 import com.example.android.systemupdatersample.PayloadSpec;
@@ -49,10 +50,10 @@ import java.util.Optional;
  * without downloading the whole package. And it constructs {@link PayloadSpec}.
  * All this work required to install streaming A/B updates.
  *
- * PrepareStreamingService runs on it's own thread. It will notify activity
+ * PrepareUpdateService runs on it's own thread. It will notify activity
  * using interface {@link UpdateResultCallback} when update is ready to install.
  */
-public class PrepareStreamingService extends IntentService {
+public class PrepareUpdateService extends IntentService {
 
     /**
      * UpdateResultCallback result codes.
@@ -60,8 +61,11 @@ public class PrepareStreamingService extends IntentService {
     public static final int RESULT_CODE_SUCCESS = 0;
     public static final int RESULT_CODE_ERROR = 1;
 
+    /** Starts {@link PrepareUpdateService}. */
+    public static PrepareUpdateServiceStarter DEFAULT_STARTER = PrepareUpdateService::startService;
+
     /**
-     * This interface is used to send results from {@link PrepareStreamingService} to
+     * This interface is used to send results from {@link PrepareUpdateService} to
      * {@code MainActivity}.
      */
     public interface UpdateResultCallback {
@@ -69,35 +73,35 @@ public class PrepareStreamingService extends IntentService {
         /**
          * Invoked when files are downloaded and payload spec is constructed.
          *
-         * @param resultCode result code, values are defined in {@link PrepareStreamingService}
+         * @param resultCode result code, values are defined in {@link PrepareUpdateService}
          * @param payloadSpec prepared payload spec for streaming update
          */
         void onReceiveResult(int resultCode, PayloadSpec payloadSpec);
     }
 
     /**
-     * Starts PrepareStreamingService.
+     * Starts PrepareUpdateService.
      *
      * @param context application context
      * @param config update config
      * @param resultCallback callback that will be called when the update is ready to be installed
      */
-    public static void startService(Context context,
+    private static void startService(Context context,
             UpdateConfig config,
             UpdateResultCallback resultCallback) {
-        Log.d(TAG, "Starting PrepareStreamingService");
+        Log.d(TAG, "Starting PrepareUpdateService");
         ResultReceiver receiver = new CallbackResultReceiver(new Handler(), resultCallback);
-        Intent intent = new Intent(context, PrepareStreamingService.class);
+        Intent intent = new Intent(context, PrepareUpdateService.class);
         intent.putExtra(EXTRA_PARAM_CONFIG, config);
         intent.putExtra(EXTRA_PARAM_RESULT_RECEIVER, receiver);
         context.startService(intent);
     }
 
-    public PrepareStreamingService() {
+    public PrepareUpdateService() {
         super(TAG);
     }
 
-    private static final String TAG = "PrepareStreamingService";
+    private static final String TAG = "PrepareUpdateService";
 
     /**
      * Extra params that will be sent from Activity to IntentService.
@@ -117,6 +121,7 @@ public class PrepareStreamingService extends IntentService {
             );
 
     private final PayloadSpecs mPayloadSpecs = new PayloadSpecs();
+    private final UpdateEngine mUpdateEngine = new UpdateEngine();
 
     @Override
     protected void onHandleIntent(Intent intent) {
@@ -134,6 +139,7 @@ public class PrepareStreamingService extends IntentService {
     }
 
     /**
+     * 0. Verifies payload metadata before downloading whole update package.
      * 1. Downloads files for streaming updates.
      * 2. Makes sure required files are present.
      * 3. Checks OTA package compatibility with the device.
@@ -141,6 +147,10 @@ public class PrepareStreamingService extends IntentService {
      */
     private PayloadSpec execute(UpdateConfig config)
             throws IOException, PreparationFailedException {
+
+        if (config.getInstallType() == UpdateConfig.AB_INSTALL_TYPE_NON_STREAMING) {
+            return mPayloadSpecs.forNonStreaming(config.getUpdatePackageFile());
+        }
 
         downloadPreStreamingFiles(config, OTA_PACKAGE_DIR);
 
@@ -212,7 +222,7 @@ public class PrepareStreamingService extends IntentService {
     }
 
     /**
-     * Used by {@link PrepareStreamingService} to pass {@link PayloadSpec}
+     * Used by {@link PrepareUpdateService} to pass {@link PayloadSpec}
      * to {@link UpdateResultCallback#onReceiveResult}.
      */
     private static class CallbackResultReceiver extends ResultReceiver {
