@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dd9fc77_eacf5bef",
+        "filename": "updater_sample/tests/src/com/example/android/systemupdatersample/UpdateManagerTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1286860
+      },
+      "writtenOn": "2018-12-14T17:43:43Z",
+      "side": 1,
+      "message": "I thought you were gonna remove the PrepareUpdateServiceStarter interface and just test the callback directly ?",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 73
+      },
+      "revId": "1517e7e8d4ac0f09e5f5e26a7803cee64912f104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
