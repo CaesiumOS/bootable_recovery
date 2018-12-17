@@ -46,8 +46,8 @@ static PixelFormat pixel_format = PixelFormat::UNKNOWN;
 
 static bool outside(int x, int y) {
   auto swapped = (rotation == GRRotation::LEFT || rotation == GRRotation::RIGHT);
-  return x < 0 || x >= (swapped ? gr_draw->height : gr_draw->width) || y < 0 ||
-         y >= (swapped ? gr_draw->width : gr_draw->height);
+  return x < 0 || static_cast<size_t>(x) >= (swapped ? gr_draw->height : gr_draw->width) || y < 0 ||
+         static_cast<size_t>(y) >= (swapped ? gr_draw->width : gr_draw->height);
 }
 
 const GRFont* gr_sys_font() {
