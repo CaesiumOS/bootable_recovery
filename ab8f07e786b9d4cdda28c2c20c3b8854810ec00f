@@ -46,6 +46,30 @@
       "revId": "ab8f07e786b9d4cdda28c2c20c3b8854810ec00f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ca49e5_e4375222",
+        "filename": "roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-18T23:23:35Z",
+      "side": 1,
+      "message": "Hey Tao, I think about this more, and I think it is best to keep the C-style string variants of these functions, because they handle nullptr correctly. std::string constructor does not take nullptr (it\u0027s UB). See new PS.",
+      "parentUuid": "ffde7bd5_ca0898ee",
+      "range": {
+        "startLine": 263,
+        "startChar": 31,
+        "endLine": 263,
+        "endChar": 38
+      },
+      "revId": "ab8f07e786b9d4cdda28c2c20c3b8854810ec00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
