@@ -52,6 +52,24 @@
       "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd3d9745_784f8c87",
+        "filename": "roots.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-18T23:51:09Z",
+      "side": 1,
+      "message": "eh. I still think it is too much in one topic. Will defer this.",
+      "parentUuid": "00eeeced_2a3bc42c",
+      "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
