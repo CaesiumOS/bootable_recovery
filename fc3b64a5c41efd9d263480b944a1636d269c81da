@@ -34,6 +34,24 @@
       "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00eeeced_2a3bc42c",
+        "filename": "roots.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-18T23:49:18Z",
+      "side": 1,
+      "message": "Actually, I\u0027ll just fix all of them.",
+      "parentUuid": "fa470a13_8461b40e",
+      "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
