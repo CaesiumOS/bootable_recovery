@@ -16,6 +16,24 @@
       "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa470a13_8461b40e",
+        "filename": "roots.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-18T23:41:01Z",
+      "side": 1,
+      "message": "Will do (in CL:853773)\n\nOthers have more references; I\u0027ll consider cleaning them up in follow-up.",
+      "parentUuid": "90bb1f7e_b57097fb",
+      "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
