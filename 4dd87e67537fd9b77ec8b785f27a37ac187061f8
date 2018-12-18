@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c01a393_44fc9bf2",
+        "filename": "roots.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-12-18T23:27:19Z",
+      "side": 1,
+      "message": "How many users of these do we have?  Can they be converted to not use \u0027nullptr\u0027 anywhere?\n\nCould we change the return value to bool as well, like we did in the fs_mgr changes?",
+      "revId": "4dd87e67537fd9b77ec8b785f27a37ac187061f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
