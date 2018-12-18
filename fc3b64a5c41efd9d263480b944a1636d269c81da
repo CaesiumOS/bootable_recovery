@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90bb1f7e_b57097fb",
+        "filename": "roots.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2018-12-18T23:30:26Z",
+      "side": 1,
+      "message": "I only see two callers of this in cs/.  Maybe better to make it return bool and take std::string\u0026 like the new function in fs_mgr?\n\nSame for the others?",
+      "revId": "fc3b64a5c41efd9d263480b944a1636d269c81da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
