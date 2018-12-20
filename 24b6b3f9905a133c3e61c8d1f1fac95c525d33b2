@@ -70,6 +70,30 @@
       "revId": "24b6b3f9905a133c3e61c8d1f1fac95c525d33b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa00fce_63820c6d",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T22:13:38Z",
+      "side": 1,
+      "message": "I just submitted https://android-review.googlesource.com/c/platform/bootable/recovery/+/856589 to get rid of the hard-coded index. Please sync up and rebase this CL.",
+      "parentUuid": "6f15b48a_07a132dc",
+      "range": {
+        "startLine": 463,
+        "startChar": 17,
+        "endLine": 463,
+        "endChar": 20
+      },
+      "revId": "24b6b3f9905a133c3e61c8d1f1fac95c525d33b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
