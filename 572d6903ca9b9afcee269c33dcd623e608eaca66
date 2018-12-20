@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "ab5b4a2a_bfa8ef33",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-12-20T20:12:59Z",
+      "side": 1,
+      "message": "just builder_",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fad317d3_3c1149ae",
         "filename": "updater/dynamic_partitions.cpp",
         "patchSetId": 1
@@ -87,6 +110,29 @@
         "startChar": 9,
         "endLine": 62,
         "endChar": 14
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505626e3_ca3dbc76",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-12-20T20:12:59Z",
+      "side": 1,
+      "message": "It\u0027s a weird behavior. If you just create this class and do nothing, the program will abort...",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 31
       },
       "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -133,6 +179,29 @@
         "startChar": 2,
         "endLine": 101,
         "endChar": 7
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b78872e3_11cc822f",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2018-12-20T20:12:59Z",
+      "side": 1,
+      "message": "you can print the size here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 27,
+        "endLine": 171,
+        "endChar": 31
       },
       "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
