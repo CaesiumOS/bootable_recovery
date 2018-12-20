@@ -22,6 +22,30 @@
       "revId": "3d69f0df961b8a79d247ca91dc272c60e504b538",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1680b6_c60b8196",
+        "filename": "updater/install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T19:19:40Z",
+      "side": 1,
+      "message": "tune2fs_args has one extra arg of nullptr, which needs to be excluded.\n\n(It seems to be a bug in the old code where we were passing argc \u003d\u003d argv.size(). Because we should ensure argv[argc] \u003d\u003d nullptr.)",
+      "parentUuid": "3078352c_d9d9d72c",
+      "range": {
+        "startLine": 905,
+        "startChar": 52,
+        "endLine": 905,
+        "endChar": 56
+      },
+      "revId": "3d69f0df961b8a79d247ca91dc272c60e504b538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
