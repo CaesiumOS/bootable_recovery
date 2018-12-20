@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4a2d988_841350c1",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "nit: \u003calgorithm\u003e, \u003citerator\u003e, \u003cmemory\u003e, \u003ctype_traits\u003e, \u003cvector\u003e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7cd0814_343f79d2",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "nit: Failed",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14569f7f_dbd67e43",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "const (and the bool() below)",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad317d3_3c1149ae",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "nit: we\u0027re using the google style (https://google.github.io/styleguide/cppguide.html) in recovery. Member function names should be capitalized, unless it\u0027s a getter/setter.",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697bbe8a_2bc9ceff",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "nit: declare member variables after member functions",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17678304_4ae19f47",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "nit: CHECK_EQ will dump the values for free",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864977da_136b8891",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-20T17:14:56Z",
+      "side": 1,
+      "message": "This should be an \u0027else if\u0027?",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 4
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
