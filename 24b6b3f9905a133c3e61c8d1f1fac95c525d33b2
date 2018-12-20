@@ -22,6 +22,30 @@
       "revId": "24b6b3f9905a133c3e61c8d1f1fac95c525d33b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f906854_3f1f647d",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1336427
+      },
+      "writtenOn": "2018-12-20T08:28:56Z",
+      "side": 1,
+      "message": "Thanks for your suggestion! I missed the hard code to get the value.\nI will change the order of new flag.",
+      "parentUuid": "16a6885a_7c68a4b2",
+      "range": {
+        "startLine": 463,
+        "startChar": 17,
+        "endLine": 463,
+        "endChar": 20
+      },
+      "revId": "24b6b3f9905a133c3e61c8d1f1fac95c525d33b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
