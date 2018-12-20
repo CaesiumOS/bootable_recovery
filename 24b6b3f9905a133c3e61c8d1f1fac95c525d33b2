@@ -46,6 +46,30 @@
       "revId": "24b6b3f9905a133c3e61c8d1f1fac95c525d33b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f15b48a_07a132dc",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2018-12-20T17:16:02Z",
+      "side": 1,
+      "message": "This still needs to be fix (it\u0027s now 8th).  How about rewriting with std::vector\u003cchar*\u003e to make this cleaner?  Something like this:\n\nstd::vector\u003cchar*\u003e mke2fs_argv \u003d { \"/system/bin/mke2fs\", ..., \"-O\", \"verity\", localtion.c_str() };\n...\nif (size !\u003d 0) {\n  ...\n  mke2fs_argv.push_back(size_str.c_str());\n}\nmke2fs_argv.push_back(nullptr);\n\nexec_cmd(mke2fs_argv[0], mke2fs_argv.data());",
+      "parentUuid": "2f906854_3f1f647d",
+      "range": {
+        "startLine": 463,
+        "startChar": 17,
+        "endLine": 463,
+        "endChar": 20
+      },
+      "revId": "24b6b3f9905a133c3e61c8d1f1fac95c525d33b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
