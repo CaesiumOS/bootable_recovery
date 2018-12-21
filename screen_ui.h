@@ -90,7 +90,7 @@ class Menu {
   // Displays the menu headers on the screen at offset x, y
   virtual int DrawHeader(int x, int y) const = 0;
   // Iterates over the menu items and displays each of them at offset x, y.
-  virtual int DrawItems(int x, int y, int screen_width, bool long_press) const = 0;
+  virtual int DrawItems(int x, int y, int screen_width, bool long_press, bool rtl_locale) const = 0;
 
  protected:
   Menu(size_t initial_selection, const DrawInterface& draw_func);
@@ -111,7 +111,7 @@ class TextMenu : public Menu {
 
   int Select(int sel) override;
   int DrawHeader(int x, int y) const override;
-  int DrawItems(int x, int y, int screen_width, bool long_press) const override;
+  int DrawItems(int x, int y, int screen_width, bool long_press, bool rtl_locale) const override;
 
   bool scrollable() const {
     return scrollable_;
@@ -172,7 +172,7 @@ class GraphicMenu : public Menu {
 
   int Select(int sel) override;
   int DrawHeader(int x, int y) const override;
-  int DrawItems(int x, int y, int screen_width, bool long_press) const override;
+  int DrawItems(int x, int y, int screen_width, bool long_press, bool rtl_locale) const override;
 
   // Checks if all the header and items are valid GRSurface's; and that they can fit in the area
   // defined by |max_width| and |max_height|.

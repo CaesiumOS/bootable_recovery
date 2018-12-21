@@ -167,7 +167,8 @@ int TextMenu::DrawHeader(int x, int y) const {
   return offset;
 }
 
-int TextMenu::DrawItems(int x, int y, int screen_width, bool long_press) const {
+int TextMenu::DrawItems(int x, int y, int screen_width, bool long_press,
+                        bool /* rtl_locale */) const {
   int offset = 0;
 
   draw_funcs_.SetColor(UIElement::MENU);
@@ -230,7 +231,7 @@ int GraphicMenu::DrawHeader(int x, int y) const {
   return graphic_headers_->height;
 }
 
-int GraphicMenu::DrawItems(int x, int y, int screen_width, bool long_press) const {
+int GraphicMenu::DrawItems(int x, int y, int screen_width, bool long_press, bool rtl_locale) const {
   int offset = 0;
 
   draw_funcs_.SetColor(UIElement::MENU);
@@ -247,7 +248,9 @@ int GraphicMenu::DrawItems(int x, int y, int screen_width, bool long_press) cons
       // Bold white text for the selected item.
       draw_funcs_.SetColor(UIElement::MENU_SEL_FG);
     }
-    draw_funcs_.DrawTextIcon(x, y + offset, item.get());
+    // Align the text to the right for rtl locales.
+    int x_offset = rtl_locale ? screen_width - x - item->width : x;
+    draw_funcs_.DrawTextIcon(x_offset, y + offset, item.get());
     offset += item->height;
 
     draw_funcs_.SetColor(UIElement::MENU);
@@ -713,7 +716,7 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
     y += DrawTextLines(x, y, help_message);
 
     y += menu_->DrawHeader(x, y);
-    y += menu_->DrawItems(x, y, ScreenWidth(), IsLongPress());
+    y += menu_->DrawItems(x, y, ScreenWidth(), IsLongPress(), rtl_locale_);
   }
 
   // Display from the bottom up, until we hit the top of the screen, the bottom of the menu, or
