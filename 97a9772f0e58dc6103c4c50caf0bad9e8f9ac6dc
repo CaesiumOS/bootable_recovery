@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5b5422_6db3d2b9",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2018-12-26T19:46:14Z",
+      "side": 1,
+      "message": "Could you help me understand the exact path of hitting the issue?\n\ncache_temp_source should only be created while updating with applypatch (e.g. patching an entire partition, say p1), which means it\u0027s not using BBOTA for that partition. So while calling this BBOTA on another partition (say p2), that should happen either before or after updating p1.\n- If p1 has been updated before getting to p2, cache_temp_source should have been deleted?\n- If p1 is half-way done, with p2 already updated. When resuming, it should have skipped this CreateStash() due to https://android-review.googlesource.com/c/platform/bootable/recovery/+/858331/2/updater/blockimg.cpp#1676?",
+      "revId": "97a9772f0e58dc6103c4c50caf0bad9e8f9ac6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
