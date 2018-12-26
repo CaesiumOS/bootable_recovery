@@ -888,7 +888,7 @@ static int CreateStash(State* state, size_t maxblocks, const std::string& base) 
       return -1;
     }
 
-    if (!CheckAndFreeSpaceOnCache(max_stash_size)) {
+    if (!is_retry && !CheckAndFreeSpaceOnCache(max_stash_size)) {
       ErrorAbort(state, kStashCreationFailure, "not enough space for stash (%zu needed)",
                  max_stash_size);
       return -1;
@@ -920,7 +920,7 @@ static int CreateStash(State* state, size_t maxblocks, const std::string& base) 
 
   if (max_stash_size > existing) {
     size_t needed = max_stash_size - existing;
-    if (!CheckAndFreeSpaceOnCache(needed)) {
+    if (!is_retry && !CheckAndFreeSpaceOnCache(needed)) {
       ErrorAbort(state, kStashCreationFailure, "not enough space for stash (%zu more needed)",
                  needed);
       return -1;
