@@ -16,6 +16,24 @@
       "revId": "97a9772f0e58dc6103c4c50caf0bad9e8f9ac6dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11916603_a327cd2e",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1180253
+      },
+      "writtenOn": "2018-12-27T10:21:03Z",
+      "side": 1,
+      "message": "I reviewd lasted code on master，this problem can be avoided by having the partition update identifier maker. This problem was reported by O which haven\u0027t added the feature yet. I\u0027ll porting it asap. Thanks a lot for your reply.",
+      "parentUuid": "9f5b5422_6db3d2b9",
+      "revId": "97a9772f0e58dc6103c4c50caf0bad9e8f9ac6dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
