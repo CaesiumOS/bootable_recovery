@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0f77482_cdd20e52",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a2d988_841350c1",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7cd0814_343f79d2",
         "filename": "updater/dynamic_partitions.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a839ef_eb09f654",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7cd0814_343f79d2",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c3624c38_eaeedef0",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14569f7f_dbd67e43",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab5b4a2a_bfa8ef33",
         "filename": "updater/dynamic_partitions.cpp",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a55aacc9_1fa9f3f2",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5b4a2a_bfa8ef33",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5ea7e980_520ba3a8",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad317d3_3c1149ae",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "505626e3_ca3dbc76",
         "filename": "updater/dynamic_partitions.cpp",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77949f8a_230ef0b1",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Good point. Let me remove this.",
+      "parentUuid": "505626e3_ca3dbc76",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "361423c5_05da2ebe",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697bbe8a_2bc9ceff",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17678304_4ae19f47",
         "filename": "updater/dynamic_partitions.cpp",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "850085bf_1dfcb32d",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17678304_4ae19f47",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b78872e3_11cc822f",
         "filename": "updater/dynamic_partitions.cpp",
         "patchSetId": 1
@@ -197,6 +389,30 @@
       "writtenOn": "2018-12-20T20:12:59Z",
       "side": 1,
       "message": "you can print the size here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 27,
+        "endLine": 171,
+        "endChar": 31
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f31dcd_b0c5c5ae",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "What do you mean? By logging?",
+      "parentUuid": "b78872e3_11cc822f",
       "range": {
         "startLine": 171,
         "startChar": 27,
@@ -229,6 +445,30 @@
       "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21cd9ae2_f2e803d3",
+        "filename": "updater/dynamic_partitions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-12-29T01:32:17Z",
+      "side": 1,
+      "message": "No; L255 reassigns the variable \"group\".\n\nAnyway, I simplified the logic by separating add_partition_group and resize_partition_group. See new patchset.",
+      "parentUuid": "864977da_136b8891",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 4
+      },
+      "revId": "572d6903ca9b9afcee269c33dcd623e608eaca66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
