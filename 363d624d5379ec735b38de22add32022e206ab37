@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "553e80d2_097cb4d3",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-01-04T23:54:38Z",
+      "side": 1,
+      "message": "in theory, this could overflow on ILP32 (e.g. discarding a \u003e4GiB range). cast to off64_t or uint64_t?",
+      "range": {
+        "startLine": 1456,
+        "startChar": 6,
+        "endLine": 1456,
+        "endChar": 46
+      },
+      "revId": "363d624d5379ec735b38de22add32022e206ab37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
