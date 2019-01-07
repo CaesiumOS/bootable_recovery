@@ -46,6 +46,30 @@
       "revId": "363d624d5379ec735b38de22add32022e206ab37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342c884f_d0d89baa",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-01-07T18:25:08Z",
+      "side": 1,
+      "message": "Ah thanks, I didn\u0027t notice those occurrences. Since android::base::{ReadFully,WriteFully} take size_t, looks like there\u0027re more works. Filed b/122461124 to clean them up.",
+      "parentUuid": "cbb5c09f_32514a55",
+      "range": {
+        "startLine": 1456,
+        "startChar": 6,
+        "endLine": 1456,
+        "endChar": 46
+      },
+      "revId": "363d624d5379ec735b38de22add32022e206ab37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
