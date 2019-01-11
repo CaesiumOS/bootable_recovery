@@ -16,6 +16,24 @@
       "revId": "ac712aaae6582cc70fbccbd060ea7aaf57cd43fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b1c05f_5f3f2d96",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-01-11T23:12:45Z",
+      "side": 1,
+      "message": "Tao, see new patchset. I use the name of the partition of the dm-target as the sha1sum.\n\nDavid, FYI.",
+      "parentUuid": "b668f74e_7cd8ceb3",
+      "revId": "ac712aaae6582cc70fbccbd060ea7aaf57cd43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
