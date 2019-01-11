@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b668f74e_7cd8ceb3",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-01-11T22:14:05Z",
+      "side": 1,
+      "message": "This isn\u0027t accurate enough now that the blockdev name can be from device mapper.",
+      "revId": "ac712aaae6582cc70fbccbd060ea7aaf57cd43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
