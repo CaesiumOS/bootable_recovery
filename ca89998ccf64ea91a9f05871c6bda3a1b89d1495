@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d469f837_3a103db0",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-01-11T22:28:09Z",
+      "side": 1,
+      "message": "nit: drop this",
+      "range": {
+        "startLine": 890,
+        "startChar": 35,
+        "endLine": 890,
+        "endChar": 43
+      },
+      "revId": "ca89998ccf64ea91a9f05871c6bda3a1b89d1495",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
