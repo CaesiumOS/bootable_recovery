@@ -22,6 +22,30 @@
       "revId": "3ae24e8cee9f9bb6d327dd6fce7855553835b2e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733f229d_03105f93",
+        "filename": "updater/include/private/utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-01-14T22:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e1db89c_325658ff",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "3ae24e8cee9f9bb6d327dd6fce7855553835b2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
