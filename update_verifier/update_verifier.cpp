@@ -57,6 +57,7 @@
 #include <android-base/unique_fd.h>
 #include <android/hardware/boot/1.0/IBootControl.h>
 #include <cutils/android_reboot.h>
+#include <logwrap/logwrap.h>
 
 #include "care_map.pb.h"
 
@@ -320,6 +321,23 @@ void UpdateVerifier::set_property_reader(
   property_reader_ = property_reader;
 }
 
+static bool call_vdc_ret(const std::vector<std::string>& args, int* ret) {
+  std::vector<char const*> argv;
+  argv.emplace_back("/system/bin/vdc");
+  for (auto& arg : args) {
+    argv.emplace_back(arg.c_str());
+  }
+  LOG(INFO) << "Calling: " << android::base::Join(argv, ' ');
+  int err = android_fork_execvp(argv.size(), const_cast<char**>(argv.data()), ret, false, true);
+  if (err != 0) {
+    LOG(ERROR) << "vdc call failed with error code: " << err;
+    return false;
+  }
+  LOG(DEBUG) << "vdc finished successfully";
+  *ret = WEXITSTATUS(*ret);
+  return true;
+}
+
 static int reboot_device() {
   if (android_reboot(ANDROID_RB_RESTART2, 0, nullptr) == -1) {
     LOG(ERROR) << "Failed to reboot.";
@@ -375,14 +393,19 @@ int update_verifier(int argc, char** argv) {
         return reboot_device();
       }
     }
-
-    CommandResult cr;
-    module->markBootSuccessful([&cr](CommandResult result) { cr = result; });
-    if (!cr.success) {
-      LOG(ERROR) << "Error marking booted successfully: " << cr.errMsg;
-      return reboot_device();
+    int supports_checkpoint = 0;
+    call_vdc_ret({ "checkpoint", "supportsCheckpoint" }, &supports_checkpoint);
+    if (supports_checkpoint == 0) {
+      CommandResult cr;
+      module->markBootSuccessful([&cr](CommandResult result) { cr = result; });
+      if (!cr.success) {
+        LOG(ERROR) << "Error marking booted successfully: " << cr.errMsg;
+        return reboot_device();
+      }
+      LOG(INFO) << "Marked slot " << current_slot << " as booted successfully.";
+    } else {
+      LOG(INFO) << "Deferred marking slot " << current_slot << " as booted successfully.";
     }
-    LOG(INFO) << "Marked slot " << current_slot << " as booted successfully.";
   }
 
   LOG(INFO) << "Leaving update_verifier.";
