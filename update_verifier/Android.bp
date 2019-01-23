@@ -48,6 +48,7 @@ cc_library_static {
         "android.hardware.boot@1.0",
         "libbase",
         "libcutils",
+        "liblogwrap",
     ],
 
     proto: {
@@ -79,6 +80,7 @@ cc_binary {
         "libhardware",
         "libhidlbase",
         "liblog",
+        "liblogwrap",
         "libprotobuf-cpp-lite",
         "libutils",
     ],
