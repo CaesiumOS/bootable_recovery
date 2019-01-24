@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "032fd15c_601970da",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-01-24T02:08:55Z",
+      "side": 1,
+      "message": "0\nAlso may need selinux change",
+      "range": {
+        "startLine": 398,
+        "startChar": 31,
+        "endLine": 398,
+        "endChar": 32
+      },
+      "revId": "9ad7da3530a6b01725c98afaec6c628832b9f934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
