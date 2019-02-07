@@ -22,6 +22,30 @@
       "revId": "abccbb5ccb8cd436f23dd6a7e27046aa5d240c6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea5d15b_07ed444a",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-07T20:46:39Z",
+      "side": 1,
+      "message": "frameworks/native/libs/binder/IServiceManager.cpp getService\n\neffectively does this same thing, but :(",
+      "parentUuid": "f5f494b8_643e4bf6",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "abccbb5ccb8cd436f23dd6a7e27046aa5d240c6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
