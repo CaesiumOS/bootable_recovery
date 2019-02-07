@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "410673b5_93ffa0f8",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-07T23:10:58Z",
+      "side": 1,
+      "message": "Is it possible to avoid duplicating this block (have a centralized place in the codebase for generic code to mark success)?",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 5
+      },
+      "revId": "15f22bddfbf62be9861d88e1a9b882f9eea7ef28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
