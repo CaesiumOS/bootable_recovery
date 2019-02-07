@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5f494b8_643e4bf6",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-02-07T16:32:39Z",
+      "side": 1,
+      "message": "+smoreland: isn\u0027t there a better way to do this? or at least a canonical place to get this functionality so that when there is a better way, callers get switched over for free?",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "abccbb5ccb8cd436f23dd6a7e27046aa5d240c6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
