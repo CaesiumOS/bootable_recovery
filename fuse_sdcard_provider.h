@@ -17,6 +17,16 @@
 #ifndef __FUSE_SDCARD_PROVIDER_H
 #define __FUSE_SDCARD_PROVIDER_H
 
-bool start_sdcard_fuse(const char* path);
+#include <string>
+
+#include "fuse_sideload.h"
+
+bool start_sdcard_fuse(const std::string& path,
+                       const std::string& mount_point = FUSE_SIDELOAD_HOST_MOUNTPOINT);
+
+int StartFuseAndInstallPackage(
+    const std::string& file_path, const std::string& mount_point, int time_out,
+    const std::function<bool(const std::string&, const std::string&)>& fuse_starter,
+    const std::function<int(const std::string&)>& install_function);
 
 #endif
