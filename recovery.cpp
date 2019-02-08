@@ -666,77 +666,72 @@ static void run_graphics_test() {
 #define SDCARD_INSTALL_TIMEOUT 10
 
 static int apply_from_sdcard(Device* device, bool* wipe_cache) {
-    modified_flash = true;
+  modified_flash = true;
 
-    if (ensure_path_mounted(SDCARD_ROOT) != 0) {
-        ui->Print("\n-- Couldn't mount %s.\n", SDCARD_ROOT);
-        return INSTALL_ERROR;
-    }
+  if (ensure_path_mounted(SDCARD_ROOT) != 0) {
+    ui->Print("\n-- Couldn't mount %s.\n", SDCARD_ROOT);
+    return INSTALL_ERROR;
+  }
 
-    std::string path = browse_directory(SDCARD_ROOT, device);
-    if (path.empty()) {
-        ui->Print("\n-- No package file selected.\n");
-        ensure_path_unmounted(SDCARD_ROOT);
-        return INSTALL_ERROR;
-    }
-
-    ui->Print("\n-- Install %s ...\n", path.c_str());
-    set_sdcard_update_bootloader_message();
-
-    // We used to use fuse in a thread as opposed to a process. Since accessing
-    // through fuse involves going from kernel to userspace to kernel, it leads
-    // to deadlock when a page fault occurs. (Bug: 26313124)
-    pid_t child;
-    if ((child = fork()) == 0) {
-        bool status = start_sdcard_fuse(path.c_str());
-
-        _exit(status ? EXIT_SUCCESS : EXIT_FAILURE);
-    }
-
-    // FUSE_SIDELOAD_HOST_PATHNAME will start to exist once the fuse in child
-    // process is ready.
-    int result = INSTALL_ERROR;
-    int status;
-    bool waited = false;
-    for (int i = 0; i < SDCARD_INSTALL_TIMEOUT; ++i) {
-        if (waitpid(child, &status, WNOHANG) == -1) {
-            result = INSTALL_ERROR;
-            waited = true;
-            break;
-        }
-
-        struct stat sb;
-        if (stat(FUSE_SIDELOAD_HOST_PATHNAME, &sb) == -1) {
-            if (errno == ENOENT && i < SDCARD_INSTALL_TIMEOUT-1) {
-                sleep(1);
-                continue;
-            } else {
-                LOG(ERROR) << "Timed out waiting for the fuse-provided package.";
-                result = INSTALL_ERROR;
-                kill(child, SIGKILL);
-                break;
-            }
-        }
-
-        result = install_package(FUSE_SIDELOAD_HOST_PATHNAME, wipe_cache, false, 0 /*retry_count*/);
-        break;
-    }
-
-    if (!waited) {
-        // Calling stat() on this magic filename signals the fuse
-        // filesystem to shut down.
-        struct stat sb;
-        stat(FUSE_SIDELOAD_HOST_EXIT_PATHNAME, &sb);
-
-        waitpid(child, &status, 0);
-    }
-
-    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
-        LOG(ERROR) << "Error exit from the fuse process: " << WEXITSTATUS(status);
-    }
-
+  std::string path = browse_directory(SDCARD_ROOT, device);
+  if (path.empty()) {
+    ui->Print("\n-- No package file selected.\n");
     ensure_path_unmounted(SDCARD_ROOT);
-    return result;
+    return INSTALL_ERROR;
+  }
+
+  ui->Print("\n-- Install %s ...\n", path.c_str());
+  set_sdcard_update_bootloader_message();
+
+  auto install_package_wrapper = [&wipe_cache](const std::string& /* mount_point */) {
+    return install_package(FUSE_SIDELOAD_HOST_PATHNAME, wipe_cache, false, 0 /*retry_count*/);
+  };
+
+  int result =
+      StartFuseAndInstallPackage(path, FUSE_SIDELOAD_HOST_MOUNTPOINT, SDCARD_INSTALL_TIMEOUT,
+                                 start_sdcard_fuse, install_package_wrapper);
+
+  ensure_path_unmounted(SDCARD_ROOT);
+  return result;
+}
+
+static int apply_local_file() {
+  std::string path = "/tmp/test_package.zip";
+
+  ui->Print("\n-- Install %s ...\n", path.c_str());
+
+  auto read_zip_file = [](const std::string & /* mount_point*/) -> int {
+    ZipArchiveHandle handle;
+    int err = OpenArchive(FUSE_SIDELOAD_HOST_PATHNAME, &handle);
+    if (err != 0) {
+      LOG(ERROR) << "Failed to open " << FUSE_SIDELOAD_HOST_PATHNAME;
+      return INSTALL_ERROR;
+    }
+
+    LOG(ERROR) << "Reading contents from " << FUSE_SIDELOAD_HOST_PATHNAME;
+    void* cookie;
+    err = StartIteration(handle, &cookie, nullptr, nullptr);
+    if (err != 0) {
+      LOG(ERROR) << "Failed to start iteration";
+      return INSTALL_ERROR;
+    }
+
+    std::unique_ptr<void, decltype(&EndIteration)> guard(cookie, EndIteration);
+    ZipEntry zip_entry;
+    ZipString entry_name;
+    while (Next(cookie, &zip_entry, &entry_name) == 0) {
+      std::string name(entry_name.name, entry_name.name + entry_name.name_length);
+      LOG(ERROR) << "Reading zip entry " << name;
+    }
+
+    return INSTALL_SUCCESS;
+  };
+
+  int result = StartFuseAndInstallPackage(path, "/sideload", SDCARD_INSTALL_TIMEOUT,
+                                          start_sdcard_fuse, read_zip_file);
+
+  LOG(ERROR) << "result: " << result;
+  return result;
 }
 
 // Returns REBOOT, SHUTDOWN, or REBOOT_BOOTLOADER. Returning NO_ACTION means to take the default,
@@ -832,10 +827,11 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         break;
 
       case Device::RUN_GRAPHICS_TEST:
-        run_graphics_test();
+        apply_local_file();
         break;
 
       case Device::RUN_LOCALE_TEST: {
+        run_graphics_test();
         ScreenRecoveryUI* screen_ui = static_cast<ScreenRecoveryUI*>(ui);
         screen_ui->CheckBackgroundTextImages();
         break;
