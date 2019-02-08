@@ -46,6 +46,30 @@
       "revId": "15f22bddfbf62be9861d88e1a9b882f9eea7ef28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9f065b_d2feb1f4",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1045980
+      },
+      "writtenOn": "2019-02-08T00:37:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe0ca48d_475f739d",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 5
+      },
+      "revId": "15f22bddfbf62be9861d88e1a9b882f9eea7ef28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
