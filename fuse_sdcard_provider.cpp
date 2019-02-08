@@ -23,11 +23,14 @@
 #include <string.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #include <functional>
 
 #include <android-base/file.h>
+#include <android-base/logging.h>
 
 #include "fuse_sideload.h"
 
@@ -54,17 +57,17 @@ static int read_block_file(const file_data& fd, uint32_t block, uint8_t* buffer,
   return 0;
 }
 
-bool start_sdcard_fuse(const char* path) {
+bool start_sdcard_fuse(const std::string& path, const std::string& mount_point) {
   struct stat sb;
-  if (stat(path, &sb) == -1) {
-    fprintf(stderr, "failed to stat %s: %s\n", path, strerror(errno));
+  if (stat(path.c_str(), &sb) == -1) {
+    fprintf(stderr, "failed to stat %s: %s\n", path.c_str(), strerror(errno));
     return false;
   }
 
   file_data fd;
-  fd.fd = open(path, O_RDONLY);
+  fd.fd = open(path.c_str(), O_RDONLY);
   if (fd.fd == -1) {
-    fprintf(stderr, "failed to open %s: %s\n", path, strerror(errno));
+    fprintf(stderr, "failed to open %s: %s\n", path.c_str(), strerror(errno));
     return false;
   }
   fd.file_size = sb.st_size;
@@ -79,5 +82,67 @@ bool start_sdcard_fuse(const char* path) {
   // that our open file continues to work but new references see it as unmounted.
   umount2("/sdcard", MNT_DETACH);
 
-  return run_fuse_sideload(vtab, fd.file_size, fd.block_size) == 0;
+  return run_fuse_sideload(vtab, fd.file_size, fd.block_size, mount_point.c_str()) == 0;
+}
+
+bool StartFuseAndHandleCallBack(
+    const std::string& file_path, const std::string& mount_point, int time_out,
+    const std::function<bool(const std::string&, const std::string&)>& fuse_starter,
+    const std::function<bool(const std::string&)>& fuse_call_back) {
+  // We used to use fuse in a thread as opposed to a process. Since accessing
+  // through fuse involves going from kernel to userspace to kernel, it leads
+  // to deadlock when a page fault occurs. (Bug: 26313124)
+  pid_t child;
+  if ((child = fork()) == 0) {
+    bool status = fuse_starter(file_path, mount_point);
+
+    _exit(status ? EXIT_SUCCESS : EXIT_FAILURE);
+  }
+
+  int status;
+  auto tear_down = [child, &status, &mount_point](bool waited) {
+    if (!waited) {
+      // Calling stat() on this magic filename signals the fuse
+      // filesystem to shut down.
+      std::string exit_pathname = mount_point + "/" + FUSE_SIDELOAD_HOST_EXIT_FLAG;
+      struct stat sb;
+      stat(exit_pathname.c_str(), &sb);
+
+      waitpid(child, &status, 0);
+    }
+
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+      LOG(ERROR) << "Error exit from the fuse process: " << WEXITSTATUS(status);
+    }
+  };
+
+  for (int i = 0; i < time_out; ++i) {
+    if (waitpid(child, &status, WNOHANG) == -1) {
+      LOG(ERROR) << "Failed to start subprocess";
+      tear_down(true);
+      return false;
+    }
+
+    std::string fuse_pathname = mount_point + "/" + FUSE_SIDELOAD_HOST_FILENAME;
+    struct stat sb;
+    if (stat(fuse_pathname.c_str(), &sb) != -1) {
+      // The mounted path is ready to use.
+      break;
+    }
+
+    if (errno == ENOENT && i < time_out - 1) {
+      sleep(1);
+      continue;
+    } else {
+      PLOG(ERROR) << "Timed out waiting for the fuse-provided package.";
+      kill(child, SIGKILL);
+      tear_down(false);
+      return false;
+    }
+  }
+
+  bool result = fuse_call_back(mount_point);
+  tear_down(false);
+
+  return result;
 }
