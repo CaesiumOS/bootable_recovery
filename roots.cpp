@@ -271,7 +271,7 @@ int setup_install_mounts() {
         return -1;
       }
     } else {
-      if (ensure_path_unmounted(entry.mount_point) != 0) {
+      if (entry.mount_point != "/data" && ensure_path_unmounted(entry.mount_point) != 0) {
         LOG(ERROR) << "Failed to unmount " << entry.mount_point;
         return -1;
       }

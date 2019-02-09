@@ -46,7 +46,7 @@ enum class OtaType {
 int install_package(const std::string& package, bool* wipe_cache, bool needs_mount,
                     int retry_count);
 
-bool verify_package(const std::function<bool(uint64_t, uint64_t, void*)>& read_func,
+bool verify_package(const std::function<bool(uint64_t, uint64_t, uint8_t*)>& read_func,
                     uint64_t package_size);
 
 // Verify the package by ota keys. Return true if the package is verified successfully,

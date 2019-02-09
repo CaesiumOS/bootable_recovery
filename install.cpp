@@ -47,6 +47,7 @@
 #include <vintf/VintfObjectRecovery.h>
 
 #include "common.h"
+#include "fuse_sdcard_provider.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
 #include "otautil/sysutil.h"
@@ -587,17 +588,22 @@ class Installer {
  private:
   int Install(bool* wipe_cache, bool needs_mount, int retry_count);
 
+  bool MemMapAndVerifyPackage();
+
   bool OpenAndVerifyPackage();
+
+  int InstallPackageFromZipArchive(bool* wipe_cache, int retry_count,
+                                   const std::string& mount_point);
 
   void LogInstallationStatus(int result, int time_total, int retry_count);
 
-  static bool InstallFromFuse();
+  static bool IsFromFuse();
 
   std::string package_path_;
   bool install_from_fuse_;
 
   MemMapping map_;
-  android::base::unique_fd fd_;
+  std::unique_ptr<FuseDataReaderBase> fuse_data_;
   ZipArchiveHandle zip_;
 
   int start_temperature_;
@@ -606,14 +612,14 @@ class Installer {
 };
 
 Installer::Installer(const std::string& path) : package_path_(path) {
-  install_from_fuse_ = InstallFromFuse();
+  install_from_fuse_ = IsFromFuse();
   start_temperature_ = GetMaxValueFromThermalZone();
   max_temperature_ = start_temperature_;
 }
 
 // TODO(xunchang) returns true if package size > 2GiB for ILP32.
-bool Installer::InstallFromFuse() {
-  return false;
+bool Installer::IsFromFuse() {
+  return true;
 }
 
 int Installer::InstallAndCollectStatus(bool* wipe_cache, bool needs_mount, int retry_count) {
@@ -657,9 +663,31 @@ int Installer::Install(bool* wipe_cache, bool needs_mount, int retry_count) {
     return INSTALL_CORRUPT;
   }
 
-  int err = install_from_fuse_
-                ? OpenArchiveFd(fd_.get(), package_path_.c_str(), &zip_)
-                : OpenArchiveFromMemory(map_.addr, map_.length, package_path_.c_str(), &zip_);
+  if (install_from_fuse_) {
+    TemporaryDir mount_dir;
+    return StartFuseAndInstallPackage(package_path_, mount_dir.path, 10, start_installation_fuse,
+                                      std::bind(&Installer::InstallPackageFromZipArchive, this,
+                                                wipe_cache, retry_count, std::placeholders::_1));
+  }
+
+  return InstallPackageFromZipArchive(wipe_cache, retry_count, "");
+}
+
+int Installer::InstallPackageFromZipArchive(bool* wipe_cache, int retry_count,
+                                            const std::string& mount_point) {
+  int err = 0;
+  android::base::unique_fd fuse_fd;
+  if (install_from_fuse_) {
+    std::string fuse_package_path = mount_point + "/package.zip";
+    fuse_fd.reset(open(fuse_package_path.c_str(), O_RDONLY));
+    if (fuse_fd == -1) {
+      PLOG(ERROR) << "Failed to open " << fuse_package_path;
+      return INSTALL_CORRUPT;
+    }
+    err = OpenArchiveFd(fuse_fd.get(), package_path_.c_str(), &zip_);
+  } else {
+    err = OpenArchiveFromMemory(map_.addr, map_.length, package_path_.c_str(), &zip_);
+  }
 
   if (err != 0) {
     LOG(ERROR) << "Can't open " << package_path_ << " : " << ErrorCodeString(err);
@@ -680,66 +708,49 @@ int Installer::Install(bool* wipe_cache, bool needs_mount, int retry_count) {
     ui->Print("Retry attempt: %d\n", retry_count);
   }
   ui->SetEnableReboot(false);
-  int result = try_update_binary(package_path_, zip_, wipe_cache, &log_buffer_, retry_count,
-                                 &max_temperature_);
+  std::string url = install_from_fuse_ ? mount_point + "/package.zip" : package_path_;
+  int result =
+      try_update_binary(url, zip_, wipe_cache, &log_buffer_, retry_count, &max_temperature_);
   ui->SetEnableReboot(true);
   ui->Print("\n");
 
   return result;
 }
 
-bool Installer::OpenAndVerifyPackage() {
-  // Memory map the package.
-  if (!install_from_fuse_) {
-    if (!map_.MapFile(package_path_)) {
-      LOG(ERROR) << "failed to map file";
-      log_buffer_.push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
-      return false;
-    }
-
-    if (!verify_package(map_.addr, map_.length)) {
-      log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
-      return false;
-    }
-  }
-
-  // Opens package from fd.
-  uint64_t file_length = 0;
-  if (package_path_[0] != '@') {
-    struct stat sb;
-    if (stat(package_path_.c_str(), &sb) == -1) {
-      PLOG(ERROR) << "Failed to stat " << package_path_;
-      return false;
-    }
-    file_length = sb.st_size;
-  } else {
-    // TODO(xunchang) get the package size from block map
+bool Installer::MemMapAndVerifyPackage() {
+  if (!map_.MapFile(package_path_)) {
+    LOG(ERROR) << "failed to map file";
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
     return false;
   }
 
-  fd_.reset(TEMP_FAILURE_RETRY(open(package_path_.c_str(), O_RDONLY)));
-  if (fd_ == -1) {
-    PLOG(ERROR) << "Failed to open " << package_path_;
+  if (!verify_package(map_.addr, map_.length)) {
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
+    return false;
+  }
+  return true;
+}
+
+bool Installer::OpenAndVerifyPackage() {
+  // Memory map and verify the package.
+  if (!install_from_fuse_) {
+    return MemMapAndVerifyPackage();
+  }
+
+  // Get the size of the package.
+  fuse_data_ = CreateFuseDataReader(package_path_);
+  if (fuse_data_ == nullptr) {
+    PLOG(ERROR) << "Failed to read " << package_path_;
     log_buffer_.push_back(android::base::StringPrintf("error: %d", kFreadFailure));
     return false;
   }
 
-  auto file_reader = [this, file_length](uint64_t offset, uint64_t size, void* buffer) {
-    if (size > file_length && offset > file_length - size) {
-      LOG(ERROR) << "Out of bound read, offset: " << offset << ", size: " << size
-                 << ", total package_size: " << file_length;
-      return false;
-    }
-
-    if (!android::base::ReadFullyAtOffset(fd_.get(), buffer, size, offset)) {
-      PLOG(ERROR) << "Failed to read " << size << " bytes at " << offset;
-      return false;
-    }
-    return true;
-  };
-
-  if (!verify_package(file_reader, file_length)) {
+  if (!verify_package(
+          std::bind(&FuseDataReaderBase::ReadFromOffset, fuse_data_.get(), std::placeholders::_1,
+                    std::placeholders::_3, std::placeholders::_2),
+          fuse_data_->file_size())) {
     log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
+    return false;
   }
 
   return true;
@@ -810,7 +821,7 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
   return result;
 }
 
-bool verify_package(const std::function<bool(uint64_t, uint64_t, void*)>& read_func,
+bool verify_package(const std::function<bool(uint64_t, uint64_t, uint8_t*)>& read_func,
                     uint64_t package_size) {
   static constexpr const char* CERTIFICATE_ZIP_FILE = "/system/etc/security/otacerts.zip";
   std::vector<Certificate> loaded_keys = LoadKeysFromZipfile(CERTIFICATE_ZIP_FILE);

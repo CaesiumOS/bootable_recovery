@@ -689,17 +689,17 @@ static int apply_from_sdcard(Device* device, bool* wipe_cache) {
 
   int result =
       StartFuseAndInstallPackage(path, FUSE_SIDELOAD_HOST_MOUNTPOINT, SDCARD_INSTALL_TIMEOUT,
-                                 start_sdcard_fuse, install_package_wrapper);
+                                 start_installation_fuse, install_package_wrapper);
 
   ensure_path_unmounted(SDCARD_ROOT);
   return result;
 }
 
 static int apply_local_file() {
-  std::string path = "/tmp/test_package.zip";
+  std::string path = "/data/test_package.zip";
 
   ui->Print("\n-- Install %s ...\n", path.c_str());
-
+#if 0
   auto read_zip_file = [](const std::string & /* mount_point*/) -> int {
     ZipArchiveHandle handle;
     int err = OpenArchive(FUSE_SIDELOAD_HOST_PATHNAME, &handle);
@@ -728,7 +728,18 @@ static int apply_local_file() {
   };
 
   int result = StartFuseAndInstallPackage(path, "/sideload", SDCARD_INSTALL_TIMEOUT,
-                                          start_sdcard_fuse, read_zip_file);
+                                          start_installation_fuse, read_zip_file);
+#endif
+
+  std::string block_map = "/data/test_map.txt";
+
+  bool wipe = false;
+  int result = 0;
+  if (access(block_map.c_str(), R_OK) == 0) {
+    result = install_package("@" + block_map, &wipe, true, 1);
+  } else {
+    result = install_package(path, &wipe, true, 1);
+  }
 
   LOG(ERROR) << "result: " << result;
   return result;

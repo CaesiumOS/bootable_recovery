@@ -67,7 +67,7 @@ struct Certificate {
  * given keys. It optionally accepts a callback function for posting the progress to. Returns one
  * of the constants of VERIFY_SUCCESS and VERIFY_FAILURE.
  */
-int verify_file(const std::function<bool(uint64_t, uint64_t, void*)>& read_func, size_t length,
+int verify_file(const std::function<bool(uint64_t, uint64_t, uint8_t*)>& read_func, size_t length,
                 const std::vector<Certificate>& keys,
                 const std::function<void(float)>& set_progress = nullptr);
 

@@ -125,7 +125,7 @@ static bool read_pkcs7(const uint8_t* pkcs7_der, size_t pkcs7_der_len,
  * Returns VERIFY_SUCCESS or VERIFY_FAILURE (if any error is encountered or no key matches the
  * signature).
  */
-int verify_file(const std::function<bool(uint64_t, uint64_t, void*)>& read_func, size_t length,
+int verify_file(const std::function<bool(uint64_t, uint64_t, uint8_t*)>& read_func, size_t length,
                 const std::vector<Certificate>& keys,
                 const std::function<void(float)>& set_progress) {
   if (set_progress) {
@@ -148,7 +148,7 @@ int verify_file(const std::function<bool(uint64_t, uint64_t, void*)>& read_func,
   }
 
   uint8_t footer[FOOTER_SIZE];
-  if (!read_func(length - FOOTER_SIZE, FOOTER_SIZE, &footer)) {
+  if (!read_func(length - FOOTER_SIZE, FOOTER_SIZE, footer)) {
     LOG(ERROR) << "Failed to read footer";
     return VERIFY_FAILURE;
   }
@@ -190,7 +190,7 @@ int verify_file(const std::function<bool(uint64_t, uint64_t, void*)>& read_func,
   size_t signed_len = length - eocd_size + EOCD_HEADER_SIZE - 2;
 
   uint8_t eocd[eocd_size];
-  if (!read_func(length - eocd_size, eocd_size, &eocd)) {
+  if (!read_func(length - eocd_size, eocd_size, eocd)) {
     LOG(ERROR) << "Failed to read EOCD of " << eocd_size << " bytes";
     return VERIFY_FAILURE;
   }

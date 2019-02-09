@@ -18,6 +18,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -31,59 +32,220 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
+#include <android-base/unique_fd.h>
 
 #include "fuse_sideload.h"
 #include "install.h"
 
-struct file_data {
-  int fd;  // the underlying sdcard file
-
-  uint64_t file_size;
-  uint32_t block_size;
-};
-
-static int read_block_file(const file_data& fd, uint32_t block, uint8_t* buffer,
-                           uint32_t fetch_size) {
-  off64_t offset = static_cast<off64_t>(block) * fd.block_size;
-  if (TEMP_FAILURE_RETRY(lseek64(fd.fd, offset, SEEK_SET)) == -1) {
-    fprintf(stderr, "seek on sdcard failed: %s\n", strerror(errno));
-    return -EIO;
-  }
-
-  if (!android::base::ReadFully(fd.fd, buffer, fetch_size)) {
-    fprintf(stderr, "read on sdcard failed: %s\n", strerror(errno));
-    return -EIO;
-  }
-
-  return 0;
-}
-
-bool start_sdcard_fuse(const std::string& path, const std::string& mount_point) {
+FileDataReader::FileDataReader(const std::string& path, uint32_t block_size) {
   struct stat sb;
   if (stat(path.c_str(), &sb) == -1) {
     fprintf(stderr, "failed to stat %s: %s\n", path.c_str(), strerror(errno));
+    return;
+  }
+
+  fd_ = open(path.c_str(), O_RDONLY);
+  if (fd_ == -1) {
+    fprintf(stderr, "failed to open %s: %s\n", path.c_str(), strerror(errno));
+    return;
+  }
+  file_size_ = sb.st_size;
+  block_size_ = block_size;
+}
+
+int FileDataReader::Read(uint32_t start_block, uint8_t* buffer, uint32_t fetch_size) const {
+  uint64_t offset = static_cast<uint64_t>(start_block) * block_size_;
+  return ReadFromOffset(offset, buffer, fetch_size) ? 0 : -EIO;
+}
+
+bool FileDataReader::ReadFromOffset(uint64_t offset, uint8_t* buffer, uint64_t fetch_size) const {
+  if (fetch_size > file_size_ || offset > file_size_ - fetch_size) {
+    LOG(ERROR) << "Out of bound read, offset: " << offset << ", fetch size: " << fetch_size
+               << ", file size: " << file_size_;
     return false;
   }
 
-  file_data fd;
-  fd.fd = open(path.c_str(), O_RDONLY);
-  if (fd.fd == -1) {
-    fprintf(stderr, "failed to open %s: %s\n", path.c_str(), strerror(errno));
+  if (TEMP_FAILURE_RETRY(lseek64(fd_, offset, SEEK_SET)) == -1) {
+    fprintf(stderr, "seek on sdcard failed: %s\n", strerror(errno));
     return false;
   }
-  fd.file_size = sb.st_size;
-  fd.block_size = 65536;
+
+  if (!android::base::ReadFully(fd_, buffer, fetch_size)) {
+    fprintf(stderr, "read on sdcard failed: %s\n", strerror(errno));
+    return false;
+  }
+
+  return true;
+}
+
+BlockMapDataReader::BlockMapDataReader(int fd, uint32_t block_size, uint64_t file_size,
+                                       const RangeSet& ranges)
+    : FuseDataReaderBase(fd, block_size, file_size), ranges_(ranges) {}
+
+std::unique_ptr<BlockMapDataReader> BlockMapDataReader::ParseBlockMap(const std::string& filename) {
+  std::string content;
+  if (!android::base::ReadFileToString(filename, &content)) {
+    PLOG(ERROR) << "Failed to read " << filename;
+    return {};
+  }
+
+  std::vector<std::string> lines = android::base::Split(android::base::Trim(content), "\n");
+  if (lines.size() < 4) {
+    LOG(ERROR) << "Block map file is too short: " << lines.size();
+    return {};
+  }
+
+  // TODO(xunchang) Right now, the max package size supported is 4GB due to the upper limit of
+  // size_t in ILP32. We will change the type to uint64_t.
+  size_t size;
+  size_t blksize;
+  if (sscanf(lines[1].c_str(), "%zu %zu", &size, &blksize) != 2) {
+    LOG(ERROR) << "Failed to parse file size and block size: " << lines[1];
+    return {};
+  }
+
+  size_t range_count;
+  if (sscanf(lines[2].c_str(), "%zu", &range_count) != 1) {
+    LOG(ERROR) << "Failed to parse block map header: " << lines[2];
+    return {};
+  }
+
+  size_t blocks;
+  if (blksize != 0) {
+    blocks = ((size - 1) / blksize) + 1;
+  }
+  if (size == 0 || blksize == 0 || blocks > SIZE_MAX / blksize || range_count == 0 ||
+      lines.size() != 3 + range_count) {
+    LOG(ERROR) << "Invalid data in block map file: size " << size << ", blksize " << blksize
+               << ", range_count " << range_count << ", lines " << lines.size();
+    return {};
+  }
+
+  const std::string& block_dev = lines[0];
+  android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(block_dev.c_str(), O_RDONLY)));
+  if (fd == -1) {
+    PLOG(ERROR) << "failed to open block device " << block_dev;
+    return {};
+  }
+
+  RangeSet ranges;
+  size_t remaining_size = blocks * blksize;
+  for (size_t i = 0; i < range_count; ++i) {
+    const std::string& line = lines[i + 3];
+    size_t start, end;
+    if (sscanf(line.c_str(), "%zu %zu\n", &start, &end) != 2) {
+      LOG(ERROR) << "failed to parse range " << i << ": " << line;
+      return {};
+    }
+    size_t range_size = (end - start) * blksize;
+    if (end <= start || (end - start) > SIZE_MAX / blksize || range_size > remaining_size) {
+      LOG(ERROR) << "Invalid range: " << start << " " << end;
+      return {};
+    }
+    ranges.PushBack({ start, end });
+  }
+
+  return std::make_unique<BlockMapDataReader>(fd.release(), blksize, size, ranges);
+}
+
+std::vector<std::pair<uint64_t, uint64_t>> BlockMapDataReader::ConstructReadRanges(
+    uint64_t offset, uint64_t fetch_size) const {
+  if (fetch_size > file_size_ || offset > file_size_ - fetch_size) {
+    LOG(ERROR) << "Out of bound read, offset: " << offset << ", fetch size: " << fetch_size
+               << ", file size: " << file_size_;
+    return {};
+  }
+
+  std::vector<std::pair<uint64_t, uint64_t>> result;
+  uint64_t count = 0;
+  for (const auto& [range_start, range_end] : ranges_) {
+    uint64_t range_size = (range_end - range_start) * block_size_;
+    if (count + range_size <= offset) {
+      count += range_size;
+      continue;
+    }
+
+    uint64_t start = range_start * block_size_;
+    if (count < offset) {
+      start += offset - count;
+    }
+
+    uint64_t end = range_end * block_size_;
+    if (count + range_size >= offset + fetch_size) {
+      end -= (count + range_size) - (offset + fetch_size);
+      result.emplace_back(start, end);
+
+      return result;
+    }
+
+    result.emplace_back(start, end);
+    count += range_size;
+  }
+
+  return {};
+}
+
+int BlockMapDataReader::Read(uint32_t start_block, uint8_t* buffer, uint32_t fetch_size) const {
+  uint64_t offset = static_cast<uint64_t>(start_block) * block_size_;
+  return ReadFromOffset(offset, buffer, fetch_size) ? 0 : -EIO;
+}
+
+bool BlockMapDataReader::ReadFromOffset(uint64_t offset, uint8_t* buffer,
+                                        uint64_t fetch_size) const {
+  auto read_ranges = ConstructReadRanges(offset, fetch_size);
+  if (read_ranges.empty()) {
+    return false;
+  }
+
+  uint8_t* next_out = buffer;
+  for (const auto& [start, end] : read_ranges) {
+    if (TEMP_FAILURE_RETRY(lseek64(fd_, start, SEEK_SET)) == -1) {
+      fprintf(stderr, "Failed to seek to %" PRIu64 ": %s\n", start, strerror(errno));
+      return false;
+    }
+
+    if (!android::base::ReadFully(fd_, next_out, end - start)) {
+      fprintf(stderr, "Failed to read %" PRIu64 " bytes: %s\n", end - start, strerror(errno));
+      return false;
+    }
+
+    next_out += end - start;
+  }
+  return true;
+}
+
+std::unique_ptr<FuseDataReaderBase> CreateFuseDataReader(const std::string& package_path) {
+  if (package_path.empty()) {
+    return nullptr;
+  }
+
+  if (package_path[0] != '@') {
+    return std::make_unique<FileDataReader>(package_path, 65536);
+  }
+
+  return BlockMapDataReader::ParseBlockMap(package_path.substr(1));
+}
+
+bool start_installation_fuse(const std::string& path, const std::string& mount_point) {
+  std::unique_ptr<FuseDataReaderBase> fuse_data = CreateFuseDataReader(path);
+  if (fuse_data == nullptr || !*fuse_data) {
+    return false;
+  }
 
   provider_vtab vtab;
-  vtab.read_block = std::bind(&read_block_file, fd, std::placeholders::_1, std::placeholders::_2,
-                              std::placeholders::_3);
-  vtab.close = [&fd]() { close(fd.fd); };
+  vtab.read_block = std::bind(&FuseDataReaderBase::Read, fuse_data.get(), std::placeholders::_1,
+                              std::placeholders::_2, std::placeholders::_3);
+  vtab.close = [&fuse_data]() { close(fuse_data->fd()); };
 
-  // The installation process expects to find the sdcard unmounted. Unmount it with MNT_DETACH so
-  // that our open file continues to work but new references see it as unmounted.
-  umount2("/sdcard", MNT_DETACH);
+  if (android::base::StartsWith(path, "/sdcard")) {
+    // The installation process expects to find the sdcard unmounted. Unmount it with MNT_DETACH so
+    // that our open file continues to work but new references see it as unmounted.
+    umount2("/sdcard", MNT_DETACH);
+  }
 
-  return run_fuse_sideload(vtab, fd.file_size, fd.block_size, mount_point.c_str()) == 0;
+  return run_fuse_sideload(vtab, fuse_data->file_size(), fuse_data->block_size(),
+                           mount_point.c_str()) == 0;
 }
 
 int StartFuseAndInstallPackage(
