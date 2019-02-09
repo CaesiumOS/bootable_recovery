@@ -31,6 +31,8 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
+#include <android-base/unique_fd.h>
 
 #include "fuse_sideload.h"
 
@@ -55,6 +57,157 @@ static int read_block_file(const file_data& fd, uint32_t block, uint8_t* buffer,
   }
 
   return 0;
+}
+
+BlockMapData::BlockMapData() : fd_(-1), block_size_(0), file_size_(0) {}
+
+BlockMapData::BlockMapData(int fd, uint32_t block_size, uint64_t file_size, const RangeSet& ranges)
+    : fd_(fd), block_size_(block_size), file_size_(file_size), ranges_(ranges) {}
+
+BlockMapData BlockMapData::ParseBlockMap(const std::string& filename) {
+  std::string content;
+  if (!android::base::ReadFileToString(filename, &content)) {
+    PLOG(ERROR) << "Failed to read " << filename;
+    return {};
+  }
+
+  std::vector<std::string> lines = android::base::Split(android::base::Trim(content), "\n");
+  if (lines.size() < 4) {
+    LOG(ERROR) << "Block map file is too short: " << lines.size();
+    return {};
+  }
+
+  // TODO(xunchang) Right now, the max package size supported is 4GB due to the upper limit of
+  // size_t in ILP32. We will change the type to uint64_t.
+  size_t size;
+  size_t blksize;
+  if (sscanf(lines[1].c_str(), "%zu %zu", &size, &blksize) != 2) {
+    LOG(ERROR) << "Failed to parse file size and block size: " << lines[1];
+    return {};
+  }
+
+  size_t range_count;
+  if (sscanf(lines[2].c_str(), "%zu", &range_count) != 1) {
+    LOG(ERROR) << "Failed to parse block map header: " << lines[2];
+    return {};
+  }
+
+  size_t blocks;
+  if (blksize != 0) {
+    blocks = ((size - 1) / blksize) + 1;
+  }
+  if (size == 0 || blksize == 0 || blocks > SIZE_MAX / blksize || range_count == 0 ||
+      lines.size() != 3 + range_count) {
+    LOG(ERROR) << "Invalid data in block map file: size " << size << ", blksize " << blksize
+               << ", range_count " << range_count << ", lines " << lines.size();
+    return {};
+  }
+
+  const std::string& block_dev = lines[0];
+  android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(block_dev.c_str(), O_RDONLY)));
+  if (fd == -1) {
+    PLOG(ERROR) << "failed to open block device " << block_dev;
+    return {};
+  }
+
+  RangeSet ranges;
+  size_t remaining_size = blocks * blksize;
+  for (size_t i = 0; i < range_count; ++i) {
+    const std::string& line = lines[i + 3];
+    size_t start, end;
+    if (sscanf(line.c_str(), "%zu %zu\n", &start, &end) != 2) {
+      LOG(ERROR) << "failed to parse range " << i << ": " << line;
+      return {};
+    }
+    size_t range_size = (end - start) * blksize;
+    if (end <= start || (end - start) > SIZE_MAX / blksize || range_size > remaining_size) {
+      LOG(ERROR) << "Invalid range: " << start << " " << end;
+      return {};
+    }
+    ranges.PushBack({ start, end });
+  }
+
+  return BlockMapData(fd.release(), blksize, size, ranges);
+}
+
+std::vector<std::pair<uint64_t, uint64_t>> BlockMapData::ConstructReadRanges(
+    uint32_t block, uint32_t fetch_size) const {
+  off64_t offset = static_cast<off64_t>(block) * block_size_;
+  if (offset + fetch_size > file_size_) {
+    LOG(ERROR) << "Out of bound read, offset: " << offset << ", fetch size: " << fetch_size
+               << ", file size: " << file_size_;
+    return {};
+  }
+
+  std::vector<std::pair<uint64_t, uint64_t>> result;
+  uint64_t count = 0;
+  for (const auto& [range_start, range_end] : ranges_) {
+    uint64_t range_size = (range_end - range_start) * block_size_;
+    if (count + range_size <= offset) {
+      count += range_size;
+      continue;
+    }
+
+    uint64_t start = range_start * block_size_;
+    if (count < offset) {
+      start += offset - count;
+    }
+
+    uint64_t end = range_end * block_size_;
+    if (count + range_size >= offset + fetch_size) {
+      end -= (count + range_size) - (offset + fetch_size);
+      result.emplace_back(start, end);
+
+      return result;
+    }
+
+    result.emplace_back(start, end);
+    count += range_size;
+  }
+
+  return {};
+}
+
+static int read_block_map(const BlockMapData& block_map_data, uint32_t block, uint8_t* buffer,
+                          uint32_t fetch_size) {
+  auto read_ranges = block_map_data.ConstructReadRanges(block, fetch_size);
+  if (read_ranges.empty()) {
+    return -EIO;
+  }
+
+  for (const auto& [start, end] : read_ranges) {
+    if (TEMP_FAILURE_RETRY(lseek64(block_map_data.fd_, start, SEEK_SET)) == -1) {
+      fprintf(stderr, "seek on sdcard failed: %s\n", strerror(errno));
+      return -EIO;
+    }
+
+    if (!android::base::ReadFully(block_map_data.fd_, buffer, end - start)) {
+      fprintf(stderr, "read on sdcard failed: %s\n", strerror(errno));
+      return -EIO;
+    }
+  }
+  return 0;
+}
+
+bool start_block_map_fuse(const std::string& path, const std::string& mount_point) {
+  struct stat sb;
+  if (stat(path.c_str(), &sb) == -1) {
+    fprintf(stderr, "failed to stat %s: %s\n", path.c_str(), strerror(errno));
+    return false;
+  }
+
+  BlockMapData block_map_data = BlockMapData::ParseBlockMap(path);
+  if (!block_map_data) {
+    return false;
+  }
+
+  provider_vtab vtab;
+  vtab.read_block = std::bind(&read_block_map, block_map_data, std::placeholders::_1,
+                              std::placeholders::_2, std::placeholders::_3);
+  vtab.close = [&block_map_data]() { close(block_map_data.fd_); };
+
+  return run_fuse_sideload(vtab, block_map_data.file_size_, block_map_data.block_size_,
+                           mount_point.c_str()) == 0;
 }
 
 bool start_sdcard_fuse(const std::string& path, const std::string& mount_point) {
