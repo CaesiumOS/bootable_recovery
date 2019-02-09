@@ -689,7 +689,7 @@ static int apply_from_sdcard(Device* device, bool* wipe_cache) {
 
   int result =
       StartFuseAndInstallPackage(path, FUSE_SIDELOAD_HOST_MOUNTPOINT, SDCARD_INSTALL_TIMEOUT,
-                                 start_sdcard_fuse, install_package_wrapper);
+                                 start_file_read_fuse, install_package_wrapper);
 
   ensure_path_unmounted(SDCARD_ROOT);
   return result;
@@ -728,7 +728,7 @@ static int apply_local_file() {
   };
 
   int result = StartFuseAndInstallPackage(path, "/sideload", SDCARD_INSTALL_TIMEOUT,
-                                          start_sdcard_fuse, read_zip_file);
+                                          start_file_read_fuse, read_zip_file);
 
   LOG(ERROR) << "result: " << result;
   return result;
