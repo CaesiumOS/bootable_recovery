@@ -137,8 +137,12 @@ cc_test {
     test_suites: ["device-tests"],
 
     srcs: [
+        "manual/fuse_read_test.cpp",
         "manual/recovery_test.cpp",
     ],
+
+    static_libs: librecovery_static_libs,
+
 }
 
 cc_test {
