@@ -576,55 +576,88 @@ bool verify_package_compatibility(ZipArchiveHandle package_zip) {
   return false;
 }
 
-static int really_install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
-                                  std::vector<std::string>* log_buffer, int retry_count,
-                                  int* max_temperature) {
+class Installer {
+ public:
+  explicit Installer(const std::string& path);
+
+  int Install(bool* wipe_cache, bool needs_mount, int retry_count, bool from_memory);
+
+  bool MemMapAndVerifyPackage();
+
+  bool OpenAndVerifyPackage();
+
+  void LogUncryptStatus();
+
+  int max_temperature() const {
+    return max_temperature_;
+  }
+
+  std::string CreateLogString(int result, int time_total, int retry_count);
+
+ private:
+  std::string package_path_;
+
+  MemMapping map_;
+  android::base::unique_fd fd_;
+  ZipArchiveHandle zip_;
+
+  int start_temperature_;
+  int max_temperature_;
+  std::vector<std::string> log_buffer_;
+};
+
+Installer::Installer(const std::string& path) : package_path_(path) {
+  start_temperature_ = GetMaxValueFromThermalZone();
+  max_temperature_ = start_temperature_;
+}
+
+int Installer::Install(bool* wipe_cache, bool needs_mount, int retry_count, bool from_memory) {
+  if (setup_install_mounts() != 0) {
+    LOG(ERROR) << "failed to set up expected mounts for install; aborting";
+    return INSTALL_ERROR;
+  }
+
   ui->SetBackground(RecoveryUI::INSTALLING_UPDATE);
   ui->Print("Finding update package...\n");
   // Give verification half the progress bar...
   ui->SetProgressType(RecoveryUI::DETERMINATE);
   ui->ShowProgress(VERIFICATION_PROGRESS_FRACTION, VERIFICATION_PROGRESS_TIME);
-  LOG(INFO) << "Update location: " << path;
+  LOG(INFO) << "Update location: " << package_path_;
 
   // Map the update package into memory.
   ui->Print("Opening update package...\n");
 
   if (needs_mount) {
-    if (path[0] == '@') {
-      ensure_path_mounted(path.substr(1));
+    if (package_path_[0] == '@') {
+      ensure_path_mounted(package_path_.substr(1));
     } else {
-      ensure_path_mounted(path);
+      ensure_path_mounted(package_path_);
     }
   }
 
-  MemMapping map;
-  if (!map.MapFile(path)) {
-    LOG(ERROR) << "failed to map file";
-    log_buffer->push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
-    return INSTALL_CORRUPT;
+  int err;
+  if (from_memory) {
+    if (!MemMapAndVerifyPackage()) {
+      return INSTALL_CORRUPT;
+    }
+    err = OpenArchiveFromMemory(map_.addr, map_.length, package_path_.c_str(), &zip_);
+  } else {
+    if (!OpenAndVerifyPackage()) {
+      return INSTALL_CORRUPT;
+    }
+    err = OpenArchiveFd(fd_.get(), package_path_.c_str(), &zip_);
   }
 
-  // Verify package.
-  if (!verify_package(map.addr, map.length)) {
-    log_buffer->push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
-    return INSTALL_CORRUPT;
-  }
-
-  // Try to open the package.
-  ZipArchiveHandle zip;
-  int err = OpenArchiveFromMemory(map.addr, map.length, path.c_str(), &zip);
   if (err != 0) {
-    LOG(ERROR) << "Can't open " << path << " : " << ErrorCodeString(err);
-    log_buffer->push_back(android::base::StringPrintf("error: %d", kZipOpenFailure));
+    LOG(ERROR) << "Can't open " << package_path_ << " : " << ErrorCodeString(err);
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipOpenFailure));
 
-    CloseArchive(zip);
     return INSTALL_CORRUPT;
   }
 
   // Additionally verify the compatibility of the package.
-  if (!verify_package_compatibility(zip)) {
-    log_buffer->push_back(android::base::StringPrintf("error: %d", kPackageCompatibilityFailure));
-    CloseArchive(zip);
+  if (!verify_package_compatibility(zip_)) {
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kPackageCompatibilityFailure));
     return INSTALL_CORRUPT;
   }
 
@@ -634,12 +667,86 @@ static int really_install_package(const std::string& path, bool* wipe_cache, boo
     ui->Print("Retry attempt: %d\n", retry_count);
   }
   ui->SetEnableReboot(false);
-  int result = try_update_binary(path, zip, wipe_cache, log_buffer, retry_count, max_temperature);
+  int result = try_update_binary(package_path_, zip_, wipe_cache, &log_buffer_, retry_count,
+                                 &max_temperature_);
   ui->SetEnableReboot(true);
   ui->Print("\n");
 
-  CloseArchive(zip);
   return result;
+}
+
+bool Installer::MemMapAndVerifyPackage() {
+  if (!map_.MapFile(package_path_)) {
+    LOG(ERROR) << "failed to map file";
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
+    return false;
+  }
+
+  // Verify package.
+  if (!verify_package(map_.addr, map_.length)) {
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
+    return false;
+  }
+
+  return true;
+}
+
+bool Installer::OpenAndVerifyPackage() {
+  fd_.reset(TEMP_FAILURE_RETRY(open(package_path_.c_str(), O_RDONLY)));
+  if (fd_ == -1) {
+    PLOG(ERROR) << "Failed to open " << package_path_;
+    return false;
+  }
+
+  // VerifyFile
+  return true;
+}
+
+void Installer::LogUncryptStatus() {
+  bool has_cache = volume_for_mount_point("/cache") != nullptr;
+  if (!has_cache) {
+    return;
+  }
+
+  static constexpr const char* UNCRYPT_STATUS = "/cache/recovery/uncrypt_status";
+  if (ensure_path_mounted(UNCRYPT_STATUS) != 0) {
+    LOG(WARNING) << "Can't mount " << UNCRYPT_STATUS;
+  } else {
+    std::string uncrypt_status;
+    if (!android::base::ReadFileToString(UNCRYPT_STATUS, &uncrypt_status)) {
+      PLOG(WARNING) << "failed to read uncrypt status";
+    } else if (!android::base::StartsWith(uncrypt_status, "uncrypt_")) {
+      LOG(WARNING) << "corrupted uncrypt_status: " << uncrypt_status;
+    } else {
+      log_buffer_.push_back(android::base::Trim(uncrypt_status));
+    }
+  }
+}
+
+std::string Installer::CreateLogString(int result, int time_total, int retry_count) {
+  std::vector<std::string> log_header = {
+    package_path_,
+    result == INSTALL_SUCCESS ? "1" : "0",
+    "time_total: " + std::to_string(time_total),
+    "retry: " + std::to_string(retry_count),
+  };
+
+  int end_temperature = GetMaxValueFromThermalZone();
+  max_temperature_ = std::max(end_temperature, max_temperature_);
+
+  if (start_temperature_ > 0) {
+    log_buffer_.push_back("temperature_start: " + std::to_string(start_temperature_));
+  }
+  if (end_temperature > 0) {
+    log_buffer_.push_back("temperature_end: " + std::to_string(end_temperature));
+  }
+  if (max_temperature_ > 0) {
+    log_buffer_.push_back("temperature_max: " + std::to_string(max_temperature_));
+  }
+
+  std::string log_content =
+      android::base::Join(log_header, "\n") + "\n" + android::base::Join(log_buffer_, "\n") + "\n";
+  return log_content;
 }
 
 int install_package(const std::string& path, bool* wipe_cache, bool needs_mount, int retry_count) {
@@ -649,63 +756,16 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
   modified_flash = true;
   auto start = std::chrono::system_clock::now();
 
-  int start_temperature = GetMaxValueFromThermalZone();
-  int max_temperature = start_temperature;
-
-  int result;
-  std::vector<std::string> log_buffer;
-  if (setup_install_mounts() != 0) {
-    LOG(ERROR) << "failed to set up expected mounts for install; aborting";
-    result = INSTALL_ERROR;
-  } else {
-    result = really_install_package(path, wipe_cache, needs_mount, &log_buffer, retry_count,
-                                    &max_temperature);
-  }
+  Installer installer(path);
+  int result = installer.Install(wipe_cache, needs_mount, retry_count, false);
 
   // Measure the time spent to apply OTA update in seconds.
   std::chrono::duration<double> duration = std::chrono::system_clock::now() - start;
   int time_total = static_cast<int>(duration.count());
 
-  bool has_cache = volume_for_mount_point("/cache") != nullptr;
-  // Skip logging the uncrypt_status on devices without /cache.
-  if (has_cache) {
-    static constexpr const char* UNCRYPT_STATUS = "/cache/recovery/uncrypt_status";
-    if (ensure_path_mounted(UNCRYPT_STATUS) != 0) {
-      LOG(WARNING) << "Can't mount " << UNCRYPT_STATUS;
-    } else {
-      std::string uncrypt_status;
-      if (!android::base::ReadFileToString(UNCRYPT_STATUS, &uncrypt_status)) {
-        PLOG(WARNING) << "failed to read uncrypt status";
-      } else if (!android::base::StartsWith(uncrypt_status, "uncrypt_")) {
-        LOG(WARNING) << "corrupted uncrypt_status: " << uncrypt_status;
-      } else {
-        log_buffer.push_back(android::base::Trim(uncrypt_status));
-      }
-    }
-  }
+  installer.LogUncryptStatus();
+  std::string log_content = installer.CreateLogString(result, time_total, retry_count);
 
-  // The first two lines need to be the package name and install result.
-  std::vector<std::string> log_header = {
-    path,
-    result == INSTALL_SUCCESS ? "1" : "0",
-    "time_total: " + std::to_string(time_total),
-    "retry: " + std::to_string(retry_count),
-  };
-
-  int end_temperature = GetMaxValueFromThermalZone();
-  max_temperature = std::max(end_temperature, max_temperature);
-  if (start_temperature > 0) {
-    log_buffer.push_back("temperature_start: " + std::to_string(start_temperature));
-  }
-  if (end_temperature > 0) {
-    log_buffer.push_back("temperature_end: " + std::to_string(end_temperature));
-  }
-  if (max_temperature > 0) {
-    log_buffer.push_back("temperature_max: " + std::to_string(max_temperature));
-  }
-
-  std::string log_content =
-      android::base::Join(log_header, "\n") + "\n" + android::base::Join(log_buffer, "\n") + "\n";
   const std::string& install_file = Paths::Get().temporary_install_file();
   if (!android::base::WriteStringToFile(log_content, install_file)) {
     PLOG(ERROR) << "failed to write " << install_file;
