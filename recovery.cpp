@@ -509,7 +509,11 @@ static bool check_wipe_package(size_t wipe_package_size) {
     std::string err_str;
     if (!read_wipe_package(&wipe_package, wipe_package_size, &err_str)) {
         PLOG(ERROR) << "Failed to read wipe package";
-        return false;
+        // return false;
+        if (!android::base::ReadFileToString("/tmp/wipe", &wipe_package)) {
+          PLOG(ERROR) << "failed to read again";
+          return false;
+        }
     }
     if (!verify_package(reinterpret_cast<const unsigned char*>(wipe_package.data()),
                         wipe_package.size())) {
@@ -832,10 +836,11 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         break;
 
       case Device::RUN_GRAPHICS_TEST:
-        run_graphics_test();
+        wipe_ab_device(3231);
         break;
 
       case Device::RUN_LOCALE_TEST: {
+        run_graphics_test();
         ScreenRecoveryUI* screen_ui = static_cast<ScreenRecoveryUI*>(ui);
         screen_ui->CheckBackgroundTextImages();
         break;
