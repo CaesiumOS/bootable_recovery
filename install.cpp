@@ -689,17 +689,57 @@ int Installer::Install(bool* wipe_cache, bool needs_mount, int retry_count) {
 }
 
 bool Installer::OpenAndVerifyPackage() {
-  if (!map_.MapFile(package_path_)) {
-    LOG(ERROR) << "failed to map file";
-    log_buffer_.push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
+  // Memory map the package.
+  if (!install_from_fuse_) {
+    if (!map_.MapFile(package_path_)) {
+      LOG(ERROR) << "failed to map file";
+      log_buffer_.push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
+      return false;
+    }
+
+    if (!verify_package(map_.addr, map_.length)) {
+      log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
+      return false;
+    }
+  }
+
+  // Opens package from fd.
+  uint64_t file_length = 0;
+  if (package_path_[0] != '@') {
+    struct stat sb;
+    if (stat(package_path_.c_str(), &sb) == -1) {
+      PLOG(ERROR) << "Failed to stat " << package_path_;
+      return false;
+    }
+    file_length = sb.st_size;
+  } else {
+    // TODO(xunchang) get the package size from block map
     return false;
   }
 
-  // TODO(xunchang) handle install from fuse
-  // Verify package.
-  if (!verify_package(map_.addr, map_.length)) {
-    log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
+  fd_.reset(TEMP_FAILURE_RETRY(open(package_path_.c_str(), O_RDONLY)));
+  if (fd_ == -1) {
+    PLOG(ERROR) << "Failed to open " << package_path_;
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kFreadFailure));
     return false;
+  }
+
+  auto file_reader = [this, file_length](uint64_t offset, uint64_t size, void* buffer) {
+    if (size > file_length && offset > file_length - size) {
+      LOG(ERROR) << "Out of bound read, offset: " << offset << ", size: " << size
+                 << ", total package_size: " << file_length;
+      return false;
+    }
+
+    if (!android::base::ReadFullyAtOffset(fd_.get(), buffer, size, offset)) {
+      PLOG(ERROR) << "Failed to read " << size << " bytes at " << offset;
+      return false;
+    }
+    return true;
+  };
+
+  if (!verify_package(file_reader, file_length)) {
+    log_buffer_.push_back(android::base::StringPrintf("error: %d", kZipVerificationFailure));
   }
 
   return true;
@@ -770,7 +810,8 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
   return result;
 }
 
-bool verify_package(const unsigned char* package_data, size_t package_size) {
+bool verify_package(const std::function<bool(uint64_t, uint64_t, void*)>& read_func,
+                    uint64_t package_size) {
   static constexpr const char* CERTIFICATE_ZIP_FILE = "/system/etc/security/otacerts.zip";
   std::vector<Certificate> loaded_keys = LoadKeysFromZipfile(CERTIFICATE_ZIP_FILE);
   if (loaded_keys.empty()) {
@@ -782,7 +823,7 @@ bool verify_package(const unsigned char* package_data, size_t package_size) {
   // Verify package.
   ui->Print("Verifying update package...\n");
   auto t0 = std::chrono::system_clock::now();
-  int err = verify_file(package_data, package_size, loaded_keys,
+  int err = verify_file(read_func, package_size, loaded_keys,
                         std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
   std::chrono::duration<double> duration = std::chrono::system_clock::now() - t0;
   ui->Print("Update package verification took %.1f s (result %d).\n", duration.count(), err);
@@ -792,4 +833,19 @@ bool verify_package(const unsigned char* package_data, size_t package_size) {
     return false;
   }
   return true;
+}
+
+bool verify_package(const unsigned char* package_data, uint64_t package_size) {
+  // TODO(xunchang) remove the extra memcpy
+  auto memory_reader = [package_data, package_size](uint64_t offset, uint64_t size, void* buffer) {
+    if (size > package_size && offset > package_size - size) {
+      LOG(ERROR) << "Out of bound read, offset: " << offset << ", size: " << size
+                 << ", total package_size: " << package_size;
+      return false;
+    }
+    memcpy(buffer, package_data + offset, size);
+    return true;
+  };
+
+  return verify_package(memory_reader, package_size);
 }
