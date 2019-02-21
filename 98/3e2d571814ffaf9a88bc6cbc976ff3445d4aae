@@ -1,0 +1,10 @@
+Verified+1: David Anderson <dvander@google.com>
+Code-Review+2: Hridya Valsaraju <hridya@google.com>
+Code-Review+2: Sandeep Patil <sspatil@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: David Anderson <dvander@google.com>
+Submitted-at: Thu, 21 Feb 2019 04:07:28 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/901117
+Project: platform/bootable/recovery
+Branch: refs/heads/master
