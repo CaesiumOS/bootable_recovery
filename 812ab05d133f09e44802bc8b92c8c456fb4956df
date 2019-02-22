@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66e9a360_7bd01648",
+        "filename": "updater_sample/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-02-22T01:56:38Z",
+      "side": 1,
+      "message": "I suspect this will only build SystemUpdaterSample but not the tests. May need to specify the module name for the tests as well.",
+      "range": {
+        "startLine": 228,
+        "startChar": 9,
+        "endLine": 228,
+        "endChar": 38
+      },
+      "revId": "812ab05d133f09e44802bc8b92c8c456fb4956df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
