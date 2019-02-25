@@ -717,7 +717,8 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
   return result;
 }
 
-bool verify_package(const unsigned char* package_data, size_t package_size) {
+bool verify_package(const std::function<bool(uint64_t, uint64_t, uint8_t*)>& read_func,
+                    uint64_t package_size) {
   static constexpr const char* CERTIFICATE_ZIP_FILE = "/system/etc/security/otacerts.zip";
   std::vector<Certificate> loaded_keys = LoadKeysFromZipfile(CERTIFICATE_ZIP_FILE);
   if (loaded_keys.empty()) {
@@ -729,7 +730,7 @@ bool verify_package(const unsigned char* package_data, size_t package_size) {
   // Verify package.
   ui->Print("Verifying update package...\n");
   auto t0 = std::chrono::system_clock::now();
-  int err = verify_file(package_data, package_size, loaded_keys,
+  int err = verify_file(read_func, package_size, loaded_keys,
                         std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
   std::chrono::duration<double> duration = std::chrono::system_clock::now() - t0;
   ui->Print("Update package verification took %.1f s (result %d).\n", duration.count(), err);
@@ -739,4 +740,19 @@ bool verify_package(const unsigned char* package_data, size_t package_size) {
     return false;
   }
   return true;
+}
+
+bool verify_package(const unsigned char* package_data, uint64_t package_size) {
+  // TODO(xunchang) remove the extra memcpy
+  auto memory_reader = [package_data, package_size](uint64_t offset, uint64_t size, void* buffer) {
+    if (size > package_size || offset > package_size - size) {
+      LOG(ERROR) << "Out of bound read, offset: " << offset << ", size: " << size
+                 << ", total package_size: " << package_size;
+      return false;
+    }
+    memcpy(buffer, package_data + offset, size);
+    return true;
+  };
+
+  return verify_package(memory_reader, package_size);
 }

@@ -47,6 +47,21 @@ static void LoadKeyFromFile(const std::string& file_name, Certificate* cert) {
       std::vector<uint8_t>(testkey_string.begin(), testkey_string.end()), cert));
 }
 
+static int verify_file(const unsigned char* addr, size_t length,
+                       const std::vector<Certificate>& keys) {
+  auto memory_reader = [&addr, length](uint64_t offset, uint64_t size, void* buffer) {
+    if (size > length || offset > length - size) {
+      GTEST_LOG_(ERROR) << "Out of bound read, offset: " << offset << ", size: " << size
+                        << ", total length: " << length;
+      return false;
+    }
+    memcpy(buffer, addr + offset, size);
+    return true;
+  };
+
+  return verify_file(memory_reader, length, keys);
+}
+
 static void VerifyPackageWithCertificates(const std::string& name,
                                           const std::vector<Certificate>& certs) {
   std::string package = from_testdata_base(name);
@@ -304,11 +319,11 @@ TEST(VerifierTest, BadPackage_SignatureStartOutOfBounds) {
 }
 
 TEST_P(VerifierSuccessTest, VerifySucceed) {
-  ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs, nullptr), VERIFY_SUCCESS);
+  ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs), VERIFY_SUCCESS);
 }
 
 TEST_P(VerifierFailureTest, VerifyFailure) {
-  ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs, nullptr), VERIFY_FAILURE);
+  ASSERT_EQ(verify_file(memmap.addr, memmap.length, certs), VERIFY_FAILURE);
 }
 
 INSTANTIATE_TEST_CASE_P(SingleKeySuccess, VerifierSuccessTest,

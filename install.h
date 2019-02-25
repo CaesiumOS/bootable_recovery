@@ -19,6 +19,7 @@
 
 #include <stddef.h>
 
+#include <functional>
 #include <map>
 #include <string>
 
@@ -47,7 +48,7 @@ int install_package(const std::string& package, bool* wipe_cache, bool needs_mou
 
 // Verify the package by ota keys. Return true if the package is verified successfully,
 // otherwise return false.
-bool verify_package(const unsigned char* package_data, size_t package_size);
+bool verify_package(const unsigned char* package_data, uint64_t package_size);
 
 // Reads meta data file of the package; parses each line in the format "key=value"; and writes the
 // result to |metadata|. Return true if succeed, otherwise return false.
