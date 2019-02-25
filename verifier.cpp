@@ -117,16 +117,10 @@ static bool read_pkcs7(const uint8_t* pkcs7_der, size_t pkcs7_der_len,
   return true;
 }
 
-/*
- * Looks for an RSA signature embedded in the .ZIP file comment given the path to the zip. Verifies
- * that it matches one of the given public keys. A callback function can be optionally provided for
- * posting the progress.
- *
- * Returns VERIFY_SUCCESS or VERIFY_FAILURE (if any error is encountered or no key matches the
- * signature).
- */
-int verify_file(const unsigned char* addr, size_t length, const std::vector<Certificate>& keys,
-                const std::function<void(float)>& set_progress) {
+int verify_file(
+    const std::function<bool(uint8_t* data, uint64_t byte_count, uint64_t offset)>& read_func,
+    size_t length, const std::vector<Certificate>& keys,
+    const std::function<void(float)>& set_progress) {
   if (set_progress) {
     set_progress(0.0);
   }
@@ -146,7 +140,11 @@ int verify_file(const unsigned char* addr, size_t length, const std::vector<Cert
     return VERIFY_FAILURE;
   }
 
-  const unsigned char* footer = addr + length - FOOTER_SIZE;
+  uint8_t footer[FOOTER_SIZE];
+  if (!read_func(footer, FOOTER_SIZE, length - FOOTER_SIZE)) {
+    LOG(ERROR) << "Failed to read footer";
+    return VERIFY_FAILURE;
+  }
 
   if (footer[2] != 0xff || footer[3] != 0xff) {
     LOG(ERROR) << "footer is wrong";
@@ -184,7 +182,11 @@ int verify_file(const unsigned char* addr, size_t length, const std::vector<Cert
   // (2 bytes) and the comment data.
   size_t signed_len = length - eocd_size + EOCD_HEADER_SIZE - 2;
 
-  const unsigned char* eocd = addr + length - eocd_size;
+  uint8_t eocd[eocd_size];
+  if (!read_func(eocd, eocd_size, length - eocd_size)) {
+    LOG(ERROR) << "Failed to read EOCD of " << eocd_size << " bytes";
+    return VERIFY_FAILURE;
+  }
 
   // If this is really is the EOCD record, it will begin with the magic number $50 $4b $05 $06.
   if (eocd[0] != 0x50 || eocd[1] != 0x4b || eocd[2] != 0x05 || eocd[3] != 0x06) {
@@ -224,8 +226,14 @@ int verify_file(const unsigned char* addr, size_t length, const std::vector<Cert
     // http://b/28135231.
     size_t size = std::min(signed_len - so_far, 16 * MiB);
 
-    if (need_sha1) SHA1_Update(&sha1_ctx, addr + so_far, size);
-    if (need_sha256) SHA256_Update(&sha256_ctx, addr + so_far, size);
+    std::vector<uint8_t> buffer(size);
+    if (!read_func(buffer.data(), size, so_far)) {
+      LOG(ERROR) << "Failed to read " << size << " bytes, offset " << so_far;
+      return VERIFY_FAILURE;
+    }
+
+    if (need_sha1) SHA1_Update(&sha1_ctx, buffer.data(), size);
+    if (need_sha256) SHA256_Update(&sha256_ctx, buffer.data(), size);
     so_far += size;
 
     if (set_progress) {
