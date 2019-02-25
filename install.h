@@ -18,12 +18,17 @@
 #define RECOVERY_INSTALL_H_
 
 #include <stddef.h>
+#include <stdint.h>
 
+#include <functional>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
 #include <ziparchive/zip_archive.h>
+
+#include "verifier.h"
 
 enum InstallResult {
   INSTALL_SUCCESS,
@@ -48,7 +53,7 @@ int install_package(const std::string& package, bool* wipe_cache, bool needs_mou
 
 // Verify the package by ota keys. Return true if the package is verified successfully,
 // otherwise return false.
-bool verify_package(const unsigned char* package_data, size_t package_size);
+bool verify_package(VerifierInterface* verifier);
 
 // Reads meta data file of the package; parses each line in the format "key=value"; and writes the
 // result to |metadata|. Return true if succeed, otherwise return false.

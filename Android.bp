@@ -177,6 +177,7 @@ cc_library_static {
         "install.cpp",
         "recovery.cpp",
         "roots.cpp",
+        "package.cpp",
     ],
 
     include_dirs: [
