@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85a0ec68_87710214",
+        "filename": "install.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "#include \u003cstdint.h\u003e",
+      "range": {
+        "startLine": 51,
+        "startChar": 55,
+        "endLine": 51,
+        "endChar": 63
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ac56c4_144e16f6",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "nit: VerifyFile",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd51dde3_00c1110d",
+        "filename": "tests/component/verifier_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "ASSERT or FAIL()?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c10d39e_d67c6b80",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "nit: merge these into the ones in the header",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96dd28e_3f61590f",
+        "filename": "verifier.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "bail out?",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 5
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1068ad_4e1893ea",
+        "filename": "verifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "nit: Switch to \"//\" since you\u0027re here",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4352d67_a0df26bd",
+        "filename": "verifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-04T18:56:44Z",
+      "side": 1,
+      "message": "nit: put in the arg names. also switch the order of the args, so that they look analogous to pread(3) and android::base::ReadFullyAtOffset",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 70
+      },
+      "revId": "5b5e7bcdb454c16072867fb21390da9a5dcfa8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
