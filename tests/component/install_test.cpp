@@ -107,6 +107,28 @@ TEST(InstallTest, read_metadata_from_package_no_entry) {
   CloseArchive(zip);
 }
 
+TEST(InstallTest, read_wipe_ab_partition_list) {
+  std::vector<std::string> partition_list = {
+    "/dev/block/bootdevice/by-name/system_a", "/dev/block/bootdevice/by-name/system_b",
+    "/dev/block/bootdevice/by-name/vendor_a", "/dev/block/bootdevice/by-name/vendor_b",
+    "/dev/block/bootdevice/by-name/userdata", "/dev/block/bootdevice/by-name/boot_a",
+    "/dev/block/bootdevice/by-name/boot_b",
+  };
+  std::string write_partition_list = android::base::Join(partition_list, '\n');
+
+  TemporaryFile temp_file;
+  BuildZipArchive({ { "recovery.wipe", write_partition_list } }, temp_file.release(),
+                  kCompressDeflated);
+
+  ZipArchiveHandle zip;
+  ASSERT_EQ(0, OpenArchive(temp_file.path, &zip));
+
+  std::string read_partition_list;
+  ASSERT_TRUE(ReadWipePartitions(zip, &read_partition_list));
+  ASSERT_EQ(write_partition_list, read_partition_list);
+  CloseArchive(zip);
+}
+
 TEST(InstallTest, verify_package_compatibility_with_libvintf_malformed_xml) {
   TemporaryFile compatibility_zip_file;
   std::string malformed_xml = "malformed";

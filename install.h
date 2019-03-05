@@ -53,6 +53,9 @@ bool verify_package(const unsigned char* package_data, size_t package_size);
 // result to |metadata|. Return true if succeed, otherwise return false.
 bool ReadMetadataFromPackage(ZipArchiveHandle zip, std::map<std::string, std::string>* metadata);
 
+// Reads the "recovery.wipe" entry in the zip archive and save its content in partition_list.
+bool ReadWipePartitions(ZipArchiveHandle zip, std::string* partition_list);
+
 // Verifies the compatibility info in a Treble-compatible package. Returns true directly if the
 // entry doesn't exist.
 bool verify_package_compatibility(ZipArchiveHandle package_zip);
