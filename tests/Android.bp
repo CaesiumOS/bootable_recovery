@@ -136,8 +136,11 @@ cc_test {
 
     test_suites: ["device-tests"],
 
+    static_libs: librecovery_static_libs,
+
     srcs: [
         "manual/recovery_test.cpp",
+        "manual/wipe_package_test.cpp",
     ],
 }
 
