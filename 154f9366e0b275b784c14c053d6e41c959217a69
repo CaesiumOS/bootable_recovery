@@ -22,6 +22,30 @@
       "revId": "154f9366e0b275b784c14c053d6e41c959217a69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae99466_9a7d928e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-06T22:51:56Z",
+      "side": 1,
+      "message": "Done. I keep the CheckWipePackage as is, and implement the new GetWipePartitionsList",
+      "parentUuid": "c5adf560_c27b038f",
+      "range": {
+        "startLine": 583,
+        "startChar": 7,
+        "endLine": 583,
+        "endChar": 41
+      },
+      "revId": "154f9366e0b275b784c14c053d6e41c959217a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
