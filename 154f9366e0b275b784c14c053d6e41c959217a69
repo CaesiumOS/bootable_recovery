@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5adf560_c27b038f",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-06T01:51:06Z",
+      "side": 1,
+      "message": "split this function and move L589-L593 into ReadWipePartitions (and call it GetWipePartitionsList)? The parsing logic in L597 can be moved into that as well, so it populates a given std::vector\u003cstd::string\u003e.",
+      "range": {
+        "startLine": 583,
+        "startChar": 7,
+        "endLine": 583,
+        "endChar": 41
+      },
+      "revId": "154f9366e0b275b784c14c053d6e41c959217a69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
