@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b687c23_a2747c0a",
+        "filename": "Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 22
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9b8875_b73923df",
+        "filename": "install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "nit: auto",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 26
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a107657_3e4ef3c2",
+        "filename": "install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fe047e_70a901ab",
+        "filename": "install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "package",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476da96d_6e058f36",
+        "filename": "install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "Package* package",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8071b8e_a2bfb14d",
+        "filename": "package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "nit: order",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf3b0e0_dcf58ca8",
+        "filename": "package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "nit: you can carry the comments over that explain the magic number",
+      "range": {
+        "startLine": 97,
+        "startChar": 57,
+        "endLine": 97,
+        "endChar": 65
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b731b53b_4e9d731d",
+        "filename": "package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "use an empty string",
+      "range": {
+        "startLine": 140,
+        "startChar": 50,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d59b29c5_b4fd2e54",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "Seems this can be killed",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ff9064_8088f21a",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "Hashers",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d263eb3_d9a34ee4",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "nit: reverse the order?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc429659_1b89d30d",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "Give it a name: using HasherUpdateCallback \u003d ...",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f133b256_cd999ea7",
+        "filename": "recovery.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "nit: Move \"Extract metadata\" down to L539 (or just delete as it\u0027s not helpful).",
+      "range": {
+        "startLine": 529,
+        "startChar": 5,
+        "endLine": 529,
+        "endChar": 21
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df82c73a_5f5c92df",
+        "filename": "verifier.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "package (only for the var name)",
+      "range": {
+        "startLine": 118,
+        "startChar": 35,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ab8753_f5f60a49",
+        "filename": "verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 69,
+        "startChar": 36,
+        "endLine": 69,
+        "endChar": 37
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b07b6e6_f0c7a4ae",
+        "filename": "verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "ReadFullyAtOffset",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 29
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb286d9_fa62997b",
+        "filename": "verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-08T23:08:55Z",
+      "side": 1,
+      "message": "At",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
