@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42c21467_a39eb030",
+        "filename": "Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b687c23_a2747c0a",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 22
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c9b8875_b73923df",
         "filename": "install.cpp",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57013848_0c619f8e",
+        "filename": "install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9b8875_b73923df",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 26
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "842d08fc_d53dd4ec",
+        "filename": "install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a107657_3e4ef3c2",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2fe047e_70a901ab",
         "filename": "install.h",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2969fff_8b5e2612",
+        "filename": "install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2fe047e_70a901ab",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c19fec20_bf617e8c",
+        "filename": "install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "476da96d_6e058f36",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8071b8e_a2bfb14d",
         "filename": "package.cpp",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef8a818_b5df4de3",
+        "filename": "package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8071b8e_a2bfb14d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fc427b08_b10b336b",
+        "filename": "package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf3b0e0_dcf58ca8",
+      "range": {
+        "startLine": 97,
+        "startChar": 57,
+        "endLine": 97,
+        "endChar": 65
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b731b53b_4e9d731d",
         "filename": "package.cpp",
         "patchSetId": 7
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "820ec2df_09f9845d",
+        "filename": "package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b731b53b_4e9d731d",
+      "range": {
+        "startLine": 140,
+        "startChar": 50,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d59b29c5_b4fd2e54",
         "filename": "package.h",
         "patchSetId": 7
@@ -197,6 +389,30 @@
       "writtenOn": "2019-03-08T23:08:55Z",
       "side": 1,
       "message": "Seems this can be killed",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a468bc23_555b144b",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "We actually implements the function in package class, and verify_file calls SetProgress(0.0) at the beginning.",
+      "parentUuid": "d59b29c5_b4fd2e54",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "b40eb02f_4012924b",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ff9064_8088f21a",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d263eb3_d9a34ee4",
         "filename": "package.h",
         "patchSetId": 7
@@ -252,6 +492,30 @@
       "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5116f65e_c22db936",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d263eb3_d9a34ee4",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "4e12bebb_3a28c893",
+        "filename": "package.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc429659_1b89d30d",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f133b256_cd999ea7",
         "filename": "recovery.cpp",
         "patchSetId": 7
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "748e1325_e09255dc",
+        "filename": "recovery.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f133b256_cd999ea7",
+      "range": {
+        "startLine": 529,
+        "startChar": 5,
+        "endLine": 529,
+        "endChar": 21
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df82c73a_5f5c92df",
         "filename": "verifier.cpp",
         "patchSetId": 7
@@ -321,6 +633,30 @@
       "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b72791_bc16d72a",
+        "filename": "verifier.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-09T00:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df82c73a_5f5c92df",
+      "range": {
+        "startLine": 118,
+        "startChar": 35,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "cc206840ebbadb07a33d7f8c27e6d0bc7381b5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
