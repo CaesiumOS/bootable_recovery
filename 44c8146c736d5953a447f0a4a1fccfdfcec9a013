@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d003a59_e34b0852",
+        "filename": "install.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-09T01:18:38Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "44c8146c736d5953a447f0a4a1fccfdfcec9a013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd4a0a1_a7d73e21",
+        "filename": "verifier.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-09T01:18:38Z",
+      "side": 1,
+      "message": "The issue is UpdateHashAtOffset() will try to report a 0-100% progress wrt the given range. So multiple calls like \"package-\u003eUpdateHashAtOffset(..., 0, signed_len / 2); package-\u003eUpdateHashAtOffset(..., signed_len / 2, signed_len);\" will mess up the progress reporting. So the while loop in the original PS should stay.\n\n  std::vector\u003cHasherUpdateCallback\u003e hashers;\n  if (need_sha1) {\n    hashers.emplace_back(\n        std::bind(\u0026SHA1_Update, \u0026sha1_ctx, std::placeholders::_1, std::placeholders::_2));\n  }\n  if (need_sha256) {\n    hashers.emplace_back(\n        std::bind(\u0026SHA256_Update, \u0026sha256_ctx, std::placeholders::_1, std::placeholders::_2));\n  }\n\n  double frac \u003d -1.0;\n  size_t so_far \u003d 0;\n  while (so_far \u003c signed_len) {\n    // On a Nexus 5X, experiment showed 16MiB beat 1MiB by 6% faster for a\n    // 1196MiB full OTA and 60% for an 89MiB incremental OTA.\n    // http://b/28135231.\n    size_t size \u003d std::min(signed_len - so_far, 16 * MiB);\n\n    if (!package-\u003eUpdateHashAtOffset(hashers, so_far, read_size)) {\n      return VERIFY_FAILURE;\n    }\n    so_far +\u003d size;\n\n    if (set_progress) {\n      double f \u003d so_far / (double)signed_len;\n      if (f \u003e frac + 0.02 || size \u003d\u003d so_far) {\n        package-\u003eSetProgress(f);\n        frac \u003d f;\n      }\n    }\n  }\n\nAnd in MemoryPackage::UpdateHashAtOffset(), it just invokes each callback. This will also move the hashing details out of Package class.\n\nbool MemoryPackage::UpdateHashAtOffset(const std::vector\u003cHasherUpdateCallback\u003e\u0026 hashers,\n                                       uint64_t offset, uint64_t length) {\n  // Sanity checks\n  ...\n\n  for (const auto\u0026 hasher : hashers) {\n    hasher(addr + offset, length);\n  }\n}",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 3
+      },
+      "revId": "44c8146c736d5953a447f0a4a1fccfdfcec9a013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
