@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899efb07_2fd1ccb5",
+        "filename": "install.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "nit: returns",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff2b792_35cb569f",
+        "filename": "package.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "nit: move above L19 (also it\u0027s a bit unclear about the criteria here: it could be similarly omitted along with other #include\u0027s, because it\u0027s already used as part of the interface?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ba0fcc_bac52d41",
+        "filename": "package.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "nit: declare dtor below ctor: https://google.github.io/styleguide/cppguide.html#Declaration_Order",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94dfe527_26d6bcfc",
+        "filename": "package.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "nit: update",
+      "range": {
+        "startLine": 62,
+        "startChar": 39,
+        "endLine": 62,
+        "endChar": 48
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5dcb14d_3df72675",
+        "filename": "package.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "nit: buffer",
+      "range": {
+        "startLine": 116,
+        "startChar": 47,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eebcce51_4c995b27",
+        "filename": "package.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "#include \u003cstring.h\u003e",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 8
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a749fef_3aaa316e",
+        "filename": "package.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "This guy should be in .cpp file?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba2a83d_5c5dc6b2",
+        "filename": "verifier.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-11T16:46:06Z",
+      "side": 1,
+      "message": "This one should be uint64_t?",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 10
+      },
+      "revId": "bc4bb66296900e808ec415d84f2bf03cc391bf86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
