@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e4190d5_533eaa25",
+        "filename": "install.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-12T22:08:02Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "248e425d7cc8adaa8666797f6afae24db9ff488b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6be173_37df0c43",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-12T22:08:02Z",
+      "side": 1,
+      "message": "nit: Failed to\n\n(and drop all the periods in such logging statements?)",
+      "range": {
+        "startLine": 597,
+        "startChar": 19,
+        "endLine": 597,
+        "endChar": 24
+      },
+      "revId": "248e425d7cc8adaa8666797f6afae24db9ff488b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
