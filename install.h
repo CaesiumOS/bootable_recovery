@@ -27,6 +27,8 @@
 
 #include "package.h"
 
+using FuseStartFunction = std::function<bool(const std::string& mount_point)>;
+
 enum InstallResult {
   INSTALL_SUCCESS,
   INSTALL_ERROR,
@@ -67,5 +69,9 @@ bool verify_package_compatibility(ZipArchiveHandle package_zip);
 // Mandatory checks: ota-type, pre-device and serial number(if presents)
 // AB OTA specific checks: pre-build version, fingerprint, timestamp.
 int CheckPackageMetadata(const std::map<std::string, std::string>& metadata, OtaType ota_type);
+
+int install_package_with_fuse(const std::string& mount_point, int time_out, int* daemon_status,
+                              const FuseStartFunction& fuse_starter,
+                              const std::function<int(const std::string& path)>& install_function);
 
 #endif  // RECOVERY_INSTALL_H_

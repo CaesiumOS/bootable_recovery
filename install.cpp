@@ -47,6 +47,7 @@
 #include <vintf/VintfObjectRecovery.h>
 
 #include "common.h"
+#include "fuse_sideload.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
 #include "otautil/sysutil.h"
@@ -721,4 +722,59 @@ bool verify_package(Package* package) {
     return false;
   }
   return true;
+}
+
+int install_package_with_fuse(const std::string& mount_point, int time_out, int* daemon_status,
+                              const FuseStartFunction& fuse_starter,
+                              const std::function<int(const std::string&)>& install_function) {
+  // We used to use fuse in a thread as opposed to a process. Since accessing
+  // through fuse involves going from kernel to userspace to kernel, it leads
+  // to deadlock when a page fault occurs. (Bug: 26313124)
+  pid_t child;
+  if ((child = fork()) == 0) {
+    bool status = fuse_starter(mount_point);
+
+    _exit(status ? EXIT_SUCCESS : EXIT_FAILURE);
+  }
+
+  int result = INSTALL_ERROR;
+
+  bool waited = false;
+  for (int i = 0; i < time_out; ++i) {
+    if (waitpid(child, daemon_status, WNOHANG) == -1) {
+      LOG(ERROR) << "Failed to start subprocess";
+      waited = true;
+      break;
+    }
+
+    std::string fuse_pathname = mount_point + "/" + FUSE_SIDELOAD_HOST_FILENAME;
+    struct stat sb;
+    if (stat(fuse_pathname.c_str(), &sb) == -1) {
+      if (errno == ENOENT && i < time_out - 1) {
+        sleep(1);
+        continue;
+      } else {
+        PLOG(ERROR) << "Timed out waiting for the fuse-provided package.";
+        result = INSTALL_ERROR;
+        kill(child, SIGKILL);
+        break;
+      }
+    }
+    result = install_function(mount_point);
+    break;
+  }
+
+  if (!waited) {
+    // Calling stat() on this magic filename signals the fuse filesystem to shut down.
+    std::string exit_pathname = mount_point + "/" + FUSE_SIDELOAD_HOST_EXIT_FLAG;
+    struct stat st;
+    stat(exit_pathname.c_str(), &st);
+
+    // TODO: there should be a way to cancel waiting for a package (by pushing some button combo on
+    // the device). For now you just have to 'adb sideload' a file that's not a valid package, like
+    // "/dev/null".
+    waitpid(child, daemon_status, 0);
+  }
+
+  return result;
 }
