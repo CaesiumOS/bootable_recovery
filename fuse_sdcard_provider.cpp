@@ -54,17 +54,17 @@ static int read_block_file(const file_data& fd, uint32_t block, uint8_t* buffer,
   return 0;
 }
 
-bool start_sdcard_fuse(const char* path) {
+bool start_sdcard_fuse(const std::string& path, const std::string& mount_point) {
   struct stat sb;
-  if (stat(path, &sb) == -1) {
-    fprintf(stderr, "failed to stat %s: %s\n", path, strerror(errno));
+  if (stat(path.c_str(), &sb) == -1) {
+    fprintf(stderr, "failed to stat %s: %s\n", path.c_str(), strerror(errno));
     return false;
   }
 
   file_data fd;
-  fd.fd = open(path, O_RDONLY);
+  fd.fd = open(path.c_str(), O_RDONLY);
   if (fd.fd == -1) {
-    fprintf(stderr, "failed to open %s: %s\n", path, strerror(errno));
+    fprintf(stderr, "failed to open %s: %s\n", path.c_str(), strerror(errno));
     return false;
   }
   fd.file_size = sb.st_size;
@@ -79,5 +79,5 @@ bool start_sdcard_fuse(const char* path) {
   // that our open file continues to work but new references see it as unmounted.
   umount2("/sdcard", MNT_DETACH);
 
-  return run_fuse_sideload(vtab, fd.file_size, fd.block_size) == 0;
+  return run_fuse_sideload(vtab, fd.file_size, fd.block_size, mount_point.c_str()) == 0;
 }
