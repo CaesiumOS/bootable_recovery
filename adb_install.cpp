@@ -28,6 +28,7 @@
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <minadbd/minadbd.h>
 
 #include "common.h"
 #include "fuse_sideload.h"
@@ -48,12 +49,6 @@ int apply_from_adb(bool* wipe_cache) {
       "\n\nNow send the package you want to apply\n"
       "to the device with \"adb sideload <filename>\"...\n");
 
-  pid_t child;
-  if ((child = fork()) == 0) {
-    execl("/system/bin/recovery", "recovery", "--adbd", nullptr);
-    _exit(EXIT_FAILURE);
-  }
-
   if (!SetUsbConfig("sideload")) {
     LOG(ERROR) << "Failed to set usb config to sideload";
     return INSTALL_ERROR;
@@ -62,44 +57,18 @@ int apply_from_adb(bool* wipe_cache) {
   // How long (in seconds) we wait for the host to start sending us a package, before timing out.
   static constexpr int ADB_INSTALL_TIMEOUT = 300;
 
+  int status;
+  auto adbd_starter = [](const std::string& /*mount_point*/) {
+    execl("/system/bin/recovery", "recovery", "--adbd", nullptr);
+    return false;
+  };
   // FUSE_SIDELOAD_HOST_PATHNAME will start to exist once the host connects and starts serving a
   // package. Poll for its appearance. (Note that inotify doesn't work with FUSE.)
-  int result = INSTALL_ERROR;
-  int status;
-  bool waited = false;
-  for (int i = 0; i < ADB_INSTALL_TIMEOUT; ++i) {
-    if (waitpid(child, &status, WNOHANG) != 0) {
-      result = INSTALL_ERROR;
-      waited = true;
-      break;
-    }
-
-    struct stat st;
-    if (stat(FUSE_SIDELOAD_HOST_PATHNAME, &st) != 0) {
-      if (errno == ENOENT && i < ADB_INSTALL_TIMEOUT - 1) {
-        sleep(1);
-        continue;
-      } else {
-        ui->Print("\nTimed out waiting for package.\n\n");
-        result = INSTALL_ERROR;
-        kill(child, SIGKILL);
-        break;
-      }
-    }
-    result = install_package(FUSE_SIDELOAD_HOST_PATHNAME, wipe_cache, false, 0);
-    break;
-  }
-
-  if (!waited) {
-    // Calling stat() on this magic filename signals the minadbd subprocess to shut down.
-    struct stat st;
-    stat(FUSE_SIDELOAD_HOST_EXIT_PATHNAME, &st);
-
-    // TODO: there should be a way to cancel waiting for a package (by pushing some button combo on
-    // the device). For now you just have to 'adb sideload' a file that's not a valid package, like
-    // "/dev/null".
-    waitpid(child, &status, 0);
-  }
+  int result = install_package_with_fuse(
+      FUSE_SIDELOAD_HOST_MOUNTPOINT, ADB_INSTALL_TIMEOUT, &status, adbd_starter,
+      [&wipe_cache](const std::string& /* mount_point */) {
+        return install_package(FUSE_SIDELOAD_HOST_PATHNAME, wipe_cache, false, 0 /*retry_count*/);
+      });
 
   if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
     if (WEXITSTATUS(status) == 3) {
