@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1902a691_9e0b47d2",
+        "filename": "package.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "`unique_fd\u0026\u0026` expresses the intention of \"taking the ownership of fd\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff241a7c_33137765",
+        "filename": "package.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "nit: move these factory functions above L35",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 100
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f332445_dd8f39ab",
+        "filename": "tests/component/package_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "move to unit test",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad620381_f7e793a4",
+        "filename": "tests/component/package_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "nit: add a blank line",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d54689c_e88a7ad4",
+        "filename": "tests/component/package_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "who\u0027s closing this guy?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1eb864_92db1df9",
+        "filename": "tests/component/package_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "nit: ASSERT_TRUE(memory_package)",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02093ae3_bfcda954",
+        "filename": "tests/component/package_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "ReadFullyAtOffset_xyz",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7d76ed_aed5ed31",
+        "filename": "tests/component/package_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-14T03:22:52Z",
+      "side": 1,
+      "message": "nit: extracted",
+      "range": {
+        "startLine": 107,
+        "startChar": 64,
+        "endLine": 107,
+        "endChar": 74
+      },
+      "revId": "937da45447140074f7ebeda2fb5401c4eba06977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
