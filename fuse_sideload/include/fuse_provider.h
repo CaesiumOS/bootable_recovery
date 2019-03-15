@@ -41,6 +41,8 @@ class FuseDataProvider {
   virtual bool ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                                     uint32_t start_block) const = 0;
 
+  virtual void Close() = 0;
+
  protected:
   FuseDataProvider() = default;
 
@@ -62,4 +64,6 @@ class FuseFileDataProvider : public FuseDataProvider {
 
   bool ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                             uint32_t start_block) const override;
+
+  void Close() override;
 };
