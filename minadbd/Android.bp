@@ -39,7 +39,6 @@ cc_library {
     ],
 
     srcs: [
-        "fuse_adb_provider.cpp",
         "minadbd.cpp",
         "minadbd_services.cpp",
     ],
@@ -66,6 +65,7 @@ cc_test {
 
     static_libs: [
         "libminadbd_services",
+        "libfusesideload",
         "libadbd",
     ],
 

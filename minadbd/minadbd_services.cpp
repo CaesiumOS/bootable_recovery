@@ -29,7 +29,7 @@
 #include "adb.h"
 #include "adb_unique_fd.h"
 #include "fdevent.h"
-#include "fuse_adb_provider.h"
+#include "fuse_provider.h"
 #include "services.h"
 #include "sysdeps.h"
 
