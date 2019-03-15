@@ -68,3 +68,7 @@ int FuseFileDataProvider::ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_s
 
   return true;
 }
+
+void FuseFileDataProvider::Close() {
+  close(fd_);
+}

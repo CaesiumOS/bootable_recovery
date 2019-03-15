@@ -25,7 +25,6 @@
 
 #include "adb.h"
 #include "adb_io.h"
-#include "fuse_sideload.h"
 
 int FuseAdbDataProvider::ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                                               uint32_t start_block) const {
@@ -42,15 +41,6 @@ int FuseAdbDataProvider::ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_si
   return 0;
 }
 
-int run_adb_fuse(int sfd, uint64_t file_size, uint32_t block_size) {
-  FuseAdbDataProvider adb_data_reader(sfd, file_size, block_size);
-
-  provider_vtab vtab;
-  vtab.read_block = std::bind(&FuseAdbDataProvider::ReadBlockAlignedData, adb_data_reader,
-                              std::placeholders::_2, std::placeholders::_3, std::placeholders::_1);
-  // TODO(xunchang) implement a Close() function in FuseDataProvider, then run_fuse_sideload will
-  // just need to take a FuseDataProvider pointer.
-  vtab.close = [&adb_data_reader]() { WriteFdExactly(adb_data_reader.fd(), "DONEDONE"); };
-
-  return run_fuse_sideload(vtab, file_size, block_size);
+void FuseAdbDataProvider::Close() {
+  WriteFdExactly(fd_, "DONEDONE");
 }
