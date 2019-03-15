@@ -16,6 +16,10 @@ cc_library {
     name: "libfusesideload",
     recovery_available: true,
 
+    include_dirs: [
+        "system/core/adb",
+    ],
+
     cflags: [
         "-D_XOPEN_SOURCE",
         "-D_GNU_SOURCE",
@@ -24,6 +28,7 @@ cc_library {
     ],
 
     srcs: [
+        "fuse_provider.cpp",
         "fuse_sideload.cpp",
     ],
 
@@ -32,6 +37,7 @@ cc_library {
     ],
 
     shared_libs: [
+        "libadbd",
         "libbase",
         "libcrypto",
     ],
