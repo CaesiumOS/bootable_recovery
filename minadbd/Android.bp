@@ -39,7 +39,7 @@ cc_library {
     ],
 
     srcs: [
-        "fuse_adb_provider.cpp",
+        "fuse_provider.cpp",
         "minadbd.cpp",
         "minadbd_services.cpp",
     ],
