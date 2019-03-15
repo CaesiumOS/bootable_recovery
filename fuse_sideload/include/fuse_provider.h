@@ -44,6 +44,8 @@ class FuseDataProvider {
   virtual int ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                                    uint32_t start_block) const = 0;
 
+  virtual void Close() = 0;
+
  protected:
   // The underlying file/socket/block_device to read data from.
   int fd_ = -1;
@@ -61,6 +63,8 @@ class FuseAdbDataProvider : public FuseDataProvider {
 
   int ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                            uint32_t start_block) const override;
+
+  void Close() override;
 };
 
 // This class reads data from a file.
@@ -73,9 +77,9 @@ class FuseFileDataProvider : public FuseDataProvider {
 
   int ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                            uint32_t start_block) const override;
-};
 
-int run_adb_fuse(int sfd, uint64_t file_size, uint32_t block_size);
+  void Close() override;
+};
 
 bool start_sdcard_fuse(const std::string& path, const std::string& mount_point);
 
