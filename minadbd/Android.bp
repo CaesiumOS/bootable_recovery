@@ -44,6 +44,10 @@ cc_library {
         "minadbd_services.cpp",
     ],
 
+    static_libs: [
+        "libfuseprovider",
+    ],
+
     shared_libs: [
         "libadbd",
         "libbase",
@@ -66,6 +70,7 @@ cc_test {
 
     static_libs: [
         "libminadbd_services",
+        "libfuseprovider",
         "libadbd",
     ],
 

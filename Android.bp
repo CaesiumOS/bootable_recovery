@@ -151,6 +151,7 @@ cc_defaults {
     static_libs: [
         "librecovery_fastboot",
         "libminui",
+        "libfuseprovider",
         "libpackage",
         "libverifier",
         "libotautil",
@@ -174,7 +175,6 @@ cc_library_static {
     srcs: [
         "adb_install.cpp",
         "fsck_unshare_blocks.cpp",
-        "fuse_sdcard_provider.cpp",
         "install.cpp",
         "recovery.cpp",
         "roots.cpp",
