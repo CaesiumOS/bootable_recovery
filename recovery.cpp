@@ -56,7 +56,7 @@
 #include "common.h"
 #include "device.h"
 #include "fsck_unshare_blocks.h"
-#include "fuse_sdcard_provider.h"
+#include "fuse_provider/fuse_provider.h"
 #include "fuse_sideload.h"
 #include "install.h"
 #include "logging.h"
