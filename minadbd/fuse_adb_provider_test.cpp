@@ -27,11 +27,9 @@
 #include "fuse_adb_provider.h"
 
 TEST(fuse_adb_provider, read_block_adb) {
-  adb_data data = {};
   int sockets[2];
-
   ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_STREAM, 0, sockets));
-  data.sfd = sockets[0];
+  FuseAdbDataProvider data(sockets[0], 0, 0);
 
   int host_socket = sockets[1];
   fcntl(host_socket, F_SETFL, O_NONBLOCK);
@@ -46,8 +44,8 @@ TEST(fuse_adb_provider, read_block_adb) {
 
   uint32_t block = 1234U;
   const char expected_block[] = "00001234";
-  ASSERT_EQ(0, read_block_adb(data, block, reinterpret_cast<uint8_t*>(block_data),
-                              sizeof(expected_data) - 1));
+  ASSERT_EQ(0, data.ReadBlockAlignedData(reinterpret_cast<uint8_t*>(block_data),
+                                         sizeof(expected_data) - 1, block));
 
   // Check that read_block_adb requested the right block.
   char block_req[sizeof(expected_block)] = {};
@@ -71,11 +69,9 @@ TEST(fuse_adb_provider, read_block_adb) {
 }
 
 TEST(fuse_adb_provider, read_block_adb_fail_write) {
-  adb_data data = {};
   int sockets[2];
-
   ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_STREAM, 0, sockets));
-  data.sfd = sockets[0];
+  FuseAdbDataProvider data(sockets[0], 0, 0);
 
   ASSERT_EQ(0, close(sockets[1]));
 
@@ -84,7 +80,7 @@ TEST(fuse_adb_provider, read_block_adb_fail_write) {
   signal(SIGPIPE, SIG_IGN);
 
   char buf[1];
-  ASSERT_EQ(-EIO, read_block_adb(data, 0, reinterpret_cast<uint8_t*>(buf), 1));
+  ASSERT_EQ(-EIO, data.ReadBlockAlignedData(reinterpret_cast<uint8_t*>(buf), 1, 0));
 
   close(sockets[0]);
 }
