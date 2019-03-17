@@ -24,6 +24,7 @@ cc_library {
     ],
 
     srcs: [
+        "fuse_provider.cpp",
         "fuse_sideload.cpp",
     ],
 
