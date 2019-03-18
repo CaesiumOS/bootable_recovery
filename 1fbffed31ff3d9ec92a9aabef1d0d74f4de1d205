@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d46a039_dd205686",
+        "filename": "adb_install.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-18T04:41:25Z",
+      "side": 1,
+      "message": "It looks weird to have an \"install_package*\" function that requires user to provide an install_package argument",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "1fbffed31ff3d9ec92a9aabef1d0d74f4de1d205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1b65f6_4043c7d4",
+        "filename": "adb_install.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-18T04:41:25Z",
+      "side": 1,
+      "message": "The code becomes much less readable with divorced waitpid and WIFEXITED.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "1fbffed31ff3d9ec92a9aabef1d0d74f4de1d205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
