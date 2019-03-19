@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "2ec0e575_52097188",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T04:38:51Z",
+      "side": 1,
+      "message": "The old code relies on provider_vtab.close to close the fd. I guess we can let the FuseDataProvider to own the FD. And then caller should always call FuseDataProvider::Close to terminate properly? Then we can change the fd_ to a unique_fd.",
+      "parentUuid": "0261959f_b4c25f61",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6df0e40_219dda1d",
         "filename": "fuse_sideload/fuse_provider.cpp",
         "patchSetId": 7
