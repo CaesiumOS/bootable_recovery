@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e697b239_937c480b",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T18:34:46Z",
+      "side": 1,
+      "message": "shall we make this arg a sink (std::unique_ptr\u003cFuseDataProvider\u003e\u0026\u0026)?\n- Upon returning from run_fuse_sideload, this provider\u0027s internal state could have been chanaged (e.g. closed FDs);\n- Upon returning, caller no longer needs the instance (e.g. caller doesn\u0027t need to read any state nor result from it);\n- run_fuse_sideload should be the sole consumer of this provider. Caller can\u0027t touch or share the instance with anyone else.",
+      "range": {
+        "startLine": 343,
+        "startChar": 22,
+        "endLine": 343,
+        "endChar": 48
+      },
+      "revId": "fe83f9123b3b75a46dd8699eeb14a1fc8761bbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb755a45_fb8e82f7",
+        "filename": "fuse_sideload/include/fuse_sideload.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T18:34:46Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "fe83f9123b3b75a46dd8699eeb14a1fc8761bbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477380cf_8fc2d95a",
+        "filename": "minadbd/fuse_adb_provider.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T18:34:46Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "fe83f9123b3b75a46dd8699eeb14a1fc8761bbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c5533b_3d2ab63f",
+        "filename": "minadbd/fuse_adb_provider.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T18:34:46Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "fe83f9123b3b75a46dd8699eeb14a1fc8761bbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de9d2828_9f37ae4b",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T18:34:46Z",
+      "side": 1,
+      "message": "android::base::unique_fd() or {}",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 72
+      },
+      "revId": "fe83f9123b3b75a46dd8699eeb14a1fc8761bbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
