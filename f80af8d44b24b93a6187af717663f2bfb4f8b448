@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "f6a99d01_751e8cf9",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T04:52:26Z",
+      "side": 1,
+      "message": "+1 for letting FuseDataProvider to take the ownership.",
+      "parentUuid": "2ec0e575_52097188",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6df0e40_219dda1d",
         "filename": "fuse_sideload/fuse_provider.cpp",
         "patchSetId": 7
