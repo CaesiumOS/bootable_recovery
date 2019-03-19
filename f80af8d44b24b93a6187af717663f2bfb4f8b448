@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e13dd3ad_18fc18c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "don\u0027t understand...",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e4b7ad_a094212c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "make sure you\u0027ve run minadbd_test as well",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a68706d_319ed286",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "seems leaking? FuseDataProvider should own this FD?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6df0e40_219dda1d",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "why do we want this...",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5457fdd6_5676c0d8",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "android::base::ReadFullyAtOffset?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46739a6b_3139efea",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "This is mostly for `PRId64` stuff. \u003cstdint.h\u003e would be a better choice",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2839aa8_b3861dde",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "move it to protected",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be75f6b_146410dd",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T00:14:48Z",
+      "side": 1,
+      "message": "remove `explicit` (no-op for no-arg ctor)",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
