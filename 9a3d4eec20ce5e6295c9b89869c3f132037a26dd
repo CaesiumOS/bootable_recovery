@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b8b296a4_311417cc",
+        "filename": "fuse_sideload/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c6ff6f_dc744421",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2352e909_3f7f415b",
         "filename": "fuse_sideload/fuse_provider.cpp",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c53c426_1670cc2e",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2352e909_3f7f415b",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "81d94bf3_845d176e",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d244da45_568a439e",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5371813b_16e50680",
         "filename": "fuse_sideload/fuse_sideload.cpp",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c46f224_7fd4294f",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5371813b_16e50680",
+      "range": {
+        "startLine": 248,
+        "startChar": 15,
+        "endLine": 248,
+        "endChar": 29
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d79b6fb6_51338532",
+        "filename": "minadbd/fuse_adb_provider.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d331a07_867d2ba6",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7b5703_521dcf76",
         "filename": "tests/component/sideload_test.cpp",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6818479_26e2cf6b",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-19T18:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7b5703_521dcf76",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
