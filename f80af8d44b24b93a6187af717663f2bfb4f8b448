@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0261959f_b4c25f61",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T04:00:08Z",
+      "side": 1,
+      "message": "Even after having aosp/930520, I have the same question: who\u0027s owning the FD in FuseDataProvider?\n\nThere\u0027re two FuseFileDataProvider ctors: one that accepts FD from caller (case A), the other creates FD in its ctor (case B). In FuseAdbDataProvider, the only ctor takes (but not owns) FD from caller (case C). Assume FuseFileDataProvider closes FD in its dtor.\n- Case A: caller needs to know that FD will no longer be owned by himself (so he won\u0027t double close);\n- Case B: caller doesn\u0027t need to do anything (doesn\u0027t even need to know the existence of any FD);\n- Case C: caller owns FD and needs to clean up that promptly.\n\n(And I think this CL introduces case A and B, which gives the confusion.)",
+      "parentUuid": "5000170c_b2221112",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6df0e40_219dda1d",
         "filename": "fuse_sideload/fuse_provider.cpp",
         "patchSetId": 7
@@ -187,6 +211,30 @@
       "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc37c80d_cef5d21b",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T04:00:08Z",
+      "side": 1,
+      "message": "(sorry i should be more specific -- we want \"\\n\" instead)",
+      "parentUuid": "d471937d_c2fb2be1",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -281,6 +329,30 @@
       "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5733da95_28c96ded",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T04:00:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9743304e_d5663ab5",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "f80af8d44b24b93a6187af717663f2bfb4f8b448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
