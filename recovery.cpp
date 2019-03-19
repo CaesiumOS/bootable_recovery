@@ -50,20 +50,20 @@
 #include <healthhalutils/HealthHalUtils.h>
 #include <ziparchive/zip_archive.h>
 
-#include "adb_install.h"
+#include "install/adb_install.h"
 #include "common.h"
 #include "device.h"
 #include "fsck_unshare_blocks.h"
-#include "fuse_sdcard_install.h"
+#include "install/fuse_sdcard_install.h"
 #include "fuse_sideload.h"
-#include "install.h"
+#include "install/install.h"
 #include "logging.h"
 #include "otautil/dirutil.h"
 #include "otautil/error_code.h"
 #include "otautil/paths.h"
 #include "otautil/sysutil.h"
-#include "package.h"
-#include "roots.h"
+#include "install/package.h"
+#include "otautil/roots.h"
 #include "screen_ui.h"
 #include "ui.h"
 
@@ -441,7 +441,7 @@ static std::unique_ptr<Package> ReadWipePackage(size_t wipe_package_size) {
 // 1. verify the package.
 // 2. check metadata (ota-type, pre-device and serial number if having one).
 static bool CheckWipePackage(Package* wipe_package) {
-  if (!verify_package(wipe_package)) {
+  if (!verify_package(wipe_package, ui)) {
     LOG(ERROR) << "Failed to verify package";
     return false;
   }
@@ -695,7 +695,7 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         {
           bool adb = (chosen_action == Device::APPLY_ADB_SIDELOAD);
           if (adb) {
-            status = apply_from_adb(&should_wipe_cache);
+            status = apply_from_adb(&should_wipe_cache, ui);
           } else {
             modified_flash = true;
             status = ApplyFromSdcard(device, &should_wipe_cache, ui);
@@ -874,7 +874,7 @@ static void log_failure_code(ErrorCode code, const std::string& update_package) 
   std::string log_content = android::base::Join(log_buffer, "\n");
   const std::string& install_file = Paths::Get().temporary_install_file();
   if (!android::base::WriteStringToFile(log_content, install_file)) {
-    PLOG(ERROR) << "Failed to write " << install_file;
+    PLOG(ERROR) << "Failapply_from_adbed to write " << install_file;
   }
 
   // Also write the info into last_log.
@@ -1033,7 +1033,7 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
         set_retry_bootloader_message(retry_count + 1, args);
       }
 
-      status = install_package(update_package, &should_wipe_cache, true, retry_count);
+      status = install_package(update_package, &should_wipe_cache, true, retry_count, ui);
       if (status == INSTALL_SUCCESS && should_wipe_cache) {
         wipe_cache(false, device);
       }
@@ -1099,7 +1099,7 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
     if (!sideload_auto_reboot) {
       ui->ShowText(true);
     }
-    status = apply_from_adb(&should_wipe_cache);
+    status = apply_from_adb(&should_wipe_cache, ui);
     if (status == INSTALL_SUCCESS && should_wipe_cache) {
       if (!wipe_cache(false, device)) {
         status = INSTALL_ERROR;
