@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c6ff6f_dc744421",
+        "filename": "fuse_sideload/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T17:40:49Z",
+      "side": 1,
+      "message": "It currently doesn\u0027t have -D_FILE_OFFSET_BITS\u003d64, but fuse_provider.cpp calls stat(2) (formerly the code was in fuse_sdcard_provider.cpp that\u0027s compiled w/ the flag). Default this module to recovery_defaults?",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2352e909_3f7f415b",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T17:40:49Z",
+      "side": 1,
+      "message": "\"\\n\"",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d244da45_568a439e",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T17:40:49Z",
+      "side": 1,
+      "message": "nit: update\n\n(And \"Failed to read blabla\")",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5371813b_16e50680",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T17:40:49Z",
+      "side": 1,
+      "message": "then it becomes another mismatch... -EIO?",
+      "range": {
+        "startLine": 248,
+        "startChar": 15,
+        "endLine": 248,
+        "endChar": 29
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d331a07_867d2ba6",
+        "filename": "minadbd/fuse_adb_provider.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T17:40:49Z",
+      "side": 1,
+      "message": "nit: update",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7b5703_521dcf76",
+        "filename": "tests/component/sideload_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-19T17:40:49Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "9a3d4eec20ce5e6295c9b89869c3f132037a26dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
