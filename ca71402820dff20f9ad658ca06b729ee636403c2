@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "434a1b69_3c03baf4",
+        "filename": "fuse_sdcard_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "nit: include",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af925d1c_941adc1d",
+        "filename": "fuse_sdcard_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "\u003calgorithm\u003e",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537d0b9c_1b4c1ee0",
+        "filename": "fuse_sdcard_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "\u003csys/types.h\u003e",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80010873_52b07fe9",
+        "filename": "fuse_sdcard_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "nit: move it to std::string",
+      "range": {
+        "startLine": 153,
+        "startChar": 34,
+        "endLine": 153,
+        "endChar": 46
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35221af_bc357484",
+        "filename": "fuse_sdcard_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "\u003csignal.h\u003e",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c76b9d9_557cfddb",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "ok to drop?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bda8e6f_c3680d7c",
         "filename": "recovery.cpp",
         "patchSetId": 3
@@ -13,6 +151,30 @@
       "writtenOn": "2019-03-19T20:21:21Z",
       "side": 1,
       "message": "I am trying to drop the dependency on common.h as we plan to move install functions into a separate module. Looks like we always set modified_flash to true at the beginning of install function.",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 34
+      },
+      "revId": "ca71402820dff20f9ad658ca06b729ee636403c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef4666dd_bcb25a21",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-20T03:30:59Z",
+      "side": 1,
+      "message": "Can we move it to L695 (and drop the one in apply_from_adb)?",
+      "parentUuid": "6bda8e6f_c3680d7c",
       "range": {
         "startLine": 700,
         "startChar": 0,
