@@ -184,6 +184,49 @@ bool RangeSet::Overlaps(const RangeSet& other) const {
   return false;
 }
 
+RangeSet RangeSet::GetSubRanges(size_t start_block, size_t num_of_blocks) const {
+  size_t end_block = start_block + num_of_blocks;  // The final block to read plus one
+  if (start_block > end_block || end_block > blocks_) {
+    LOG(ERROR) << "Failed to get the sub ranges for start_block " << start_block
+               << " num_of_blocks " << num_of_blocks << " total blocks the range contains is "
+               << blocks_;
+    return {};
+  }
+
+  RangeSet result;
+  size_t blocks_visited = 0;
+  for (const auto& [range_start, range_end] : ranges_) {
+    CHECK_LT(range_start, range_end);
+    size_t blocks_in_range = range_end - range_start;
+    // Linear search to skip the ranges until we reach start_block.
+    if (blocks_visited + blocks_in_range <= start_block) {
+      blocks_visited += blocks_in_range;
+      continue;
+    }
+
+    size_t start = range_start;
+    // We have found the first block range to read, trim the heading blocks.
+    if (blocks_visited < start_block) {
+      start += start_block - blocks_visited;
+    }
+
+    size_t end = range_end;
+    if (blocks_visited + blocks_in_range >= end_block) {
+      end -= blocks_visited + blocks_in_range - end_block;
+      result.PushBack({ start, end });
+
+      return result;
+    }
+
+    result.PushBack({ start, end });
+    blocks_visited += blocks_in_range;
+  }
+
+  LOG(ERROR) << "Failed to construct byte ranges to read, start_block: " << start_block
+             << ", num_of_blocks: " << num_of_blocks << " total blocks: " << blocks_;
+  return {};
+}
+
 // Ranges in the the set should be mutually exclusive; and they're sorted by the start block.
 SortedRangeSet::SortedRangeSet(std::vector<Range>&& pairs) : RangeSet(std::move(pairs)) {
   std::sort(ranges_.begin(), ranges_.end());
