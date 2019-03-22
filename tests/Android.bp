@@ -118,6 +118,7 @@ cc_test {
     static_libs: libapplypatch_static_libs + [
         "librecovery_ui",
         "libminui",
+        "libfusesideload",
         "libpackage",
         "libverifier",
         "libotautil",
