@@ -83,6 +83,7 @@ cc_defaults {
         "libminui",
         "libpackage",
         "libverifier",
+        "libroots",
         "libotautil",
 
         // external dependencies
@@ -102,68 +103,17 @@ cc_library_static {
     ],
 
     srcs: [
-        "adb_install.cpp",
         "fsck_unshare_blocks.cpp",
-        "fuse_sdcard_install.cpp",
-        "install.cpp",
         "recovery.cpp",
-        "roots.cpp",
     ],
 
     shared_libs: [
+        "libinstall",
         "librecovery_ui",
     ],
 
     include_dirs: [
         "system/vold",
-    ],
-}
-
-cc_library_static {
-    name: "libverifier",
-    recovery_available: true,
-
-    defaults: [
-        "recovery_defaults",
-    ],
-
-    srcs: [
-        "asn1_decoder.cpp",
-        "verifier.cpp",
-    ],
-
-    shared_libs: [
-        "libbase",
-        "libcrypto",
-        "libcrypto_utils",
-        "libziparchive",
-    ],
-
-    static_libs: [
-        "libotautil",
-    ],
-}
-
-cc_library_static {
-    name: "libpackage",
-    recovery_available: true,
-
-    defaults: [
-        "recovery_defaults",
-    ],
-
-    srcs: [
-        "package.cpp",
-    ],
-
-    shared_libs: [
-        "libbase",
-        "libcrypto",
-        "libziparchive",
-    ],
-
-    static_libs: [
-        "libotautil",
     ],
 }
 
@@ -181,6 +131,7 @@ cc_binary {
     ],
 
     shared_libs: [
+        "libinstall",
         "libminadbd_services",
         "librecovery_ui",
     ],
@@ -219,6 +170,7 @@ cc_binary {
     ],
 
     static_libs: [
+        "libroots",
         "libotautil",
         "libfstab",
     ],
@@ -247,6 +199,7 @@ cc_binary {
     ],
 
     static_libs: [
+        "libroots",
         "libotautil",
         "libfstab",
     ],

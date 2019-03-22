@@ -31,9 +31,9 @@
 #include <private/android_logger.h>            /* private pmsg functions */
 
 #include "common.h"
+#include "install/roots.h"
 #include "otautil/dirutil.h"
 #include "otautil/paths.h"
-#include "roots.h"
 
 static constexpr const char* LOG_FILE = "/cache/recovery/log";
 static constexpr const char* LAST_INSTALL_FILE = "/cache/recovery/last_install";
