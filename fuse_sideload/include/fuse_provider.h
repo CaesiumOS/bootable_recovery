@@ -18,15 +18,18 @@
 
 #include <stdint.h>
 
+#include <memory>
 #include <string>
 
 #include <android-base/unique_fd.h>
 
+#include "otautil/rangeset.h"
+
 // This is the base class to read data from source and provide the data to FUSE.
 class FuseDataProvider {
  public:
-  FuseDataProvider(android::base::unique_fd&& fd, uint64_t file_size, uint32_t block_size)
-      : fd_(std::move(fd)), file_size_(file_size), fuse_block_size_(block_size) {}
+  FuseDataProvider(android::base::unique_fd&& fd, uint64_t file_size, uint32_t fuse_block_size)
+      : fd_(std::move(fd)), file_size_(file_size), fuse_block_size_(fuse_block_size) {}
 
   virtual ~FuseDataProvider() = default;
 
@@ -61,8 +64,8 @@ class FuseDataProvider {
 // This class reads data from a file.
 class FuseFileDataProvider : public FuseDataProvider {
  public:
-  FuseFileDataProvider(android::base::unique_fd&& fd, uint64_t file_size, uint32_t block_size)
-      : FuseDataProvider(std::move(fd), file_size, block_size) {}
+  FuseFileDataProvider(android::base::unique_fd&& fd, uint64_t file_size, uint32_t fuse_block_size)
+      : FuseDataProvider(std::move(fd), file_size, fuse_block_size) {}
 
   FuseFileDataProvider(const std::string& path, uint32_t block_size);
 
@@ -70,4 +73,33 @@ class FuseFileDataProvider : public FuseDataProvider {
                             uint32_t start_block) const override;
 
   void Close() override;
+};
+
+class FuseBlockDataProvider : public FuseDataProvider {
+ public:
+  FuseBlockDataProvider() = default;
+
+  FuseBlockDataProvider(android::base::unique_fd&& fd, uint64_t file_size, uint32_t fuse_block_size,
+                        uint32_t source_block_size, RangeSet ranges);
+
+  RangeSet ranges() const {
+    return ranges_;
+  }
+
+  bool ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
+                            uint32_t start_block) const override;
+
+  void Close() override;
+
+  static std::unique_ptr<FuseBlockDataProvider> CreateFromBlockMap(
+      const std::string& block_map_path, uint32_t fuse_block_size);
+
+ private:
+  std::vector<std::pair<uint64_t, uint64_t>> GetRangesToRead(uint64_t offset,
+                                                             uint32_t fetch_size) const;
+
+  bool ReadAtOffset(uint8_t* buffer, uint32_t fetch_size, uint64_t offset) const;
+
+  uint32_t source_block_size_;
+  RangeSet ranges_;
 };
