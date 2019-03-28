@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5fa63286_b063ac5e",
+        "filename": "install/include/install/verifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T22:17:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "440473ee_0b26aff1",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b04a7e_041fc119",
         "filename": "otautil/Android.bp",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2019-03-28T21:41:26Z",
       "side": 1,
       "message": "what header is this for? (use libvold_headers instead?)",
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d442580a_acf49d83",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T22:17:30Z",
+      "side": 1,
+      "message": "I believe it\u0027s cryptfs.h in roots.cpp. \n\nAnd the  header_libs: [   \"libvold_headers\", ] is not available unless I make it recovery available. So I will probably make a separate cl to address this one..",
+      "parentUuid": "90b04a7e_041fc119",
       "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
