@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ad6a58d_007de229",
+        "filename": "install/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T22:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d8c204_b9a902f2",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ba57050_f2d5a0f2",
         "filename": "install/Android.bp",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "09cb6a50_5a0d386e",
+        "filename": "install/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T22:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba57050_f2d5a0f2",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2568e355_a122ce99",
         "filename": "install/Android.bp",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676c3c5b_60c137d0",
+        "filename": "install/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T22:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2568e355_a122ce99",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +233,30 @@
       "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1089d3_98de7bb7",
+        "filename": "install/install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T22:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61233b9f_fa4765cf",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
