@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "03d8c204_b9a902f2",
+        "filename": "install/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T22:23:09Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba57050_f2d5a0f2",
+        "filename": "install/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T22:23:09Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2568e355_a122ce99",
+        "filename": "install/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T22:23:09Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8bc467_fe3ce8ff",
+        "filename": "install/include/install/adb_install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T22:23:09Z",
+      "side": 1,
+      "message": "Add `export_shared_lib_headers: [ \"librecovery_ui\" ]` to libinstall, because user of this header has to rely on librecovery_ui header",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "440473ee_0b26aff1",
         "filename": "install/include/install/verifier.h",
         "patchSetId": 7
@@ -46,6 +138,29 @@
       "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61233b9f_fa4765cf",
+        "filename": "install/install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T22:23:09Z",
+      "side": 1,
+      "message": "Copy or move the static_assert(kRecoveryApiVersion \u003d\u003d RECOVERY_API_VERSION)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
