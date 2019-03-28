@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd9b8776_f536ce62",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T20:56:32Z",
+      "side": 1,
+      "message": "Yeah, we should be able to call install functions from minadbd.",
+      "parentUuid": "7558e3d4_efb2963c",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fd8ba0e_fe0ba0cf",
         "filename": "install/Android.bp",
         "patchSetId": 5
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "164008c5_4a76f85c",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T20:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f7304d_1a2f81d8",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff61cbc_c00d229b",
         "filename": "install/Android.bp",
         "patchSetId": 5
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "373b2985_3db1ba64",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T20:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff61cbc_c00d229b",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c476d230_140edc1e",
         "filename": "install/Android.bp",
         "patchSetId": 5
@@ -114,6 +186,30 @@
       "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7dd2e7_f08197b6",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T20:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c476d230_140edc1e",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
