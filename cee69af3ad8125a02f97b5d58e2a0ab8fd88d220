@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8044f312_a42ccaf1",
+        "filename": "install/include/install/adb_install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-03-28T23:07:26Z",
+      "side": 1,
+      "message": "Should we ask the user to explicitly link against librecovery_ui in this case?",
+      "parentUuid": "ed8bc467_fe3ce8ff",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "440473ee_0b26aff1",
         "filename": "install/include/install/verifier.h",
         "patchSetId": 7
