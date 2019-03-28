@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "2ae4a883_7d236267",
+        "filename": "install/include/install/adb_install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T23:13:06Z",
+      "side": 1,
+      "message": "Depends on the needs. If one user only receives this RecoveryUI* from somewhere and passes it on, or he will only call other functions in this header, he doesn\u0027t need to depend on or link against librecovery_ui.",
+      "parentUuid": "8044f312_a42ccaf1",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "cee69af3ad8125a02f97b5d58e2a0ab8fd88d220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "440473ee_0b26aff1",
         "filename": "install/include/install/verifier.h",
         "patchSetId": 7
