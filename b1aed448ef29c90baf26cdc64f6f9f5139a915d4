@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7558e3d4_efb2963c",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T06:23:06Z",
+      "side": 1,
+      "message": "Just checking: I assume this will be shared with minadbd?",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd8ba0e_fe0ba0cf",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T06:23:06Z",
+      "side": 1,
+      "message": "merge into libinstall - they\u0027re closely coupled",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f7304d_1a2f81d8",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T06:23:06Z",
+      "side": 1,
+      "message": "merge it into libinstall",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff61cbc_c00d229b",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T06:23:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this guy should stay here. Move it as part of libotautil, or as a separate module (but outside install).",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c476d230_140edc1e",
+        "filename": "install/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T06:23:06Z",
+      "side": 1,
+      "message": "shared_libs",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "b1aed448ef29c90baf26cdc64f6f9f5139a915d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9120e23e_452b19b0",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-03-28T06:23:06Z",
+      "side": 0,
+      "message": "lots of stuff here no longer apply to librecovery. And we shouldn\u0027t have libinstall simply default to \"librecovery_defaults\". We can have a similar libinstall_defaults, then recovery and libinstall could both default to it.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "3168ddf79dee2b7256eb43b404dad5c3a0d71af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
