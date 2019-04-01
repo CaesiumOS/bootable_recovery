@@ -187,12 +187,13 @@ bool UpdateVerifier::VerifyPartitions() {
   }
 
   for (const auto& [partition_name, ranges] : partition_map_) {
-    if (dm_block_devices.find(partition_name) == dm_block_devices.end()) {
+    auto dm_name = partition_name + "-verity";
+    if (dm_block_devices.find(dm_name) == dm_block_devices.end()) {
       LOG(ERROR) << "Failed to find dm block device for " << partition_name;
       return false;
     }
 
-    if (!ReadBlocks(partition_name, dm_block_devices.at(partition_name), ranges)) {
+    if (!ReadBlocks(partition_name, dm_block_devices.at(dm_name), ranges)) {
       return false;
     }
   }
