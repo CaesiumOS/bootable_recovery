@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83aa40c_b877e9b0",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-01T22:13:46Z",
+      "side": 1,
+      "message": "I checked the fs_mgr CL just now, and having one question here: what if /system is mounted by kernel for (legacy, such as taimen) devices using system-root-image? dm-0 would be still showing a name of system/vroot?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 46
+      },
+      "revId": "e749c6981f038d055a80abac7b6398f766ee60ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
