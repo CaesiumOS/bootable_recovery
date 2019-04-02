@@ -22,6 +22,30 @@
       "revId": "e749c6981f038d055a80abac7b6398f766ee60ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2ac556_c7720402",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-04-02T00:15:10Z",
+      "side": 1,
+      "message": "Good catch, this was broken on walleye/taimen. Instead, I\u0027ll remove the -verity suffix when present.\n\nMy marlin device unfortunately no longer works, I\u0027ll find one and test there tomorrow morning.",
+      "parentUuid": "e83aa40c_b877e9b0",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 46
+      },
+      "revId": "e749c6981f038d055a80abac7b6398f766ee60ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
