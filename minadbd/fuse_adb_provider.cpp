@@ -30,14 +30,20 @@ bool FuseAdbDataProvider::ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_s
     return false;
   }
 
+  fprintf(stderr, "writing %zu to %d\n", (size_t)start_block, fd_.get());
+
   if (!ReadFdExactly(fd_, buffer, fetch_size)) {
     fprintf(stderr, "failed to read from adb host: %s\n", strerror(errno));
     return false;
   }
 
+  fprintf(stderr, "reading  %zu \n", (size_t)fetch_size);
+
   return true;
 }
 
 void FuseAdbDataProvider::Close() {
+  fprintf(stderr, "before closingggg\n");
   WriteFdExactly(fd_, "DONEDONE");
+  fprintf(stderr, "after closingggg\n");
 }

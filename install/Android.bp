@@ -56,7 +56,6 @@ cc_library {
     ],
 
     srcs: [
-        "adb_install.cpp",
         "asn1_decoder.cpp",
         "fuse_sdcard_install.cpp",
         "install.cpp",
@@ -74,5 +73,6 @@ cc_library {
 
     export_shared_lib_headers: [
         "librecovery_ui",
+        "libziparchive",
     ],
 }

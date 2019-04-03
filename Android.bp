@@ -109,6 +109,7 @@ cc_binary {
 
     srcs: [
         "logging.cpp",
+        "adb_install.cpp",
         "recovery_main.cpp",
     ],
 
@@ -129,6 +130,28 @@ cc_binary {
         "mke2fs.conf.recovery",
         "mke2fs.recovery",
         "recovery_deps",
+    ],
+}
+
+// The dynamic executable that runs at init.
+cc_binary {
+    name: "fuse_daemon",
+    recovery: true,
+
+    defaults: [
+        "recovery_defaults",
+    ],
+
+    srcs: [
+        "daemon.cpp",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libfusesideload",
+        "libinstall",
+        "libminadbd_services",
     ],
 }
 

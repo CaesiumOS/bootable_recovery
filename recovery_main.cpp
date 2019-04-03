@@ -70,16 +70,18 @@ bool has_cache = false;
 RecoveryUI* ui = nullptr;
 struct selabel_handle* sehandle;
 
+#if 0
 static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity severity,
                      const char* /* tag */, const char* /* file */, unsigned int /* line */,
                      const char* message) {
   static constexpr char log_characters[] = "VDIWEF";
   if (severity >= android::base::ERROR && ui != nullptr) {
-    ui->Print("E:%s\n", message);
+    fprintf(stdout, "%c:%s\n", log_characters[severity], message);
   } else {
     fprintf(stdout, "%c:%s\n", log_characters[severity], message);
   }
 }
+#endif
 
 // command line args come from, in decreasing precedence:
 //   - the actual command line
@@ -311,7 +313,7 @@ static void redirect_stdio(const char* filename) {
 int main(int argc, char** argv) {
   // We don't have logcat yet under recovery; so we'll print error on screen and log to stdout
   // (which is redirected to recovery.log) as we used to do.
-  android::base::InitLogging(argv, &UiLogger);
+  android::base::InitLogging(argv, &android::base::KernelLogger);
 
   // Take last pmsg contents and rewrite it to the current pmsg session.
   static constexpr const char filter[] = "recovery/";
@@ -328,6 +330,8 @@ int main(int argc, char** argv) {
   // bootloader control block; the only way recovery should be run with this argument is when it
   // starts a copy of itself from the apply_from_adb() function.
   if (argc == 2 && strcmp(argv[1], "--adbd") == 0) {
+
+    load_volume_table();
     minadbd_main();
     return 0;
   }
@@ -336,7 +340,7 @@ int main(int argc, char** argv) {
 
   // redirect_stdio should be called only in non-sideload mode. Otherwise we may have two logger
   // instances with different timestamps.
-  redirect_stdio(Paths::Get().temporary_log_file().c_str());
+  redirect_stdio("/dev/kmsg");
 
   load_volume_table();
   has_cache = volume_for_mount_point(CACHE_ROOT) != nullptr;

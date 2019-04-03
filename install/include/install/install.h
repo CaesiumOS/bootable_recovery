@@ -22,26 +22,15 @@
 #include <string>
 #include <vector>
 
+#include <android-base/unique_fd.h>
 #include <ziparchive/zip_archive.h>
 
 #include "package.h"
+#include "types.h"
 #include "recovery_ui/ui.h"
 
-enum InstallResult {
-  INSTALL_SUCCESS,
-  INSTALL_ERROR,
-  INSTALL_CORRUPT,
-  INSTALL_NONE,
-  INSTALL_SKIPPED,
-  INSTALL_RETRY,
-  INSTALL_KEY_INTERRUPTED
-};
-
-enum class OtaType {
-  AB,
-  BLOCK,
-  BRICK,
-};
+int install_package(FuseInstallType type, const std::string& package, android::base::unique_fd&& package_fd,
+    uint64_t file_size, uint32_t fuse_block_size, bool* wipe_cache, RecoveryUI* ui);
 
 // Installs the given update package. If INSTALL_SUCCESS is returned and *wipe_cache is true on
 // exit, caller should wipe the cache partition.

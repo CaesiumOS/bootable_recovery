@@ -301,6 +301,7 @@ static int handle_read(void* data, fuse_data* fd, const fuse_in_header* hdr) {
   vec[0].iov_len = sizeof(outhdr);
 
   uint32_t block = offset / fd->block_size;
+  fprintf(stderr, "fetching block %zu\n", (size_t)block);
   int result = fetch_block(fd, block);
   if (result != 0) return result;
 
@@ -412,7 +413,8 @@ int run_fuse_sideload(std::unique_ptr<FuseDataProvider>&& provider, const char* 
   }
 
   uint8_t request_buffer[sizeof(fuse_in_header) + PATH_MAX * 8];
-  for (;;) {
+  for (int cnt = 0; cnt < 16000; cnt++) {
+    fprintf(stderr, "cntttt %d\n", cnt);
     ssize_t len = TEMP_FAILURE_RETRY(read(fd.ffd, request_buffer, sizeof(request_buffer)));
     if (len == -1) {
       perror("read request");
@@ -452,6 +454,7 @@ int run_fuse_sideload(std::unique_ptr<FuseDataProvider>&& provider, const char* 
 
       case FUSE_READ:
         result = handle_read(data, &fd, hdr);
+        fprintf(stderr, "handle read result %d\n", result);
         break;
 
       case FUSE_FLUSH:

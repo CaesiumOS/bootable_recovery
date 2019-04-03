@@ -55,6 +55,7 @@
 #include "otautil/thermalutil.h"
 #include "private/setup_commands.h"
 #include "recovery_ui/ui.h"
+#include "fuse_sideload.h"
 
 using namespace std::chrono_literals;
 
@@ -702,6 +703,127 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
 
   // Write a copy into last_log.
   LOG(INFO) << log_content;
+
+  return result;
+}
+
+std::string FuseInstallTypeToString(FuseInstallType type) {
+  switch (type) {
+    case FuseInstallType::ADBD:
+      return "ADBD";
+    case FuseInstallType::FILE:
+      return "FILE";
+    case FuseInstallType::NONE:
+      return "NONE";
+  }
+
+}
+
+int install_package(FuseInstallType type, const std::string& package,
+    android::base::unique_fd&& package_fd, uint64_t file_size, uint32_t fuse_block_size, bool* /*wipe_cache*/, RecoveryUI* ui) {
+  std::vector<std::string> args = {
+      "/system/bin/fuse_daemon",
+      "--type",
+      FuseInstallTypeToString(type),
+      "--file_size",
+      std::to_string(file_size),
+      "--fuse_block_size",
+      std::to_string(fuse_block_size),
+  };
+
+  // How long (in seconds) we wait for the host to start sending us a package, before timing out.
+  int time_out = 0;
+  switch (type) {
+    case FuseInstallType::ADBD: {
+      time_out = 300;
+      args.insert(args.end(), {"--package_fd", std::to_string(package_fd)});
+      int oldflags = fcntl(package_fd, F_GETFD, 0);
+      if (oldflags < 0) {
+        PLOG(ERROR) << "failed to get flags for " << package_fd;
+        return INSTALL_ERROR;
+      }
+      if (fcntl(package_fd, F_SETFD, oldflags & ~FD_CLOEXEC) == -1) {
+        PLOG(ERROR) << "failed to set flags for " << package_fd;
+        return INSTALL_ERROR;
+      }
+      break;
+    }
+    case FuseInstallType::FILE:
+      args.insert(args.end(), {"--path", package});
+      time_out = 10;
+      break;
+    case FuseInstallType::NONE:
+      LOG(ERROR) << "Invalid fuse install type";
+      return INSTALL_ERROR;
+  }
+
+  auto argv = StringVectorToNullTerminatedArray(args);
+  pid_t child;
+  if ((child = fork()) == 0) {
+    execv(argv[0], argv.data());
+    _exit(EXIT_FAILURE);
+  }
+
+  // package_fd.reset();
+
+  // FUSE_SIDELOAD_HOST_PATHNAME will start to exist once the host connects and starts serving a
+  // package. Poll for its appearance. (Note that inotify doesn't work with FUSE.)
+  int result = INSTALL_ERROR;
+  int status;
+  bool waited = false;
+  for (int i = 0; i < time_out; ++i) {
+    if (waitpid(child, &status, WNOHANG) != 0) {
+      result = INSTALL_ERROR;
+      waited = true;
+      break;
+    }
+
+    struct stat st;
+    if (stat(FUSE_SIDELOAD_HOST_PATHNAME, &st) != 0) {
+      if (errno == ENOENT && i < time_out - 1) {
+        sleep(1);
+        continue;
+      } else {
+        ui->Print("\nTimed out waiting for package.\n\n");
+        result = INSTALL_ERROR;
+        kill(child, SIGKILL);
+        break;
+      }
+    }
+
+    android::base::unique_fd fd(open(FUSE_SIDELOAD_HOST_PATHNAME, O_RDONLY));
+    if (fd == -1) {
+      PLOG(ERROR) << "Failed to open\n";
+    }
+
+    int8_t buffer[65536];
+    uint64_t so_far = 0;
+    while (so_far < file_size) {
+      size_t to_write = std::min<size_t>(65536, file_size - so_far);
+      if(!android::base::ReadFullyAtOffset(fd, buffer, to_write, so_far)) {
+        LOG(ERROR) << "Failed to write " << to_write << " at " << so_far;
+        break;
+      }
+      so_far += to_write;
+      LOG(ERROR) << "write " << to_write << " at " << so_far;
+    }
+    break;
+  }
+
+  if (!waited) {
+    // Calling stat() on this magic filename signals the minadbd subprocess to shut down.
+    struct stat st;
+    stat(FUSE_SIDELOAD_HOST_EXIT_PATHNAME, &st);
+
+    // TODO: there should be a way to cancel waiting for a package (by pushing some button combo on
+    // the device). For now you just have to 'adb sideload' a file that's not a valid package, like
+    // "/dev/null".
+    waitpid(child, &status, 0);
+  }
+
+  if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+    LOG(ERROR) << "Error exit from the fuse process: " << WEXITSTATUS(status);
+  }
 
   return result;
 }
