@@ -34,6 +34,8 @@
 #include "fuse_sideload.h"
 #include "services.h"
 #include "sysdeps.h"
+#include "recovery_ui/stub_ui.h"
+#include "install/install.h"
 
 static void sideload_host_service(unique_fd sfd, const std::string& args) {
   int64_t file_size;
@@ -46,12 +48,39 @@ static void sideload_host_service(unique_fd sfd, const std::string& args) {
 
   printf("sideload-host file size %" PRId64 " block size %d\n", file_size, block_size);
 
-  auto adb_data_reader =
-      std::make_unique<FuseAdbDataProvider>(std::move(sfd), file_size, block_size);
-  int result = run_fuse_sideload(std::move(adb_data_reader));
+  int package_fd = sfd.release();
+  int oldflags = fcntl(package_fd, F_GETFD, 0);
+  if (oldflags < 0) {
+    fprintf(stderr, "failed to get flags for %d\n", package_fd);
+    exit(1);
+  }
+  if (fcntl(package_fd, F_SETFD, oldflags & ~FD_CLOEXEC) == -1) {
+    fprintf(stderr, "failed to set flags for \n");
+    exit(1);
+  }
 
-  printf("sideload_host finished\n");
-  exit(result == 0 ? 0 : 1);
+  pid_t pid = fork();
+  if (pid == 0) {
+    auto adb_data_reader =
+        std::make_unique<FuseAdbDataProvider>(android::base::unique_fd(package_fd),
+                                              file_size,
+                                              block_size);
+    int result = run_fuse_sideload(std::move(adb_data_reader));
+    exit(result == 0 ? 0 : 1);
+  }
+
+  pid_t install_pid = fork();
+  if (install_pid == 0) {
+    install_package(pid);
+    exit(1);
+  }
+  int status;
+  waitpid(install_pid, &status, 0);
+  if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+    fprintf(stderr, "install pid failed %d\n", WEXITSTATUS(status));
+  }
+
+  exit(1);
 }
 
 unique_fd daemon_service_to_fd(std::string_view name, atransport* /* transport */) {

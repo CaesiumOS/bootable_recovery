@@ -55,6 +55,7 @@
 #include "otautil/thermalutil.h"
 #include "private/setup_commands.h"
 #include "recovery_ui/ui.h"
+#include "fuse_sideload.h"
 
 using namespace std::chrono_literals;
 
@@ -706,7 +707,7 @@ int install_package(const std::string& path, bool* wipe_cache, bool needs_mount,
   return result;
 }
 
-bool verify_package(Package* package, RecoveryUI* ui) {
+bool verify_package(Package* package, RecoveryUI* /*ui*/) {
   static constexpr const char* CERTIFICATE_ZIP_FILE = "/system/etc/security/otacerts.zip";
   std::vector<Certificate> loaded_keys = LoadKeysFromZipfile(CERTIFICATE_ZIP_FILE);
   if (loaded_keys.empty()) {
@@ -716,15 +717,78 @@ bool verify_package(Package* package, RecoveryUI* ui) {
   LOG(INFO) << loaded_keys.size() << " key(s) loaded from " << CERTIFICATE_ZIP_FILE;
 
   // Verify package.
-  ui->Print("Verifying update package...\n");
+  //ui->Print("Verifying update package...\n");
   auto t0 = std::chrono::system_clock::now();
   int err = verify_file(package, loaded_keys);
   std::chrono::duration<double> duration = std::chrono::system_clock::now() - t0;
-  ui->Print("Update package verification took %.1f s (result %d).\n", duration.count(), err);
+  //ui->Print("Update package verification took %.1f s (result %d).\n", duration.count(), err);
+
+  fprintf(stderr,"Update package verification took %.1f s (result %d).\n", duration.count(), err);
   if (err != VERIFY_SUCCESS) {
     LOG(ERROR) << "Signature verification failed";
     LOG(ERROR) << "error: " << kZipVerificationFailure;
     return false;
   }
   return true;
+}
+
+int install_package(int pid) {
+    static constexpr int ADB_INSTALL_TIMEOUT = 300;
+
+  // FUSE_SIDELOAD_HOST_PATHNAME will start to exist once the host connects and starts serving a
+  // package. Poll for its appearance. (Note that inotify doesn't work with FUSE.)
+  int result = 1;
+  int status;
+  fprintf(stderr, "start installing for pid %d\n", pid);
+  for (int i = 0; i < ADB_INSTALL_TIMEOUT; ++i) {
+
+    struct stat st;
+    if (stat(FUSE_SIDELOAD_HOST_PATHNAME, &st) != 0) {
+      if (errno == ENOENT && i < ADB_INSTALL_TIMEOUT - 1) {
+        sleep(1);
+        continue;
+      } else {
+        fprintf(stderr,"\nTimed out waiting for package.\n\n");
+        result = 1;
+        kill(pid, SIGKILL);
+        break;
+      }
+    }
+    auto package = Package::CreateMemoryPackage(
+        FUSE_SIDELOAD_HOST_PATHNAME, nullptr);
+    if (!package) {
+      fprintf(stderr, "invalid package\n");
+      exit(1);
+    }
+
+    // Verify package.
+    if (!verify_package(package.get(), nullptr)) {
+      fprintf(stderr, "failed to verify package\n");
+      exit(1);
+    }
+
+    break;
+  }
+
+    // Calling stat() on this magic filename signals the minadbd subprocess to shut down.
+    struct stat st;
+    stat(FUSE_SIDELOAD_HOST_EXIT_PATHNAME, &st);
+
+    // TODO: there should be a way to cancel waiting for a package (by pushing some button combo on
+    // the device). For now you just have to 'adb sideload' a file that's not a valid package, like
+    // "/dev/null".
+    waitpid(pid, &status, 0);
+
+  if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+    if (WEXITSTATUS(status) == 3) {
+      fprintf(stderr,"\nYou need adb 1.0.32 or newer to sideload\nto this device.\n\n");
+    } else if (!WIFSIGNALED(status)) {
+      fprintf(stderr,"\n(adbd status %d)\n", WEXITSTATUS(status));
+    }
+  }
+
+  printf("sideload_host finished\n");
+  exit(result);
+
+
 }

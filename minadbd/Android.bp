@@ -49,6 +49,9 @@ cc_library {
         "libbase",
         "libcrypto",
         "libfusesideload",
+        "libinstall",
+        "librecovery_ui",
+        "libziparchive",
     ],
 }
 

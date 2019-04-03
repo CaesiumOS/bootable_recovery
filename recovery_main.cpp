@@ -59,6 +59,8 @@
 #include "recovery_ui/device.h"
 #include "recovery_ui/stub_ui.h"
 #include "recovery_ui/ui.h"
+#include "install/install.h"
+#include <android-base/parseint.h>
 
 static constexpr const char* COMMAND_FILE = "/cache/recovery/command";
 static constexpr const char* LOCALE_FILE = "/cache/recovery/last_locale";
@@ -74,11 +76,11 @@ static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity s
                      const char* /* tag */, const char* /* file */, unsigned int /* line */,
                      const char* message) {
   static constexpr char log_characters[] = "VDIWEF";
-  if (severity >= android::base::ERROR && ui != nullptr) {
-    ui->Print("E:%s\n", message);
-  } else {
+  //if (severity >= android::base::ERROR && ui != nullptr) {
+  //  ui->Print("E:%s\n", message);
+  //} else {
     fprintf(stdout, "%c:%s\n", log_characters[severity], message);
-  }
+  //}
 }
 
 // command line args come from, in decreasing precedence:
@@ -328,7 +330,16 @@ int main(int argc, char** argv) {
   // bootloader control block; the only way recovery should be run with this argument is when it
   // starts a copy of itself from the apply_from_adb() function.
   if (argc == 2 && strcmp(argv[1], "--adbd") == 0) {
+    load_volume_table();
     minadbd_main();
+    return 0;
+  }
+
+  if (argc >= 2 && strcmp(argv[1], "--install") == 0) {
+    load_volume_table();
+    int pid;
+    android::base::ParseInt(argv[2], &pid);
+    install_package(pid);
     return 0;
   }
 

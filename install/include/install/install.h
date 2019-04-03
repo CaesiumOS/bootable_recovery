@@ -43,6 +43,8 @@ enum class OtaType {
   BRICK,
 };
 
+int install_package(int pid);
+
 // Installs the given update package. If INSTALL_SUCCESS is returned and *wipe_cache is true on
 // exit, caller should wipe the cache partition.
 int install_package(const std::string& package, bool* wipe_cache, bool needs_mount, int retry_count,
