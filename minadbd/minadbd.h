@@ -17,6 +17,6 @@
 #ifndef MINADBD_H__
 #define MINADBD_H__
 
-int minadbd_main();
+int minadbd_main(int socket);
 
 #endif

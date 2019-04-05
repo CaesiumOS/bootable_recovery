@@ -23,21 +23,31 @@
 
 #include "adb.h"
 #include "adb_auth.h"
+#include "minadbd_socket.h"
 #include "transport.h"
 
-int minadbd_main() {
-    adb_device_banner = "sideload";
+int minadbd_socket = -1;
 
-    signal(SIGPIPE, SIG_IGN);
+int minadbd_main(int socket) {
+  adb_device_banner = "sideload";
 
-    // We can't require authentication for sideloading. http://b/22025550.
-    auth_required = false;
+  signal(SIGPIPE, SIG_IGN);
 
-    init_transport_registration();
-    usb_init();
+  // We can't require authentication for sideloading. http://b/22025550.
+  auth_required = false;
 
-    VLOG(ADB) << "Event loop starting";
-    fdevent_loop();
+  minadbd_socket = socket;
 
-    return 0;
+  if (fcntl(minadbd_socket, F_GETFD, 0) < 0) {
+    fprintf(stderr, "Failed to get minadbd socket");
+    exit(1);
+  }
+
+  init_transport_registration();
+  usb_init();
+
+  VLOG(ADB) << "Event loop starting";
+  fdevent_loop();
+
+  return 0;
 }

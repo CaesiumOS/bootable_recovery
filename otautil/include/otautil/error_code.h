@@ -77,4 +77,14 @@ enum UncryptErrorCode : int {
   kUncryptBlockDeviceFindError,
 };
 
+enum class MinadbdErrorCode : char {
+  kNoError = 0,
+  kSocketIOError = 1,
+  kAdbVersionError = 2,
+  kPackageSizeError = 3,
+  kFuseStartError = 4,
+  kUnsupportedCommandError = 5,
+  kErrorUnknown = 6,
+};
+
 #endif  // _ERROR_CODE_H_
