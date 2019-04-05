@@ -44,6 +44,10 @@ cc_library {
         "minadbd_services.cpp",
     ],
 
+    static_libs: [
+        "libotautil",
+    ],
+
     shared_libs: [
         "libadbd",
         "libbase",
@@ -68,6 +72,7 @@ cc_test {
         "libminadbd_services",
         "libfusesideload",
         "libadbd",
+        "libotautil",
     ],
 
     shared_libs: [

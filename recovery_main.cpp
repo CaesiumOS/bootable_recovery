@@ -37,6 +37,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
@@ -309,10 +310,6 @@ static void redirect_stdio(const char* filename) {
 }
 
 int main(int argc, char** argv) {
-  // We don't have logcat yet under recovery; so we'll print error on screen and log to stdout
-  // (which is redirected to recovery.log) as we used to do.
-  android::base::InitLogging(argv, &UiLogger);
-
   // Take last pmsg contents and rewrite it to the current pmsg session.
   static constexpr const char filter[] = "recovery/";
   // Do we need to rotate?
@@ -327,16 +324,22 @@ int main(int argc, char** argv) {
   // 'sideload' command.  Note this must be a real argument, not anything in the command file or
   // bootloader control block; the only way recovery should be run with this argument is when it
   // starts a copy of itself from the apply_from_adb() function.
-  if (argc == 2 && strcmp(argv[1], "--adbd") == 0) {
-    minadbd_main();
+  if (argc >= 2 && strcmp(argv[1], "--adbd") == 0) {
+    // TODO(xunchang) handle argument parsing in minadbd binary
+    minadbd_main(argc - 2, argv + 2);
     return 0;
   }
+
+  // We don't have logcat yet under recovery; so we'll print error on screen and log to stdout
+  // (which is redirected to recovery.log) as we used to do.
+  android::base::InitLogging(argv, &UiLogger);
 
   time_t start = time(nullptr);
 
   // redirect_stdio should be called only in non-sideload mode. Otherwise we may have two logger
   // instances with different timestamps.
   redirect_stdio(Paths::Get().temporary_log_file().c_str());
+  // redirect_stdio("/dev/kmsg");
 
   load_volume_table();
   has_cache = volume_for_mount_point(CACHE_ROOT) != nullptr;
