@@ -16,28 +16,50 @@
 
 #include "minadbd.h"
 
+#include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include <cstring>
+
 #include "adb.h"
 #include "adb_auth.h"
+#include "minadbd_socket.h"
 #include "transport.h"
 
-int minadbd_main() {
-    adb_device_banner = "sideload";
+int minadbd_socket = -1;
 
-    signal(SIGPIPE, SIG_IGN);
+int minadbd_main(int argc, char** argv) {
+  android::base::InitLogging(argv, &android::base::StderrLogger);
+  if (argc != 2 || strcmp("--socket_fd", argv[0]) != 0) {
+    LOG(ERROR) << "minadbd has invalid arguments, argc: " << argc;
+    exit(1);
+  }
 
-    // We can't require authentication for sideloading. http://b/22025550.
-    auth_required = false;
+  if (!android::base::ParseInt(argv[1], &minadbd_socket)) {
+    LOG(ERROR) << "Failed to parse int in " << argv[2];
+    exit(1);
+  }
+  if (fcntl(minadbd_socket, F_GETFD, 0) < 0) {
+    LOG(ERROR) << "Failed to get minadbd socket";
+    exit(1);
+  }
 
-    init_transport_registration();
-    usb_init();
+  adb_device_banner = "sideload";
 
-    VLOG(ADB) << "Event loop starting";
-    fdevent_loop();
+  signal(SIGPIPE, SIG_IGN);
 
-    return 0;
+  // We can't require authentication for sideloading. http://b/22025550.
+  auth_required = false;
+
+  init_transport_registration();
+  usb_init();
+
+  VLOG(ADB) << "Event loop starting";
+  fdevent_loop();
+
+  return 0;
 }

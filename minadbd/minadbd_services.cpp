@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 
+#include <android-base/file.h>
+#include <android-base/logging.h>
+#include <android-base/memory.h>
+#include <android-base/stringprintf.h>
 #include <errno.h>
 #include <inttypes.h>
 #include <stdio.h>
@@ -32,8 +36,23 @@
 #include "fdevent.h"
 #include "fuse_adb_provider.h"
 #include "fuse_sideload.h"
+#include "minadbd_socket.h"
+#include "otautil/error_code.h"
+#include "otautil/minadbd_types.h"
 #include "services.h"
 #include "sysdeps.h"
+
+static bool WriteCommandToFd(MinadbdCommands cmd, int fd) {
+  char message[kMinadbdMesageSize];
+  memcpy(message, kMinadbdCommandPrefix, 4);
+  android::base::put_unaligned(message + 4, cmd);
+
+  if (!android::base::WriteFully(fd, message, kMinadbdMesageSize)) {
+    PLOG(ERROR) << "Failed to write message " << message;
+    return false;
+  }
+  return true;
+}
 
 static void sideload_host_service(unique_fd sfd, const std::string& args) {
   int64_t file_size;
@@ -41,24 +60,38 @@ static void sideload_host_service(unique_fd sfd, const std::string& args) {
   if ((sscanf(args.c_str(), "%" SCNd64 ":%d", &file_size, &block_size) != 2) || file_size <= 0 ||
       block_size <= 0) {
     printf("bad sideload-host arguments: %s\n", args.c_str());
-    exit(1);
+
+    exit(kMinadbdPackageSizeError);
   }
 
   printf("sideload-host file size %" PRId64 " block size %d\n", file_size, block_size);
 
+  if (!WriteCommandToFd(MinadbdCommands::kInstall, minadbd_socket)) {
+    exit(kMinadbdSocketIOError);
+  }
+
   auto adb_data_reader =
       std::make_unique<FuseAdbDataProvider>(std::move(sfd), file_size, block_size);
-  int result = run_fuse_sideload(std::move(adb_data_reader));
+  if (int result = run_fuse_sideload(std::move(adb_data_reader)); result != 0) {
+    LOG(ERROR) << "Failed to start fuse";
+    exit(kMinadbdFuseStartError);
+  }
 
-  printf("sideload_host finished\n");
-  exit(result == 0 ? 0 : 1);
+  char buffer[8];
+  if (!android::base::ReadFully(minadbd_socket, buffer, 8)) {
+    PLOG(ERROR) << "Minadbd: Failed to response message from socket";
+    exit(kMinadbdSocketIOError);
+  }
+  LOG(INFO) << "message received: '" << std::string(buffer, buffer + 8) << "'";
+  LOG(INFO) << "sideload_host finished";
+  exit(0);
 }
 
 unique_fd daemon_service_to_fd(std::string_view name, atransport* /* transport */) {
   if (name.starts_with("sideload:")) {
     // This exit status causes recovery to print a special error message saying to use a newer adb
     // (that supports sideload-host).
-    exit(3);
+    exit(kMinadbdAdbVersionError);
   } else if (name.starts_with("sideload-host:")) {
     std::string arg(name.substr(strlen("sideload-host:")));
     return create_service_thread("sideload-host",
