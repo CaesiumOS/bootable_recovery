@@ -246,7 +246,7 @@ static void CreateMinadbdServiceAndExecuteCommands(
   if (child == 0) {
     recovery_socket.reset();
     execl("/system/bin/minadbd", "minadbd", "--socket_fd",
-          std::to_string(minadbd_socket.release()).c_str(), nullptr);
+          std::to_string(minadbd_socket.release()).c_str(), "--rescue", nullptr);
 
     _exit(EXIT_FAILURE);
   }
