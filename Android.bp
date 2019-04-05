@@ -24,6 +24,8 @@ cc_defaults {
         "-Wall",
         "-Werror",
     ],
+
+    cpp_std: "experimental",
 }
 
 cc_library_static {

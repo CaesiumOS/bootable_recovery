@@ -76,7 +76,7 @@ cc_binary {
         "libadbd",
         "libbase",
         "libcrypto",
-        "libfusesideload",
+        // "libfusesideload",
         "libminadbd_services",
     ],
 }
