@@ -40,8 +40,11 @@ cc_library {
 
     srcs: [
         "fuse_adb_provider.cpp",
-        "minadbd.cpp",
         "minadbd_services.cpp",
+    ],
+
+    static_libs: [
+        "libotautil",
     ],
 
     shared_libs: [
@@ -49,6 +52,31 @@ cc_library {
         "libbase",
         "libcrypto",
         "libfusesideload",
+    ],
+}
+
+cc_binary {
+    name: "minadbd",
+    recovery: true,
+
+    defaults: [
+        "minadbd_defaults",
+    ],
+
+    srcs: [
+        "minadbd.cpp",
+    ],
+
+    static_libs: [
+        "libotautil",
+    ],
+
+    shared_libs: [
+        "libadbd",
+        "libbase",
+        "libcrypto",
+        "libfusesideload",
+        "libminadbd_services",
     ],
 }
 
@@ -68,6 +96,7 @@ cc_test {
         "libminadbd_services",
         "libfusesideload",
         "libadbd",
+        "libotautil",
     ],
 
     shared_libs: [
