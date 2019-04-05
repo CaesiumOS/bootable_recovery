@@ -30,6 +30,7 @@ cc_defaults {
         "libhidlbase",
         "libhidltransport",
         "liblog",
+        "libminadbd_services",
         "libselinux",
         "libtinyxml2",
         "libutils",
