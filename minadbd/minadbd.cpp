@@ -35,6 +35,7 @@ using namespace std::string_literals;
 
 int main(int argc, char** argv) {
   android::base::InitLogging(argv, &android::base::StderrLogger);
+
   // TODO(xunchang) implement a command parser
   if ((argc != 3 && argc != 4) || argv[1] != "--socket_fd"s ||
       (argc == 4 && argv[3] != "--rescue"s)) {
