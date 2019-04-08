@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "30d5c94f_965f83e4",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-08T22:19:57Z",
+      "side": 1,
+      "message": "Plan to add the ui_print command in follow up cls.",
+      "parentUuid": "f05f7e5d_258dd1e5",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d0c0cbb_75b20061",
         "filename": "otautil/include/otautil/minadbd_types.h",
         "patchSetId": 3
