@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0d8ee16e_b2e8b233",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T21:21:45Z",
+      "side": 1,
+      "message": "why making it opposite to android::base::WriteStringToFd?",
+      "parentUuid": "84662c24_0b415834",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2105fdd_c82e6017",
         "filename": "install/adb_install.cpp",
         "patchSetId": 3
