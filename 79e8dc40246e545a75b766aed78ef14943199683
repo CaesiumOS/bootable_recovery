@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "39d96f73_c4b47f3f",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-08T21:26:53Z",
+      "side": 1,
+      "message": "Somehow writefully has the fd as the first argument. But it\u0027s hard for caller to get wrong here..",
+      "parentUuid": "0d8ee16e_b2e8b233",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2105fdd_c82e6017",
         "filename": "install/adb_install.cpp",
         "patchSetId": 3
@@ -211,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "bb5d5d92_304c2894",
+        "filename": "otautil/include/otautil/minadbd_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-08T21:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0c0cbb_75b20061",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c63a9a96_cc4144ab",
         "filename": "otautil/include/otautil/minadbd_types.h",
         "patchSetId": 3
@@ -222,6 +270,30 @@
       "writtenOn": "2019-04-08T21:18:28Z",
       "side": 1,
       "message": "Why do these prefixes have a trailing space?",
+      "range": {
+        "startLine": 23,
+        "startChar": 54,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef61c8f_eb00118c",
+        "filename": "otautil/include/otautil/minadbd_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-08T21:26:53Z",
+      "side": 1,
+      "message": "Update the format in newer ps.",
+      "parentUuid": "c63a9a96_cc4144ab",
       "range": {
         "startLine": 23,
         "startChar": 54,
