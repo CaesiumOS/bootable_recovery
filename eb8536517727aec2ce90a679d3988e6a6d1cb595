@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b29bcc8f_94ed6037",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "can we move them out of otautil? They should be provided by minadbd",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "eb8536517727aec2ce90a679d3988e6a6d1cb595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76234b2e_10e0dbbc",
+        "filename": "otautil/include/otautil/minadbd_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "uint16_t",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "eb8536517727aec2ce90a679d3988e6a6d1cb595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

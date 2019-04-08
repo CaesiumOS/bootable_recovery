@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e715ec9f_16505dbe",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "Add it to the required list of recovery",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "7eb2c78b24dfb12282e1ab1d960ccc2882113157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

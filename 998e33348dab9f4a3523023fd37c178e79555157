@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59163bd3_0c975afa",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "unintentional change?",
+      "range": {
+        "startLine": 85,
+        "startChar": 38,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "998e33348dab9f4a3523023fd37c178e79555157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e365cb07_02354d63",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "Why do we handle this path differently from L129?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "998e33348dab9f4a3523023fd37c178e79555157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce073bc2_3fb2c255",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem needed. These are errors internal to recovery/minadbd.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 55
+      },
+      "revId": "998e33348dab9f4a3523023fd37c178e79555157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9a77bd_880d7303",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "O_CLOEXEC",
+      "range": {
+        "startLine": 150,
+        "startChar": 50,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "998e33348dab9f4a3523023fd37c178e79555157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4afedd_d200f6fa",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "Error returns from this function should kill minadbd?",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "998e33348dab9f4a3523023fd37c178e79555157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71abd74c_b60bc8f3",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T22:41:02Z",
+      "side": 1,
+      "message": "listener",
+      "range": {
+        "startLine": 249,
+        "startChar": 14,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "998e33348dab9f4a3523023fd37c178e79555157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
