@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7b60b53_9f61d6ad",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T17:21:39Z",
+      "side": 1,
+      "message": "re-order",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2105fdd_c82e6017",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T17:21:39Z",
+      "side": 1,
+      "message": "This effectively requires status being one-digit number, and would be captured only at runtime.",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a460a9_27599a9f",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T17:21:39Z",
+      "side": 1,
+      "message": "no return false?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30d1d54_8681ccdb",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T17:21:39Z",
+      "side": 1,
+      "message": "This gives a race:\nminadbd sends the message;\nL101 waits on next input;\nminadbd exits;\nlistening gets set at L207.",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69340a7_b1a45ebe",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T17:21:39Z",
+      "side": 1,
+      "message": "falling through?",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 5
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05f7e5d_258dd1e5",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-08T17:21:39Z",
+      "side": 1,
+      "message": "Move this into a command, e.g. ui_print, which should be called as part of L68",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
