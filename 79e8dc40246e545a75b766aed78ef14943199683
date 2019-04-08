@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "dbb87320_7e2e0772",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-08T21:29:10Z",
+      "side": 1,
+      "message": "WriteStringToFd having a different order from ReadStringFromFd seems like a mistake to me.\nThe fundamental read/write primitives both start with int, and so do all of adb\u0027s wrappers.",
+      "parentUuid": "0d8ee16e_b2e8b233",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2105fdd_c82e6017",
         "filename": "install/adb_install.cpp",
         "patchSetId": 3
