@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "625172c2_98245d81",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-04-09T20:36:53Z",
+      "side": 1,
+      "message": "(we copied that from google3, where i suspect the problem was \"what order do the two strings in WriteStringToFile go?\" and the answer was \"the same order they\u0027re mentioned in the name\". so then by analogy to _that_ i think we ended up with fd last in that case. i\u0027d argue that the fd should come last here too, for the same reason. or drop \"ToFd\" from the name.)",
+      "parentUuid": "dbb87320_7e2e0772",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "79e8dc40246e545a75b766aed78ef14943199683",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2105fdd_c82e6017",
         "filename": "install/adb_install.cpp",
         "patchSetId": 3
