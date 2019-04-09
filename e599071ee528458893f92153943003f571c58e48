@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912a4d74_6b6c5073",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-09T20:18:25Z",
+      "side": 1,
+      "message": "adb has a ConsumePrefix helper that does this, maybe we should move it into libbase?",
+      "range": {
+        "startLine": 54,
+        "startChar": 73,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c66648b_e44d2efc",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-09T20:18:25Z",
+      "side": 1,
+      "message": "Should we use a more granular interval than 1s? How long does this usually take?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5503cf96_53bd3649",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-09T20:18:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you be joining the thread first? There\u0027s probably a race condition here: if the child exits and you finish running waitpid on it before the listener thread gets to send SIGKILL to it, you might end up sending SIGKILL to some random process that just spawned.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 3
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c07fcd_7f99e4bd",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-09T20:18:25Z",
+      "side": 1,
+      "message": "Do you actually want SIGPIPE enabled in the rest of the code?",
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
