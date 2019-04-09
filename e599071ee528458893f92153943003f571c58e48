@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a5e4e912_9daabac0",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-09T21:02:15Z",
+      "side": 1,
+      "message": "That\u0027s true, and I guess epoll will still a read event upon EPOLLHUP?",
+      "parentUuid": "5b7114cc_b20080a8",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 3
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50c07fcd_7f99e4bd",
         "filename": "install/adb_install.cpp",
         "patchSetId": 12
