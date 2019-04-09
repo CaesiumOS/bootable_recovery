@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac1d9d2c_accb2b84",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "this can be removed?",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5aa22f_f43480d4",
+        "filename": "install/Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "It shouldn\u0027t depend on this services module (the module is for adbd/minadbd). A header lib that exports minadbd_types.h probably suffices.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6826bc_a6d1f871",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "include \u003catomic\u003e / \u003cfunctional\u003e",
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4853aa07_1a40c7c4",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "kError or kLastCommand?",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac348ad_d80bf453",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "\"\u003e\u003d\"?",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6a24b7_068c3766",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "nit: move them closer to the use",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 44
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ab4377_70a9988a",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "seems cleaner to move this to an outer function",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e270240f_0048ae91",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "continue on EINTR",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 168,
+        "endChar": 25
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2567d328_f5793704",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "event_count",
+      "range": {
+        "startLine": 179,
+        "startChar": 24,
+        "endLine": 179,
+        "endChar": 40
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0ede8e_c438ce2d",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "PLOG",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 7
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07539401_8c2a03c4",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "move to L256?",
+      "range": {
+        "startLine": 240,
+        "startChar": 20,
+        "endLine": 240,
+        "endChar": 29
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ecde4e_38ece9eb",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "nit: wrong order",
+      "range": {
+        "startLine": 266,
+        "startChar": 35,
+        "endLine": 266,
+        "endChar": 38
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443e55a5_ff993424",
+        "filename": "minadbd/minadbd.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "\u003d\u003d -1 and PLOG",
+      "range": {
+        "startLine": 45,
+        "startChar": 40,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788bb333_812f4ebd",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "LOG",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66861853_2c74bdaf",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "kMinadbdNoError (or rename it to kMinadbdSuccess?)",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5664fb8_b4a8bac0",
+        "filename": "minadbd/minadbd_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "stdint",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ec92a4_ed56924a",
+        "filename": "minadbd/minadbd_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "say something or remove",
+      "range": {
+        "startLine": 52,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769de48b_7c66711d",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-09T18:15:49Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "47ccdc9de2192c5f07c36926cb5e654f39af3c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
