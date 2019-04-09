@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6926777e_02f5846e",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-09T23:21:47Z",
+      "side": 1,
+      "message": "actually the old code checks waitpid(child, \u0026status, WNOHANG) !\u003d 0 in side the loop. We could pass in the pid and do the same check if we don\u0027t want to create another thread to listen for fuse.",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "c0949920a380e549f739e2e0d3366403b71ea5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
