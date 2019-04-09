@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "7fbed1ab_b7895329",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-09T21:07:20Z",
+      "side": 1,
+      "message": "But there\u0027s another timeout in the install function when waiting for the fuse to show up. And if we don\u0027t have a listening variable, we\u0027ll need to wait for 10s of seconds.",
+      "parentUuid": "a5e4e912_9daabac0",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 3
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50c07fcd_7f99e4bd",
         "filename": "install/adb_install.cpp",
         "patchSetId": 12
