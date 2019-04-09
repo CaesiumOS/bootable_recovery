@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "66259538_da992f98",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-09T21:15:33Z",
+      "side": 1,
+      "message": "But you only set the variable after the process has already died, so the epoll is about to trigger anyways, right?",
+      "parentUuid": "7fbed1ab_b7895329",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 3
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50c07fcd_7f99e4bd",
         "filename": "install/adb_install.cpp",
         "patchSetId": 12
