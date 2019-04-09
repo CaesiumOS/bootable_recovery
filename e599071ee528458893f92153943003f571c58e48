@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "122856f8_70376bdc",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-09T22:18:27Z",
+      "side": 1,
+      "message": "Changed the order to join first. If minadbd failed to start fuse and exit, we will wait for AdbInstallPackageHandler to timeout and exit. Although we may need to wait for extra 15 seconds, it is not a regression since the wait time in the same scenario will be 300 seconds in the old code.",
+      "parentUuid": "66259538_da992f98",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 3
+      },
+      "revId": "e599071ee528458893f92153943003f571c58e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50c07fcd_7f99e4bd",
         "filename": "install/adb_install.cpp",
         "patchSetId": 12
