@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "95fd6a26_e6ebaf17",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-04-11T21:05:18Z",
+      "side": 1,
+      "message": "TEMP_FAILURE_RETRY the epoll_wait instead?",
+      "range": {
+        "startLine": 171,
+        "startChar": 28,
+        "endLine": 174,
+        "endChar": 7
+      },
+      "revId": "956c27f2451a93143e2a36cd29b5e223b8c5c7b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "273c2059_a8a4770e",
         "filename": "install/adb_install.cpp",
         "patchSetId": 14
