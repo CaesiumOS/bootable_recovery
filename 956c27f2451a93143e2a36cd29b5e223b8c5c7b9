@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "273c2059_a8a4770e",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-11T20:55:51Z",
+      "side": 1,
+      "message": "(Seems we should still kill and wait for this path. But it\u0027s not a regression)",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 10
+      },
+      "revId": "956c27f2451a93143e2a36cd29b5e223b8c5c7b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4858e9dd_bfb68807",
+        "filename": "minadbd/minadbd.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-11T20:55:51Z",
+      "side": 1,
+      "message": "nit: this header should now owned by minadbd_services. Rename it and move down to L33.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "956c27f2451a93143e2a36cd29b5e223b8c5c7b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
