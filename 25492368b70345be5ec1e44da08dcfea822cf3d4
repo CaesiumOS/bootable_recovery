@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e709dfab_c6431436",
+        "filename": "install/minadbd_listener.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-12T18:13:28Z",
+      "side": 1,
+      "message": "Here is the new inner function.",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 22
+      },
+      "revId": "25492368b70345be5ec1e44da08dcfea822cf3d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
