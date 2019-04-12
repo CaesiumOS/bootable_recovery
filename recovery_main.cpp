@@ -52,6 +52,7 @@
 #include "fastboot/fastboot.h"
 #include "logging.h"
 #include "otautil/paths.h"
+#include "otautil/property.h"
 #include "otautil/roots.h"
 #include "otautil/sysutil.h"
 #include "recovery.h"
@@ -175,12 +176,6 @@ static std::string load_locale_from_cache() {
   }
 
   return android::base::Trim(content);
-}
-
-// Sets the usb config to 'state'.
-static bool SetUsbConfig(const std::string& state) {
-  android::base::SetProperty("sys.usb.config", state);
-  return android::base::WaitForProperty("sys.usb.state", state);
 }
 
 static void ListenRecoverySocket(RecoveryUI* ui, std::atomic<Device::BuiltinAction>& action) {

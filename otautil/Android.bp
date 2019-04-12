@@ -42,6 +42,7 @@ cc_library_static {
                 "dirutil.cpp",
                 "mounts.cpp",
                 "parse_install_logs.cpp",
+                "property.cpp",
                 "roots.cpp",
                 "sysutil.cpp",
                 "thermalutil.cpp",
