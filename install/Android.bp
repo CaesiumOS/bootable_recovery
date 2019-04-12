@@ -63,6 +63,7 @@ cc_library_static {
         "asn1_decoder.cpp",
         "fuse_sdcard_install.cpp",
         "install.cpp",
+        "minadbd_listener.cpp",
         "package.cpp",
         "verifier.cpp",
     ],

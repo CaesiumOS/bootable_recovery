@@ -61,6 +61,24 @@ static bool WriteCommandToFd(MinadbdCommands cmd, int fd) {
   return true;
 }
 
+bool WriteUiPrintCommandAndMessage(const std::string& print_message, int fd) {
+  if (!WriteCommandToFd(MinadbdCommands::kUiPrint, fd)) {
+    return false;
+  }
+
+  uint32_t message_size = print_message.size();
+  if (!android::base::WriteFully(fd, &message_size, sizeof(uint32_t))) {
+    PLOG(ERROR) << "Failed to write message size for UiPrint";
+    return false;
+  }
+
+  if (!android::base::WriteFully(fd, print_message.c_str(), message_size)) {
+    PLOG(ERROR) << "Failed to write message size for UiPrint";
+    return false;
+  }
+  return true;
+}
+
 // Blocks and reads the command status from |fd|. Returns false if the received message has a
 // format error.
 static bool WaitForCommandStatus(int fd, MinadbdCommandStatus* status) {

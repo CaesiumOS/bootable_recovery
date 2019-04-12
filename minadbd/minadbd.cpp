@@ -57,6 +57,13 @@ int main(int argc, char** argv) {
   // We can't require authentication for sideloading. http://b/22025550.
   auth_required = false;
 
+  std::string sideload_message =
+      "\n\nNow send the package you want to apply\n"
+      "to the device with \"adb sideload <filename>\"...\n";
+  if (!WriteUiPrintCommandAndMessage(sideload_message, socket_fd)) {
+    exit(kMinadbdSocketIOError);
+  }
+
   init_transport_registration();
   usb_init();
 
