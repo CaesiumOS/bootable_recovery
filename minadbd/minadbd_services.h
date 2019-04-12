@@ -16,4 +16,8 @@
 
 #pragma once
 
+#include <string>
+
 void SetMinadbdSocketFd(int socket_fd);
+
+bool WriteUiPrintCommandAndMessage(const std::string& print_message, int fd);

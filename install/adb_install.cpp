@@ -40,7 +40,8 @@
 #include "otautil/property.h"
 
 // Installs the package from FUSE. Returns true if the installation succeeds, and false otherwise.
-static bool AdbInstallPackageHandler(bool* wipe_cache, RecoveryUI* ui, int* result) {
+static bool AdbInstallPackageHandler(const std::string& /*message*/, bool* wipe_cache,
+                                     RecoveryUI* ui, int* result) {
   // How long (in seconds) we wait for the package path to be ready. It doesn't need to be too long
   // because the minadbd service has already issued an install command. FUSE_SIDELOAD_HOST_PATHNAME
   // will start to exist once the host connects and starts serving a package. Poll for its
@@ -77,14 +78,15 @@ int apply_from_adb(bool* wipe_cache, RecoveryUI* ui) {
     return INSTALL_ERROR;
   }
 
-  ui->Print(
-      "\n\nNow send the package you want to apply\n"
-      "to the device with \"adb sideload <filename>\"...\n");
-
   int install_result = INSTALL_ERROR;
   std::map<MinadbdCommands, CommandFunction> command_map{
-    { MinadbdCommands::kInstall,
-      std::bind(&AdbInstallPackageHandler, wipe_cache, ui, &install_result) },
+    { MinadbdCommands::kInstall, std::bind(&AdbInstallPackageHandler, std::placeholders::_1,
+                                           wipe_cache, ui, &install_result) },
+    { MinadbdCommands::kUiPrint,
+      [&ui](const std::string& message) {
+        ui->Print("%s", message.c_str());
+        return true;
+      } },
   };
 
   CreateMinadbdServiceAndExecuteCommands(command_map);

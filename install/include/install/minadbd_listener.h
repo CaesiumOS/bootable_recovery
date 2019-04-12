@@ -22,7 +22,7 @@
 
 #include "minadbd_types.h"
 
-using CommandFunction = std::function<bool()>;
+using CommandFunction = std::function<bool(const std::string& additional_message)>;
 
 // Recovery starts minadbd service as a child process, and spawns another thread to listen for the
 // message from minadbd through a socket pair.

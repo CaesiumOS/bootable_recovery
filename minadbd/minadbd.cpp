@@ -31,6 +31,15 @@
 #include "minadbd_services.h"
 #include "minadbd_types.h"
 
+static void SetUpSideloadMode(int socket_fd) {
+  std::string sideload_message =
+      "\n\nNow send the package you want to apply\n"
+      "to the device with \"adb sideload <filename>\"...\n";
+  if (!WriteUiPrintCommandAndMessage(sideload_message, socket_fd)) {
+    exit(kMinadbdSocketIOError);
+  }
+}
+
 int main(int argc, char** argv) {
   android::base::InitLogging(argv, &android::base::StderrLogger);
   // TODO(xunchang) implement a command parser
@@ -56,6 +65,8 @@ int main(int argc, char** argv) {
 
   // We can't require authentication for sideloading. http://b/22025550.
   auth_required = false;
+
+  SetUpSideloadMode(socket_fd);
 
   init_transport_registration();
   usb_init();
