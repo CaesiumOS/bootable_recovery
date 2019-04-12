@@ -78,6 +78,23 @@ static bool HandleMessageFromMinadbd(
     return false;
   }
 
+  std::string additional_message;
+  // UiPrint always carries the additional message to print.
+  if (command_type == MinadbdCommands::kUiPrint) {
+    uint32_t additional_message_length;
+    if (!android::base::ReadFully(socket_fd, &additional_message_length, sizeof(uint32_t))) {
+      PLOG(ERROR) << "Failed to read message length for UiPrint";
+      return false;
+    }
+    additional_message.resize(additional_message_length);
+    if (!android::base::ReadFully(socket_fd, additional_message.data(),
+                                  additional_message_length)) {
+      PLOG(ERROR) << "Failed to read additional message for UiPrint";
+      return false;
+    }
+    LOG(INFO) << "Read additional message from minadbd " << additional_message;
+  }
+
   if (command_map.find(command_type) == command_map.end()) {
     LOG(ERROR) << "Unsupported command: "
                << android::base::get_unaligned<unsigned int>(
@@ -87,7 +104,7 @@ static bool HandleMessageFromMinadbd(
 
   // We have received a valid command, execute the corresponding function.
   const auto& command_func = command_map.at(command_type);
-  if (!command_func()) {
+  if (!command_func(additional_message)) {
     LOG(ERROR) << "Failed to execute command " << static_cast<unsigned int>(command_type);
     return WriteStatusToFd(MinadbdCommandStatus::kFailure, socket_fd);
   }
