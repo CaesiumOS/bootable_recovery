@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f46e7435_b5e83e4e",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-14T07:48:23Z",
+      "side": 0,
+      "message": "actually we should update the result here.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 7,
+        "endLine": 1015,
+        "endChar": 18
+      },
+      "revId": "6c5f70b9b2ed9233b6b7db11c96c331e5927bf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
