@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "d2af30c3_b9d317c0",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T19:53:53Z",
+      "side": 1,
+      "message": "\"static\" you mean internal linkage right? If so, yes",
+      "parentUuid": "b75a2fc0_135bc171",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eb9d8cb_de148954",
         "filename": "install/wipe_data.cpp",
         "patchSetId": 3
