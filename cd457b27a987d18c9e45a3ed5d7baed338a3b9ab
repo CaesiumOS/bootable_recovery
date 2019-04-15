@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faa3fb68_58d6dd3f",
+        "filename": "install/include/install/install.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 46,
+        "startChar": 73,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3faf89dc_23da535b",
+        "filename": "install/include/install/wipe_data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "\u003cstring\u003e",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88cda11_8978d21f",
+        "filename": "install/include/install/wipe_data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "nit: Returns",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77e7bfb_e2105d55",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "nit: drop",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cb5ae2_d8932693",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "Seems all this \"reason\" is to support convert_fbe. In that case, just add another arg to wipe_data",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47cb2ae_cb4dfef7",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "sys/stat.h",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7893963_6af4f184",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "\u003cmemory\u003e",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4330a3d_73f2370a",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "It seems all these save / restore log files should happen in otautil/logging.cpp. We\u0027ll then be able to drop the dependency on sehandle. Basically recovery_main shouldn\u0027t have direct interaction with wipe_data. We can make the change in a separate CL.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb9d8cb_de148954",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "\u003cstdio.h\u003e",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011a072f_082ce210",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "\u003cerrno.h\u003e",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eeb294c_2b695bc1",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c9edff_2539273c",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "has_cache",
+      "range": {
+        "startLine": 149,
+        "startChar": 49,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2ffb68_faf60c9e",
+        "filename": "install/wipe_data.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "save_current_log",
+      "range": {
+        "startLine": 149,
+        "startChar": 22,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba190ebb_6408f891",
+        "filename": "otautil/logging.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "const *",
+      "range": {
+        "startLine": 48,
+        "startChar": 67,
+        "endLine": 48,
+        "endChar": 82
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d487ae93_0ed132a3",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-15T15:56:14Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "cd457b27a987d18c9e45a3ed5d7baed338a3b9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
