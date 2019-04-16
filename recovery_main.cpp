@@ -373,7 +373,7 @@ int main(int argc, char** argv) {
     }
 
     if (locale.empty()) {
-      static constexpr const char* DEFAULT_LOCALE = "en-US";
+      static constexpr const char* DEFAULT_LOCALE = "he";
       locale = DEFAULT_LOCALE;
     }
   }
