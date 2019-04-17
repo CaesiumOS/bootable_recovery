@@ -46,6 +46,7 @@
 
 static int minadbd_socket = -1;
 static bool rescue_mode = false;
+static std::string sideload_mount_point = FUSE_SIDELOAD_HOST_MOUNTPOINT;
 
 void SetMinadbdSocketFd(int socket_fd) {
   minadbd_socket = socket_fd;
@@ -55,11 +56,14 @@ void SetMinadbdRescueMode(bool rescue) {
   rescue_mode = rescue;
 }
 
+void SetSideloadMountPoint(const std::string& path) {
+  sideload_mount_point = path;
+}
+
 static bool WriteCommandToFd(MinadbdCommands cmd, int fd) {
   char message[kMinadbdMessageSize];
   memcpy(message, kMinadbdCommandPrefix, strlen(kMinadbdStatusPrefix));
   android::base::put_unaligned(message + strlen(kMinadbdStatusPrefix), cmd);
-
   if (!android::base::WriteFully(fd, message, kMinadbdMessageSize)) {
     PLOG(ERROR) << "Failed to write message " << message;
     return false;
@@ -103,7 +107,8 @@ static void sideload_host_service(unique_fd sfd, const std::string& args) {
   }
 
   auto adb_data_reader = std::make_unique<FuseAdbDataProvider>(sfd, file_size, block_size);
-  if (int result = run_fuse_sideload(std::move(adb_data_reader)); result != 0) {
+  if (int result = run_fuse_sideload(std::move(adb_data_reader), sideload_mount_point.c_str());
+      result != 0) {
     LOG(ERROR) << "Failed to start fuse";
     exit(kMinadbdFuseStartError);
   }
@@ -112,6 +117,7 @@ static void sideload_host_service(unique_fd sfd, const std::string& args) {
   if (!WaitForCommandStatus(minadbd_socket, &status)) {
     exit(kMinadbdMessageFormatError);
   }
+
   LOG(INFO) << "Got command status: " << static_cast<unsigned int>(status);
 
   LOG(INFO) << "sideload_host finished";
