@@ -16,4 +16,7 @@
 
 #pragma once
 
+#include <string>
 void SetMinadbdSocketFd(int socket_fd);
+
+void SetMountPoint(const std::string& path);
