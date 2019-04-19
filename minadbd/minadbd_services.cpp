@@ -59,7 +59,7 @@ void SetMinadbdRescueMode(bool rescue) {
   rescue_mode = rescue;
 }
 
-static bool WriteCommandToFd(MinadbdCommands cmd, int fd) {
+static bool WriteCommandToFd(MinadbdCommand cmd, int fd) {
   char message[kMinadbdMessageSize];
   memcpy(message, kMinadbdCommandPrefix, strlen(kMinadbdStatusPrefix));
   android::base::put_unaligned(message + strlen(kMinadbdStatusPrefix), cmd);
@@ -104,7 +104,7 @@ static MinadbdErrorCode RunAdbFuseSideload(int sfd, const std::string& args,
 
   LOG(INFO) << "sideload-host file size " << file_size << ", block size " << block_size;
 
-  if (!WriteCommandToFd(MinadbdCommands::kInstall, minadbd_socket)) {
+  if (!WriteCommandToFd(MinadbdCommand::kInstall, minadbd_socket)) {
     return kMinadbdSocketIOError;
   }
 
@@ -169,6 +169,26 @@ static void RescueGetpropHostService(unique_fd sfd, const std::string& prop) {
   }
 }
 
+// Reboots into the given target. We doesn't reboot directly from minadbd, so that recovery can
+// finish its works (clear BCB, save logs etc) before the reboot.
+static void RescueRebootHostService(unique_fd /* sfd */, const std::string& target) {
+  MinadbdCommand command;
+  if (target == "bootloader") {
+    command = MinadbdCommand::kRebootBootloader;
+  } else if (target == "rescue") {
+    command = MinadbdCommand::kRebootRescue;
+  } else if (target == "recovery") {
+    command = MinadbdCommand::kRebootRecovery;
+  } else if (target == "fastboot") {
+    command = MinadbdCommand::kRebootFastboot;
+  } else {
+    command = MinadbdCommand::kRebootAndroid;
+  }
+  if (!WriteCommandToFd(command, minadbd_socket)) {
+    exit(kMinadbdSocketIOError);
+  }
+}
+
 unique_fd daemon_service_to_fd(std::string_view name, atransport* /* transport */) {
   if (rescue_mode) {
     if (ConsumePrefix(&name, "rescue-install:")) {
@@ -181,6 +201,14 @@ unique_fd daemon_service_to_fd(std::string_view name, atransport* /* transport *
       std::string args(name);
       return create_service_thread(
           "rescue-getprop", std::bind(RescueGetpropHostService, std::placeholders::_1, args));
+    } else if (ConsumePrefix(&name, "rescue-reboot:")) {
+      // "rescue-reboot:<target>" or "rescue-reboot:". <target> must be one of the following.
+      std::string args(name);
+      if (args.empty() || args == "bootloader" || args == "rescue" || args == "recovery" ||
+          args == "fastboot") {
+        return create_service_thread(
+            "rescue-reboot", std::bind(RescueRebootHostService, std::placeholders::_1, args));
+      }
     }
     return unique_fd{};
   }
