@@ -512,6 +512,7 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
       case Device::REBOOT:
       case Device::SHUTDOWN:
       case Device::REBOOT_BOOTLOADER:
+      case Device::REBOOT_RESCUE:
       case Device::ENTER_FASTBOOT:
       case Device::ENTER_RECOVERY:
         return chosen_action;
@@ -538,20 +539,13 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
         break;
       }
       case Device::APPLY_ADB_SIDELOAD:
-      case Device::APPLY_SDCARD:
-      case Device::ENTER_RESCUE: {
+      case Device::APPLY_SDCARD: {
         save_current_log = true;
 
-        bool adb = true;
-        if (chosen_action == Device::ENTER_RESCUE) {
-          // Switch to graphics screen.
-          ui->ShowText(false);
-          status = ApplyFromAdb(ui, true /* rescue_mode */);
-          ui->ShowText(true);
-        } else if (chosen_action == Device::APPLY_ADB_SIDELOAD) {
+        bool adb = (chosen_action == Device::APPLY_ADB_SIDELOAD);
+        if (adb) {
           status = ApplyFromAdb(ui, false /* rescue_mode */);
         } else {
-          adb = false;
           status = ApplyFromSdcard(device, ui);
         }
 
@@ -565,6 +559,35 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
           ui->Print("\nInstall from %s complete.\n", adb ? "ADB" : "SD card");
         }
         break;
+      }
+
+      case Device::ENTER_RESCUE: {
+        save_current_log = true;
+
+        // Switch to graphics screen.
+        ui->ShowText(false);
+        std::string reboot_target;
+        status = ApplyFromAdb(ui, true /* rescue_mode */, &reboot_target);
+
+        if (status != INSTALL_SUCCESS) {
+          ui->SetBackground(RecoveryUI::ERROR);
+          ui->Print("Installation aborted.\n");
+          copy_logs(save_current_log, has_cache, sehandle);
+          break;
+        }
+
+        ui->Print("\nInstall from rescue complete.\n");
+
+        if (reboot_target == "bootloader") {
+          return Device::REBOOT_BOOTLOADER;
+        } else if (reboot_target == "rescue") {
+          return Device::REBOOT_RESCUE;
+        } else if (reboot_target == "recovery") {
+          return Device::ENTER_RECOVERY;
+        } else if (reboot_target == "fastboot") {
+          return Device::ENTER_FASTBOOT;
+        }
+        return Device::NO_ACTION;  // A regular reboot.
       }
 
       case Device::VIEW_RECOVERY_LOGS:
