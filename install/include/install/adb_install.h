@@ -16,6 +16,11 @@
 
 #pragma once
 
+#include <string>
+
 #include <recovery_ui/ui.h>
 
-int ApplyFromAdb(RecoveryUI* ui, bool rescue_mode);
+// Applies a package via `adb sideload` or `adb rescue`. Returns the install result (in `enum
+// InstallResult`). A non-null reboot_target is required if rescue_mode is true, which will contain
+// the target to boot into upon a successful finish.
+int ApplyFromAdb(RecoveryUI* ui, bool rescue_mode, std::string* reboot_target = nullptr);
