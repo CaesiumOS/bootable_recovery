@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be9d8354_087a0085",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-21T07:19:53Z",
+      "side": 1,
+      "message": "This prevents the call from issuing more commands like retry or wipe. Do we want to let the host tool make the decision?",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "ed717ca17d0b1a35f2d2e57802e2381a6004fdd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
