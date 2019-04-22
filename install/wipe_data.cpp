@@ -119,5 +119,6 @@ bool WipeData(Device* device, bool convert_fbe) {
     success &= device->PostWipeData();
   }
   ui->Print("Data wipe %s.\n", success ? "complete" : "failed");
+  ui->SetBackground(RecoveryUI::NO_COMMAND);
   return success;
 }
