@@ -46,7 +46,9 @@ enum class MinadbdCommandStatus : uint32_t {
 enum class MinadbdCommands : uint32_t {
   kInstall = 0,
   kUiPrint = 1,
-  kError = 2,
+  kWipeCache = 2,
+  kWipeData = 3,
+  kError = 10,
 };
 
 static_assert(kMinadbdMessageSize == sizeof(kMinadbdCommandPrefix) - 1 + sizeof(MinadbdCommands));

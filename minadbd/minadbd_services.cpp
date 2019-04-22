@@ -169,6 +169,22 @@ static void RescueGetpropHostService(unique_fd sfd, const std::string& prop) {
   }
 }
 
+static void WipeDeviceService(unique_fd fd, MinadbdCommands wipe_command) {
+  WriteCommandToFd(wipe_command, minadbd_socket);
+  MinadbdCommandStatus status;
+  if (!WaitForCommandStatus(minadbd_socket, &status)) {
+    exit(kMinadbdMessageFormatError);
+  }
+
+  LOG(INFO) << "Got command status: " << static_cast<unsigned int>(status);
+  std::string response = (status == MinadbdCommandStatus::kSuccess) ? kSideloadServiceExitSuccess
+                                                                    : kSideloadServiceExitFailure;
+
+  if (!android::base::WriteFully(fd, response.c_str(), response.size())) {
+    exit(kMinadbdHostSocketIOError);
+  }
+}
+
 unique_fd daemon_service_to_fd(std::string_view name, atransport* /* transport */) {
   if (rescue_mode) {
     if (ConsumePrefix(&name, "rescue-install:")) {
@@ -181,7 +197,12 @@ unique_fd daemon_service_to_fd(std::string_view name, atransport* /* transport *
       std::string args(name);
       return create_service_thread(
           "rescue-getprop", std::bind(RescueGetpropHostService, std::placeholders::_1, args));
+    } else if (ConsumePrefix(&name, "rescue-wipe:")) {
+      return create_service_thread(
+          "rescue-wipe",
+          std::bind(WipeDeviceService, std::placeholders::_1, MinadbdCommands::kWipeData));
     }
+
     return unique_fd{};
   }
 

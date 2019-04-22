@@ -16,6 +16,6 @@
 
 #pragma once
 
-#include <recovery_ui/ui.h>
+#include <recovery_ui/device.h>
 
-int ApplyFromAdb(RecoveryUI* ui, bool rescue_mode);
+int ApplyFromAdb(Device* device, bool rescue_mode);
