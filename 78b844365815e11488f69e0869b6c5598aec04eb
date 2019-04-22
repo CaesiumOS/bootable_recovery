@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aed7f6fe_03745e7d",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-22T23:30:51Z",
+      "side": 1,
+      "message": "Found a bug when doing `adb reboot` during sideload mode: reboot_target is a nullptr under that path. Will get a fix.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "78b844365815e11488f69e0869b6c5598aec04eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
