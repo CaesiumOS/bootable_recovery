@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cce2304_dcc43c06",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-22T21:27:10Z",
+      "side": 1,
+      "message": "nit: flip the conditions, so that it gives similar pattern as L821.\n\nif (result \u003d\u003d 0) {\n  return ...;\n}\nLOG(ERROR) \u003c\u003c \"...\";\nreturn nullptr;",
+      "range": {
+        "startLine": 829,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 45
+      },
+      "revId": "7b61522c3a126b7fc860eb6b65a7bcb1772c643d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
