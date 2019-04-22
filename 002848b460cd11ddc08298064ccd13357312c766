@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "107b32bb_d0f2407f",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-22T20:53:16Z",
+      "side": 1,
+      "message": "is there an one-off error here? say it\u0027s in the last iteration (i.e. y \u003d\u003d height - h), it won\u0027t try a match?",
+      "range": {
+        "startLine": 417,
+        "startChar": 4,
+        "endLine": 417,
+        "endChar": 29
+      },
+      "revId": "002848b460cd11ddc08298064ccd13357312c766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e387df0_1f016f0e",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-22T20:53:16Z",
+      "side": 1,
+      "message": "recovery_main.cpp defines the same. Move it into ui.h?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "002848b460cd11ddc08298064ccd13357312c766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d61946b_de55ca29",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-22T20:53:16Z",
+      "side": 1,
+      "message": "WARNING",
+      "range": {
+        "startLine": 827,
+        "startChar": 6,
+        "endLine": 827,
+        "endChar": 11
+      },
+      "revId": "002848b460cd11ddc08298064ccd13357312c766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
