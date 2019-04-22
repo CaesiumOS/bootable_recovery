@@ -22,6 +22,30 @@
       "revId": "ed717ca17d0b1a35f2d2e57802e2381a6004fdd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe77553_bb79dc53",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-22T19:59:27Z",
+      "side": 1,
+      "message": "NVM, I just realized the installation is specified and unused in status.",
+      "parentUuid": "be9d8354_087a0085",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "ed717ca17d0b1a35f2d2e57802e2381a6004fdd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
