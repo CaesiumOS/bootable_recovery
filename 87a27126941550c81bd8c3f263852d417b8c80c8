@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c36f843_8c718ad8",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T22:06:07Z",
+      "side": 1,
+      "message": "Between PS6 and 7, I also changed this part. Because I think we need two separate flags to indicate the command result and whether it should abort, e.g. an install failure shouldn\u0027t exit rescue mode.",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 54,
+        "endChar": 59
+      },
+      "revId": "87a27126941550c81bd8c3f263852d417b8c80c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

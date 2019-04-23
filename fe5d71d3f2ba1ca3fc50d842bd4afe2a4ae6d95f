@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00b23e9d_8f25dc5a",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T22:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c0cdd4_e82201b0",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 14
+      },
+      "revId": "fe5d71d3f2ba1ca3fc50d842bd4afe2a4ae6d95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b8c362a_e516b623",
         "filename": "minadbd/minadbd_services.cpp",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "fe5d71d3f2ba1ca3fc50d842bd4afe2a4ae6d95f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c8db2b_9d81a75b",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T22:06:07Z",
+      "side": 1,
+      "message": "Merging into RebootHostService will not give error exit to host side adb (because it relies on the adb connection result, which would have been established).\n\nPS7 added the missing `return unique_fd{}` to address `adb reboot rescue-install:`.",
+      "parentUuid": "5b8c362a_e516b623",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 29
+      },
+      "revId": "fe5d71d3f2ba1ca3fc50d842bd4afe2a4ae6d95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
