@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7952fdff_c9bdbc77",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T17:19:11Z",
+      "side": 1,
+      "message": "nit: Services",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7b4dbb_69acfadb",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T17:19:11Z",
+      "side": 1,
+      "message": "nit: move up before SetUp",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb912ce_40d78b5f",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T17:19:11Z",
+      "side": 1,
+      "message": "It seems all the tests below are testing the behavior of SideloadHostService. Name them that way so we know what\u0027s still missing?",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97733cfe_2e19d441",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T17:19:11Z",
+      "side": 1,
+      "message": "Is there a reason of not asserting the result directly? Might be worth putting a comment if so.",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 7
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
