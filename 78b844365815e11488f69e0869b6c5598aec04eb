@@ -22,6 +22,30 @@
       "revId": "78b844365815e11488f69e0869b6c5598aec04eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a460d00_4517b2f0",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-23T05:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed7f6fe_03745e7d",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "78b844365815e11488f69e0869b6c5598aec04eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
