@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0c0cdd4_e82201b0",
+        "filename": "install/adb_install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T19:37:45Z",
+      "side": 1,
+      "message": "This error message will print unconditionally for reboot.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 14
+      },
+      "revId": "fe5d71d3f2ba1ca3fc50d842bd4afe2a4ae6d95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8c362a_e516b623",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T19:37:45Z",
+      "side": 1,
+      "message": "Remove and merge with RebootHostService? Otherwise adb reboot rescue-install: will try to install a package.",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 29
+      },
+      "revId": "fe5d71d3f2ba1ca3fc50d842bd4afe2a4ae6d95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
