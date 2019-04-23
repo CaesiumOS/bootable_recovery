@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a18a0ab8_9efe7e04",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T18:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7952fdff_c9bdbc77",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f7b4dbb_69acfadb",
         "filename": "minadbd/minadbd_services_test.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae37cf6f_de1fb7d4",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T18:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7b4dbb_69acfadb",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1fbaffdf_99b31d0b",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T18:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fb912ce_40d78b5f",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97733cfe_2e19d441",
         "filename": "minadbd/minadbd_services_test.cpp",
         "patchSetId": 4
@@ -87,6 +159,53 @@
         "startChar": 6,
         "endLine": 173,
         "endChar": 7
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab38434c_7868e9da",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T18:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97733cfe_2e19d441",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 7
+      },
+      "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2851372e_aa85e6ad",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-23T18:26:49Z",
+      "side": 1,
+      "message": "remove the check here for the consistency of the test. As we now write the exit message after writing status, sometimes the test body will exit before the host side reads the message.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 39
       },
       "revId": "416aabe72f19b94463c6a7378518c2bcc726b2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
