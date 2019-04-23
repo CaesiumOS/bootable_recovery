@@ -144,7 +144,7 @@ static bool HandleMessageFromMinadbd(
 
 // TODO(xunchang) add a wrapper function and kill the minadbd service there.
 static void ListenAndExecuteMinadbdCommands(
-    pid_t minadbd_pid, android::base::unique_fd&& socket_fd,
+    RecoveryUI* ui, pid_t minadbd_pid, android::base::unique_fd&& socket_fd,
     const std::map<MinadbdCommands, CommandFunction>& command_map) {
   android::base::unique_fd epoll_fd(epoll_create1(O_CLOEXEC));
   if (epoll_fd == -1) {
@@ -167,33 +167,35 @@ static void ListenAndExecuteMinadbdCommands(
   // Set the timeout to be 300s when waiting for minadbd commands.
   constexpr int TIMEOUT_MILLIS = 300 * 1000;
   while (true) {
+    // Reset the progress bar and the background image before each command.
+    ui->SetProgressType(RecoveryUI::EMPTY);
+    ui->SetBackground(RecoveryUI::NO_COMMAND);
+
     // Poll for the status change of the socket_fd, and handle the message if the fd is ready to
     // read.
     int event_count =
         TEMP_FAILURE_RETRY(epoll_wait(epoll_fd.get(), events, EPOLL_MAX_EVENTS, TIMEOUT_MILLIS));
     if (event_count == -1) {
       PLOG(ERROR) << "Failed to wait for epoll events";
-      kill(minadbd_pid, SIGKILL);
-      return;
+      break;
     }
     if (event_count == 0) {
       LOG(ERROR) << "Timeout waiting for messages from minadbd";
-      kill(minadbd_pid, SIGKILL);
-      return;
+      break;
     }
 
     for (int n = 0; n < event_count; n++) {
       if (events[n].events & EPOLLHUP) {
         LOG(INFO) << "Socket has been closed";
-        kill(minadbd_pid, SIGKILL);
-        return;
+        break;
       }
       if (!HandleMessageFromMinadbd(socket_fd.get(), command_map)) {
-        kill(minadbd_pid, SIGKILL);
-        return;
+        break;
       }
     }
   }
+  kill(minadbd_pid, SIGKILL);
+  return;
 }
 
 // Recovery starts minadbd service as a child process, and spawns another thread to listen for the
@@ -230,7 +232,8 @@ static void ListenAndExecuteMinadbdCommands(
 //                               b11. exit the listening loop
 //
 static void CreateMinadbdServiceAndExecuteCommands(
-    const std::map<MinadbdCommands, CommandFunction>& command_map, bool rescue_mode) {
+    RecoveryUI* ui, const std::map<MinadbdCommands, CommandFunction>& command_map,
+    bool rescue_mode) {
   signal(SIGPIPE, SIG_IGN);
 
   android::base::unique_fd recovery_socket;
@@ -269,8 +272,8 @@ static void CreateMinadbdServiceAndExecuteCommands(
     return;
   }
 
-  std::thread listener_thread(ListenAndExecuteMinadbdCommands, child, std::move(recovery_socket),
-                              std::ref(command_map));
+  std::thread listener_thread(ListenAndExecuteMinadbdCommands, ui, child,
+                              std::move(recovery_socket), std::ref(command_map));
 
   if (listener_thread.joinable()) {
     listener_thread.join();
@@ -311,7 +314,7 @@ int ApplyFromAdb(RecoveryUI* ui, bool rescue_mode) {
     { MinadbdCommands::kInstall, std::bind(&AdbInstallPackageHandler, ui, &install_result) },
   };
 
-  CreateMinadbdServiceAndExecuteCommands(command_map, rescue_mode);
+  CreateMinadbdServiceAndExecuteCommands(ui, command_map, rescue_mode);
 
   // Clean up before switching to the older state, for example setting the state
   // to none sets sys/class/android_usb/android0/enable to 0.
