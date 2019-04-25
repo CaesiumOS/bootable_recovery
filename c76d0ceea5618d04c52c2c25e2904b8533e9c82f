@@ -22,6 +22,29 @@
       "revId": "c76d0ceea5618d04c52c2c25e2904b8533e9c82f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a8caccc_d2b5aa80",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-25T19:07:03Z",
+      "side": 1,
+      "message": "Need reboot recovery here to enter the rescue mode, otherwise the device will just boots into normal boot. Also we need to clear the --rescue flag for Device::ENTER_RECOVERY.",
+      "range": {
+        "startLine": 492,
+        "startChar": 8,
+        "endLine": 492,
+        "endChar": 26
+      },
+      "revId": "c76d0ceea5618d04c52c2c25e2904b8533e9c82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
