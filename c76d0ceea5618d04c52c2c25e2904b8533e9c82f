@@ -45,6 +45,30 @@
       "revId": "c76d0ceea5618d04c52c2c25e2904b8533e9c82f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044b2b61_4e64603c",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-25T19:36:42Z",
+      "side": 1,
+      "message": "Done. PS6 changed it to `reboot,recovery` here.\n\nPS6 also added REBOOT_FASTBOOT/REBOOT_RECOVERY, joining the existing REBOOT_RESCUE. This gives a consistent behavior between rebooting with adbd and with minadbd. So `adb reboot recovery` will always go through bootloader then back into recovery.",
+      "parentUuid": "0a8caccc_d2b5aa80",
+      "range": {
+        "startLine": 492,
+        "startChar": 8,
+        "endLine": 492,
+        "endChar": 26
+      },
+      "revId": "c76d0ceea5618d04c52c2c25e2904b8533e9c82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
