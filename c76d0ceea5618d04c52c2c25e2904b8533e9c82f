@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "809d3595_e3026826",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-25T04:22:35Z",
+      "side": 1,
+      "message": "PS5 updated this part to use BCB to reboot back into rescue mode. Since this is only needed for the path of rescue -\u003e rescue, it seems sufficient to handle the case within recovery. Otherwise it would require kernel / bootloader support for the new reboot target.",
+      "range": {
+        "startLine": 482,
+        "startChar": 34,
+        "endLine": 490,
+        "endChar": 9
+      },
+      "revId": "c76d0ceea5618d04c52c2c25e2904b8533e9c82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
