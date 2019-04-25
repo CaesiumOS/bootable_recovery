@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce533bdb_a12caed6",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-25T20:50:02Z",
+      "side": 1,
+      "message": "fyi, this reboots into bootloader on sailfish.",
+      "range": {
+        "startLine": 485,
+        "startChar": 56,
+        "endLine": 485,
+        "endChar": 74
+      },
+      "revId": "0caf28317d908722ba677d2645bca3f9f58c23b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
