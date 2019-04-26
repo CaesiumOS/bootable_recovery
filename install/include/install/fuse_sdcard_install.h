@@ -16,7 +16,11 @@
 
 #pragma once
 
+#include <string>
+
 #include "recovery_ui/device.h"
 #include "recovery_ui/ui.h"
+
+int InstallPackageFromPath(const std::string& path, RecoveryUI* ui);
 
 int ApplyFromSdcard(Device* device, RecoveryUI* ui);

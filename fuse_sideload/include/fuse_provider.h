@@ -44,6 +44,8 @@ class FuseDataProvider {
   virtual bool ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
                                     uint32_t start_block) const = 0;
 
+  virtual bool Valid() const = 0;
+
   virtual void Close() {}
 
  protected:
@@ -84,11 +86,17 @@ class FuseBlockDataProvider : public FuseDataProvider {
   static std::unique_ptr<FuseBlockDataProvider> CreateFromBlockMap(
       const std::string& block_map_path, uint32_t fuse_block_size);
 
+  bool ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
+                            uint32_t start_block) const override;
+
   RangeSet ranges() const {
     return ranges_;
   }
-  bool ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
-                            uint32_t start_block) const override;
+
+  bool Valid() const override {
+    return fd_ != 1;
+  }
+
   void Close() override;
 
   // From input offset and size, constructs a list of ranges in bytes to read from the actual
