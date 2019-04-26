@@ -564,10 +564,10 @@ bool verify_package_compatibility(ZipArchiveHandle package_zip) {
   return false;
 }
 
-static InstallResult VerifyAndInstallPackage(const std::string& path, bool* wipe_cache,
-                                             bool needs_mount, std::vector<std::string>* log_buffer,
-                                             int retry_count, int* max_temperature,
-                                             RecoveryUI* ui) {
+static InstallResult VerifyAndInstallPackage(const std::string& path, bool mmap_package,
+                                             bool* wipe_cache, bool needs_mount,
+                                             std::vector<std::string>* log_buffer, int retry_count,
+                                             int* max_temperature, RecoveryUI* ui) {
   ui->SetBackground(RecoveryUI::INSTALLING_UPDATE);
   ui->Print("Finding update package...\n");
   // Give verification half the progress bar...
@@ -586,8 +586,11 @@ static InstallResult VerifyAndInstallPackage(const std::string& path, bool* wipe
     }
   }
 
-  auto package = Package::CreateMemoryPackage(
-      path, std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
+  auto package = mmap_package
+                     ? Package::CreateMemoryPackage(
+                           path, std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1))
+                     : Package::CreateFilePackage(
+                           path, std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
   if (!package) {
     log_buffer->push_back(android::base::StringPrintf("error: %d", kMapFileFailure));
     return INSTALL_CORRUPT;
@@ -626,8 +629,8 @@ static InstallResult VerifyAndInstallPackage(const std::string& path, bool* wipe
   return result;
 }
 
-InstallResult InstallPackage(const std::string& path, bool should_wipe_cache, bool needs_mount,
-                             int retry_count, RecoveryUI* ui) {
+InstallResult InstallPackage(const std::string& path, bool mmap_package, bool should_wipe_cache,
+                             bool needs_mount, int retry_count, RecoveryUI* ui) {
   CHECK(!path.empty());
 
   auto start = std::chrono::system_clock::now();
@@ -642,8 +645,8 @@ InstallResult InstallPackage(const std::string& path, bool should_wipe_cache, bo
     result = INSTALL_ERROR;
   } else {
     bool updater_wipe_cache = false;
-    result = VerifyAndInstallPackage(path, &updater_wipe_cache, needs_mount, &log_buffer,
-                                     retry_count, &max_temperature, ui);
+    result = VerifyAndInstallPackage(path, mmap_package, &updater_wipe_cache, needs_mount,
+                                     &log_buffer, retry_count, &max_temperature, ui);
     should_wipe_cache = should_wipe_cache || updater_wipe_cache;
   }
 
