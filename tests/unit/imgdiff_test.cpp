@@ -126,7 +126,10 @@ TEST(ImgdiffTest, image_mode_smoke) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -364,7 +367,10 @@ TEST(ImgdiffTest, image_mode_simple) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -407,7 +413,10 @@ TEST(ImgdiffTest, image_mode_bad_gzip) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -442,7 +451,10 @@ TEST(ImgdiffTest, image_mode_different_num_chunks) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(1, imgdiff(args.size(), args.data()));
 }
@@ -471,7 +483,10 @@ TEST(ImgdiffTest, image_mode_merge_chunks) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -508,7 +523,10 @@ TEST(ImgdiffTest, image_mode_spurious_magic) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -544,7 +562,10 @@ TEST(ImgdiffTest, image_mode_short_input1) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -580,7 +601,10 @@ TEST(ImgdiffTest, image_mode_short_input2) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -619,7 +643,10 @@ TEST(ImgdiffTest, image_mode_single_entry_long) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -662,7 +689,10 @@ TEST(ImgpatchTest, image_mode_patch_corruption) {
 
   TemporaryFile patch_file;
   std::vector<const char*> args = {
-    "imgdiff", src_file.path, tgt_file.path, patch_file.path,
+    "imgdiff",
+    src_file.path,
+    tgt_file.path,
+    patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
 
@@ -689,8 +719,9 @@ static void construct_store_entry(const std::vector<std::tuple<std::string, size
   }
 }
 
-static void construct_deflate_entry(const std::vector<std::tuple<std::string, size_t, size_t>>& info,
-                                    ZipWriter* writer, const std::string& data) {
+static void construct_deflate_entry(
+    const std::vector<std::tuple<std::string, size_t, size_t>>& info, ZipWriter* writer,
+    const std::string& data) {
   for (auto& t : info) {
     // t(0): entry_name; t(1): block offset; t(2) length in blocks.
     ASSERT_EQ(0, writer->StartEntry(std::get<0>(t).c_str(), ZipWriter::kCompress));
@@ -832,7 +863,7 @@ TEST(ImgdiffTest, zip_mode_store_large_apk) {
   std::string split_info_arg = android::base::StringPrintf("--split-info=%s", split_info_file.path);
   std::string debug_dir_arg = android::base::StringPrintf("--debug-dir=%s", debug_dir.path);
   std::vector<const char*> args = {
-    "imgdiff", "-z", "--block-limit=10", split_info_arg.c_str(), debug_dir_arg.c_str(),
+    "imgdiff",     "-z",          "--block-limit=10", split_info_arg.c_str(), debug_dir_arg.c_str(),
     src_file.path, tgt_file.path, patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
@@ -958,7 +989,7 @@ TEST(ImgdiffTest, zip_mode_no_match_source) {
   std::string split_info_arg = android::base::StringPrintf("--split-info=%s", split_info_file.path);
   std::string debug_dir_arg = android::base::StringPrintf("--debug-dir=%s", debug_dir.path);
   std::vector<const char*> args = {
-    "imgdiff", "-z", "--block-limit=10", debug_dir_arg.c_str(), split_info_arg.c_str(),
+    "imgdiff",     "-z",          "--block-limit=10", debug_dir_arg.c_str(), split_info_arg.c_str(),
     src_file.path, tgt_file.path, patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
@@ -1000,7 +1031,7 @@ TEST(ImgdiffTest, zip_mode_large_enough_limit) {
   std::string split_info_arg = android::base::StringPrintf("--split-info=%s", split_info_file.path);
   std::string debug_dir_arg = android::base::StringPrintf("--debug-dir=%s", debug_dir.path);
   std::vector<const char*> args = {
-    "imgdiff", "-z", "--block-limit=20", split_info_arg.c_str(), debug_dir_arg.c_str(),
+    "imgdiff",     "-z",          "--block-limit=20", split_info_arg.c_str(), debug_dir_arg.c_str(),
     src_file.path, tgt_file.path, patch_file.path,
   };
   ASSERT_EQ(0, imgdiff(args.size(), args.data()));
@@ -1025,7 +1056,8 @@ TEST(ImgdiffTest, zip_mode_large_apk_small_target_chunk) {
   ASSERT_EQ(0, tgt_writer.FinishEntry());
   construct_store_entry(
       {
-          { "b", 12, 'b' }, { "c", 3, 'c' },
+          { "b", 12, 'b' },
+          { "c", 3, 'c' },
       },
       &tgt_writer);
   ASSERT_EQ(0, tgt_writer.Finish());
@@ -1086,7 +1118,8 @@ TEST(ImgdiffTest, zip_mode_large_apk_skipped_small_target_chunk) {
   ZipWriter src_writer(src_file_ptr);
   construct_store_entry(
       {
-          { "a", 11, 'a' }, { "b", 11, 'b' },
+          { "a", 11, 'a' },
+          { "b", 11, 'b' },
       },
       &src_writer);
   ASSERT_EQ(0, src_writer.Finish());

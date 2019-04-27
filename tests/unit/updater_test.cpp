@@ -202,17 +202,15 @@ class UpdaterTest : public ::testing::Test {
 };
 
 TEST_F(UpdaterTest, getprop) {
-    expect(android::base::GetProperty("ro.product.device", "").c_str(),
-           "getprop(\"ro.product.device\")",
-           kNoCause);
+  expect(android::base::GetProperty("ro.product.device", "").c_str(),
+         "getprop(\"ro.product.device\")", kNoCause);
 
-    expect(android::base::GetProperty("ro.build.fingerprint", "").c_str(),
-           "getprop(\"ro.build.fingerprint\")",
-           kNoCause);
+  expect(android::base::GetProperty("ro.build.fingerprint", "").c_str(),
+         "getprop(\"ro.build.fingerprint\")", kNoCause);
 
-    // getprop() accepts only one parameter.
-    expect(nullptr, "getprop()", kArgsParsingFailure);
-    expect(nullptr, "getprop(\"arg1\", \"arg2\")", kArgsParsingFailure);
+  // getprop() accepts only one parameter.
+  expect(nullptr, "getprop()", kArgsParsingFailure);
+  expect(nullptr, "getprop(\"arg1\", \"arg2\")", kArgsParsingFailure);
 }
 
 TEST_F(UpdaterTest, patch_partition_check) {
@@ -259,51 +257,51 @@ TEST_F(UpdaterTest, patch_partition_check) {
 }
 
 TEST_F(UpdaterTest, file_getprop) {
-    // file_getprop() expects two arguments.
-    expect(nullptr, "file_getprop()", kArgsParsingFailure);
-    expect(nullptr, "file_getprop(\"arg1\")", kArgsParsingFailure);
-    expect(nullptr, "file_getprop(\"arg1\", \"arg2\", \"arg3\")", kArgsParsingFailure);
+  // file_getprop() expects two arguments.
+  expect(nullptr, "file_getprop()", kArgsParsingFailure);
+  expect(nullptr, "file_getprop(\"arg1\")", kArgsParsingFailure);
+  expect(nullptr, "file_getprop(\"arg1\", \"arg2\", \"arg3\")", kArgsParsingFailure);
 
-    // File doesn't exist.
-    expect(nullptr, "file_getprop(\"/doesntexist\", \"key1\")", kFreadFailure);
+  // File doesn't exist.
+  expect(nullptr, "file_getprop(\"/doesntexist\", \"key1\")", kFreadFailure);
 
-    // Reject too large files (current limit = 65536).
-    TemporaryFile temp_file1;
-    std::string buffer(65540, '\0');
-    ASSERT_TRUE(android::base::WriteStringToFile(buffer, temp_file1.path));
+  // Reject too large files (current limit = 65536).
+  TemporaryFile temp_file1;
+  std::string buffer(65540, '\0');
+  ASSERT_TRUE(android::base::WriteStringToFile(buffer, temp_file1.path));
 
-    // Read some keys.
-    TemporaryFile temp_file2;
-    std::string content("ro.product.name=tardis\n"
-                        "# comment\n\n\n"
-                        "ro.product.model\n"
-                        "ro.product.board =  magic \n");
-    ASSERT_TRUE(android::base::WriteStringToFile(content, temp_file2.path));
+  // Read some keys.
+  TemporaryFile temp_file2;
+  std::string content(
+      "ro.product.name=tardis\n"
+      "# comment\n\n\n"
+      "ro.product.model\n"
+      "ro.product.board =  magic \n");
+  ASSERT_TRUE(android::base::WriteStringToFile(content, temp_file2.path));
 
-    std::string script1("file_getprop(\"" + std::string(temp_file2.path) +
-                       "\", \"ro.product.name\")");
-    expect("tardis", script1, kNoCause);
+  std::string script1("file_getprop(\"" + std::string(temp_file2.path) +
+                      "\", \"ro.product.name\")");
+  expect("tardis", script1, kNoCause);
 
-    std::string script2("file_getprop(\"" + std::string(temp_file2.path) +
-                       "\", \"ro.product.board\")");
-    expect("magic", script2, kNoCause);
+  std::string script2("file_getprop(\"" + std::string(temp_file2.path) +
+                      "\", \"ro.product.board\")");
+  expect("magic", script2, kNoCause);
 
-    // No match.
-    std::string script3("file_getprop(\"" + std::string(temp_file2.path) +
-                       "\", \"ro.product.wrong\")");
-    expect("", script3, kNoCause);
+  // No match.
+  std::string script3("file_getprop(\"" + std::string(temp_file2.path) +
+                      "\", \"ro.product.wrong\")");
+  expect("", script3, kNoCause);
 
-    std::string script4("file_getprop(\"" + std::string(temp_file2.path) +
-                       "\", \"ro.product.name=\")");
-    expect("", script4, kNoCause);
+  std::string script4("file_getprop(\"" + std::string(temp_file2.path) +
+                      "\", \"ro.product.name=\")");
+  expect("", script4, kNoCause);
 
-    std::string script5("file_getprop(\"" + std::string(temp_file2.path) +
-                       "\", \"ro.product.nam\")");
-    expect("", script5, kNoCause);
+  std::string script5("file_getprop(\"" + std::string(temp_file2.path) + "\", \"ro.product.nam\")");
+  expect("", script5, kNoCause);
 
-    std::string script6("file_getprop(\"" + std::string(temp_file2.path) +
-                       "\", \"ro.product.model\")");
-    expect("", script6, kNoCause);
+  std::string script6("file_getprop(\"" + std::string(temp_file2.path) +
+                      "\", \"ro.product.model\")");
+  expect("", script6, kNoCause);
 }
 
 // TODO: Test extracting to block device.

@@ -310,7 +310,9 @@ TEST(InstallTest, SetUpAbUpdateCommands_MissingPayloadPropertiesTxt) {
   ASSERT_NE("", timestamp);
   std::string metadata = android::base::Join(
       std::vector<std::string>{
-          "ota-type=AB", "pre-device=" + device, "post-timestamp=" + timestamp,
+          "ota-type=AB",
+          "pre-device=" + device,
+          "post-timestamp=" + timestamp,
       },
       "\n");
 
