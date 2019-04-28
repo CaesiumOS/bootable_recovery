@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26f78c2e_5ac04d0b",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "L92-L120 seems like a generic functionality that could be provided by RangeSet class, after converting the offset and fetch_size to corresponding block numbers. Move and unittest it there?",
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16f213e_95aa3cf8",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "overflow (size_t * uint32_t - you need to promote one of them to uint64_t first)",
+      "range": {
+        "startLine": 95,
+        "startChar": 30,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69ea2ba_d44ccb02",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "same overflow here and L108",
+      "range": {
+        "startLine": 102,
+        "startChar": 21,
+        "endLine": 102,
+        "endChar": 53
+      },
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2a02fe_39d656f8",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "Not needing this?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9235fc_2f320113",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "This function is implementation detail. It shouldn\u0027t be exposed as public member",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e702a72d_39ff858a",
+        "filename": "tests/unit/fuse_provider_test.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "you want stdint.h?",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bec5ec2_94f0d2bb",
+        "filename": "tests/unit/fuse_provider_test.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "no use?",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f154164_6069018e",
+        "filename": "tests/unit/fuse_provider_test.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-28T19:58:41Z",
+      "side": 1,
+      "message": "call content.reserve first",
+      "revId": "b17083cb4d0e57e92dbbc09be38caba892895331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
