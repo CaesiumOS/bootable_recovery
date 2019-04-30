@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70983e24_ae4ba8a0",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T17:47:11Z",
+      "side": 1,
+      "message": "It is actually unreachable?",
+      "range": {
+        "startLine": 327,
+        "startChar": 11,
+        "endLine": 327,
+        "endChar": 25
+      },
+      "revId": "9f7a55d888b71227d0d29bbbd7c50077d39dd4c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
