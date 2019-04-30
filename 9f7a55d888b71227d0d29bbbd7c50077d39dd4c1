@@ -22,6 +22,30 @@
       "revId": "9f7a55d888b71227d0d29bbbd7c50077d39dd4c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc9097c1_e36c5389",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T18:33:41Z",
+      "side": 1,
+      "message": "Right. I added these enums as compiler started complaining (-Wswitch). PS3 moved INSTALL_REBOOT as an invalid case to signify the behavior.",
+      "parentUuid": "70983e24_ae4ba8a0",
+      "range": {
+        "startLine": 327,
+        "startChar": 11,
+        "endLine": 327,
+        "endChar": 25
+      },
+      "revId": "9f7a55d888b71227d0d29bbbd7c50077d39dd4c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
