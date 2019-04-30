@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791e9d24_0ad0a9dd",
+        "filename": "install/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T17:41:01Z",
+      "side": 1,
+      "message": "now it\u0027s !CheckPackageMetadata",
+      "range": {
+        "startLine": 338,
+        "startChar": 15,
+        "endLine": 338,
+        "endChar": 35
+      },
+      "revId": "b8094efa390d24e48a704d50a8db360662be7b38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
