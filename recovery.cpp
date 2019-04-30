@@ -52,6 +52,7 @@
 #include "fsck_unshare_blocks.h"
 #include "install/adb_install.h"
 #include "install/fuse_sdcard_install.h"
+#include "install/fuse_udisk_install.h"
 #include "install/install.h"
 #include "install/package.h"
 #include "install/wipe_data.h"
@@ -543,6 +544,7 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
 
       case Device::APPLY_ADB_SIDELOAD:
       case Device::APPLY_SDCARD:
+      case Device::APPLY_UDISK:
       case Device::ENTER_RESCUE: {
         save_current_log = true;
 
@@ -556,10 +558,19 @@ static Device::BuiltinAction prompt_and_wait(Device* device, int status) {
           status = ApplyFromAdb(ui, false /* rescue_mode */, &reboot_action);
         } else {
           adb = false;
-          status = ApplyFromSdcard(device, ui);
+          if (chosen_action == Device::APPLY_SDCARD)
+            status = ApplyFromSdcard(device, ui);
+          else if (chosen_action == Device::APPLY_UDISK)
+            status = ApplyFromUdisk(device, ui);
         }
 
-        ui->Print("\nInstall from %s completed with status %d.\n", adb ? "ADB" : "SD card", status);
+        if (chosen_action == Device::APPLY_ADB_SIDELOAD)
+          ui->Print("\nInstall from ADB completed with status %d.\n", status);
+        else if (chosen_action == Device::APPLY_SDCARD)
+          ui->Print("\nInstall from SD card completed with status %d.\n", status);
+        else if (chosen_action == Device::APPLY_UDISK)
+          ui->Print("\nInstall from Udisk completed with status %d.\n", status);
+
         if (status == INSTALL_REBOOT) {
           return reboot_action;
         }
