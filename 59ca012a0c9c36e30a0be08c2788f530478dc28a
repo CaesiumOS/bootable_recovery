@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e907597_d03bb68b",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T22:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e8b93d_7fc30215",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d89e6f7a_ebf1e3b5",
         "filename": "fuse_sideload/fuse_provider.cpp",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e0c7d483_cd2dc21e",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T22:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89e6f7a_ebf1e3b5",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77f27039_79d169eb",
         "filename": "fuse_sideload/include/fuse_provider.h",
         "patchSetId": 14
@@ -59,6 +107,30 @@
       "writtenOn": "2019-04-30T21:46:50Z",
       "side": 1,
       "message": "Seems this ctor is not needed other than in tests. If so, looks cleaner to make it private and expose the factory method only.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e255f2b_33d76dc7",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T22:56:09Z",
+      "side": 1,
+      "message": "I remembered this one, std::make_unique\u003c\u003e doesn\u0027t take private constructors; and online resource says it\u0027s better leave the ctor public.",
+      "parentUuid": "77f27039_79d169eb",
       "range": {
         "startLine": 80,
         "startChar": 2,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a7e25e6e_32a8b1fa",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T22:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413bd930_75dd777c",
+      "range": {
+        "startLine": 193,
+        "startChar": 11,
+        "endLine": 193,
+        "endChar": 13
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a4a967f_e5b21022",
         "filename": "otautil/rangeset.cpp",
         "patchSetId": 14
@@ -114,6 +210,30 @@
       "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe9b204_0f7e8244",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-04-30T22:56:09Z",
+      "side": 1,
+      "message": "It will actually try to PushBack an empty range to result.",
+      "parentUuid": "2a4a967f_e5b21022",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 12
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
