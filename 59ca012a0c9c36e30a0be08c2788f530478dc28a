@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8e8b93d_7fc30215",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T21:46:50Z",
+      "side": 1,
+      "message": "Seems better to check this in ctor (fuse_block_size_ % source_block_size_ \u003d\u003d 0)",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89e6f7a_ebf1e3b5",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T21:46:50Z",
+      "side": 1,
+      "message": "nit: it looks cleaner to move this before L114\n\nif (uint64_t tailing_bytes \u003d ...; tailing_bytes !\u003d 0) {\n  tailing_offset \u003d ...\n  if (!ReadFully()) ...\n}",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f27039_79d169eb",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T21:46:50Z",
+      "side": 1,
+      "message": "Seems this ctor is not needed other than in tests. If so, looks cleaner to make it private and expose the factory method only.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "413bd930_75dd777c",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T21:46:50Z",
+      "side": 1,
+      "message": "Since an empty RangeSet could be a valid return value (when calling w/ num_of_blocks \u003d\u003d 0), I think it\u0027s a semantic of returning std::optional\u003cRangeSet\u003e instead.",
+      "range": {
+        "startLine": 193,
+        "startChar": 11,
+        "endLine": 193,
+        "endChar": 13
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4a967f_e5b21022",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T21:46:50Z",
+      "side": 1,
+      "message": "calling with num_of_blocks \u003d\u003d 0 will give these errors?",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 12
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
