@@ -22,6 +22,30 @@
       "revId": "b8094efa390d24e48a704d50a8db360662be7b38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49d37fa_e6c19e99",
+        "filename": "install/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-30T18:33:49Z",
+      "side": 1,
+      "message": "Done (it did fail the sideloading, but I overlooked the exit status on screen UI)",
+      "parentUuid": "791e9d24_0ad0a9dd",
+      "range": {
+        "startLine": 338,
+        "startChar": 15,
+        "endLine": 338,
+        "endChar": 35
+      },
+      "revId": "b8094efa390d24e48a704d50a8db360662be7b38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
