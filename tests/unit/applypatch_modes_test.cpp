@@ -84,7 +84,7 @@ static int InvokeApplyPatchModes(const std::vector<std::string>& args) {
 
 static void VerifyPatchedTarget(const std::string& target) {
   std::vector<std::string> pieces = android::base::Split(target, ":");
-  ASSERT_EQ(4, pieces.size());
+  ASSERT_EQ(static_cast<size_t>(4), pieces.size());
   ASSERT_EQ("EMMC", pieces[0]);
 
   std::string patched_emmc = GetEmmcTargetString(pieces[1]);

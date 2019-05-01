@@ -82,7 +82,7 @@ TEST_F(ScreenUITest, StartPhoneMenuSmoke) {
     ASSERT_EQ(ITEMS[i], menu.TextItem(i));
   }
 
-  ASSERT_EQ(0, menu.selection());
+  ASSERT_EQ(static_cast<size_t>(0), menu.selection());
 }
 
 TEST_F(ScreenUITest, StartWearMenuSmoke) {
@@ -98,7 +98,7 @@ TEST_F(ScreenUITest, StartWearMenuSmoke) {
   }
   // Test of the last item is truncated
   ASSERT_EQ("12345678", menu.TextItem(4));
-  ASSERT_EQ(1, menu.selection());
+  ASSERT_EQ(static_cast<size_t>(1), menu.selection());
 }
 
 TEST_F(ScreenUITest, StartPhoneMenuItemsOverflow) {
@@ -139,10 +139,10 @@ TEST_F(ScreenUITest, PhoneMenuSelectSmoke) {
   // Mimic down button 10 times (2 * items size)
   for (int i = 0; i < 10; i++) {
     sel = menu.Select(++sel);
-    ASSERT_EQ(sel, menu.selection());
+    ASSERT_EQ(static_cast<size_t>(sel), menu.selection());
 
     // Wraps the selection for unscrollable menu when it reaches the boundary.
-    int expected = (i + 1) % 5;
+    size_t expected = (i + 1) % 5;
     ASSERT_EQ(expected, menu.selection());
 
     ASSERT_EQ(0u, menu.MenuStart());
@@ -152,9 +152,9 @@ TEST_F(ScreenUITest, PhoneMenuSelectSmoke) {
   // Mimic up button 10 times
   for (int i = 0; i < 10; i++) {
     sel = menu.Select(--sel);
-    ASSERT_EQ(sel, menu.selection());
+    ASSERT_EQ(static_cast<size_t>(sel), menu.selection());
 
-    int expected = (9 - i) % 5;
+    size_t expected = (9 - i) % 5;
     ASSERT_EQ(expected, menu.selection());
 
     ASSERT_EQ(0u, menu.MenuStart());
@@ -168,10 +168,10 @@ TEST_F(ScreenUITest, WearMenuSelectSmoke) {
   // Mimic pressing down button 10 times (2 * items size)
   for (int i = 0; i < 10; i++) {
     sel = menu.Select(++sel);
-    ASSERT_EQ(sel, menu.selection());
+    ASSERT_EQ(static_cast<size_t>(sel), menu.selection());
 
     // Stops the selection at the boundary if the menu is scrollable.
-    int expected = std::min(i + 1, 4);
+    size_t expected = std::min<size_t>(i + 1, 4);
     ASSERT_EQ(expected, menu.selection());
 
     ASSERT_EQ(0u, menu.MenuStart());
@@ -181,9 +181,9 @@ TEST_F(ScreenUITest, WearMenuSelectSmoke) {
   // Mimic pressing up button 10 times
   for (int i = 0; i < 10; i++) {
     sel = menu.Select(--sel);
-    ASSERT_EQ(sel, menu.selection());
+    ASSERT_EQ(static_cast<size_t>(sel), menu.selection());
 
-    int expected = std::max(3 - i, 0);
+    size_t expected = std::max(3 - i, 0);
     ASSERT_EQ(expected, menu.selection());
 
     ASSERT_EQ(0u, menu.MenuStart());
@@ -240,20 +240,20 @@ TEST_F(ScreenUITest, GraphicMenuSelection) {
   };
   GraphicMenu menu(header.get(), items, 0, draw_funcs_);
 
-  ASSERT_EQ(0, menu.selection());
+  ASSERT_EQ(static_cast<size_t>(0), menu.selection());
 
   int sel = 0;
   for (int i = 0; i < 3; i++) {
     sel = menu.Select(++sel);
     ASSERT_EQ((i + 1) % 3, sel);
-    ASSERT_EQ(sel, menu.selection());
+    ASSERT_EQ(static_cast<size_t>(sel), menu.selection());
   }
 
   sel = 0;
   for (int i = 0; i < 3; i++) {
     sel = menu.Select(--sel);
     ASSERT_EQ(2 - i, sel);
-    ASSERT_EQ(sel, menu.selection());
+    ASSERT_EQ(static_cast<size_t>(sel), menu.selection());
   }
 }
 
