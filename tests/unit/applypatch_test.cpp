@@ -214,19 +214,19 @@ TEST_F(FreeCacheTest, FreeCacheSmoke) {
   std::vector<std::string> files = { "file1", "file2", "file3" };
   AddFilesToDir(mock_cache.path, files);
   ASSERT_EQ(files, FindFilesInDir(mock_cache.path));
-  ASSERT_EQ(4096 * 7, MockFreeSpaceChecker(mock_cache.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 7), MockFreeSpaceChecker(mock_cache.path));
 
   ASSERT_TRUE(RemoveFilesInDirectory(4096 * 9, mock_cache.path, MockFreeSpaceChecker));
 
   ASSERT_EQ(std::vector<std::string>{ "file3" }, FindFilesInDir(mock_cache.path));
-  ASSERT_EQ(4096 * 9, MockFreeSpaceChecker(mock_cache.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 9), MockFreeSpaceChecker(mock_cache.path));
 }
 
 TEST_F(FreeCacheTest, FreeCacheFreeSpaceCheckerError) {
   std::vector<std::string> files{ "file1", "file2", "file3" };
   AddFilesToDir(mock_cache.path, files);
   ASSERT_EQ(files, FindFilesInDir(mock_cache.path));
-  ASSERT_EQ(4096 * 7, MockFreeSpaceChecker(mock_cache.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 7), MockFreeSpaceChecker(mock_cache.path));
 
   ASSERT_FALSE(
       RemoveFilesInDirectory(4096 * 9, mock_cache.path, [](const std::string&) { return -1; }));
@@ -236,7 +236,7 @@ TEST_F(FreeCacheTest, FreeCacheOpenFile) {
   std::vector<std::string> files = { "file1", "file2" };
   AddFilesToDir(mock_cache.path, files);
   ASSERT_EQ(files, FindFilesInDir(mock_cache.path));
-  ASSERT_EQ(4096 * 8, MockFreeSpaceChecker(mock_cache.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 8), MockFreeSpaceChecker(mock_cache.path));
 
   std::string file1_path = mock_cache.path + "/file1"s;
   android::base::unique_fd fd(open(file1_path.c_str(), O_RDONLY));
@@ -251,21 +251,21 @@ TEST_F(FreeCacheTest, FreeCacheLogsSmoke) {
   std::vector<std::string> log_files = { "last_log", "last_log.1", "last_kmsg.2", "last_log.5",
                                          "last_log.10" };
   AddFilesToDir(mock_log_dir.path, log_files);
-  ASSERT_EQ(4096 * 5, MockFreeSpaceChecker(mock_log_dir.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 5), MockFreeSpaceChecker(mock_log_dir.path));
 
   ASSERT_TRUE(RemoveFilesInDirectory(4096 * 8, mock_log_dir.path, MockFreeSpaceChecker));
 
   // Logs with a higher index will be deleted first
   std::vector<std::string> expected = { "last_log", "last_log.1" };
   ASSERT_EQ(expected, FindFilesInDir(mock_log_dir.path));
-  ASSERT_EQ(4096 * 8, MockFreeSpaceChecker(mock_log_dir.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 8), MockFreeSpaceChecker(mock_log_dir.path));
 }
 
 TEST_F(FreeCacheTest, FreeCacheLogsStringComparison) {
   std::vector<std::string> log_files = { "last_log.1", "last_kmsg.1", "last_log.not_number",
                                          "last_kmsgrandom" };
   AddFilesToDir(mock_log_dir.path, log_files);
-  ASSERT_EQ(4096 * 6, MockFreeSpaceChecker(mock_log_dir.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 6), MockFreeSpaceChecker(mock_log_dir.path));
 
   ASSERT_TRUE(RemoveFilesInDirectory(4096 * 9, mock_log_dir.path, MockFreeSpaceChecker));
 
@@ -273,14 +273,14 @@ TEST_F(FreeCacheTest, FreeCacheLogsStringComparison) {
   // deleted before last_log.
   std::vector<std::string> expected = { "last_log.1" };
   ASSERT_EQ(expected, FindFilesInDir(mock_log_dir.path));
-  ASSERT_EQ(4096 * 9, MockFreeSpaceChecker(mock_log_dir.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 9), MockFreeSpaceChecker(mock_log_dir.path));
 }
 
 TEST_F(FreeCacheTest, FreeCacheLogsOtherFiles) {
   std::vector<std::string> log_files = { "last_install", "command", "block.map", "last_log",
                                          "last_kmsg.1" };
   AddFilesToDir(mock_log_dir.path, log_files);
-  ASSERT_EQ(4096 * 5, MockFreeSpaceChecker(mock_log_dir.path));
+  ASSERT_EQ(static_cast<size_t>(4096 * 5), MockFreeSpaceChecker(mock_log_dir.path));
 
   ASSERT_FALSE(RemoveFilesInDirectory(4096 * 8, mock_log_dir.path, MockFreeSpaceChecker));
 
