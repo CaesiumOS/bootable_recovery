@@ -388,7 +388,7 @@ TEST_F(UpdaterTest, compute_hash_tree_smoke) {
   }
   // Appends an additional block for verity data.
   data += std::string(4096, 0);
-  ASSERT_EQ(129 * 4096, data.size());
+  ASSERT_EQ(static_cast<size_t>(129 * 4096), data.size());
   ASSERT_TRUE(android::base::WriteStringToFile(data, image_file_));
 
   std::string salt = "aee087a5be3b982978c923f566a94613496b417f2af592639bc80d141e34dfe7";
@@ -413,7 +413,7 @@ TEST_F(UpdaterTest, compute_hash_tree_smoke) {
 
   std::string updated;
   ASSERT_TRUE(android::base::ReadFileToString(image_file_, &updated));
-  ASSERT_EQ(129 * 4096, updated.size());
+  ASSERT_EQ(static_cast<size_t>(129 * 4096), updated.size());
   ASSERT_EQ(data.substr(0, 128 * 4096), updated.substr(0, 128 * 4096));
 
   // Computes the SHA256 of the salt + hash_tree_data and expects the result to match with the
@@ -435,7 +435,7 @@ TEST_F(UpdaterTest, compute_hash_tree_root_mismatch) {
   }
   // Appends an additional block for verity data.
   data += std::string(4096, 0);
-  ASSERT_EQ(129 * 4096, data.size());
+  ASSERT_EQ(static_cast<size_t>(129 * 4096), data.size());
   // Corrupts one bit
   data[4096] = 'A';
   ASSERT_TRUE(android::base::WriteStringToFile(data, image_file_));

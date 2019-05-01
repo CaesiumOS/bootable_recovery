@@ -60,7 +60,7 @@ TEST(CommandsTest, ParseTargetInfoAndSourceInfo_SourceBlocksOnly) {
   ASSERT_EQ(SourceInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
                        RangeSet({ { 566779, 566799 }, { 591946, 592043 } }), {}, {}),
             source);
-  ASSERT_EQ(117, source.blocks());
+  ASSERT_EQ(static_cast<size_t>(117), source.blocks());
 }
 
 TEST(CommandsTest, ParseTargetInfoAndSourceInfo_StashesOnly) {
@@ -85,7 +85,7 @@ TEST(CommandsTest, ParseTargetInfoAndSourceInfo_StashesOnly) {
                      StashInfo("6ebcf8cf1f6be0bc49e7d4a864214251925d1d15", RangeSet({ { 0, 2 } })),
                  }),
       source);
-  ASSERT_EQ(2, source.blocks());
+  ASSERT_EQ(static_cast<size_t>(2), source.blocks());
 }
 
 TEST(CommandsTest, ParseTargetInfoAndSourceInfo_SourceBlocksAndStashes) {
@@ -113,7 +113,7 @@ TEST(CommandsTest, ParseTargetInfoAndSourceInfo_SourceBlocksAndStashes) {
                     StashInfo("9eedf00d11061549e32503cadf054ec6fbfa7a23", RangeSet({ { 94, 95 } })),
                 }),
             source);
-  ASSERT_EQ(96, source.blocks());
+  ASSERT_EQ(static_cast<size_t>(96), source.blocks());
 }
 
 TEST(CommandsTest, ParseTargetInfoAndSourceInfo_InvalidInput) {
@@ -197,7 +197,7 @@ TEST(CommandsTest, Parse_BSDIFF) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::BSDIFF, command.type());
-  ASSERT_EQ(1, command.index());
+  ASSERT_EQ(static_cast<size_t>(1), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo("9d5d223b4bc5c45dbd25a799c4f1a98466731599",
@@ -217,7 +217,7 @@ TEST(CommandsTest, Parse_ERASE) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::ERASE, command.type());
-  ASSERT_EQ(2, command.index());
+  ASSERT_EQ(static_cast<size_t>(2), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo("unknown-hash", RangeSet({ { 5, 10 } })), command.target());
@@ -233,7 +233,7 @@ TEST(CommandsTest, Parse_FREE) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::FREE, command.type());
-  ASSERT_EQ(3, command.index());
+  ASSERT_EQ(static_cast<size_t>(3), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo(), command.target());
@@ -254,7 +254,7 @@ TEST(CommandsTest, Parse_IMGDIFF) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::IMGDIFF, command.type());
-  ASSERT_EQ(4, command.index());
+  ASSERT_EQ(static_cast<size_t>(4), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo("51978f65035f584a8ef7afa941dacb6d5e862164", RangeSet({ { 90851, 90852 } })),
@@ -276,7 +276,7 @@ TEST(CommandsTest, Parse_MOVE) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::MOVE, command.type());
-  ASSERT_EQ(5, command.index());
+  ASSERT_EQ(static_cast<size_t>(5), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo("1d74d1a60332fd38cf9405f1bae67917888da6cb",
@@ -296,7 +296,7 @@ TEST(CommandsTest, Parse_NEW) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::NEW, command.type());
-  ASSERT_EQ(6, command.index());
+  ASSERT_EQ(static_cast<size_t>(6), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo("unknown-hash", RangeSet({ { 3, 5 }, { 10, 12 } })), command.target());
@@ -312,7 +312,7 @@ TEST(CommandsTest, Parse_STASH) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::STASH, command.type());
-  ASSERT_EQ(7, command.index());
+  ASSERT_EQ(static_cast<size_t>(7), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo(), command.target());
@@ -328,7 +328,7 @@ TEST(CommandsTest, Parse_ZERO) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::ZERO, command.type());
-  ASSERT_EQ(8, command.index());
+  ASSERT_EQ(static_cast<size_t>(8), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   ASSERT_EQ(TargetInfo("unknown-hash", RangeSet({ { 1, 5 } })), command.target());
@@ -344,7 +344,7 @@ TEST(CommandsTest, Parse_COMPUTE_HASH_TREE) {
   ASSERT_TRUE(command);
 
   ASSERT_EQ(Command::Type::COMPUTE_HASH_TREE, command.type());
-  ASSERT_EQ(9, command.index());
+  ASSERT_EQ(static_cast<size_t>(9), command.index());
   ASSERT_EQ(input, command.cmdline());
 
   HashTreeInfo expected_info(RangeSet({ { 0, 1 } }), RangeSet({ { 3, 4 } }), "sha1", "unknown-salt",
@@ -512,10 +512,10 @@ TEST(TransferListTest, Parse) {
   TransferList transfer_list = TransferList::Parse(android::base::Join(input_lines, '\n'), &err);
   ASSERT_TRUE(static_cast<bool>(transfer_list));
   ASSERT_EQ(4, transfer_list.version());
-  ASSERT_EQ(2, transfer_list.total_blocks());
-  ASSERT_EQ(1, transfer_list.stash_max_entries());
-  ASSERT_EQ(1, transfer_list.stash_max_blocks());
-  ASSERT_EQ(2U, transfer_list.commands().size());
+  ASSERT_EQ(static_cast<size_t>(2), transfer_list.total_blocks());
+  ASSERT_EQ(static_cast<size_t>(1), transfer_list.stash_max_entries());
+  ASSERT_EQ(static_cast<size_t>(1), transfer_list.stash_max_blocks());
+  ASSERT_EQ(static_cast<size_t>(2), transfer_list.commands().size());
   ASSERT_EQ(Command::Type::STASH, transfer_list.commands()[0].type());
   ASSERT_EQ(Command::Type::MOVE, transfer_list.commands()[1].type());
 }
@@ -547,8 +547,8 @@ TEST(TransferListTest, Parse_ZeroTotalBlocks) {
   TransferList transfer_list = TransferList::Parse(android::base::Join(input_lines, '\n'), &err);
   ASSERT_TRUE(static_cast<bool>(transfer_list));
   ASSERT_EQ(4, transfer_list.version());
-  ASSERT_EQ(0, transfer_list.total_blocks());
-  ASSERT_EQ(0, transfer_list.stash_max_entries());
-  ASSERT_EQ(0, transfer_list.stash_max_blocks());
+  ASSERT_EQ(static_cast<size_t>(0), transfer_list.total_blocks());
+  ASSERT_EQ(static_cast<size_t>(0), transfer_list.stash_max_entries());
+  ASSERT_EQ(static_cast<size_t>(0), transfer_list.stash_max_blocks());
   ASSERT_TRUE(transfer_list.commands().empty());
 }

@@ -46,8 +46,12 @@ static PixelFormat pixel_format = PixelFormat::UNKNOWN;
 
 static bool outside(int x, int y) {
   auto swapped = (rotation == GRRotation::LEFT || rotation == GRRotation::RIGHT);
-  return x < 0 || x >= (swapped ? gr_draw->height : gr_draw->width) || y < 0 ||
-         y >= (swapped ? gr_draw->width : gr_draw->height);
+  if (x < 0 || y < 0) {
+    return true;
+  }
+
+  return static_cast<size_t>(x) >= (swapped ? gr_draw->height : gr_draw->width) ||
+         static_cast<size_t>(y) >= (swapped ? gr_draw->width : gr_draw->height);
 }
 
 const GRFont* gr_sys_font() {
@@ -140,12 +144,12 @@ static uint32_t* PixelAt(GRSurface* surface, int x, int y, int row_pixels) {
 }
 
 static void TextBlend(const uint8_t* src_p, int src_row_bytes, uint32_t* dst_p, int dst_row_pixels,
-                      int width, int height) {
+                      size_t width, size_t height) {
   uint8_t alpha_current = static_cast<uint8_t>((alpha_mask & gr_current) >> 24);
-  for (int j = 0; j < height; ++j) {
+  for (size_t j = 0; j < height; ++j) {
     const uint8_t* sx = src_p;
     uint32_t* px = dst_p;
-    for (int i = 0; i < width; ++i, incr_x(&px, dst_row_pixels)) {
+    for (size_t i = 0; i < width; ++i, incr_x(&px, dst_row_pixels)) {
       uint8_t a = *sx++;
       if (alpha_current < 255) a = (static_cast<uint32_t>(a) * alpha_current) / 255;
       *px = pixel_blend(a, *px);
@@ -163,7 +167,7 @@ void gr_text(const GRFont* font, int x, int y, const char* s, bool bold) {
     return;
   }
 
-  bold = bold && (font->texture->height != font->char_height);
+  bold = bold && (font->texture->height != static_cast<size_t>(font->char_height));
 
   x += overscan_offset_x;
   y += overscan_offset_y;
@@ -225,8 +229,8 @@ void gr_clear() {
   } else {
     uint32_t* px = reinterpret_cast<uint32_t*>(gr_draw->data());
     int row_diff = gr_draw->row_bytes / gr_draw->pixel_bytes - gr_draw->width;
-    for (int y = 0; y < gr_draw->height; ++y) {
-      for (int x = 0; x < gr_draw->width; ++x) {
+    for (size_t y = 0; y < gr_draw->height; ++y) {
+      for (size_t x = 0; x < gr_draw->width; ++x) {
         *px++ = gr_current;
       }
       px += row_diff;

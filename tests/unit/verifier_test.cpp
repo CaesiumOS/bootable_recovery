@@ -209,7 +209,7 @@ TEST(VerifierTest, LoadKeysFromZipfile_single_key) {
   TemporaryFile otacerts;
   BuildCertificateArchive({ from_testdata_base("testkey_v1.x509.pem") }, otacerts.release());
   std::vector<Certificate> certs = LoadKeysFromZipfile(otacerts.path);
-  ASSERT_EQ(1, certs.size());
+  ASSERT_EQ(static_cast<size_t>(1), certs.size());
 
   VerifyPackageWithCertificates("otasigned_v1.zip", certs);
 }
@@ -225,7 +225,7 @@ TEST(VerifierTest, LoadKeysFromZipfile_corrupted_key) {
   BuildCertificateArchive({ from_testdata_base("testkey_v2.x509.pem"), corrupted_key.path },
                           otacerts.release());
   std::vector<Certificate> certs = LoadKeysFromZipfile(otacerts.path);
-  ASSERT_EQ(0, certs.size());
+  ASSERT_EQ(static_cast<size_t>(0), certs.size());
 }
 
 TEST(VerifierTest, LoadKeysFromZipfile_multiple_key) {
@@ -239,7 +239,7 @@ TEST(VerifierTest, LoadKeysFromZipfile_multiple_key) {
       },
       otacerts.release());
   std::vector<Certificate> certs = LoadKeysFromZipfile(otacerts.path);
-  ASSERT_EQ(3, certs.size());
+  ASSERT_EQ(static_cast<size_t>(3), certs.size());
 
   VerifyPackageWithCertificates("otasigned_v3.zip", certs);
   VerifyPackageWithCertificates("otasigned_v4.zip", certs);

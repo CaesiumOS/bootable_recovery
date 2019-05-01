@@ -40,8 +40,8 @@ TEST(SysUtilTest, ParseBlockMapFile_smoke) {
 
   auto block_map_data = BlockMapData::ParseBlockMapFile(temp_file.path);
   ASSERT_EQ("/dev/abc", block_map_data.path());
-  ASSERT_EQ(49652, block_map_data.file_size());
-  ASSERT_EQ(4096, block_map_data.block_size());
+  ASSERT_EQ(static_cast<size_t>(49652), block_map_data.file_size());
+  ASSERT_EQ(static_cast<size_t>(4096), block_map_data.block_size());
   ASSERT_EQ(RangeSet(std::vector<Range>{
                 { 1000, 1008 },
                 { 2100, 2102 },
@@ -75,8 +75,8 @@ TEST(SysUtilTest, ParseBlockMapFile_invalid_size) {
 
   auto block_map_data = BlockMapData::ParseBlockMapFile(temp_file.path);
   ASSERT_EQ("/dev/abc", block_map_data.path());
-  ASSERT_EQ(42949672950, block_map_data.file_size());
-  ASSERT_EQ(4294967295, block_map_data.block_size());
+  ASSERT_EQ(static_cast<size_t>(42949672950), block_map_data.file_size());
+  ASSERT_EQ(static_cast<size_t>(4294967295), block_map_data.block_size());
 
   content[1] = "42949672950 4294967296";
   ASSERT_TRUE(android::base::WriteStringToFile(android::base::Join(content, '\n'), temp_file.path));
@@ -191,7 +191,7 @@ TEST(SysUtilTest, MapFileBlockMapInvalidBlockMap) {
 TEST(SysUtilTest, StringVectorToNullTerminatedArray) {
   std::vector<std::string> args{ "foo", "bar", "baz" };
   auto args_with_nullptr = StringVectorToNullTerminatedArray(args);
-  ASSERT_EQ(4, args_with_nullptr.size());
+  ASSERT_EQ(static_cast<size_t>(4), args_with_nullptr.size());
   ASSERT_STREQ("foo", args_with_nullptr[0]);
   ASSERT_STREQ("bar", args_with_nullptr[1]);
   ASSERT_STREQ("baz", args_with_nullptr[2]);
