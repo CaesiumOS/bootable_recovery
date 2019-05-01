@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a0382bb_5150ecfd",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": "is there a legit case that read_ranges contains an empty RangeSet when fetch_size \u003e\u003d source_block_size_? it seems a behavior to be enforced by RangeSet::GetSubRanges",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 80
+      },
+      "revId": "0a8018cedcde20da1901c4712838954c32b49ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ddd5c5_3dda083f",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": "All the \"block\"s in \"end_block\", \"start_block\", \"blocks_visited\" seem meaning \"the index of the block\". Call them \"start_index\", \"end_index\", \"current_index\" instead?",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 18
+      },
+      "revId": "0a8018cedcde20da1901c4712838954c32b49ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4cc597c_a5f182a4",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": ". Total number of blocks",
+      "range": {
+        "startLine": 191,
+        "startChar": 57,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "0a8018cedcde20da1901c4712838954c32b49ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7166bcfd_aea34dbb",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": "The only case of having (trimmed_range_start \u003e\u003d trimmed_range_end) is when num_of_blocks \u003d\u003d 0? It\u0027d be more readable to handle that case before entering the loop of L198",
+      "range": {
+        "startLine": 217,
+        "startChar": 10,
+        "endLine": 217,
+        "endChar": 49
+      },
+      "revId": "0a8018cedcde20da1901c4712838954c32b49ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf30b31_ea0d73c6",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": "trimmed_range_end doesn\u0027t have a meaningful value other than range_end. Should move the definition at L214 to L216.",
+      "range": {
+        "startLine": 225,
+        "startChar": 30,
+        "endLine": 225,
+        "endChar": 47
+      },
+      "revId": "0a8018cedcde20da1901c4712838954c32b49ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "165053a4_81956b0b",
+        "filename": "tests/unit/rangeset_test.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": "nit: Use `ASSERT_FALSE(range0.GetSubRanges(0, 21))`",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 53
+      },
+      "revId": "0a8018cedcde20da1901c4712838954c32b49ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f9d2f476_89926964",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-01T17:36:49Z",
+      "side": 1,
+      "message": "I\u0027m taking CreateFromBlockMap() as a factory method as the preferred way to construct this class. Then providing another public ctor is a confusing design, especially we still apply checks within the ctor (e.g. the CHECK on fuse_block_size vs source_block_size in PS15). (Not to mention the fact that there is zero comment that explains the desired choice...)\n\n\"std::make_unique\u003c\u003e doesn\u0027t take private constructors\" isn\u0027t really a convincing reason to allow such a design.",
+      "parentUuid": "4e255f2b_33d76dc7",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "413bd930_75dd777c",
         "filename": "otautil/rangeset.cpp",
         "patchSetId": 14
