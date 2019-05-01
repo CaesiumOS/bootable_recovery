@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8438cbec_2668fc6a",
+        "filename": "fuse_sideload/include/fuse_provider.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-01T19:18:17Z",
+      "side": 1,
+      "message": "Done, switch to new instead.",
+      "parentUuid": "f9d2f476_89926964",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "59ca012a0c9c36e30a0be08c2788f530478dc28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "413bd930_75dd777c",
         "filename": "otautil/rangeset.cpp",
         "patchSetId": 14
