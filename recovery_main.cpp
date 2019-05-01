@@ -85,6 +85,9 @@ static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity s
 //   - the bootloader control block (one per line, after "recovery")
 //   - the contents of COMMAND_FILE (one per line)
 static std::vector<std::string> get_args(const int argc, char** const argv) {
+
+  LOG(INFO) << "get_args";
+
   CHECK_GT(argc, 0);
 
   bootloader_message boot = {};
@@ -95,6 +98,8 @@ static std::vector<std::string> get_args(const int argc, char** const argv) {
     boot = {};
   }
   stage = std::string(boot.stage);
+
+  LOG(INFO) << "get_args boot_comand = " << boot.command;
 
   std::string boot_command;
   if (boot.command[0] != 0) {
@@ -113,11 +118,16 @@ static std::vector<std::string> get_args(const int argc, char** const argv) {
 
   std::vector<std::string> args(argv, argv + argc);
 
+  LOG(INFO) << "get_args args.size = " << args.size();
+
   // --- if arguments weren't supplied, look in the bootloader control block
   if (args.size() == 1) {
     boot.recovery[sizeof(boot.recovery) - 1] = '\0';  // Ensure termination
     std::string boot_recovery(boot.recovery);
     std::vector<std::string> tokens = android::base::Split(boot_recovery, "\n");
+
+    LOG(INFO) << "tokens: " << android::base::Join(tokens, ", ");
+
     if (!tokens.empty() && tokens[0] == "recovery") {
       for (auto it = tokens.begin() + 1; it != tokens.end(); it++) {
         // Skip empty and '\0'-filled tokens.

@@ -374,6 +374,9 @@ int gr_init() {
   }
 
   if (!gr_draw) {
+
+    // sleep(100000);
+
     return -1;
   }
 
