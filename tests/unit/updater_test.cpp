@@ -60,7 +60,7 @@ using PackageEntries = std::unordered_map<std::string, std::string>;
 struct selabel_handle* sehandle = nullptr;
 
 static void expect(const char* expected, const std::string& expr_str, CauseCode cause_code,
-                   UpdaterInfo* info = nullptr) {
+                   UpdaterInfo* info) {
   std::unique_ptr<Expr> e;
   int error_count = 0;
   ASSERT_EQ(0, ParseString(expr_str, &e, &error_count));
@@ -83,6 +83,11 @@ static void expect(const char* expected, const std::string& expr_str, CauseCode 
 
   // Cause code should always be available.
   ASSERT_EQ(cause_code, state.cause_code);
+}
+
+static void expect(const char* expected, const std::string& expr_str, CauseCode cause_code) {
+  UpdaterInfo info;
+  expect(expected, expr_str, cause_code, &info);
 }
 
 static void BuildUpdatePackage(const PackageEntries& entries, int fd) {

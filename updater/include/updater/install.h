@@ -14,8 +14,13 @@
  * limitations under the License.
  */
 
-#ifndef _UPDATER_INSTALL_H_
-#define _UPDATER_INSTALL_H_
+#pragma once
+
+#include <memory>
+#include <string>
+#include <vector>
+
+#include "edify/expr.h"
 
 struct State;
 
@@ -25,4 +30,7 @@ void RegisterInstallFunctions();
 void uiPrintf(State* _Nonnull state, const char* _Nonnull format, ...)
     __attribute__((__format__(printf, 2, 3)));
 
-#endif
+// A place holder for unsupported functions in host simulation mode; this avoids unintentional
+// aborts when we parse the script, and instead we'll print a warning.
+Value* _Nonnull HostPlaceHolderFn(const char* _Nonnull name, State* _Nonnull state,
+                                  const std::vector<std::unique_ptr<Expr>>& argv);

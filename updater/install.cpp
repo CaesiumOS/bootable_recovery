@@ -48,13 +48,22 @@
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
 #include <applypatch/applypatch.h>
+#include <ziparchive/zip_archive.h>
+
+#include "edify/expr.h"
+#include "otautil/dirutil.h"
+#include "otautil/error_code.h"
+#include "otautil/print_sha1.h"
+#include "updater/updater.h"
+
+#ifdef __ANDROID__
+#include <android-base/properties.h>
 #include <bootloader_message/bootloader_message.h>
 #include <ext4_utils/wipe.h>
 #include <openssl/sha.h>
 #include <selinux/label.h>
 #include <selinux/selinux.h>
 #include <tune2fs.h>
-#include <ziparchive/zip_archive.h>
 
 #include "edify/expr.h"
 #include "otautil/dirutil.h"
@@ -63,6 +72,9 @@
 #include "otautil/print_sha1.h"
 #include "otautil/sysutil.h"
 #include "updater/updater.h"
+#endif
+
+extern struct selabel_handle* sehandle;
 
 // Send over the buffer to recovery though the command pipe.
 static void uiPrint(State* state, const std::string& buffer) {
@@ -137,6 +149,13 @@ Value* PackageExtractFileFn(const char* name, State* state,
       return StringValue("");
     }
 
+#ifndef __ANDROID__
+    // We are likely to fail the destination images look up, skip the two parameters version for
+    // now. TODO(xunchang) Implement this instruction on host. Should be easy since it doesn't need
+    // the source image.
+    LOG(INFO) << "Skip executing package_extract_file from " << zip_path << " to " << dest_path;
+    return StringValue("t");
+#endif
     android::base::unique_fd fd(TEMP_FAILURE_RETRY(
         open(dest_path.c_str(), O_WRONLY | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR)));
     if (fd == -1) {
@@ -196,6 +215,24 @@ Value* PackageExtractFileFn(const char* name, State* state,
   }
 }
 
+Value* GetPropFn(const char* name, State* state, const std::vector<std::unique_ptr<Expr>>& argv) {
+  if (argv.size() != 1) {
+    return ErrorAbort(state, kArgsParsingFailure, "%s() expects 1 arg, got %zu", name, argv.size());
+  }
+  std::string key;
+  if (!Evaluate(state, argv[0], &key)) {
+    return nullptr;
+  }
+
+  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+  if (ui == nullptr) {
+    return StringValue("");
+  }
+  std::string value = ui->GetProperty(key, "");
+
+  return StringValue(value);
+}
+
 // patch_partition_check(target_partition, source_partition)
 //   Checks if the target and source partitions have the desired checksums to be patched. It returns
 //   directly, if the target partition already has the expected checksum. Otherwise it in turn
@@ -227,6 +264,18 @@ Value* PatchPartitionCheckFn(const char* name, State* state,
   if (!source) {
     return ErrorAbort(state, kArgsParsingFailure, "%s(): Failed to parse source \"%s\": %s", name,
                       args[1].c_str(), err.c_str());
+  }
+
+  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+  if (ui == nullptr) {
+    return StringValue("");
+  }
+
+  if (!ui->UpdateBlockDeviceNameForPartition(&source) ||
+      !ui->UpdateBlockDeviceNameForPartition(&target)) {
+    LOG(WARNING) << "Failed to update the block device name, skipping " << name;
+    state->errmsg += android::base::StringPrintf("Skipped function %s \n", name);
+    return StringValue("t");
   }
 
   bool result = PatchPartitionCheck(target, source);
@@ -265,6 +314,18 @@ Value* PatchPartitionFn(const char* name, State* state,
                       args[1].c_str(), err.c_str());
   }
 
+  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+  if (ui == nullptr) {
+    return StringValue("");
+  }
+
+  if (!ui->UpdateBlockDeviceNameForPartition(&source) ||
+      !ui->UpdateBlockDeviceNameForPartition(&target)) {
+    LOG(WARNING) << "Failed to update the block device name, skipping " << name;
+    state->errmsg += android::base::StringPrintf("Skipped function %s \n", name);
+    return StringValue("t");
+  }
+
   std::vector<std::unique_ptr<Value>> values;
   if (!ReadValueArgs(state, argv, &values, 2, 1) || values[0]->type != Value::Type::BLOB) {
     return ErrorAbort(state, kArgsParsingFailure, "%s(): Invalid patch arg", name);
@@ -274,6 +335,7 @@ Value* PatchPartitionFn(const char* name, State* state,
   return StringValue(result ? "t" : "");
 }
 
+#ifdef __ANDROID__
 // mount(fs_type, partition_type, location, mount_point)
 // mount(fs_type, partition_type, location, mount_point, mount_options)
 
@@ -561,18 +623,7 @@ Value* SetProgressFn(const char* name, State* state,
   return StringValue(frac_str);
 }
 
-Value* GetPropFn(const char* name, State* state, const std::vector<std::unique_ptr<Expr>>& argv) {
-  if (argv.size() != 1) {
-    return ErrorAbort(state, kArgsParsingFailure, "%s() expects 1 arg, got %zu", name, argv.size());
-  }
-  std::string key;
-  if (!Evaluate(state, argv[0], &key)) {
-    return nullptr;
-  }
-  std::string value = android::base::GetProperty(key, "");
 
-  return StringValue(value);
-}
 
 // file_getprop(file, key)
 //
@@ -908,22 +959,38 @@ Value* Tune2FsFn(const char* name, State* state, const std::vector<std::unique_p
   }
   return StringValue("t");
 }
+#endif  // __ANDROID__
+
+Value* HostPlaceHolderFn(const char* name, State* state,
+                         const std::vector<std::unique_ptr<Expr>>& /* argv */) {
+  std::string warning_message =
+      "Skip executing function " + std::string(name) + " in host verification mode";
+  LOG(WARNING) << warning_message;
+  state->errmsg += (warning_message + "\n");
+  return StringValue("t");
+}
 
 void RegisterInstallFunctions() {
+  RegisterFunction("ui_print", UIPrintFn);
+
+  RegisterFunction("package_extract_file", PackageExtractFileFn);
+
+  RegisterFunction("getprop", GetPropFn);
+
+  RegisterFunction("patch_partition", PatchPartitionFn);
+  RegisterFunction("patch_partition_check", PatchPartitionCheckFn);
+
+#ifdef __ANDROID__
   RegisterFunction("mount", MountFn);
   RegisterFunction("is_mounted", IsMountedFn);
   RegisterFunction("unmount", UnmountFn);
   RegisterFunction("format", FormatFn);
   RegisterFunction("show_progress", ShowProgressFn);
   RegisterFunction("set_progress", SetProgressFn);
-  RegisterFunction("package_extract_file", PackageExtractFileFn);
 
-  RegisterFunction("getprop", GetPropFn);
   RegisterFunction("file_getprop", FileGetPropFn);
 
   RegisterFunction("apply_patch_space", ApplyPatchSpaceFn);
-  RegisterFunction("patch_partition", PatchPartitionFn);
-  RegisterFunction("patch_partition_check", PatchPartitionCheckFn);
 
   RegisterFunction("wipe_block_device", WipeBlockDeviceFn);
 
@@ -932,7 +999,6 @@ void RegisterInstallFunctions() {
 
   RegisterFunction("wipe_cache", WipeCacheFn);
 
-  RegisterFunction("ui_print", UIPrintFn);
 
   RegisterFunction("run_program", RunProgramFn);
 
@@ -942,4 +1008,33 @@ void RegisterInstallFunctions() {
 
   RegisterFunction("enable_reboot", EnableRebootFn);
   RegisterFunction("tune2fs", Tune2FsFn);
+#else
+  // Map unsupported functions to the place holder function.
+  RegisterFunction("mount", HostPlaceHolderFn);
+  RegisterFunction("is_mounted", HostPlaceHolderFn);
+  RegisterFunction("unmount", HostPlaceHolderFn);
+  RegisterFunction("format", HostPlaceHolderFn);
+  RegisterFunction("show_progress", HostPlaceHolderFn);
+  RegisterFunction("set_progress", HostPlaceHolderFn);
+
+  RegisterFunction("file_getprop", HostPlaceHolderFn);
+
+  RegisterFunction("apply_patch_space", HostPlaceHolderFn);
+
+  RegisterFunction("wipe_block_device", HostPlaceHolderFn);
+
+  RegisterFunction("read_file", HostPlaceHolderFn);
+  RegisterFunction("write_value", HostPlaceHolderFn);
+
+  RegisterFunction("wipe_cache", HostPlaceHolderFn);
+
+  RegisterFunction("run_program", HostPlaceHolderFn);
+
+  RegisterFunction("reboot_now", HostPlaceHolderFn);
+  RegisterFunction("get_stage", HostPlaceHolderFn);
+  RegisterFunction("set_stage", HostPlaceHolderFn);
+
+  RegisterFunction("enable_reboot", HostPlaceHolderFn);
+  RegisterFunction("tune2fs", HostPlaceHolderFn);
+#endif
 }
