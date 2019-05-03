@@ -117,12 +117,8 @@ static void RunBlockImageUpdate(bool is_verify, const PackageEntries& entries,
   ASSERT_EQ(0, OpenArchiveFromMemory(map.addr, map.length, zip_file.path, &handle));
 
   // Set up the handler, command_pipe, patch offset & length.
-  UpdaterInfo updater_info;
-  updater_info.package_zip = handle;
   TemporaryFile temp_pipe;
-  updater_info.cmd_pipe = fdopen(temp_pipe.release(), "wbe");
-  updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
+  UpdaterInfo updater_info(fdopen(temp_pipe.release(), "wbe"), handle, map.addr, nullptr);
 
   std::string new_data = entries.find("new_data.br") != entries.end() ? "new_data.br" : "new_data";
   std::string script = is_verify ? "block_image_verify" : "block_image_update";
@@ -130,7 +126,7 @@ static void RunBlockImageUpdate(bool is_verify, const PackageEntries& entries,
             R"(", "patch_data"))";
   expect(result.c_str(), script, cause_code, &updater_info);
 
-  ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
+  ASSERT_EQ(0, fclose(updater_info.cmd_pipe()));
   CloseArchive(handle);
 }
 
@@ -317,8 +313,7 @@ TEST_F(UpdaterTest, package_extract_file) {
   ASSERT_EQ(0, OpenArchive(zip_path.c_str(), &handle));
 
   // Need to set up the ziphandle.
-  UpdaterInfo updater_info;
-  updater_info.package_zip = handle;
+  UpdaterInfo updater_info(nullptr, handle, nullptr, nullptr);
 
   // Two-argument version.
   TemporaryFile temp_file1;
@@ -563,17 +558,16 @@ TEST_F(UpdaterTest, set_progress) {
   expect(nullptr, "set_progress(\".3.5\")", kArgsParsingFailure);
 
   TemporaryFile tf;
-  UpdaterInfo updater_info;
-  updater_info.cmd_pipe = fdopen(tf.release(), "w");
+  UpdaterInfo updater_info(fdopen(tf.release(), "w"), nullptr, nullptr, nullptr);
   expect(".52", "set_progress(\".52\")", kNoCause, &updater_info);
-  fflush(updater_info.cmd_pipe);
+  fflush(updater_info.cmd_pipe());
 
   std::string cmd;
   ASSERT_TRUE(android::base::ReadFileToString(tf.path, &cmd));
   ASSERT_EQ(android::base::StringPrintf("set_progress %f\n", .52), cmd);
   // recovery-updater protocol expects 2 tokens ("set_progress <frac>").
   ASSERT_EQ(2U, android::base::Split(cmd, " ").size());
-  ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
+  ASSERT_EQ(0, fclose(updater_info.cmd_pipe()));
 }
 
 TEST_F(UpdaterTest, show_progress) {
@@ -588,17 +582,16 @@ TEST_F(UpdaterTest, show_progress) {
   expect(nullptr, "show_progress(\".3\", \"5a\")", kArgsParsingFailure);
 
   TemporaryFile tf;
-  UpdaterInfo updater_info;
-  updater_info.cmd_pipe = fdopen(tf.release(), "w");
+  UpdaterInfo updater_info(fdopen(tf.release(), "w"), nullptr, nullptr, nullptr);
   expect(".52", "show_progress(\".52\", \"10\")", kNoCause, &updater_info);
-  fflush(updater_info.cmd_pipe);
+  fflush(updater_info.cmd_pipe());
 
   std::string cmd;
   ASSERT_TRUE(android::base::ReadFileToString(tf.path, &cmd));
   ASSERT_EQ(android::base::StringPrintf("progress %f %d\n", .52, 10), cmd);
   // recovery-updater protocol expects 3 tokens ("progress <frac> <secs>").
   ASSERT_EQ(3U, android::base::Split(cmd, " ").size());
-  ASSERT_EQ(0, fclose(updater_info.cmd_pipe));
+  ASSERT_EQ(0, fclose(updater_info.cmd_pipe()));
 }
 
 TEST_F(UpdaterTest, block_image_update_parsing_error) {

@@ -47,8 +47,6 @@
 // (Note it's "updateR-script", not the older "update-script".)
 static constexpr const char* SCRIPT_NAME = "META-INF/com/google/android/updater-script";
 
-struct selabel_handle *sehandle;
-
 static void UpdaterLogger(android::base::LogId /* id */, android::base::LogSeverity /* severity */,
                           const char* /* tag */, const char* /* file */, unsigned int /* line */,
                           const char* message) {
@@ -140,7 +138,7 @@ int main(int argc, char** argv) {
     return 6;
   }
 
-  sehandle = selinux_android_file_context_handle();
+  struct selabel_handle* sehandle = selinux_android_file_context_handle();
   selinux_android_set_sehandle(sehandle);
 
   if (!sehandle) {
@@ -149,13 +147,7 @@ int main(int argc, char** argv) {
 
   // Evaluate the parsed script.
 
-  UpdaterInfo updater_info;
-  updater_info.cmd_pipe = cmd_pipe;
-  updater_info.package_zip = za;
-  updater_info.version = atoi(version);
-  updater_info.package_zip_addr = map.addr;
-  updater_info.package_zip_len = map.length;
-
+  UpdaterInfo updater_info(cmd_pipe, za, map.addr, sehandle);
   State state(script, &updater_info);
 
   if (argc == 5) {
@@ -168,55 +160,48 @@ int main(int argc, char** argv) {
 
   std::string result;
   bool status = Evaluate(&state, root, &result);
-
-  if (!status) {
-    if (state.errmsg.empty()) {
-      LOG(ERROR) << "script aborted (no error message)";
-      fprintf(cmd_pipe, "ui_print script aborted (no error message)\n");
-    } else {
-      LOG(ERROR) << "script aborted: " << state.errmsg;
-      const std::vector<std::string> lines = android::base::Split(state.errmsg, "\n");
-      for (const std::string& line : lines) {
-        // Parse the error code in abort message.
-        // Example: "E30: This package is for bullhead devices."
-        if (!line.empty() && line[0] == 'E') {
-          if (sscanf(line.c_str(), "E%d: ", &state.error_code) != 1) {
-            LOG(ERROR) << "Failed to parse error code: [" << line << "]";
-          }
-        }
-        fprintf(cmd_pipe, "ui_print %s\n", line.c_str());
-      }
-    }
-
-    // Installation has been aborted. Set the error code to kScriptExecutionFailure unless
-    // a more specific code has been set in errmsg.
-    if (state.error_code == kNoError) {
-      state.error_code = kScriptExecutionFailure;
-    }
-    fprintf(cmd_pipe, "log error: %d\n", state.error_code);
-    // Cause code should provide additional information about the abort.
-    if (state.cause_code != kNoCause) {
-      fprintf(cmd_pipe, "log cause: %d\n", state.cause_code);
-      if (state.cause_code == kPatchApplicationFailure) {
-        LOG(INFO) << "Patch application failed, retry update.";
-        fprintf(cmd_pipe, "retry_update\n");
-      } else if (state.cause_code == kEioFailure) {
-        LOG(INFO) << "Update failed due to EIO, retry update.";
-        fprintf(cmd_pipe, "retry_update\n");
-      }
-    }
-
-    if (updater_info.package_zip) {
-      CloseArchive(updater_info.package_zip);
-    }
-    return 7;
-  } else {
+  if (status == 0) {
     fprintf(cmd_pipe, "ui_print script succeeded: result was [%s]\n", result.c_str());
+    CloseArchive(za);
+    return 0;
   }
 
-  if (updater_info.package_zip) {
-    CloseArchive(updater_info.package_zip);
+  if (state.errmsg.empty()) {
+    LOG(ERROR) << "script aborted (no error message)";
+    fprintf(cmd_pipe, "ui_print script aborted (no error message)\n");
+  } else {
+    LOG(ERROR) << "script aborted: " << state.errmsg;
+    const std::vector<std::string> lines = android::base::Split(state.errmsg, "\n");
+    for (const std::string& line : lines) {
+      // Parse the error code in abort message.
+      // Example: "E30: This package is for bullhead devices."
+      if (!line.empty() && line[0] == 'E') {
+        if (sscanf(line.c_str(), "E%d: ", &state.error_code) != 1) {
+          LOG(ERROR) << "Failed to parse error code: [" << line << "]";
+        }
+      }
+      fprintf(cmd_pipe, "ui_print %s\n", line.c_str());
+    }
   }
 
-  return 0;
+  // Installation has been aborted. Set the error code to kScriptExecutionFailure unless
+  // a more specific code has been set in errmsg.
+  if (state.error_code == kNoError) {
+    state.error_code = kScriptExecutionFailure;
+  }
+  fprintf(cmd_pipe, "log error: %d\n", state.error_code);
+  // Cause code should provide additional information about the abort.
+  if (state.cause_code != kNoCause) {
+    fprintf(cmd_pipe, "log cause: %d\n", state.cause_code);
+    if (state.cause_code == kPatchApplicationFailure) {
+      LOG(INFO) << "Patch application failed, retry update.";
+      fprintf(cmd_pipe, "retry_update\n");
+    } else if (state.cause_code == kEioFailure) {
+      LOG(INFO) << "Update failed due to EIO, retry update.";
+      fprintf(cmd_pipe, "retry_update\n");
+    }
+  }
+
+  CloseArchive(za);
+  return 7;
 }

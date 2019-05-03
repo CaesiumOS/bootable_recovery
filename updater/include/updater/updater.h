@@ -14,22 +14,42 @@
  * limitations under the License.
  */
 
-#ifndef _UPDATER_UPDATER_H_
-#define _UPDATER_UPDATER_H_
+#pragma once
 
 #include <stdio.h>
 #include <ziparchive/zip_archive.h>
 
-typedef struct {
-    FILE* cmd_pipe;
-    ZipArchiveHandle package_zip;
-    int version;
-
-    uint8_t* package_zip_addr;
-    size_t package_zip_len;
-} UpdaterInfo;
-
 struct selabel_handle;
-extern struct selabel_handle *sehandle;
 
-#endif
+class UpdaterInfo {
+ public:
+  UpdaterInfo(FILE* cmd_pipe, ZipArchiveHandle package_zip, uint8_t* package_zip_addr,
+              selabel_handle* sehandle)
+      : cmd_pipe_(cmd_pipe),
+        package_zip_(package_zip),
+        package_zip_addr_(package_zip_addr),
+        sehandle_(sehandle) {}
+
+  UpdaterInfo() = default;
+
+  FILE* cmd_pipe() const {
+    return cmd_pipe_;
+  }
+  ZipArchiveHandle package_zip() const {
+    return package_zip_;
+  };
+  uint8_t* package_zip_addr() const {
+    return package_zip_addr_;
+  };
+  struct selabel_handle* sehandle() const {
+    return sehandle_;
+  }
+
+ private:
+  FILE* cmd_pipe_{ nullptr };
+
+  ZipArchiveHandle package_zip_{ nullptr };
+  uint8_t* package_zip_addr_{ nullptr };
+
+  struct selabel_handle* sehandle_{ nullptr };
+};
