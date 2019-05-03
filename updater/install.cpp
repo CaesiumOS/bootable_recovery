@@ -73,7 +73,7 @@ static void uiPrint(State* state, const std::string& buffer) {
   std::vector<std::string> lines = android::base::Split(buffer, "\n");
   for (auto& line : lines) {
     if (!line.empty()) {
-      fprintf(ui->cmd_pipe, "ui_print %s\n", line.c_str());
+      fprintf(ui->cmd_pipe(), "ui_print %s\n", line.c_str());
     }
   }
 
@@ -129,7 +129,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
     const std::string& zip_path = args[0];
     const std::string& dest_path = args[1];
 
-    ZipArchiveHandle za = static_cast<UpdaterInfo*>(state->cookie)->package_zip;
+    ZipArchiveHandle za = static_cast<UpdaterInfo*>(state->cookie)->package_zip();
     ZipString zip_string_path(zip_path.c_str());
     ZipEntry entry;
     if (FindEntry(za, zip_string_path, &entry) != 0) {
@@ -173,7 +173,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
     }
     const std::string& zip_path = args[0];
 
-    ZipArchiveHandle za = static_cast<UpdaterInfo*>(state->cookie)->package_zip;
+    ZipArchiveHandle za = static_cast<UpdaterInfo*>(state->cookie)->package_zip();
     ZipString zip_string_path(zip_path.c_str());
     ZipEntry entry;
     if (FindEntry(za, zip_string_path, &entry) != 0) {
@@ -315,9 +315,9 @@ Value* MountFn(const char* name, State* state, const std::vector<std::unique_ptr
 
   {
     char* secontext = nullptr;
-
-    if (sehandle) {
-      selabel_lookup(sehandle, &secontext, mount_point.c_str(), 0755);
+    UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+    if (ui && ui->sehandle()) {
+      selabel_lookup(ui->sehandle(), &secontext, mount_point.c_str(), 0755);
       setfscreatecon(secontext);
     }
 
@@ -532,7 +532,7 @@ Value* ShowProgressFn(const char* name, State* state,
   }
 
   UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  fprintf(ui->cmd_pipe, "progress %f %d\n", frac, sec);
+  fprintf(ui->cmd_pipe(), "progress %f %d\n", frac, sec);
 
   return StringValue(frac_str);
 }
@@ -556,7 +556,7 @@ Value* SetProgressFn(const char* name, State* state,
   }
 
   UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  fprintf(ui->cmd_pipe, "set_progress %f\n", frac);
+  fprintf(ui->cmd_pipe(), "set_progress %f\n", frac);
 
   return StringValue(frac_str);
 }
@@ -655,7 +655,8 @@ Value* WipeCacheFn(const char* name, State* state, const std::vector<std::unique
     return ErrorAbort(state, kArgsParsingFailure, "%s() expects no args, got %zu", name,
                       argv.size());
   }
-  fprintf(static_cast<UpdaterInfo*>(state->cookie)->cmd_pipe, "wipe_cache\n");
+
+  fprintf(static_cast<UpdaterInfo*>(state->cookie)->cmd_pipe(), "wipe_cache\n");
   return StringValue("t");
 }
 
@@ -884,7 +885,7 @@ Value* EnableRebootFn(const char* name, State* state, const std::vector<std::uni
                       argv.size());
   }
   UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  fprintf(ui->cmd_pipe, "enable_reboot\n");
+  fprintf(ui->cmd_pipe(), "enable_reboot\n");
   return StringValue("t");
 }
 
