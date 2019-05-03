@@ -66,14 +66,14 @@
 
 // Send over the buffer to recovery though the command pipe.
 static void uiPrint(State* state, const std::string& buffer) {
-  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
+  Updater* updater = static_cast<Updater*>(state->cookie);
 
   // "line1\nline2\n" will be split into 3 tokens: "line1", "line2" and "".
   // So skip sending empty strings to UI.
   std::vector<std::string> lines = android::base::Split(buffer, "\n");
   for (auto& line : lines) {
     if (!line.empty()) {
-      fprintf(ui->cmd_pipe, "ui_print %s\n", line.c_str());
+      fprintf(updater->GetCommandPipe(), "ui_print %s\n", line.c_str());
     }
   }
 
@@ -129,7 +129,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
     const std::string& zip_path = args[0];
     const std::string& dest_path = args[1];
 
-    ZipArchiveHandle za = static_cast<UpdaterInfo*>(state->cookie)->package_zip;
+    ZipArchiveHandle za = static_cast<Updater*>(state->cookie)->ota_package_handle();
     ZipEntry entry;
     if (FindEntry(za, zip_path, &entry) != 0) {
       LOG(ERROR) << name << ": no " << zip_path << " in package";
@@ -172,7 +172,7 @@ Value* PackageExtractFileFn(const char* name, State* state,
     }
     const std::string& zip_path = args[0];
 
-    ZipArchiveHandle za = static_cast<UpdaterInfo*>(state->cookie)->package_zip;
+    ZipArchiveHandle za = static_cast<Updater*>(state->cookie)->ota_package_handle();
     ZipEntry entry;
     if (FindEntry(za, zip_path, &entry) != 0) {
       return ErrorAbort(state, kPackageExtractFileFailure, "%s(): no %s in package", name,
@@ -313,9 +313,9 @@ Value* MountFn(const char* name, State* state, const std::vector<std::unique_ptr
 
   {
     char* secontext = nullptr;
-
-    if (sehandle) {
-      selabel_lookup(sehandle, &secontext, mount_point.c_str(), 0755);
+    Updater* updater = static_cast<Updater*>(state->cookie);
+    if (updater && updater->sehandle()) {
+      selabel_lookup(updater->sehandle(), &secontext, mount_point.c_str(), 0755);
       setfscreatecon(secontext);
     }
 
@@ -529,8 +529,8 @@ Value* ShowProgressFn(const char* name, State* state,
                       sec_str.c_str());
   }
 
-  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  fprintf(ui->cmd_pipe, "progress %f %d\n", frac, sec);
+  Updater* updater = static_cast<Updater*>(state->cookie);
+  fprintf(updater->GetCommandPipe(), "progress %f %d\n", frac, sec);
 
   return StringValue(frac_str);
 }
@@ -553,8 +553,8 @@ Value* SetProgressFn(const char* name, State* state,
                       frac_str.c_str());
   }
 
-  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  fprintf(ui->cmd_pipe, "set_progress %f\n", frac);
+  Updater* updater = static_cast<Updater*>(state->cookie);
+  fprintf(updater->GetCommandPipe(), "set_progress %f\n", frac);
 
   return StringValue(frac_str);
 }
@@ -653,7 +653,8 @@ Value* WipeCacheFn(const char* name, State* state, const std::vector<std::unique
     return ErrorAbort(state, kArgsParsingFailure, "%s() expects no args, got %zu", name,
                       argv.size());
   }
-  fprintf(static_cast<UpdaterInfo*>(state->cookie)->cmd_pipe, "wipe_cache\n");
+
+  fprintf(static_cast<Updater*>(state->cookie)->GetCommandPipe(), "wipe_cache\n");
   return StringValue("t");
 }
 
@@ -881,8 +882,8 @@ Value* EnableRebootFn(const char* name, State* state, const std::vector<std::uni
     return ErrorAbort(state, kArgsParsingFailure, "%s() expects no args, got %zu", name,
                       argv.size());
   }
-  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  fprintf(ui->cmd_pipe, "enable_reboot\n");
+  Updater* updater = static_cast<Updater*>(state->cookie);
+  fprintf(updater->GetCommandPipe(), "enable_reboot\n");
   return StringValue("t");
 }
 
