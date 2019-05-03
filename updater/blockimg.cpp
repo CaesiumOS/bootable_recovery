@@ -1668,13 +1668,13 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     return StringValue("");
   }
 
-  UpdaterInfo* ui = static_cast<UpdaterInfo*>(state->cookie);
-  if (ui == nullptr) {
+  Updater* updater = static_cast<Updater*>(state->cookie);
+  if (updater == nullptr) {
     return StringValue("");
   }
 
-  FILE* cmd_pipe = ui->cmd_pipe;
-  ZipArchiveHandle za = ui->package_zip;
+  FILE* cmd_pipe = updater->GetCommandPipe();
+  ZipArchiveHandle za = updater->ota_package_handle();
 
   if (cmd_pipe == nullptr || za == nullptr) {
     return StringValue("");
@@ -1686,9 +1686,9 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     LOG(ERROR) << name << "(): no file \"" << patch_data_fn->data << "\" in package";
     return StringValue("");
   }
+  params.patch_start = updater->GetOTAPackageZipAddress() + patch_entry.offset;
 
-  params.patch_start = ui->package_zip_addr + patch_entry.offset;
-  std::string_view new_data(new_data_fn->data);
+  std::string_view new_data(new_data_fn->data.c_str());
   ZipEntry new_entry;
   if (FindEntry(za, new_data, &new_entry) != 0) {
     LOG(ERROR) << name << "(): no file \"" << new_data_fn->data << "\" in package";
