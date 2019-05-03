@@ -14,22 +14,75 @@
  * limitations under the License.
  */
 
-#ifndef _UPDATER_UPDATER_H_
-#define _UPDATER_UPDATER_H_
+#pragma once
 
 #include <stdio.h>
+
+#include <memory>
+#include <string>
+
 #include <ziparchive/zip_archive.h>
 
-typedef struct {
-    FILE* cmd_pipe;
-    ZipArchiveHandle package_zip;
-    int version;
-
-    uint8_t* package_zip_addr;
-    size_t package_zip_len;
-} UpdaterInfo;
+#include "edify/expr.h"
+#include "otautil/error_code.h"
+#include "otautil/sysutil.h"
 
 struct selabel_handle;
-extern struct selabel_handle *sehandle;
 
-#endif
+class Updater {
+ public:
+  ~Updater();
+
+  // Memory maps the the OTA package and opens it as a zip file. Also sets up the command pipe and
+  // selabel handle.
+  bool Init(int fd, const std::string& package_filename, struct selabel_handle* sehandle);
+
+  // Parses and evaluates the updater-script in the ota package. Reports the error code if the
+  // evaluation fails.
+  bool RunUpdate(bool is_retry);
+
+  ZipArchiveHandle ota_package_handle() const {
+    return ota_package_handle_;
+  };
+  struct selabel_handle* sehandle() const {
+    return sehandle_;
+  }
+  std::string result() const {
+    return result_;
+  }
+
+  FILE* GetCommandPipe() const {
+    return cmd_pipe_.get();
+  }
+  uint8_t* GetOTAPackageZipAddress() const {
+    return mapped_ota_package_.addr;
+  };
+  ErrorCode GetErrorCode() const {
+    return state_ ? state_->error_code : kNoError;
+  }
+  CauseCode GetCauseCode() const {
+    return state_ ? state_->cause_code : kNoCause;
+  }
+
+ private:
+  friend class UpdaterTest;
+  // Where in the package we expect to find the edify script to execute.
+  // (Note it's "updateR-script", not the older "update-script".)
+  static constexpr const char* SCRIPT_NAME = "META-INF/com/google/android/updater-script";
+
+  // Reads the entry |name| in the zip archive and put the result in |content.|
+  bool ReadEntryToString(ZipArchiveHandle za, const std::string& name, std::string* content);
+
+  // Parses the error code embedded in state_->errmsg; and reports the error code and cause code.
+  void ParseAndReportErrorCode();
+
+  MemMapping mapped_ota_package_;
+  ZipArchiveHandle ota_package_handle_{ nullptr };
+  std::string updater_script_;
+
+  std::unique_ptr<FILE, decltype(&fclose)> cmd_pipe_{ nullptr, fclose };
+  struct selabel_handle* sehandle_{ nullptr };
+
+  std::string result_;
+  std::unique_ptr<State> state_{ nullptr };
+};
