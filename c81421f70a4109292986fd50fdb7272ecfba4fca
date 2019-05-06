@@ -69,6 +69,30 @@
       "revId": "c81421f70a4109292986fd50fdb7272ecfba4fca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78eab30_2f1c987e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-06T16:55:27Z",
+      "side": 1,
+      "message": "still applying to PS2 (same for L177)",
+      "parentUuid": "e3933814_5c89a65b",
+      "range": {
+        "startLine": 134,
+        "startChar": 30,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "c81421f70a4109292986fd50fdb7272ecfba4fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
