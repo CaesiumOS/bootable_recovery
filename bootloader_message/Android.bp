@@ -34,6 +34,9 @@ cc_library {
                 "libfs_mgr",
             ],
         },
+        darwin: {
+            enabled: false,
+        },
         host: {
             shared_libs: [
                 "libcutils", // for strlcpy
