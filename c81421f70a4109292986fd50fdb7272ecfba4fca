@@ -93,6 +93,30 @@
       "revId": "c81421f70a4109292986fd50fdb7272ecfba4fca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3729d2_abc41e74",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-05-06T17:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78eab30_2f1c987e",
+      "range": {
+        "startLine": 134,
+        "startChar": 30,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "c81421f70a4109292986fd50fdb7272ecfba4fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
