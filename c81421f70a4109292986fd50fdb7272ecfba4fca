@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26435a81_5117a223",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-06T16:09:34Z",
+      "side": 1,
+      "message": "remove (and L1691)",
+      "range": {
+        "startLine": 1683,
+        "startChar": 48,
+        "endLine": 1683,
+        "endChar": 56
+      },
+      "revId": "c81421f70a4109292986fd50fdb7272ecfba4fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3933814_5c89a65b",
+        "filename": "updater/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-06T16:09:34Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 134,
+        "startChar": 30,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "c81421f70a4109292986fd50fdb7272ecfba4fca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
