@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64931a2f_d763a5d2",
+        "filename": "tests/unit/updater_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8157083e_4606aecc",
+      "range": {
+        "startLine": 163,
+        "startChar": 20,
+        "endLine": 163,
+        "endChar": 64
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e757f074_35bf441a",
         "filename": "updater/include/updater/updater.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-08T07:23:14Z",
       "side": 1,
       "message": "virtual",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cba07d37_73db4326",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Leave as is since there\u0027s currently no subclass",
+      "parentUuid": "e757f074_35bf441a",
       "range": {
         "startLine": 34,
         "startChar": 2,
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "eb697d15_7c7e4834",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30976286_41ed8a1b",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cff62885_874518f3",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0b11c72_48ba503f",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d950e88_3afdb96e",
         "filename": "updater/include/updater/updater.h",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31d139f_ae03d4aa",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d950e88_3afdb96e",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "a28dcb97_8b3d2258",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4966e7df_3ef8ae00",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d21b170f_a2522d15",
         "filename": "updater/include/updater/updater.h",
         "patchSetId": 6
@@ -160,6 +304,30 @@
       "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4d29f2_56d11c1d",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21b170f_a2522d15",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "f0a87701_6b54cac3",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec66feb_e07bdd30",
+      "range": {
+        "startLine": 73,
+        "startChar": 77,
+        "endLine": 73,
+        "endChar": 79
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb216108_bb4fdade",
         "filename": "updater/include/updater/updater.h",
         "patchSetId": 6
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "d3b97998_1f0c446b",
+        "filename": "updater/include/updater/updater.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb216108_bb4fdade",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1517767e_44d6fcbd",
         "filename": "updater/install.cpp",
         "patchSetId": 6
@@ -243,6 +459,30 @@
       "writtenOn": "2019-05-08T07:23:14Z",
       "side": 1,
       "message": "`updater \u003d\u003d nullptr` is infeasible?",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 15
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c017cb1_c57a866f",
+        "filename": "updater/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "removed. Should not happen in normal flow. There\u0027re also a couple of other place to clean up, and I\u0027ll leave them to future cls.",
+      "parentUuid": "1517767e_44d6fcbd",
       "range": {
         "startLine": 317,
         "startChar": 8,
@@ -275,6 +515,30 @@
       "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30979eba_504168c4",
+        "filename": "updater/updater.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58985edb_ef6a01f9",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "2d116c97_bdde6c4d",
+        "filename": "updater/updater_main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Will defer that to the future, since functions like MemMap still expect strings.",
+      "parentUuid": "4b9feb35_bf8ea7a5",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70c4b29_6641faa1",
         "filename": "updater/updater_main.cpp",
         "patchSetId": 6
@@ -344,6 +632,30 @@
       "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5a83e7_963f13a2",
+        "filename": "updater/updater_main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-08T23:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70c4b29_6641faa1",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "0229718871596bbc0873e7a19d8824e62842cad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
