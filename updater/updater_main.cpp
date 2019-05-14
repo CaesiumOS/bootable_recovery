@@ -26,6 +26,7 @@
 #include <selinux/label.h>
 #include <selinux/selinux.h>
 
+#include <updater/updater_run_time.h>
 #include "edify/expr.h"
 #include "updater/blockimg.h"
 #include "updater/dynamic_partitions.h"
@@ -95,8 +96,9 @@ int main(int argc, char** argv) {
   auto sehandle = selinux_android_file_context_handle();
   selinux_android_set_sehandle(sehandle);
 
-  Updater updater;
-  if (!updater.Init(fd, package_name, is_retry, sehandle)) {
+  UpdaterRunTime updater_run_time(sehandle);
+  Updater updater(&updater_run_time);
+  if (!updater.Init(fd, package_name, is_retry)) {
     return 1;
   }
 
