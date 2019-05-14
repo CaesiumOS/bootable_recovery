@@ -52,13 +52,14 @@
 #include "updater/blockimg.h"
 #include "updater/install.h"
 #include "updater/updater.h"
+#include "updater/updater_run_time.h"
 
 using namespace std::string_literals;
 
 using PackageEntries = std::unordered_map<std::string, std::string>;
 
 static void expect(const char* expected, const std::string& expr_str, CauseCode cause_code,
-                   Updater* updater = nullptr) {
+                   Updater* updater) {
   std::unique_ptr<Expr> e;
   int error_count = 0;
   ASSERT_EQ(0, ParseString(expr_str, &e, &error_count));
@@ -81,6 +82,13 @@ static void expect(const char* expected, const std::string& expr_str, CauseCode 
 
   // Cause code should always be available.
   ASSERT_EQ(cause_code, state.cause_code);
+}
+
+static void expect(const char* expected, const std::string& expr_str, CauseCode cause_code) {
+  UpdaterRunTime updaterRunTime(nullptr);
+  Updater updater(&updaterRunTime);
+
+  expect(expected, expr_str, cause_code, &updater);
 }
 
 static void BuildUpdatePackage(const PackageEntries& entries, int fd) {
@@ -168,7 +176,7 @@ class UpdaterTestBase {
 
     // Set up the handler, command_pipe, patch offset & length.
     TemporaryFile temp_pipe;
-    ASSERT_TRUE(updater_.Init(temp_pipe.release(), zip_file.path, false, nullptr));
+    ASSERT_TRUE(updater_.Init(temp_pipe.release(), zip_file.path, false));
     ASSERT_TRUE(updater_.RunUpdate());
     ASSERT_EQ(result, updater_.result());
 
@@ -190,7 +198,8 @@ class UpdaterTestBase {
   std::string last_command_file_;
   std::string image_file_;
 
-  Updater updater_;
+  UpdaterRunTime updater_run_time_{ nullptr };
+  Updater updater_{ &updater_run_time_ };
 
  private:
   TemporaryFile temp_last_command_;
