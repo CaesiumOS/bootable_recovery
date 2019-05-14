@@ -53,7 +53,6 @@
 #include <openssl/sha.h>
 #include <selinux/label.h>
 #include <selinux/selinux.h>
-#include <tune2fs.h>
 #include <ziparchive/zip_archive.h>
 
 #include "edify/expr.h"
@@ -64,6 +63,10 @@
 #include "otautil/mounts.h"
 #include "otautil/print_sha1.h"
 #include "otautil/sysutil.h"
+
+#ifndef __ANDROID__
+#include <cutils/memory.h>  // for strlcpy
+#endif
 
 static bool UpdateBlockDeviceNameForPartition(UpdaterInterface* updater, Partition* partition) {
   CHECK(updater);
@@ -210,8 +213,13 @@ Value* PatchPartitionCheckFn(const char* name, State* state,
                       args[1].c_str(), err.c_str());
   }
 
-  if (!UpdateBlockDeviceNameForPartition(state->updater, &source) ||
-      !UpdateBlockDeviceNameForPartition(state->updater, &target)) {
+  auto updater = state->updater;
+  if (updater->SkipFunction(name, source.name)) {
+    return StringValue("t");
+  }
+
+  if (!UpdateBlockDeviceNameForPartition(updater, &source) ||
+      !UpdateBlockDeviceNameForPartition(updater, &target)) {
     return StringValue("");
   }
 
@@ -256,8 +264,13 @@ Value* PatchPartitionFn(const char* name, State* state,
     return ErrorAbort(state, kArgsParsingFailure, "%s(): Invalid patch arg", name);
   }
 
-  if (!UpdateBlockDeviceNameForPartition(state->updater, &source) ||
-      !UpdateBlockDeviceNameForPartition(state->updater, &target)) {
+  auto updater = state->updater;
+  if (updater->SkipFunction(name, source.name)) {
+    return StringValue("t");
+  }
+
+  if (!UpdateBlockDeviceNameForPartition(updater, &source) ||
+      !UpdateBlockDeviceNameForPartition(updater, &target)) {
     return StringValue("");
   }
 

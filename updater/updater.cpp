@@ -19,14 +19,13 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <set>
 #include <string>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 
-#include "updater/updater_runtime.h"
-
-Updater::Updater() : Updater(std::make_unique<UpdaterRuntime>(nullptr)) {}
+#include "edify/updater_runtime_interface.h"
 
 Updater::~Updater() {
   if (package_handle_) {
@@ -122,6 +121,32 @@ void Updater::UiPrint(const std::string_view message) const {
 
 std::string Updater::FindBlockDeviceName(const std::string_view name) const {
   return runtime_->FindBlockDeviceName(name);
+}
+
+bool Updater::SkipFunction(const std::string_view function_name,
+                           const std::string_view block_device_name) {
+  if (!runtime_->IsSimulator()) {
+    return false;
+  }
+
+  static const std::set<std::string, std::less<>> candidate_names = {
+    "block_image_verify", "block_image_update", "block_image_recover",   "check_first_block",
+    "range_sha1",         "patch_partition",    "patch_partition_check",
+  };
+
+  LOG(ERROR) << "skip executing function " << function_name << " " << block_device_name;
+
+  if (candidate_names.find(function_name) == candidate_names.end()) {
+    return false;
+  }
+
+  if (FindBlockDeviceName(block_device_name).empty()) {
+    LOG(WARNING) << "Failed to find block device path for " << block_device_name;
+    skipped_functions_.emplace_back(function_name);
+    return true;
+  }
+
+  return false;
 }
 
 void Updater::ParseAndReportErrorCode(State* state) {

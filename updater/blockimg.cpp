@@ -49,7 +49,6 @@
 #include <brotli/decode.h>
 #include <fec/io.h>
 #include <openssl/sha.h>
-#include <private/android_filesystem_config.h>
 #include <verity/hash_tree_builder.h>
 #include <ziparchive/zip_archive.h>
 
@@ -63,10 +62,15 @@
 #include "private/commands.h"
 #include "updater/install.h"
 
-// Set this to 0 to interpret 'erase' transfers to mean do a
-// BLKDISCARD ioctl (the normal behavior).  Set to 1 to interpret
-// erase to mean fill the region with zeroes.
+#ifdef __ANDROID__
+#include <private/android_filesystem_config.h>
+// Set this to 0 to interpret 'erase' transfers to mean do a BLKDISCARD ioctl (the normal behavior).
+// Set to 1 to interpret erase to mean fill the region with zeroes.
 #define DEBUG_ERASE  0
+#else
+#define DEBUG_ERASE 1
+#define AID_SYSTEM -1
+#endif  // __ANDROID__
 
 static constexpr size_t BLOCKSIZE = 4096;
 static constexpr mode_t STASH_DIRECTORY_MODE = 0700;
@@ -1670,6 +1674,10 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
   }
 
   auto updater = state->updater;
+  if (updater->SkipFunction(name, blockdev_filename->data)) {
+    return StringValue("t");
+  }
+
   auto block_device_path = updater->FindBlockDeviceName(blockdev_filename->data);
   if (block_device_path.empty()) {
     LOG(ERROR) << "Block device path for " << blockdev_filename->data << " not found. " << name
@@ -2084,7 +2092,12 @@ Value* RangeSha1Fn(const char* name, State* state, const std::vector<std::unique
     return StringValue("");
   }
 
-  auto block_device_path = state->updater->FindBlockDeviceName(blockdev_filename->data);
+  auto updater = state->updater;
+  if (updater->SkipFunction(name, blockdev_filename->data)) {
+    return StringValue("t");
+  }
+
+  auto block_device_path = updater->FindBlockDeviceName(blockdev_filename->data);
   if (block_device_path.empty()) {
     LOG(ERROR) << "Block device path for " << blockdev_filename->data << " not found. " << name
                << " failed.";
@@ -2155,7 +2168,12 @@ Value* CheckFirstBlockFn(const char* name, State* state,
     return StringValue("");
   }
 
-  auto block_device_path = state->updater->FindBlockDeviceName(arg_filename->data);
+  auto updater = state->updater;
+  if (updater->SkipFunction(name, arg_filename->data)) {
+    return StringValue("t");
+  }
+
+  auto block_device_path = updater->FindBlockDeviceName(arg_filename->data);
   if (block_device_path.empty()) {
     LOG(ERROR) << "Block device path for " << arg_filename->data << " not found. " << name
                << " failed.";
@@ -2230,7 +2248,12 @@ Value* BlockImageRecoverFn(const char* name, State* state,
     return StringValue("");
   }
 
-  auto block_device_path = state->updater->FindBlockDeviceName(filename->data);
+  auto updater = state->updater;
+  if (updater->SkipFunction(name, filename->data)) {
+    return StringValue("t");
+  }
+
+  auto block_device_path = updater->FindBlockDeviceName(filename->data);
   if (block_device_path.empty()) {
     LOG(ERROR) << "Block device path for " << filename->data << " not found. " << name
                << " failed.";

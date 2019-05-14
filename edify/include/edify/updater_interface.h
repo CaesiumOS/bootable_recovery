@@ -40,6 +40,9 @@ class UpdaterInterface {
   // to the fake block device for simulations.
   virtual std::string FindBlockDeviceName(const std::string_view name) const = 0;
 
+  virtual bool SkipFunction(const std::string_view function_name,
+                            const std::string_view block_device_name) = 0;
+
   virtual UpdaterRuntimeInterface* GetRuntime() const = 0;
   virtual ZipArchiveHandle GetPackageHandle() const = 0;
   virtual std::string GetResult() const = 0;

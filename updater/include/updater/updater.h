@@ -30,14 +30,10 @@
 #include "otautil/error_code.h"
 #include "otautil/sysutil.h"
 
-class UpdaterRuntime;
-
 class Updater : public UpdaterInterface {
  public:
   explicit Updater(std::unique_ptr<UpdaterRuntimeInterface> run_time)
       : runtime_(std::move(run_time)) {}
-
-  Updater();
 
   ~Updater() override;
 
@@ -56,6 +52,9 @@ class Updater : public UpdaterInterface {
   void UiPrint(const std::string_view message) const override;
 
   std::string FindBlockDeviceName(const std::string_view name) const override;
+
+  bool SkipFunction(const std::string_view function_name,
+                    const std::string_view block_device_name) override;
 
   UpdaterRuntimeInterface* GetRuntime() const override {
     return runtime_.get();
