@@ -107,7 +107,8 @@ cc_test {
 
     defaults: [
         "recovery_test_defaults",
-        "libupdater_defaults",
+        "libupdater_common_defaults",
+        "libupdater_android_defaults",
     ],
 
     test_suites: ["device-tests"],

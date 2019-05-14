@@ -52,6 +52,7 @@
 #include "updater/blockimg.h"
 #include "updater/install.h"
 #include "updater/updater.h"
+#include "updater/updater_run_time.h"
 
 using namespace std::string_literals;
 
@@ -168,7 +169,7 @@ class UpdaterTestBase {
 
     // Set up the handler, command_pipe, patch offset & length.
     TemporaryFile temp_pipe;
-    ASSERT_TRUE(updater_.Init(temp_pipe.release(), zip_file.path, false, nullptr));
+    ASSERT_TRUE(updater_.Init(temp_pipe.release(), zip_file.path, false));
     ASSERT_TRUE(updater_.RunUpdate());
     ASSERT_EQ(result, updater_.result());
 
@@ -190,7 +191,8 @@ class UpdaterTestBase {
   std::string last_command_file_;
   std::string image_file_;
 
-  Updater updater_;
+  UpdaterRunTime updater_run_time_{ nullptr };
+  Updater updater_{ &updater_run_time_ };
 
  private:
   TemporaryFile temp_last_command_;
