@@ -55,6 +55,8 @@ class Updater {
 
   std::string FindBlockDeviceName(const std::string_view name) const;
 
+  bool SkipFunction(const std::string_view name, const std::string_view block_device_name);
+
   UpdaterRuntimeBase* runtime() const {
     return runtime_.get();
   }

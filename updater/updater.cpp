@@ -19,6 +19,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <set>
 #include <string>
 
 #include <android-base/logging.h>
@@ -118,6 +119,32 @@ void Updater::UiPrint(const std::string& message) const {
 
 std::string Updater::FindBlockDeviceName(const std::string_view name) const {
   return runtime_->FindBlockDeviceName(name);
+}
+
+bool Updater::SkipFunction(const std::string_view name,
+                           const std::string_view source_block_device) {
+  if (!runtime_->IsSimulator()) {
+    return false;
+  }
+
+  static const std::set<std::string, std::less<>> candidate_names = {
+    "block_image_verify", "block_image_update", "block_image_recover",   "check_first_block",
+    "range_sha1",         "patch_partition",    "patch_partition_check",
+  };
+
+  LOG(ERROR) << "checking skip func " << name << " " << source_block_device;
+
+  if (candidate_names.find(name) == candidate_names.end()) {
+    return false;
+  }
+
+  if (FindBlockDeviceName(source_block_device).empty()) {
+    LOG(WARNING) << "Failed to find block device path for " << source_block_device;
+    skipped_functions_.emplace_back(name);
+    return true;
+  }
+
+  return false;
 }
 
 void Updater::ParseAndReportErrorCode(State* state) {

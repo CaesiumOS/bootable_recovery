@@ -23,7 +23,6 @@
 #include <vector>
 
 struct selabel_handle;
-struct Partition;
 
 // This class serves as the base to updater runtime. It warps the runtime dependent functions; and
 // updates on device and host simulations can have different implementations. e.g. block devices

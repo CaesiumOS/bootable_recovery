@@ -65,6 +65,10 @@
 #include "updater/updater.h"
 #include "updater/updater_runtime.h"
 
+#ifndef __ANDROID__
+#include <cutils/memory.h>  // for strlcpy
+#endif
+
 static bool UpdateBlockDeviceNameForPartition(Updater* updater, Partition* partition) {
   CHECK(updater);
   std::string name = updater->FindBlockDeviceName(partition->name);
@@ -211,6 +215,10 @@ Value* PatchPartitionCheckFn(const char* name, State* state,
   }
 
   auto updater = static_cast<Updater*>(state->cookie);
+  if (updater->SkipFunction(name, source.name)) {
+    return StringValue("t");
+  }
+
   if (!UpdateBlockDeviceNameForPartition(updater, &source) ||
       !UpdateBlockDeviceNameForPartition(updater, &target)) {
     return StringValue("");
@@ -258,6 +266,10 @@ Value* PatchPartitionFn(const char* name, State* state,
   }
 
   auto updater = static_cast<Updater*>(state->cookie);
+  if (updater->SkipFunction(name, source.name)) {
+    return StringValue("t");
+  }
+
   if (!UpdateBlockDeviceNameForPartition(updater, &source) ||
       !UpdateBlockDeviceNameForPartition(updater, &target)) {
     return StringValue("");
