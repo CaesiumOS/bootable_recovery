@@ -27,17 +27,21 @@
 #include "edify/expr.h"
 #include "otautil/error_code.h"
 #include "otautil/sysutil.h"
+#include "updater_runtime.h"
 
-struct selabel_handle;
+class UpdaterRuntime;
 
 class Updater {
  public:
+  explicit Updater(std::unique_ptr<UpdaterRuntimeBase> run_time) : runtime_(std::move(run_time)) {}
+
+  Updater() : Updater(std::make_unique<UpdaterRuntime>(nullptr)) {}
+
   ~Updater();
 
   // Memory-maps the OTA package and opens it as a zip file. Also sets up the command pipe and
-  // selabel handle. TODO(xunchang) implement a run time environment class and move sehandle there.
-  bool Init(int fd, const std::string& package_filename, bool is_retry,
-            struct selabel_handle* sehandle);
+  // UpdaterRuntime.
+  bool Init(int fd, const std::string& package_filename, bool is_retry);
 
   // Parses and evaluates the updater-script in the OTA package. Reports the error code if the
   // evaluation fails.
@@ -49,11 +53,13 @@ class Updater {
   // Sends over the message to recovery to print it on the screen.
   void UiPrint(const std::string& message) const;
 
+  std::string FindBlockDeviceName(const std::string_view name) const;
+
+  UpdaterRuntimeBase* runtime() const {
+    return runtime_.get();
+  }
   ZipArchiveHandle package_handle() const {
     return package_handle_;
-  }
-  struct selabel_handle* sehandle() const {
-    return sehandle_;
   }
   std::string result() const {
     return result_;
@@ -76,13 +82,15 @@ class Updater {
   // Parses the error code embedded in state->errmsg; and reports the error code and cause code.
   void ParseAndReportErrorCode(State* state);
 
+  std::unique_ptr<UpdaterRuntimeBase> runtime_;
+
   MemMapping mapped_package_;
   ZipArchiveHandle package_handle_{ nullptr };
   std::string updater_script_;
 
   bool is_retry_{ false };
   std::unique_ptr<FILE, decltype(&fclose)> cmd_pipe_{ nullptr, fclose };
-  struct selabel_handle* sehandle_{ nullptr };
 
   std::string result_;
+  std::vector<std::string> skipped_functions_;
 };
