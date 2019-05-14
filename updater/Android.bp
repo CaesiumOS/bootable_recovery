@@ -71,6 +71,7 @@ cc_library_static {
         "dynamic_partitions.cpp",
         "install.cpp",
         "updater.cpp",
+        "updater_run_time.cpp",
     ],
 
     include_dirs: [
