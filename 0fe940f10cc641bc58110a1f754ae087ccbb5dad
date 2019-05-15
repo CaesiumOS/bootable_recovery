@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed46dc16_b9800268",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-15T18:00:36Z",
+      "side": 1,
+      "message": "nit: wrapper?",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "0fe940f10cc641bc58110a1f754ae087ccbb5dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f591a3b4_bfbc484c",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-15T18:00:36Z",
+      "side": 1,
+      "message": "runtime looks like implementation details to me. Updater should provide Updater::FindBlockDeviceName()",
+      "range": {
+        "startLine": 1674,
+        "startChar": 34,
+        "endLine": 1674,
+        "endChar": 45
+      },
+      "revId": "0fe940f10cc641bc58110a1f754ae087ccbb5dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0d0ff8_7b9ce128",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-15T18:00:36Z",
+      "side": 1,
+      "message": "Not getting the semantic here. Failing to return a valid block device path seems a fatal error to me, but the code here implies the other way around which requires caller to handle / ignore the case gracefully.",
+      "range": {
+        "startLine": 1675,
+        "startChar": 2,
+        "endLine": 1680,
+        "endChar": 3
+      },
+      "revId": "0fe940f10cc641bc58110a1f754ae087ccbb5dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
