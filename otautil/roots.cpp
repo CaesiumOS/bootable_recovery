@@ -51,6 +51,8 @@ using android::fs_mgr::ReadDefaultFstab;
 
 static Fstab fstab;
 
+static constexpr const char* CACHE_ROOT = "/cache";
+
 void load_volume_table() {
   if (!ReadDefaultFstab(&fstab)) {
     LOG(ERROR) << "Failed to read default fstab";
@@ -274,4 +276,8 @@ int setup_install_mounts() {
     }
   }
   return 0;
+}
+
+bool HasCache() {
+  return volume_for_mount_point(CACHE_ROOT) != nullptr;
 }

@@ -21,4 +21,6 @@
 
 #include "recovery_ui/device.h"
 
+struct selabel_handle;
+
 Device::BuiltinAction start_recovery(Device* device, const std::vector<std::string>& args);
