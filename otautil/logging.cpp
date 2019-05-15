@@ -203,6 +203,10 @@ static void copy_log_file(const std::string& source, const std::string& destinat
   }
 }
 
+void copy_logs(bool save_current_log) {
+  return copy_logs(save_current_log, HasCache(), logging_sehandle);
+}
+
 void copy_logs(bool save_current_log, bool has_cache, const selabel_handle* sehandle) {
   // We only rotate and record the log of the current session if explicitly requested. This usually
   // happens after wipes, installation from BCB or menu selections. This is to avoid unnecessary
