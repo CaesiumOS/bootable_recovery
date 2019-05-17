@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22ad7ddc_d20c0f59",
+        "filename": "misc_writer/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-17T06:06:45Z",
+      "side": 1,
+      "message": "not actually needed?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82165ca_0f3a8574",
+        "filename": "misc_writer/misc_writer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-17T06:06:45Z",
+      "side": 1,
+      "message": "reject unrecognized options?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd243ea7_64e8b2a9",
+        "filename": "misc_writer/misc_writer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-17T06:06:45Z",
+      "side": 1,
+      "message": "should the caller clear the vendor space first.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
