@@ -522,7 +522,7 @@ int main(int argc, char** argv) {
 
       default:
         ui->Print("Rebooting...\n");
-        Reboot("");
+        Reboot((ret == Device::REBOOT) ? "" : "unknown" + std::to_string(ret));
         break;
     }
   }

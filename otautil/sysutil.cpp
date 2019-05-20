@@ -220,7 +220,8 @@ MemMapping::~MemMapping() {
 }
 
 bool Reboot(std::string_view target) {
-  std::string cmd = "reboot," + std::string(target);
+  std::string cmd = "reboot";
+  if (!target.empty()) cmd += "," + std::string(target);
   // Honor the quiescent mode if applicable.
   if (target != "bootloader" && target != "fastboot" &&
       android::base::GetBoolProperty("ro.boot.quiescent", false)) {
@@ -230,8 +231,7 @@ bool Reboot(std::string_view target) {
 }
 
 bool Shutdown() {
-  // "shutdown" doesn't need a "reason" arg nor a comma.
-  return android::base::SetProperty(ANDROID_RB_PROPERTY, "shutdown");
+  return android::base::SetProperty(ANDROID_RB_PROPERTY, "shutdown,recovery");
 }
 
 std::vector<char*> StringVectorToNullTerminatedArray(const std::vector<std::string>& args) {
