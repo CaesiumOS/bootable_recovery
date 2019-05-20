@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4697e700_b3474189",
+        "filename": "misc_writer/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T22:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ad7ddc_d20c0f59",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b82165ca_0f3a8574",
         "filename": "misc_writer/misc_writer.cpp",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1ef5f612_d5cd966f",
+        "filename": "misc_writer/misc_writer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T22:53:21Z",
+      "side": 1,
+      "message": "L73 should be sufficiently covering that",
+      "parentUuid": "b82165ca_0f3a8574",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd243ea7_64e8b2a9",
         "filename": "misc_writer/misc_writer.cpp",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebcbe1f_385c614b",
+        "filename": "misc_writer/misc_writer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T22:53:21Z",
+      "side": 1,
+      "message": "Currently I\u0027m deferring that work to vendor via other manner, e.g. when flashing the device at factory or doing so via bootloader. The provided misc_writer only writes the given (short) string to some offset. We can add a separate flag to misc_writer (e.g. --clear-all) when the need arises (hopefully I can replace this code with HAL before that happens).",
+      "parentUuid": "cd243ea7_64e8b2a9",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "9e930ac4e2a0b0d7e2a32a2840d1d7fe5351e9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
