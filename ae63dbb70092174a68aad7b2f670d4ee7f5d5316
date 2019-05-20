@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d47353b5_0532ecec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T19:38:52Z",
+      "side": 1,
+      "message": "Just to confirm: it seems we may still have `android::base::SetProperty(ANDROID_RB_PROPERTY, \"reboot\")` (i.e. without a sub-reason) after this CL. So that would be still a valid path of not having sub-reason?",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "ae63dbb70092174a68aad7b2f670d4ee7f5d5316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e22417_207fbb9f",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T19:38:52Z",
+      "side": 1,
+      "message": "I was thinking about \"recovery_ui\" to differentiate from the UI under normal boot. But then I found there\u0027s no \"ui\" in bootstat.cpp either (https://android.googlesource.com/platform/system/core/+/refs/heads/master/bootstat/bootstat.cpp#126). Is it to be added?",
+      "range": {
+        "startLine": 378,
+        "startChar": 17,
+        "endLine": 378,
+        "endChar": 21
+      },
+      "revId": "ae63dbb70092174a68aad7b2f670d4ee7f5d5316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
