@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8010d17b_5a978b81",
+        "filename": "edify/include/edify/expr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T23:53:07Z",
+      "side": 1,
+      "message": "nit: call this `updater`",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "216e96dfb357742d4cefae1feb18d1873b7d169c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ac1132_1f38381c",
+        "filename": "edify/include/edify/updater_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T23:53:07Z",
+      "side": 1,
+      "message": "nit: also include \u003cstdint.h\u003e and \u003cstring\u003e",
+      "revId": "216e96dfb357742d4cefae1feb18d1873b7d169c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9485286b_c9939555",
+        "filename": "edify/include/edify/updater_runtime_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-20T23:53:07Z",
+      "side": 1,
+      "message": "nit: wraps",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "216e96dfb357742d4cefae1feb18d1873b7d169c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
