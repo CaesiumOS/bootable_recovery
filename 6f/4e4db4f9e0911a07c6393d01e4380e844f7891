@@ -1,0 +1,7 @@
+Code-Review+2: Tao Bao <tbao@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Mark Salyzyn <salyzyn@google.com>
+Submitted-at: Tue, 21 May 2019 17:44:12 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/965095
+Project: platform/bootable/recovery
+Branch: refs/heads/master
