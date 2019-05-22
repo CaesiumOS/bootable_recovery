@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23715169_f31a3050",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-22T21:55:29Z",
+      "side": 0,
+      "message": "(yes, and crosshatch also gives the same behavior)",
+      "parentUuid": "ffde1272_237ec658",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 29
+      },
+      "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d902a84b_0813a12a",
         "filename": "recovery_ui/ui.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-22T19:37:07Z",
       "side": 0,
       "message": "To follow a standard started last year, this probably should have been: \n\nuserrequested,recovery,ui",
+      "range": {
+        "startLine": 378,
+        "startChar": 17,
+        "endLine": 378,
+        "endChar": 30
+      },
+      "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62659dd2_dacf95d4",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-22T21:55:29Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d902a84b_0813a12a",
       "range": {
         "startLine": 378,
         "startChar": 17,
