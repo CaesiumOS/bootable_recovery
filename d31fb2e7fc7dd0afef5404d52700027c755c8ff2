@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffde1272_237ec658",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2019-05-22T19:04:47Z",
+      "side": 0,
+      "message": "bootloader probably looks for match to \"recovery.....\"\n\n\u003csigh\u003e",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 29
+      },
+      "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
