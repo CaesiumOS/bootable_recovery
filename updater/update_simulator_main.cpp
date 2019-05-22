@@ -59,7 +59,11 @@ int main(int argc, char** argv) {
   TemporaryFile cmd_pipe;
 
   TemporaryDir source_temp_dir;
-  TargetFiles source(source_target_file, source_temp_dir.path);
+  TargetFiles source(source_target_file, false, source_temp_dir.path);
+  if (!source.Parse()) {
+    LOG(ERROR) << "Failed to extract source images";
+    return 1;
+  }
 
   Updater updater(std::make_unique<SimulatorRuntime>(&source));
   if (!updater.Init(cmd_pipe.release(), package_name, false)) {
