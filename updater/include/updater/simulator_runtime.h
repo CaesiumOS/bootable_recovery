@@ -28,7 +28,8 @@
 
 class SimulatorRuntime : public UpdaterRuntimeInterface {
  public:
-  explicit SimulatorRuntime(TargetFiles* source) : source_(source) {}
+  SimulatorRuntime(TargetFiles* source, std::string oem_setting_path)
+      : source_(source), oem_settings_path_(std::move(oem_setting_path)) {}
 
   bool IsSimulator() const override {
     return true;
@@ -54,5 +55,6 @@ class SimulatorRuntime : public UpdaterRuntimeInterface {
   std::string FindBlockDeviceName(const std::string_view name) const override;
 
   TargetFiles* source_;
+  std::string oem_settings_path_;
   std::map<std::string, std::string, std::less<>> mounted_partitions_;
 };

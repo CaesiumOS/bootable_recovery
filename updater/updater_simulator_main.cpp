@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
+#include <getopt.h>
+
 #include <string>
+#include <string_view>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
@@ -27,21 +30,52 @@
 #include "updater/target_files.h"
 #include "updater/updater.h"
 
+using namespace std::string_literals;
+
+void Usage(std::string_view name) {
+  LOG(INFO) << "Usage: " << name
+            << "[oem-settings <oem property file>]"
+               " source_target-file ota_package";
+}
+
 int main(int argc, char** argv) {
   // Write the logs to stdout.
   android::base::InitLogging(argv, &android::base::StderrLogger);
 
-  if (argc != 3 && argc != 4) {
-    LOG(ERROR) << "unexpected number of arguments: " << argc << std::endl
-               << "Usage: " << argv[0] << " <source_target-file> <ota_package>";
-    return 1;
+  std::string oem_settings;
+  std::string source_target_file;
+  std::string package_name;
+
+  constexpr struct option OPTIONS[] = {
+    { "oem-settings", required_argument, nullptr, 0 },
+    { "source", required_argument, nullptr, 0 },
+    { "ota-package", required_argument, nullptr, 0 },
+    { nullptr, 0, nullptr, 0 },
+  };
+
+  int arg;
+  int option_index;
+  while ((arg = getopt_long(argc, argv, "", OPTIONS, &option_index)) != -1) {
+    if (arg != 0) {
+      LOG(ERROR) << "Invalid command argument";
+      Usage(argv[0]);
+      return 1;
+    }
+    auto option_name = OPTIONS[option_index].name;
+    if (option_name == "oem-settings"s) {
+      oem_settings = optarg;
+    } else if (option_name == "source"s) {
+      source_target_file = optarg;
+    } else if (option_name == "ota-package"s) {
+      package_name = optarg;
+    } else {
+      Usage(argv[0]);
+      return 1;
+    }
   }
 
-  // TODO(xunchang) implement a commandline parser, e.g. it can take an oem property so that the
-  // file_getprop() will return correct value.
-
-  std::string source_target_file = argv[1];
-  std::string package_name = argv[2];
+  CHECK(!source_target_file.empty());
+  CHECK(!package_name.empty());
 
   // Configure edify's functions.
   RegisterBuiltins();
@@ -65,7 +99,7 @@ int main(int argc, char** argv) {
     return 1;
   }
 
-  Updater updater(std::make_unique<SimulatorRuntime>(&source));
+  Updater updater(std::make_unique<SimulatorRuntime>(&source, std::move(oem_settings)));
   if (!updater.Init(cmd_pipe.release(), package_name, false)) {
     return 1;
   }

@@ -106,6 +106,7 @@ cc_library_host_static {
     srcs: [
         "blockimg.cpp",
         "commands.cpp",
+        "dynamic_partitions.cpp",
         "install.cpp",
         "simulator_runtime.cpp",
         "target_files.cpp",
