@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ff86003_9114699c",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-23T23:19:40Z",
+      "side": 1,
+      "message": "I haven\u0027t found a good way to access the TARGET_RECOVERY_UPDATER_LIBS in bp files. So I will defer that to the future and instead factor out the part to write register.inc into a function.",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
