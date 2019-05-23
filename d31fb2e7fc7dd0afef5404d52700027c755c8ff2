@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b419e3d_2f245f4a",
+        "filename": "install/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-05-23T15:18:01Z",
+      "side": 0,
+      "message": "(this one was actually wrong before because the string isn\u0027t NUL-terminated. arguably you guys would have been equally happy with std::string_view 2/3 of the callers don\u0027t use the string. let me know if these two are performance cases, and i\u0027ll add a std::string_view overload right now and move them over to it...)",
+      "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
