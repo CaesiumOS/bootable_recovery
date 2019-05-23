@@ -45,6 +45,30 @@
       "revId": "27556d089f8496c2acb72182ce7add94938eb749",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f9a701_2f0a9c13",
+        "filename": "updater/blockimg.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-23T00:31:02Z",
+      "side": 1,
+      "message": "I got the suggestion from enh that setting uid to -1 will leave the owner unchanged.. Maybe we can wrap the chown calls in ambiguity.",
+      "parentUuid": "8c2b1877_6bdf95ca",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "27556d089f8496c2acb72182ce7add94938eb749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
