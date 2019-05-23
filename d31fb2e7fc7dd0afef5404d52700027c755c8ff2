@@ -16,6 +16,24 @@
       "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24c0a0e_b9b8540a",
+        "filename": "install/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-23T16:06:48Z",
+      "side": 0,
+      "message": "Ack. std::string_view would be good to have, but not badly needed for these two cases. This function will be called only once, and usually there\u0027re \u003c\u003d 5 entries in the zip; same for the other case.",
+      "parentUuid": "6b419e3d_2f245f4a",
+      "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
