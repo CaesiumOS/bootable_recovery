@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c04ee8d1_11f4d718",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03444e3c_b7c48bc5",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ce68f6_5285aaa1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48b33ee_dee7a748",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ce68f6_5285aaa1",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "81cce3a0_9c805eac",
+        "filename": "updater/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038f4eb9_b8fd2522",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1a184cd_0fd91b17",
         "filename": "updater/Android.bp",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "19732c5b_b3e32e6f",
+        "filename": "updater/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a184cd_0fd91b17",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 6
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cce4164a_3bfeffea",
         "filename": "updater/Android.mk",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc891bb_67629400",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce4164a_3bfeffea",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5457187e_b1ffb7f7",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1966bdd8_cc838c3a",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2558bbe7_215395e3",
         "filename": "updater/Android.mk",
         "patchSetId": 5
@@ -207,6 +351,30 @@
       "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f400e30a_72122c4e",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done, we need to specify the host specific libs in the board config.",
+      "parentUuid": "2558bbe7_215395e3",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d2c4a433_41d4a757",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978d310d_77f75cb9",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 37
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "026e18f3_b61287d3",
         "filename": "updater/include/updater/target_files.h",
         "patchSetId": 5
@@ -244,6 +436,30 @@
       "writtenOn": "2019-05-24T01:43:30Z",
       "side": 1,
       "message": "are you gonna take this zip as input? may have a better chance of running into zip64 limit sooner?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5612f6fa_2c5ab754",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-05-24T05:52:08Z",
+      "side": 1,
+      "message": "yes for now... we can also ask the user to provide a unzipped directory as the input to go around 4G limit.",
+      "parentUuid": "026e18f3_b61287d3",
       "range": {
         "startLine": 23,
         "startChar": 6,
