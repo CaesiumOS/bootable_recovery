@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "03444e3c_b7c48bc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "what is an \"updater simulator\"? Can we just call it \"update simulator\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ce68f6_5285aaa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "follow-up",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038f4eb9_b8fd2522",
+        "filename": "updater/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "This is a confusing name for a cc_defaults target...",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a184cd_0fd91b17",
+        "filename": "updater/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "Can you build common host+target files with one module (e.g. libupdater_core), then build the different pieces as two separate modules? That gives a better view of shared components and the parts that behave differently",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 6
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce4164a_3bfeffea",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "nit: .cpp",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ff86003_9114699c",
         "filename": "updater/Android.mk",
         "patchSetId": 5
@@ -18,6 +133,122 @@
         "startChar": 7,
         "endLine": 59,
         "endChar": 28
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f87a37_1c56374c",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ff86003_9114699c",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1966bdd8_cc838c3a",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "what is this guy?",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2558bbe7_215395e3",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "I suspect this may give building issues in practice: there\u0027s a chance we need two sets of libs for target and host. If a target module doesn\u0027t allow building for host, checkbuild may fail due to the change.",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978d310d_77f75cb9",
+        "filename": "updater/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "We don\u0027t need this?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 37
+      },
+      "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026e18f3_b61287d3",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-24T01:43:30Z",
+      "side": 1,
+      "message": "are you gonna take this zip as input? may have a better chance of running into zip64 limit sooner?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 17
       },
       "revId": "caef820b1b286cff4ae3a2983aa12bbf6c244419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
