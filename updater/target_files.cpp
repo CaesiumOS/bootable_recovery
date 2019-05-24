@@ -163,7 +163,8 @@ std::pair<bool, bool> TargetFiles::ExtractImage(const MountInfo& mount_info,
     // Convert the sparse image to raw.
     if (!SimgToImg(sparse_image.fd, image_file.fd)) {
       LOG(ERROR) << "Failed to convert " << mount_info.mount_point << " to raw.";
-      return { false, false };
+      // return { false, false };
+      CHECK_EQ(0, ExtractEntryToFile(handle_, &img_entry, image_file.fd));
     }
   }
 
@@ -195,7 +196,8 @@ bool TargetFiles::Parse() {
 
   // Extract the image files
   std::string fstab_content;
-  if (!ReadEntryToString(handle_, "RECOVERY/RAMDISK/etc/recovery.fstab", &fstab_content)) {
+  if (!ReadEntryToString(handle_, "RECOVERY/RAMDISK/etc/recovery.fstab", &fstab_content) &&
+      !ReadEntryToString(handle_, "RECOVERY/RAMDISK/system/etc/recovery.fstab", &fstab_content)) {
     return false;
   }
 
