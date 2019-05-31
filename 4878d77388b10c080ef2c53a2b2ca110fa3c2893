@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d4adcb9_30c5e155",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "nit: not a sentence",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20864384_33285021",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "nit: update",
+      "range": {
+        "startLine": 28,
+        "startChar": 83,
+        "endLine": 28,
+        "endChar": 90
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443ef363_32b1b403",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "This is not a \"mock\", but a \"fake\".\n\nMock helps tracking / verifying call interactions, whereas fake is a real implementation. If this is to represent actual block device on host, it should be called something like FakeBlockDevice / HostBlockDevice / FileBasedBlockDevice / ...",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b88282_99c965e9",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "This is also a confusing name. The description above sounds like \"FstabInfo\", while the name implies runtime mount info.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1389a08_47a13e46",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "It doesn\u0027t quite make sense to pack everything into TargetFiles and let SimulatorRuntime to query everything from a \"TargetFiles\" instance. That\u0027s a misleading name.\n\nTo me, TargetFiles sounds like a helper class that represents or parses target_files.zip, which can be used to populate info into others (e.g. BuildInfo, DeviceInfo etc).",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42efb38_83763bd3",
+        "filename": "updater/target_files.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "what\u0027s the difference from L32?",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae23be2_4d0eaa0d",
+        "filename": "updater/target_files.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "nit: constexpr std::string_view kPropLocations[]",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 54
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a3de46_df8be0f8",
+        "filename": "updater/target_files.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "nit: duplicate line or typo?",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 20
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de86fe6a_d046ead3",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-05-31T04:57:45Z",
+      "side": 1,
+      "message": "nit: EXIT_FAILURE",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
