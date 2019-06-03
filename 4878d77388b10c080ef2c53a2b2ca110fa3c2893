@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "efa33225_b8dcecdd",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20864384_33285021",
+      "range": {
+        "startLine": 28,
+        "startChar": 83,
+        "endLine": 28,
+        "endChar": 90
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "310d29af_7adaeb83",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4adcb9_30c5e155",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443ef363_32b1b403",
         "filename": "updater/include/updater/target_files.h",
         "patchSetId": 13
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e8afd0a0_bbf22dad",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443ef363_32b1b403",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06b88282_99c965e9",
         "filename": "updater/include/updater/target_files.h",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9600411e_4e687064",
+        "filename": "updater/include/updater/target_files.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b88282_99c965e9",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "af548f3a_0887bdf3",
+        "filename": "updater/target_files.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42efb38_83763bd3",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae23be2_4d0eaa0d",
         "filename": "updater/target_files.cpp",
         "patchSetId": 13
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "2455876a_14a9e7be",
+        "filename": "updater/target_files.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae23be2_4d0eaa0d",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 54
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31a3de46_df8be0f8",
         "filename": "updater/target_files.cpp",
         "patchSetId": 13
@@ -183,6 +327,30 @@
       "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e112823_cbe312fc",
+        "filename": "updater/target_files.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-03T03:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a3de46_df8be0f8",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 20
+      },
+      "revId": "4878d77388b10c080ef2c53a2b2ca110fa3c2893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
