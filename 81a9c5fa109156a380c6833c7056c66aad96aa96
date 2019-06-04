@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4cd114d9_be61968a",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-04T20:00:49Z",
+      "side": 1,
+      "message": "(During the impl, `fastboot getvar all` also hit my mind...)\n\nGiven `adb shell getprop` seems closer (as mentioned in the comment), I\u0027ll get a new PS to use empty string (along with the change to adb command line).",
+      "parentUuid": "e92b0346_29fa8b35",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 7
+      },
+      "revId": "81a9c5fa109156a380c6833c7056c66aad96aa96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6823a58d_10d052f6",
         "filename": "minadbd/minadbd_services.cpp",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "81a9c5fa109156a380c6833c7056c66aad96aa96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401f869e_5b737e77",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-04T20:00:49Z",
+      "side": 1,
+      "message": "traversing std::set would give the keys in sorted order",
+      "parentUuid": "6823a58d_10d052f6",
+      "revId": "81a9c5fa109156a380c6833c7056c66aad96aa96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
