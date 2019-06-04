@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81acfdc1_fd51ebd7",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-04T22:16:37Z",
+      "side": 1,
+      "message": "(PS3 removed this log line)",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 40
+      },
+      "revId": "686d858bf8bd005d9fe381733dd3b94645dfc946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
