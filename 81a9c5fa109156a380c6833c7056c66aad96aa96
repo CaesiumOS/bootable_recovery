@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e92b0346_29fa8b35",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1079753
+      },
+      "writtenOn": "2019-06-04T19:50:58Z",
+      "side": 1,
+      "message": "Should this be an empty string instead to match the behavior of adb shell getprop?",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 7
+      },
+      "revId": "81a9c5fa109156a380c6833c7056c66aad96aa96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6823a58d_10d052f6",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1079753
+      },
+      "writtenOn": "2019-06-04T19:50:58Z",
+      "side": 1,
+      "message": "The ordering here will be undefined, right?\nShould this be sorted to match the behavior of getprop?\nhttps://android.googlesource.com/platform/system/core/+/76858a06d094dde07f1588a5e74d12f4c5c54de8/toolbox/getprop.cpp#53",
+      "revId": "81a9c5fa109156a380c6833c7056c66aad96aa96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
