@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "597b0956_fc671a1f",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-06-05T06:18:33Z",
+      "side": 1,
+      "message": "Should the single property getprop also end in a newline? It seems bad that `adb rescue getprop foo` and `adb shell getprop foo` are subtly different here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 10,
+        "endLine": 188,
+        "endChar": 50
+      },
+      "revId": "d8db81a01464c53c9bd6dbff32194faed85b6ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
