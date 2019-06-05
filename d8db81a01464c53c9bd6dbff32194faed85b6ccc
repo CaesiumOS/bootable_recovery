@@ -22,6 +22,30 @@
       "revId": "d8db81a01464c53c9bd6dbff32194faed85b6ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6409aaf1_7280d5ae",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-05T20:43:49Z",
+      "side": 1,
+      "message": "I\u0027m returning without a newline to hopefully save the striping work for the caller. mwills@: do you know if the caller in your code cares about the trailing newline?\n\n`adb rescue getprop` returns results with newlines, as caller has to do the parsing / splitting anyway.\n\n(I\u0027ll get a separate CL if there\u0027s no concern on the caller side.)",
+      "parentUuid": "597b0956_fc671a1f",
+      "range": {
+        "startLine": 187,
+        "startChar": 10,
+        "endLine": 188,
+        "endChar": 50
+      },
+      "revId": "d8db81a01464c53c9bd6dbff32194faed85b6ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
