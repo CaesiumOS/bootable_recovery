@@ -47,7 +47,7 @@ enum class OtaType {
 // Installs the given update package. This function should also wipe the cache partition after a
 // successful installation if |should_wipe_cache| is true or an updater command asks to wipe the
 // cache.
-InstallResult InstallPackage(const std::string& package, bool should_wipe_cache, bool needs_mount,
+InstallResult InstallPackage(Package* package, const std::string_view path, bool should_wipe_cache,
                              int retry_count, RecoveryUI* ui);
 
 // Verifies the package by ota keys. Returns true if the package is verified successfully,
