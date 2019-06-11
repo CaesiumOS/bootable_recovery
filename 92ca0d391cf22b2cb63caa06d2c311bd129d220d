@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9958dd9_05ef6e73",
+        "filename": "install/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-11T21:05:52Z",
+      "side": 1,
+      "message": "Can you get a separate CL so that InstallPackage takes Package directly, instead of the two args here? InstallPackage (and VerifyAndInstallPackage) shouldn\u0027t worry about the details of a given Package. Similarly for the needs_mount, which should be handled by the caller if possible.",
+      "range": {
+        "startLine": 632,
+        "startChar": 29,
+        "endLine": 632,
+        "endChar": 71
+      },
+      "revId": "92ca0d391cf22b2cb63caa06d2c311bd129d220d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
