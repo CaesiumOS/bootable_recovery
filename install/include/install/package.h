@@ -41,6 +41,8 @@ class Package : public VerifierInterface {
 
   virtual ~Package() = default;
 
+  virtual std::string GetPath() const = 0;
+
   // Opens the package as a zip file and returns the ZipArchiveHandle.
   virtual ZipArchiveHandle GetZipArchiveHandle() = 0;
 

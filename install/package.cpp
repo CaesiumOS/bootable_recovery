@@ -46,6 +46,10 @@ class MemoryPackage : public Package {
     return package_size_;
   }
 
+  std::string GetPath() const override {
+    return path_;
+  }
+
   bool ReadFullyAtOffset(uint8_t* buffer, uint64_t byte_count, uint64_t offset) override;
 
   ZipArchiveHandle GetZipArchiveHandle() override;
@@ -84,6 +88,10 @@ class FilePackage : public Package {
 
   uint64_t GetPackageSize() const override {
     return package_size_;
+  }
+
+  std::string GetPath() const override {
+    return path_;
   }
 
   bool ReadFullyAtOffset(uint8_t* buffer, uint64_t byte_count, uint64_t offset) override;
