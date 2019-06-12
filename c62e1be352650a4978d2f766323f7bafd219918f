@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d9ec0f3_dfdb0656",
+        "filename": "install/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-12T05:06:07Z",
+      "side": 1,
+      "message": "nit: It seems this function only works with a FilePackage (L261). We could add some flag into Package, pass the Package instance into this function and do the check.",
+      "range": {
+        "startLine": 384,
+        "startChar": 18,
+        "endLine": 384,
+        "endChar": 39
+      },
+      "revId": "c62e1be352650a4978d2f766323f7bafd219918f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ff66f3_f374561d",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-12T05:06:07Z",
+      "side": 1,
+      "message": "nit: we can keep this line inside InstallPackage()?",
+      "range": {
+        "startLine": 741,
+        "startChar": 6,
+        "endLine": 741,
+        "endChar": 57
+      },
+      "revId": "c62e1be352650a4978d2f766323f7bafd219918f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
