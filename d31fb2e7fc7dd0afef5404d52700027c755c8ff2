@@ -52,6 +52,24 @@
       "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12471d93_66ee739c",
+        "filename": "install/install.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-06-12T19:23:22Z",
+      "side": 0,
+      "message": "https://android-review.googlesource.com/c/platform/bootable/recovery/+/981868",
+      "parentUuid": "30896b09_f5dffe86",
+      "revId": "d31fb2e7fc7dd0afef5404d52700027c755c8ff2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
