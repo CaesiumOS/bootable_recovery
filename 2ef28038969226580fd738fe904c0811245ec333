@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "506dd103_c2af9459",
+        "filename": "install/package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-13T18:39:57Z",
+      "side": 1,
+      "message": "This addresses the fsan, since fd_ is an unique_fd owned by Package.",
+      "range": {
+        "startLine": 272,
+        "startChar": 68,
+        "endLine": 272,
+        "endChar": 77
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
