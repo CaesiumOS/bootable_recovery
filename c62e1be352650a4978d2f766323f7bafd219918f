@@ -69,6 +69,30 @@
       "revId": "c62e1be352650a4978d2f766323f7bafd219918f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22dbdf7b_9803b1e7",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-13T17:59:47Z",
+      "side": 1,
+      "message": "Actually I meant to call package-\u003eGetPath() within InstallPackage.\n\n(Or have I missed something that prevents from calling that?)",
+      "parentUuid": "e2ae7a34_f4139719",
+      "range": {
+        "startLine": 741,
+        "startChar": 6,
+        "endLine": 741,
+        "endChar": 57
+      },
+      "revId": "c62e1be352650a4978d2f766323f7bafd219918f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
