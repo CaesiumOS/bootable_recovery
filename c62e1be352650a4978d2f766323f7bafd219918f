@@ -93,6 +93,30 @@
       "revId": "c62e1be352650a4978d2f766323f7bafd219918f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5b7bb4_cebd0ba3",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-13T18:34:51Z",
+      "side": 1,
+      "message": "I am afraid we lose the path if the package creation failed... The path may still have some value in the log file.",
+      "parentUuid": "22dbdf7b_9803b1e7",
+      "range": {
+        "startLine": 741,
+        "startChar": 6,
+        "endLine": 741,
+        "endChar": 57
+      },
+      "revId": "c62e1be352650a4978d2f766323f7bafd219918f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
