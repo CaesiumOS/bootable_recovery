@@ -346,7 +346,7 @@ void RecoveryUI::ProcessKey(int key_code, int updown) {
   bool long_press = false;
 
   {
-    std::lock_guard<std::mutex> lg(key_queue_mutex);
+    std::lock_guard<std::mutex> lg(key_pressed_mutex);
     key_pressed[key_code] = updown;
     if (updown) {
       ++key_down_count;
@@ -393,7 +393,7 @@ void RecoveryUI::TimeKey(int key_code, int count) {
   std::this_thread::sleep_for(750ms);  // 750 ms == "long"
   bool long_press = false;
   {
-    std::lock_guard<std::mutex> lg(key_queue_mutex);
+    std::lock_guard<std::mutex> lg(key_pressed_mutex);
     if (key_last_down == key_code && key_down_count == count) {
       long_press = key_long_press = true;
     }
@@ -416,7 +416,7 @@ void RecoveryUI::SetScreensaverState(ScreensaverState state) {
       if (android::base::WriteStringToFile(std::to_string(brightness_normal_value_),
                                            brightness_file_)) {
         screensaver_state_ = ScreensaverState::NORMAL;
-        LOG(INFO) << "Brightness: " << brightness_normal_value_ << " (" << brightness_normal_
+        LOG(ERROR) << "Brightness: " << brightness_normal_value_ << " (" << brightness_normal_
                   << "%)";
       } else {
         LOG(WARNING) << "Unable to set brightness to normal";
@@ -425,7 +425,7 @@ void RecoveryUI::SetScreensaverState(ScreensaverState state) {
     case ScreensaverState::DIMMED:
       if (android::base::WriteStringToFile(std::to_string(brightness_dimmed_value_),
                                            brightness_file_)) {
-        LOG(INFO) << "Brightness: " << brightness_dimmed_value_ << " (" << brightness_dimmed_
+        LOG(ERROR) << "Brightness: " << brightness_dimmed_value_ << " (" << brightness_dimmed_
                   << "%)";
         screensaver_state_ = ScreensaverState::DIMMED;
       } else {
@@ -434,7 +434,7 @@ void RecoveryUI::SetScreensaverState(ScreensaverState state) {
       break;
     case ScreensaverState::OFF:
       if (android::base::WriteStringToFile("0", brightness_file_)) {
-        LOG(INFO) << "Brightness: 0 (off)";
+        LOG(ERROR) << "Brightness: 0 (off)";
         screensaver_state_ = ScreensaverState::OFF;
       } else {
         LOG(WARNING) << "Unable to set brightness to off";
@@ -518,13 +518,13 @@ bool RecoveryUI::IsUsbConnected() {
 }
 
 bool RecoveryUI::IsKeyPressed(int key) {
-  std::lock_guard<std::mutex> lg(key_queue_mutex);
+  std::lock_guard<std::mutex> lg(key_pressed_mutex);
   int pressed = key_pressed[key];
   return pressed;
 }
 
 bool RecoveryUI::IsLongPress() {
-  std::lock_guard<std::mutex> lg(key_queue_mutex);
+  std::lock_guard<std::mutex> lg(key_pressed_mutex);
   bool result = key_long_press;
   return result;
 }
@@ -548,7 +548,7 @@ void RecoveryUI::FlushKeys() {
 
 RecoveryUI::KeyAction RecoveryUI::CheckKey(int key, bool is_long_press) {
   {
-    std::lock_guard<std::mutex> lg(key_queue_mutex);
+    std::lock_guard<std::mutex> lg(key_pressed_mutex);
     key_long_press = false;
   }
 
@@ -592,6 +592,6 @@ RecoveryUI::KeyAction RecoveryUI::CheckKey(int key, bool is_long_press) {
 void RecoveryUI::KeyLongPress(int) {}
 
 void RecoveryUI::SetEnableReboot(bool enabled) {
-  std::lock_guard<std::mutex> lg(key_queue_mutex);
+  std::lock_guard<std::mutex> lg(key_pressed_mutex);
   enable_reboot = enabled;
 }
