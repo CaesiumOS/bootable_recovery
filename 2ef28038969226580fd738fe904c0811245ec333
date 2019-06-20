@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "4af309d8_267fb45f",
+        "filename": "install/fuse_sdcard_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-20T18:50:14Z",
+      "side": 1,
+      "message": "It looks subtle to figure out this function actually allows \"@block.map\". At least we should document that behavior in header file. I wonder if it\u0027s possible to have that explicitly handled by caller, then this function takes a Package instance.",
+      "range": {
+        "startLine": 147,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c35214_2a236504",
+        "filename": "install/fuse_sdcard_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-20T18:50:14Z",
+      "side": 1,
+      "message": "nit: we should drop this parameter",
+      "range": {
+        "startLine": 205,
+        "startChar": 46,
+        "endLine": 205,
+        "endChar": 60
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf71170_0b34ed08",
+        "filename": "install/include/install/fuse_sdcard_install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-20T18:50:14Z",
+      "side": 1,
+      "message": "Having this function in \"fuse_sdcard_install.h\" looks confusing",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "506dd103_c2af9459",
         "filename": "install/package.cpp",
         "patchSetId": 7
@@ -22,6 +91,30 @@
       "revId": "2ef28038969226580fd738fe904c0811245ec333",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea17535_b4e8c589",
+        "filename": "install/package.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-20T18:50:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "506dd103_c2af9459",
+      "range": {
+        "startLine": 272,
+        "startChar": 68,
+        "endLine": 272,
+        "endChar": 77
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
