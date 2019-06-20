@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27e0c2bc_ebb48fbc",
+        "filename": "install/fuse_sdcard_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-20T21:23:05Z",
+      "side": 1,
+      "message": "Add the comment. We memmap the block.map when creating the package instance; but in this case, we want to defer the memmap to the fuse data provider. So a path should be better than passing a fuse data provider in the parameter here...",
+      "parentUuid": "4af309d8_267fb45f",
+      "range": {
+        "startLine": 147,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5c35214_2a236504",
         "filename": "install/fuse_sdcard_install.cpp",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "58f3e10e_14ced132",
+        "filename": "install/fuse_sdcard_install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-20T21:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c35214_2a236504",
+      "range": {
+        "startLine": 205,
+        "startChar": 46,
+        "endLine": 205,
+        "endChar": 60
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edf71170_0b34ed08",
         "filename": "install/include/install/fuse_sdcard_install.h",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-20T18:50:14Z",
       "side": 1,
       "message": "Having this function in \"fuse_sdcard_install.h\" looks confusing",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "2ef28038969226580fd738fe904c0811245ec333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd20d14e_686118ee",
+        "filename": "install/include/install/fuse_sdcard_install.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-06-20T21:23:05Z",
+      "side": 1,
+      "message": "drop the sdcard in the name",
+      "parentUuid": "edf71170_0b34ed08",
       "range": {
         "startLine": 25,
         "startChar": 14,
