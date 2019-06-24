@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe04975d_4ded124f",
+        "filename": "updater/simulator_runtime.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-24T17:12:55Z",
+      "side": 1,
+      "message": "nit: don\u0027t need `it`",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "6cdf761004795913e91d28574a9218feb33d7541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
