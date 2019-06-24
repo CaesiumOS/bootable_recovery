@@ -65,6 +65,11 @@ class StubRecoveryUI : public RecoveryUI {
                   const std::vector<std::string>& /* items */, size_t initial_selection,
                   bool /* menu_only */,
                   const std::function<int(int, bool)>& /* key_handler */) override {
+    size_t key;
+    do {
+      key = WaitKey();
+    } while (key != static_cast<size_t>(KeyError::INTERRUPTED));
+    initial_selection = key;
     return initial_selection;
   }
 
