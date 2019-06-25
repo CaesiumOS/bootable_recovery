@@ -132,7 +132,8 @@ static bool StartInstallPackageFuse(std::string_view path) {
       is_block_map ? FuseBlockDataProvider::CreateFromBlockMap(std::string(path), FUSE_BLOCK_SIZE)
                    : FuseFileDataProvider::CreateFromFile(std::string(path), FUSE_BLOCK_SIZE);
 
-  if (!file_data_reader->Valid()) {
+  if (!file_data_reader || !file_data_reader->Valid()) {
+    LOG(ERROR) << "Invalid file data reader";
     return false;
   }
 
