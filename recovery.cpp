@@ -737,10 +737,17 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
       } else {
         ensure_path_mounted(update_package);
       }
-      // TODO(xunchang) install package from fuse for large packages on ILP32 builds.
       auto package = Package::CreateMemoryPackage(
           update_package, std::bind(&RecoveryUI::SetProgress, ui, std::placeholders::_1));
-      status = InstallPackage(package.get(), update_package, should_wipe_cache, retry_count, ui);
+      if (package) {
+        status = InstallPackage(package.get(), update_package, should_wipe_cache, retry_count, ui);
+      } else if (sizeof(size_t) == 4) {
+        LOG(INFO) << "Installing package " << update_package << " from fuse for ILP32 builds.";
+        status = InstallWithFuseFromPath(update_package, ui);
+      } else {
+        LOG(ERROR) << "Failed to create memory package from " << update_package;
+        status = INSTALL_ERROR;
+      }
       if (status != INSTALL_SUCCESS) {
         ui->Print("Installation aborted.\n");
 
