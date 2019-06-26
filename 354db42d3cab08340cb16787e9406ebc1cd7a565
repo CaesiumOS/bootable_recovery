@@ -46,6 +46,30 @@
       "revId": "354db42d3cab08340cb16787e9406ebc1cd7a565",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426e10e4_8f2f3f70",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-06-26T18:09:36Z",
+      "side": 1,
+      "message": "i almost suggested __LP64__ too, but thought -- given that we don\u0027t seriously use/test 32-bit any more -- there\u0027s some advantage to this in terms of avoiding bit-rot for the code inside the if/#if.\n\nthinking about it more, i wonder if we should add a way to _choose_ this on the command-line, so we can test the FUSE fallback even on 64-bit devices?",
+      "parentUuid": "8a16c7f1_eec596b4",
+      "range": {
+        "startLine": 744,
+        "startChar": 17,
+        "endLine": 744,
+        "endChar": 36
+      },
+      "revId": "354db42d3cab08340cb16787e9406ebc1cd7a565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
