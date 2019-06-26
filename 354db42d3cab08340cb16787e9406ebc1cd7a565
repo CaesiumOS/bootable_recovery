@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20284cbd_c12db76e",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-26T18:00:42Z",
+      "side": 1,
+      "message": "probably better based on __LP64__ (e.g. should_check \u003d false if defined __LP64__). +enh in case there\u0027s a more idiomatic way\n\nAlso can you clarify/document the expected fallback use case? My understanding is mmap \u003e\u003d 2GiB file will fail due to the comparison against PTRDIFF_MAX. Will it ever help on LP64, such as mmap returning ENOMEM?",
+      "range": {
+        "startLine": 744,
+        "startChar": 17,
+        "endLine": 744,
+        "endChar": 36
+      },
+      "revId": "354db42d3cab08340cb16787e9406ebc1cd7a565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
