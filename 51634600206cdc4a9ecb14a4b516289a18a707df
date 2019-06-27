@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d89b00_0c0a5056",
+        "filename": "recovery_ui/include/recovery_ui/stub_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-27T19:26:26Z",
+      "side": 1,
+      "message": "WaitKey returns key code, which has different semantic from a menu entry. Returning an out-of-bound item index may crash the caller.",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "51634600206cdc4a9ecb14a4b516289a18a707df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
