@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cc155c2_0a288414",
+        "filename": "tests/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-06-29T06:22:26Z",
+      "side": 1,
+      "message": "It seems this meant to be libimgpatch, as libimgdiff does build on macOS.\n\nThen I started wondering why libimgpatch was no longer needed here (removed by https://android-review.googlesource.com/c/platform/bootable/recovery/+/987769/4/tests/Android.bp). Turns out libimgpatch builds a subset of the sources of libapplypatch, so recovery_host_test depending on libapplypatch alone is sufficient to cover all the symbols from imgpatch.cpp.\n\nSo it seems we can additionally delete libimgpatch (I don\u0027t see other user from cs/, and there shouldn\u0027t be any), and fix the comment to reference libapplypatch instead.",
+      "range": {
+        "startLine": 183,
+        "startChar": 15,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "42d7779caf217660113c308d845cd9e11c191dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
