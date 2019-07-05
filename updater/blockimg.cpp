@@ -1692,7 +1692,7 @@ static Value* PerformBlockImageUpdate(const char* name, State* state,
     LOG(ERROR) << name << "(): no file \"" << patch_data_fn->data << "\" in package";
     return StringValue("");
   }
-  params.patch_start = updater->GetMappedPackageAddress() + patch_entry.offset;
+  params.patch_start = updater->GetMappedPackage()->addr + patch_entry.offset;
 
   std::string_view new_data(new_data_fn->data);
   ZipEntry new_entry;

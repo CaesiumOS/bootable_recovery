@@ -21,10 +21,11 @@
 #include <string>
 #include <string_view>
 
+#include "edify/updater_runtime_interface.h"
+#include "otautil/sysutil.h"
+
 struct ZipArchive;
 typedef ZipArchive* ZipArchiveHandle;
-
-class UpdaterRuntimeInterface;
 
 class UpdaterInterface {
  public:
@@ -43,5 +44,5 @@ class UpdaterInterface {
   virtual UpdaterRuntimeInterface* GetRuntime() const = 0;
   virtual ZipArchiveHandle GetPackageHandle() const = 0;
   virtual std::string GetResult() const = 0;
-  virtual uint8_t* GetMappedPackageAddress() const = 0;
+  virtual const MemMapping* GetMappedPackage() const = 0;
 };

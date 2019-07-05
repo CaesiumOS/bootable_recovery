@@ -62,9 +62,8 @@ class Updater : public UpdaterInterface {
   std::string GetResult() const override {
     return result_;
   }
-
-  uint8_t* GetMappedPackageAddress() const override {
-    return mapped_package_.addr;
+  const MemMapping* GetMappedPackage() const override {
+    return &mapped_package_;
   }
 
  private:
