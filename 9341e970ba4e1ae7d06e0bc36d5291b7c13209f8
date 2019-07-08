@@ -70,6 +70,30 @@
       "revId": "9341e970ba4e1ae7d06e0bc36d5291b7c13209f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54a52bf6_a703dd85",
+        "filename": "edify/include/edify/updater_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2019-07-08T17:35:13Z",
+      "side": 0,
+      "message": "(Actually, not sure that is true-- it was probably Updater that had that problem)",
+      "parentUuid": "7b58b00e_bbe845ec",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "9341e970ba4e1ae7d06e0bc36d5291b7c13209f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
