@@ -22,6 +22,30 @@
       "revId": "04e174b8cfe5923a332af5bd5e6e8cc860426c2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445c4981_52002354",
+        "filename": "edify/include/edify/updater_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2019-07-08T17:24:53Z",
+      "side": 1,
+      "message": "Sure! Done.\n\nI had thought using MemMapping to encapsulate was a good thing, but can see the other side if it hasn\u0027t been exposed to anything else.",
+      "parentUuid": "9a5950ec_0ff8a19d",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "04e174b8cfe5923a332af5bd5e6e8cc860426c2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
