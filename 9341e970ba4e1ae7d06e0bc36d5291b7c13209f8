@@ -22,6 +22,30 @@
       "revId": "9341e970ba4e1ae7d06e0bc36d5291b7c13209f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9e6925_213cd467",
+        "filename": "edify/include/edify/updater_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2019-07-08T17:30:23Z",
+      "side": 0,
+      "message": "Yes, mistake. Done",
+      "parentUuid": "411d3732_a6ae6e69",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "9341e970ba4e1ae7d06e0bc36d5291b7c13209f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
