@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5950ec_0ff8a19d",
+        "filename": "edify/include/edify/updater_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-08T17:05:12Z",
+      "side": 1,
+      "message": "Instead of exposing implementation details of MemMapping, can you just add another method GetPackageLength()?",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "04e174b8cfe5923a332af5bd5e6e8cc860426c2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
