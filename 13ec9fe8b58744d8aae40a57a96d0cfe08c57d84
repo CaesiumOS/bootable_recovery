@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fba26c6f_b55daef6",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-08T22:49:46Z",
+      "side": 1,
+      "message": "nit: inconsistent with the function name Install\"With\"FuseFromPath",
+      "range": {
+        "startLine": 747,
+        "startChar": 18,
+        "endLine": 747,
+        "endChar": 22
+      },
+      "revId": "13ec9fe8b58744d8aae40a57a96d0cfe08c57d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68574ea8_ecf9e6b8",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-08T22:49:46Z",
+      "side": 1,
+      "message": "nit: The majority of the code in bootable/recovery doesn\u0027t use trailing punctuation when logging",
+      "range": {
+        "startLine": 748,
+        "startChar": 75,
+        "endLine": 748,
+        "endChar": 76
+      },
+      "revId": "13ec9fe8b58744d8aae40a57a96d0cfe08c57d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1269d569_754a97cb",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-08T22:49:46Z",
+      "side": 1,
+      "message": ";",
+      "range": {
+        "startLine": 758,
+        "startChar": 25,
+        "endLine": 758,
+        "endChar": 26
+      },
+      "revId": "13ec9fe8b58744d8aae40a57a96d0cfe08c57d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d769fc4_c89c4fe5",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-08T22:49:46Z",
+      "side": 1,
+      "message": "nit: It still deserves a comment clarifying the fallback logic, e.g. by copying the one in commit message, and mention why not always installing with FUSE (performance concern? in case you\u0027ve done the test).",
+      "range": {
+        "startLine": 759,
+        "startChar": 8,
+        "endLine": 759,
+        "endChar": 61
+      },
+      "revId": "13ec9fe8b58744d8aae40a57a96d0cfe08c57d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
