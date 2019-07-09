@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0609d293_38fb436c",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-09T18:11:51Z",
+      "side": 1,
+      "message": "Unrelated to this CL: Seems this var has a similar use as key_queue (just a special key that doesn\u0027t get queued), but with a few unprotected accesses (e.g. L192).",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "03ddfbde36c82f87fc610348a891ffee3d1b518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a420df23_7fa13380",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-09T18:11:51Z",
+      "side": 1,
+      "message": "[blank line]\n// Key input queue\nstd::mutex key_queue_mutex;\nint key_queue[256];\n...\n[blank line]\n// Key press events\nstd::mutex key_press_mutex;\nchar key_pressed[..];\n...",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 58
+      },
+      "revId": "03ddfbde36c82f87fc610348a891ffee3d1b518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72590219_bf58465c",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-09T18:11:51Z",
+      "side": 1,
+      "message": "Seems missing the lock_guard",
+      "range": {
+        "startLine": 576,
+        "startChar": 26,
+        "endLine": 576,
+        "endChar": 39
+      },
+      "revId": "03ddfbde36c82f87fc610348a891ffee3d1b518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
