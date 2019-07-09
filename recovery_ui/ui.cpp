@@ -573,8 +573,11 @@ RecoveryUI::KeyAction RecoveryUI::CheckKey(int key, bool is_long_press) {
 
   // Press power seven times in a row to reboot.
   if (key == KEY_POWER) {
-    bool reboot_enabled = enable_reboot;
-
+    bool reboot_enabled;
+    {
+      std::lock_guard<std::mutex> lg(key_press_mutex);
+      reboot_enabled = enable_reboot;
+    }
     if (reboot_enabled) {
       ++consecutive_power_keys;
       if (consecutive_power_keys >= 7) {

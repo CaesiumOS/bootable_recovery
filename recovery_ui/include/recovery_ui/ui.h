@@ -184,11 +184,13 @@ class RecoveryUI {
 
   // Resets the key interrupt status.
   void ResetKeyInterruptStatus() {
+    std::lock_guard<std::mutex> lg(key_queue_mutex);
     key_interrupted_ = false;
   }
 
   // Returns the key interrupt status.
-  bool IsKeyInterrupted() const {
+  bool IsKeyInterrupted() {
+    std::lock_guard<std::mutex> lg(key_queue_mutex);
     return key_interrupted_;
   }
 
