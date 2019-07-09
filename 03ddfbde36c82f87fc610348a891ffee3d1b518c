@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e153d06_d18565ae",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-09T23:48:31Z",
+      "side": 1,
+      "message": "Addressed in the follow up.",
+      "parentUuid": "0609d293_38fb436c",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "03ddfbde36c82f87fc610348a891ffee3d1b518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a420df23_7fa13380",
         "filename": "recovery_ui/include/recovery_ui/ui.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "03ddfbde36c82f87fc610348a891ffee3d1b518c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a47dcc_4f5fac83",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-09T23:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a420df23_7fa13380",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 58
+      },
+      "revId": "03ddfbde36c82f87fc610348a891ffee3d1b518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
