@@ -22,6 +22,30 @@
       "revId": "71815e6ac0848c33ae5ac47f511036260ecea286",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a08a157_924c9c41",
+        "filename": "tests/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-10T19:28:39Z",
+      "side": 1,
+      "message": "It\u0027s indeed the host static library libimgdiff, as we are calling imgdiff() in the host test.",
+      "parentUuid": "fee3c38f_9503c7af",
+      "range": {
+        "startLine": 182,
+        "startChar": 15,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "71815e6ac0848c33ae5ac47f511036260ecea286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
