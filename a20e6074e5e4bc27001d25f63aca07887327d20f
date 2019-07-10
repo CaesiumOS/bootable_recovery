@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "93759143_ff58d608",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2019-07-10T17:38:43Z",
+      "side": 1,
+      "message": "locks are not required for aligned atomic size variable writes.",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2936cd8_7c9d69d6",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2019-07-10T17:38:43Z",
+      "side": 1,
+      "message": "locks are not required for aligned atomic size variable reads.",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 28
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50661af_2cc931b9",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2019-07-10T17:38:43Z",
+      "side": 1,
+      "message": "All variables are atomically written, no need to place a lock around read or write, what problem(s) did you experience?",
+      "range": {
+        "startLine": 579,
+        "startChar": 23,
+        "endLine": 579,
+        "endChar": 36
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c0602bc_93d0458d",
         "filename": "recovery_ui/ui.cpp",
         "patchSetId": 2
@@ -37,6 +106,30 @@
       "side": 1,
       "message": "Is it reproducible with build server builds? If so, might be a bug for salyzyn@",
       "parentUuid": "1c0602bc_93d0458d",
+      "range": {
+        "startLine": 584,
+        "startChar": 11,
+        "endLine": 584,
+        "endChar": 22
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4568e0_8f6bd51c",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2019-07-10T17:38:43Z",
+      "side": 1,
+      "message": "Sigh:\n\n    if (cmd_params.size() \u003e 3) {\n        command_invalid \u003d true;\n\nAlso below in \"reboot\" command handling there is:\n\n            // If there is an additional parameter, pass it along\n            if ((cmd_params.size() \u003d\u003d 3) \u0026\u0026 cmd_params[2].size()) {\n                reboot_target +\u003d \",\" + cmd_params[2];\n            }\n\nNeeds to handle cmd_params.size() of 4 to propagate all the options.\n\nI will create a CL to fix this. But we will have a transition issue (Q and earlier will fail) for releases?",
+      "parentUuid": "fb2fa12e_133447f2",
       "range": {
         "startLine": 584,
         "startChar": 11,
