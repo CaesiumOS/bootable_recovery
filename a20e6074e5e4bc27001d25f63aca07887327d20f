@@ -163,6 +163,30 @@
       "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3707f74b_e74d53db",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-10T17:51:28Z",
+      "side": 1,
+      "message": "Looks like \u0027reboot,userrequested,recovery,ui\u0027 is the only case to use a 4 segments reason. And https://android-review.googlesource.com/c/platform/bootable/recovery/+/969758 doesn\u0027t merge into Q branch, so the earlier releases should be fine?",
+      "parentUuid": "ea4568e0_8f6bd51c",
+      "range": {
+        "startLine": 584,
+        "startChar": 11,
+        "endLine": 584,
+        "endChar": 22
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
