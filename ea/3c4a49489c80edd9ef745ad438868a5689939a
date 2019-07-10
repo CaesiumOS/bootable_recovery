@@ -1,0 +1,8 @@
+Autosubmit+1: Justin Yun <justinyun@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 10 Jul 2019 04:39:51 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1009448
+Project: platform/bootable/recovery
+Branch: refs/heads/master
