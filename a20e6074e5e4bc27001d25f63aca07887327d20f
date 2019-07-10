@@ -22,6 +22,30 @@
       "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2fa12e_133447f2",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-10T16:57:04Z",
+      "side": 1,
+      "message": "Is it reproducible with build server builds? If so, might be a bug for salyzyn@",
+      "parentUuid": "1c0602bc_93d0458d",
+      "range": {
+        "startLine": 584,
+        "startChar": 11,
+        "endLine": 584,
+        "endChar": 22
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
