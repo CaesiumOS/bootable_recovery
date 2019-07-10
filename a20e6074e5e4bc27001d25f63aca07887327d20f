@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c0602bc_93d0458d",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-10T00:15:14Z",
+      "side": 1,
+      "message": "reboot here fails due to a separate issue:\n[   40.933167] init: Received sys.powerctl\u003d\u0027reboot,userrequested,recovery,ui\u0027 from pid: 451 (/system/bin/recovery)\n[   40.953429] init: powerctl: unrecognized command \u0027reboot,userrequested,recovery,ui\u0027",
+      "range": {
+        "startLine": 584,
+        "startChar": 11,
+        "endLine": 584,
+        "endChar": 22
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
