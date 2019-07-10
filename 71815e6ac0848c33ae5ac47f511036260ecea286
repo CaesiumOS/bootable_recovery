@@ -70,6 +70,30 @@
       "revId": "71815e6ac0848c33ae5ac47f511036260ecea286",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d77c9f0_a196d4f4",
+        "filename": "tests/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-10T19:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67b896db_50c71bd3",
+      "range": {
+        "startLine": 182,
+        "startChar": 15,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "71815e6ac0848c33ae5ac47f511036260ecea286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
