@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "391ceafd_7b9d9be6",
+        "filename": "recovery_ui/ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-10T17:49:06Z",
+      "side": 1,
+      "message": "I think the reader here may not see the same value that\u0027s written by another thread, even the write happens before?",
+      "parentUuid": "b50661af_2cc931b9",
+      "range": {
+        "startLine": 579,
+        "startChar": 23,
+        "endLine": 579,
+        "endChar": 36
+      },
+      "revId": "a20e6074e5e4bc27001d25f63aca07887327d20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c0602bc_93d0458d",
         "filename": "recovery_ui/ui.cpp",
         "patchSetId": 2
