@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da9dd722_c39daffa",
+        "filename": "updater/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-12T18:28:30Z",
+      "side": 1,
+      "message": "nit: not really a \"static exectuable\" per se",
+      "range": {
+        "startLine": 116,
+        "startChar": 25,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "2ebc780eeebe8a4947006f90021b995abe1cefdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
