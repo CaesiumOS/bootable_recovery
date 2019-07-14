@@ -1,0 +1,7 @@
+Code-Review+2: Tao Bao <tbao@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Tianjie Xu <xunchang@google.com>
+Submitted-at: Sun, 14 Jul 2019 22:49:57 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1010389
+Project: platform/bootable/recovery
+Branch: refs/heads/master
