@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a82bda89_40b96910",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "nit: move next to their definitions",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e5cdc19_8f51d4f5",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "Manage with std::unique_ptr (e.g. L155 as in PS5)",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65243f19_1b20ea03",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "Do you have a ref that when/why this may happen? Or is it an initialization issue or type mismatch (e.g. event_len)?",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 76
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b503009_38859e10",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "nit: TEMP_FAILURE_RETRY(...)",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af5c5ea_85acbe79",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "nit: prefer C++ cast",
+      "range": {
+        "startLine": 99,
+        "startChar": 13,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb66200_5b81b0c7",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "Factor out into a separate function and move L167-L181 over, e.g. ShouldAddInputDevice(int fd, bool allow_touch_inputs)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 0
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d9bc9ac_ba4e5378",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "inotify_init1(INOTIFY_CLOEXEC)",
+      "range": {
+        "startLine": 146,
+        "startChar": 38,
+        "endLine": 146,
+        "endChar": 52
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a59e56c_ef6ba199",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-15T22:20:03Z",
+      "side": 1,
+      "message": "This seems actually handling the unplugging path (partially against the claim in L129).\n\nHowever, I wonder if the work should be done elsewhere (in ev_wait or ev_dispatch). Because even with the EPOLL_CTL_DEL here, the FD - owned by the ev_fdinfo at L55 - remains open and effectively dead. It feels like the logic is something like\n\nint ev_wait() {\n  g_polled_events_count \u003d epoll_wait();\n  // Remove all the FDs with (g_polled_events[n].events \u0026 EPOLLHUP).\n  // Return the updated g_polled_events_count.\n}\n\nThis won\u0027t fully unregister the unplugged devices, but would at least release the associated FDs.",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 5
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
