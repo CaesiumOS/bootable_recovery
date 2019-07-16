@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cc830ab_eb6892d3",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "nit: inconsistent with L41 (space vs underscore)",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b0728f_7019a499",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "--oem_settings?",
+      "range": {
+        "startLine": 39,
+        "startChar": 38,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf51350_26ec0c1f",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "nit: \u003cstdlib.h\u003e",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0299b3af_36408813",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "These should be if + Usage",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec4f49c_0add3f57",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "nit: read",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076d8a56_2c42d6e1",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "PLOG",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 9
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592359bd_9b125515",
+        "filename": "updater/update_simulator_main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-16T19:07:08Z",
+      "side": 1,
+      "message": "\u003cunistd.h\u003e",
+      "range": {
+        "startLine": 136,
+        "startChar": 16,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "bc06af29b362239ed2d536c30d95bc51d2b9900f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
