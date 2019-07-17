@@ -21,6 +21,7 @@
 
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 // Forward declaration to avoid including "ui.h".
@@ -76,6 +77,22 @@ class Device {
     ui_.reset(ui);
   }
 
+  virtual std::string GetReason() const {
+    return reason_;
+  }
+
+  virtual void SetReason(const std::string_view reason) {
+    reason_ = reason;
+  }
+
+  virtual std::string GetStage() const {
+    return stage_;
+  }
+
+  virtual void SetStage(const std::string_view stage) {
+    stage_ = stage;
+  }
+
   // Called when recovery starts up (after the UI has been obtained and initialized and after the
   // arguments have been parsed, but before anything else).
   virtual void StartRecovery() {}
@@ -129,6 +146,10 @@ class Device {
  private:
   // The RecoveryUI object that should be used to display the user interface for this device.
   std::unique_ptr<RecoveryUI> ui_;
+  // The current stage, e.g. "1/2".
+  std::string stage_;
+  // The reason argument provided in "--reason=".
+  std::string reason_;
 };
 
 // Disable name mangling, as this function will be loaded via dlsym(3).
