@@ -48,7 +48,6 @@
 #include <selinux/label.h>
 #include <selinux/selinux.h>
 
-#include "common.h"
 #include "fastboot/fastboot.h"
 #include "install/wipe_data.h"
 #include "otautil/logging.h"
@@ -82,11 +81,13 @@ static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity s
   }
 }
 
+// Parses the command line argument from various sources; and reads the stage field from BCB.
 // command line args come from, in decreasing precedence:
 //   - the actual command line
 //   - the bootloader control block (one per line, after "recovery")
 //   - the contents of COMMAND_FILE (one per line)
-static std::vector<std::string> get_args(const int argc, char** const argv, bool has_cache) {
+static std::vector<std::string> get_args(const int argc, char** const argv, bool has_cache,
+                                         std::string* stage) {
   CHECK_GT(argc, 0);
 
   bootloader_message boot = {};
@@ -96,7 +97,9 @@ static std::vector<std::string> get_args(const int argc, char** const argv, bool
     // If fails, leave a zeroed bootloader_message.
     boot = {};
   }
-  stage = std::string(boot.stage);
+  if (stage) {
+    *stage = std::string(boot.stage);
+  }
 
   std::string boot_command;
   if (boot.command[0] != 0) {
@@ -334,7 +337,8 @@ int main(int argc, char** argv) {
   load_volume_table();
   bool has_cache = volume_for_mount_point(CACHE_ROOT) != nullptr;
 
-  std::vector<std::string> args = get_args(argc, argv, has_cache);
+  std::string stage;
+  std::vector<std::string> args = get_args(argc, argv, has_cache, &stage);
   auto args_to_parse = StringVectorToNullTerminatedArray(args);
 
   static constexpr struct option OPTIONS[] = {
@@ -415,6 +419,7 @@ int main(int argc, char** argv) {
       device->ResetUI(new StubRecoveryUI());
     }
   }
+  device->SetStage(stage);
   ui = device->GetUI();
 
   if (!has_cache) {
