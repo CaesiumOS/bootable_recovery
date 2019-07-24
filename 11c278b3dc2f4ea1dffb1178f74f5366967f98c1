@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31d0fd5e_b81662d0",
+        "filename": "otautil/include/otautil/logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-24T18:01:09Z",
+      "side": 1,
+      "message": "Done, recovery seems to be the only user for this function.",
+      "parentUuid": "78393dbf_fc9170c7",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 86
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47e77fa1_80592b3c",
         "filename": "otautil/roots.cpp",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4fe9075_581bc2c8",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-24T18:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e77fa1_80592b3c",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "465cfaff_4b573b37",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-24T18:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0675e45d_4bfc0a81",
+      "range": {
+        "startLine": 435,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 24
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
