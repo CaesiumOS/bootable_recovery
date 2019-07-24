@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8beaf791_facc8ef7",
+        "filename": "otautil/logging.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-24T18:15:33Z",
+      "side": 0,
+      "message": "nit: drop this parameter and fix the callers, since this function is internal to the file",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 56
+      },
+      "revId": "7965a95adc527dd6c2117833c96fb5382e6b9f11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
