@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78393dbf_fc9170c7",
+        "filename": "otautil/include/otautil/logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-24T05:19:07Z",
+      "side": 1,
+      "message": "Can we kill this?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 86
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e77fa1_80592b3c",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-24T05:19:07Z",
+      "side": 1,
+      "message": "nit: drop this",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94e2814_f17a0d7f",
+        "filename": "otautil/roots.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-24T05:19:07Z",
+      "side": 1,
+      "message": "CHECK(!fstab.empty()) then cache the result.",
+      "range": {
+        "startLine": 282,
+        "startChar": 9,
+        "endLine": 282,
+        "endChar": 55
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0675e45d_4bfc0a81",
+        "filename": "recovery_main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-07-24T05:19:07Z",
+      "side": 1,
+      "message": "nit: auto",
+      "range": {
+        "startLine": 435,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 24
+      },
+      "revId": "11c278b3dc2f4ea1dffb1178f74f5366967f98c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
