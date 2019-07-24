@@ -22,6 +22,30 @@
       "revId": "7965a95adc527dd6c2117833c96fb5382e6b9f11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51d767a_9696abe0",
+        "filename": "otautil/logging.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-24T18:36:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8beaf791_facc8ef7",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 56
+      },
+      "revId": "7965a95adc527dd6c2117833c96fb5382e6b9f11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
