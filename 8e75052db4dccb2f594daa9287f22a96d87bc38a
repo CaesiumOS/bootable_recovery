@@ -22,6 +22,30 @@
       "revId": "8e75052db4dccb2f594daa9287f22a96d87bc38a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7636b0f4_d7e28f2b",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-07-25T17:48:45Z",
+      "side": 1,
+      "message": "yeah, I was mostly worrying about the conflicts in partner branches as it\u0027s in base class.",
+      "parentUuid": "2f20a409_7a946982",
+      "range": {
+        "startLine": 686,
+        "startChar": 9,
+        "endLine": 686,
+        "endChar": 24
+      },
+      "revId": "8e75052db4dccb2f594daa9287f22a96d87bc38a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
