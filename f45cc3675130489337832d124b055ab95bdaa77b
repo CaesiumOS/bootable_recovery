@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "08c517dd_f7e08075",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1286212
+      },
+      "writtenOn": "2019-07-31T08:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf3b980_df753b86",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 76
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b503009_38859e10",
         "filename": "minui/events.cpp",
         "patchSetId": 5
