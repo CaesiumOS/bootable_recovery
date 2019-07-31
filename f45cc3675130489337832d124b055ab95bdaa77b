@@ -183,6 +183,30 @@
       "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d7ddf0_e70e852e",
+        "filename": "minui/events.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1286212
+      },
+      "writtenOn": "2019-07-31T08:16:47Z",
+      "side": 1,
+      "message": "In order to make code simple, and assume the user will not plug in and plug out many times in recovery mode, so currently only watch the new created file, do not watch the deleted files, and release the watch in here.",
+      "parentUuid": "9a59e56c_ef6ba199",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 5
+      },
+      "revId": "f45cc3675130489337832d124b055ab95bdaa77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
