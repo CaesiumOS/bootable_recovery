@@ -18,6 +18,7 @@
 
 #include <stdio.h>
 
+#include <filesystem>
 #include <set>
 #include <vector>
 
@@ -27,7 +28,7 @@
 
 #include "updater/target_files.h"
 
-bool BuildInfo::ParseTargetFile(const std::string_view target_file_path, bool extracted_input) {
+bool BuildInfo::ParseInputFile(const std::string_view target_file_path, bool extracted_input) {
   TargetFile target_file(std::string(target_file_path), extracted_input);
   if (!target_file.Open()) {
     return false;
@@ -136,4 +137,67 @@ std::string BuildInfo::FindBlockDeviceName(const std::string_view name) const {
   }
 
   return entry->second.mounted_file_path;
+}
+
+bool StubBuildInfo::ParseInputFile(const std::string_view image_directory_path,
+                                   bool /*extracted_input*/) {
+  constexpr auto IMAGE_SUFFIX = ".img";
+  const std::set<std::string> PARTITIONS = { "system", "vendor", "product" };
+
+  for (const auto& entry : std::filesystem::directory_iterator(image_directory_path)) {
+    std::string filename = entry.path().filename().string();
+    if (!android::base::EndsWith(filename, IMAGE_SUFFIX)) {
+      continue;
+    }
+
+    std::string partition_name = filename.substr(0, filename.size() - strlen(IMAGE_SUFFIX));
+    if (PARTITIONS.find(partition_name) != PARTITIONS.end()) {
+      std::string mapped_path = work_dir_ + "/" + filename;
+
+      android::base::unique_fd input_fd(open(entry.path().string().c_str(), O_RDONLY));
+      if (input_fd == -1) {
+        PLOG(ERROR) << "Failed to open " << filename;
+        return false;
+      }
+      android::base::unique_fd output_fd(
+          open(mapped_path.c_str(), O_CREAT | O_TRUNC | O_WRONLY, 0660));
+      if (output_fd == -1) {
+        PLOG(ERROR) << "Failed to open " << mapped_path;
+        return false;
+      }
+
+      if (!SimgToImg(input_fd, output_fd)) {
+        LOG(ERROR) << "Failed to convert " << filename << " treating as raw image.";
+        std::filesystem::copy(entry.path().string(), mapped_path,
+                              std::filesystem::copy_options::overwrite_existing);
+      }
+
+      LOG(INFO) << "Mapping: " << partition_name << " to " << mapped_path;
+      blockdev_map_.emplace(partition_name,
+                            FakeBlockDevice(partition_name, "/" + partition_name, mapped_path));
+    }
+  }
+
+  return true;
+}
+
+std::string StubBuildInfo::FindBlockDeviceName(const std::string_view name) const {
+  auto block_device = std::filesystem::path(name);
+  auto entry = blockdev_map_.find(block_device.filename().string());
+  if (entry == blockdev_map_.end()) {
+    LOG(WARNING) << "Failed to find path to block device " << name;
+    return "";
+  }
+
+  return entry->second.mounted_file_path;
+}
+
+bool StubBuildInfo::SetAdditionalProperties(const std::string_view property_file) {
+  std::string property_content;
+  if (!android::base::ReadFileToString(std::string(property_file), &property_content)) {
+    PLOG(ERROR) << "Failed to read " << property_file;
+    return false;
+  }
+
+  return ParsePropertyFile(property_content, &build_props_);
 }

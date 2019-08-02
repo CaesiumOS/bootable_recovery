@@ -141,18 +141,28 @@ int main(int argc, char** argv) {
     work_dir = source_temp_dir.path;
   }
 
-  BuildInfo source_build_info(work_dir, keep_images);
-  if (!source_build_info.ParseTargetFile(source_target_file, false)) {
-    LOG(ERROR) << "Failed to parse the target file " << source_target_file;
-    return EXIT_FAILURE;
+  std::unique_ptr<BuildInfo> source_build_info;
+  if (!source_target_file.empty() and false) {
+    source_build_info = std::make_unique<BuildInfo>(work_dir, keep_images);
+    if (!source_build_info->ParseInputFile(source_target_file, false)) {
+      LOG(ERROR) << "Failed to parse the target file " << source_target_file;
+      return EXIT_FAILURE;
+    }
+  } else {
+    source_build_info = std::make_unique<StubBuildInfo>(work_dir, keep_images);
+    if (!source_build_info->ParseInputFile(source_target_file, false)) {
+      LOG(ERROR) << "Failed to parse the input file " << source_target_file;
+      return EXIT_FAILURE;
+    }
   }
 
   if (!oem_settings.empty()) {
     CHECK_EQ(0, access(oem_settings.c_str(), R_OK));
-    source_build_info.SetOemSettings(oem_settings);
+    source_build_info->SetOemSettings(oem_settings);
+    source_build_info->SetAdditionalProperties(oem_settings);
   }
 
-  Updater updater(std::make_unique<SimulatorRuntime>(&source_build_info));
+  Updater updater(std::make_unique<SimulatorRuntime>(source_build_info.get()));
   if (!updater.Init(cmd_pipe.release(), package_name, false)) {
     return EXIT_FAILURE;
   }
