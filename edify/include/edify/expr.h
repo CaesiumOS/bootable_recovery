@@ -19,6 +19,7 @@
 
 #include <unistd.h>
 
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -68,8 +69,8 @@ struct Value {
 
 struct Expr;
 
-using Function = Value* (*)(const char* name, State* state,
-                            const std::vector<std::unique_ptr<Expr>>& argv);
+using Function = std::function<Value*(const char* name, State* state,
+                                      const std::vector<std::unique_ptr<Expr>>& argv)>;
 
 struct Expr {
   Function fn;

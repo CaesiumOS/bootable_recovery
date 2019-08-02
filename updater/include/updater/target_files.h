@@ -24,6 +24,11 @@
 #include <android-base/file.h>
 #include <ziparchive/zip_archive.h>
 
+bool SimgToImg(int input_fd, int output_fd);
+
+bool ParsePropertyFile(const std::string_view prop_content,
+                       std::map<std::string, std::string, std::less<>>* props_map);
+
 // This class represents the mount information for each line in a fstab file.
 class FstabInfo {
  public:

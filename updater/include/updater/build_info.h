@@ -45,12 +45,17 @@ class BuildInfo {
  public:
   BuildInfo(const std::string_view work_dir, bool keep_images)
       : work_dir_(work_dir), keep_images_(keep_images) {}
+
+  virtual ~BuildInfo() = default;
+
   // Returns the value of the build properties.
   std::string GetProperty(const std::string_view key, const std::string_view default_value) const;
   // Returns the path to the mock block device.
-  std::string FindBlockDeviceName(const std::string_view name) const;
+  virtual std::string FindBlockDeviceName(const std::string_view name) const;
   // Parses the given target-file, initializes the build properties and extracts the images.
-  bool ParseTargetFile(const std::string_view target_file_path, bool extracted_input);
+  virtual bool ParseInputFile(const std::string_view target_file_path, bool extracted_input);
+  // Parses the input property file and set additional properties.
+  bool SetAdditionalProperties(const std::string_view property_file);
 
   std::string GetOemSettings() const {
     return oem_settings_;
@@ -59,7 +64,7 @@ class BuildInfo {
     oem_settings_ = oem_settings;
   }
 
- private:
+ protected:
   // A map to store the system properties during simulation.
   std::map<std::string, std::string, std::less<>> build_props_;
   // A file that contains the oem properties.
@@ -71,4 +76,15 @@ class BuildInfo {
   std::list<TemporaryFile> temp_files_;
   std::string work_dir_;  // A temporary directory to store the extracted image files
   bool keep_images_;
+};
+
+class StubBuildInfo : public BuildInfo {
+ public:
+  StubBuildInfo(const std::string_view work_dir, bool keep_images)
+      : BuildInfo(work_dir, keep_images) {}
+
+  virtual ~StubBuildInfo() = default;
+
+  bool ParseInputFile(const std::string_view image_directory_path, bool extracted_input) override;
+  std::string FindBlockDeviceName(const std::string_view name) const override;
 };

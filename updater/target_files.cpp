@@ -26,7 +26,7 @@
 #include <android-base/strings.h>
 #include <sparse/sparse.h>
 
-static bool SimgToImg(int input_fd, int output_fd) {
+bool SimgToImg(int input_fd, int output_fd) {
   if (lseek64(input_fd, 0, SEEK_SET) == -1) {
     PLOG(ERROR) << "Failed to lseek64 on the input sparse image";
     return false;
@@ -52,8 +52,8 @@ static bool SimgToImg(int input_fd, int output_fd) {
   return true;
 }
 
-static bool ParsePropertyFile(const std::string_view prop_content,
-                              std::map<std::string, std::string, std::less<>>* props_map) {
+bool ParsePropertyFile(const std::string_view prop_content,
+                       std::map<std::string, std::string, std::less<>>* props_map) {
   LOG(INFO) << "Start parsing build property\n";
   std::vector<std::string> lines = android::base::Split(std::string(prop_content), "\n");
   for (const auto& line : lines) {
