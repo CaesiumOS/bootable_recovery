@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33b06528_a3b0c35c",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-07T06:04:47Z",
+      "side": 1,
+      "message": "#include \u003coptional\u003e",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "1feecb490b8eb1df3510bf44a32d7782aebaaa3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
