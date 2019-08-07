@@ -22,6 +22,30 @@
       "revId": "1feecb490b8eb1df3510bf44a32d7782aebaaa3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc280f3_73de3560",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1349653
+      },
+      "writtenOn": "2019-08-07T21:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b06528_a3b0c35c",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "1feecb490b8eb1df3510bf44a32d7782aebaaa3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
