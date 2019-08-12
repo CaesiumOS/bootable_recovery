@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17948283_a638e0fa",
+        "filename": "minui/events.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-12T23:37:07Z",
+      "side": 1,
+      "message": "nit: Add a constant for all the occurrence of this dir.",
+      "range": {
+        "startLine": 95,
+        "startChar": 56,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "d6aa1ce3b547655d95c5944864a8a86e47040001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59846b45_05232eea",
+        "filename": "minui/events.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-12T23:37:07Z",
+      "side": 1,
+      "message": "nit: I get the intention of avoiding taking down everything due to ENOMEM, since this code is not on critical path. However, it seems less helpful in practice, because a) we\u0027re not allocating something substantially large; b) if it did hit ENOMEM here, likely it\u0027s already in a close-to-death state -- any other ctor (e.g. std::string) would likely crash the program in a similar way.\n\nSo I\u0027d prefer allocating the buffer with std::vector\u003cuint8_t\u003e, and drop all the free\u0027s.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "d6aa1ce3b547655d95c5944864a8a86e47040001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9f8fef_0509912d",
+        "filename": "minui/events.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-12T23:37:07Z",
+      "side": 1,
+      "message": "nit: prefer C++ style cast (static_cast)",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "d6aa1ce3b547655d95c5944864a8a86e47040001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
