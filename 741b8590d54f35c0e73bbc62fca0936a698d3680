@@ -22,6 +22,30 @@
       "revId": "741b8590d54f35c0e73bbc62fca0936a698d3680",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02099fcc_660b0d72",
+        "filename": "recovery_ui/include/recovery_ui/device.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-08-15T00:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b4b6b8_62963974",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "741b8590d54f35c0e73bbc62fca0936a698d3680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
