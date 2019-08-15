@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73ec4a3f_da86a76a",
+        "filename": "recovery_ui/device.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-15T15:40:39Z",
+      "side": 1,
+      "message": "nit: std::make_optional(boot_state_-\u003ereason())",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 72
+      },
+      "revId": "0e8102766d74074a1c63b07f205ad3cb07a28be7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06dd4181_c7851a98",
+        "filename": "recovery_ui/include/recovery_ui/device.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-15T15:40:39Z",
+      "side": 1,
+      "message": "may return std::nullopt until StartRecovery() is called.",
+      "range": {
+        "startLine": 133,
+        "startChar": 38,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "0e8102766d74074a1c63b07f205ad3cb07a28be7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
