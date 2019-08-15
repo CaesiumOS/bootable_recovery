@@ -46,6 +46,30 @@
       "revId": "6507c687e7ace84b80e0b9dd16c071267c8b67c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556df057_528788f1",
+        "filename": "minui/events.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1249218
+      },
+      "writtenOn": "2019-08-15T00:59:38Z",
+      "side": 1,
+      "message": "Thanks Tao.",
+      "parentUuid": "52bce1b4_786fe30f",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "6507c687e7ace84b80e0b9dd16c071267c8b67c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
