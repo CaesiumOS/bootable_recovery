@@ -14,12 +14,55 @@
 // limitations under the License.
 //
 
+cc_library_static {
+    name: "libbootctl_default",
+    vendor_available: true,
+    recovery_available: true,
+
+    srcs: [
+        "bootctl_default.cpp",
+    ],
+
+    cflags: [
+        "-D_FILE_OFFSET_BITS=64",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "libbootloader_message",
+        "liblog",
+    ],
+
+    header_libs: [
+        "libhardware_headers",
+    ],
+
+    target: {
+        vendor: {
+            static_libs: [
+                "libbootloader_message_vendor",
+            ],
+            exclude_shared_libs: [
+                "libbootloader_message",
+            ],
+        },
+    },
+    export_include_dirs: [
+        "include",
+    ],
+}
+
 cc_library_shared {
     name: "bootctrl.default",
     recovery_available: true,
     relative_install_path: "hw",
 
-    srcs: ["boot_control.cpp"],
+    srcs: [
+        "boot_control.cpp",
+    ],
 
     cflags: [
         "-D_FILE_OFFSET_BITS=64",
@@ -34,4 +77,8 @@ cc_library_shared {
         "libfs_mgr",
         "liblog",
     ],
+
+    whole_static_libs: [
+        "libbootctl_default",
+    ]
 }
