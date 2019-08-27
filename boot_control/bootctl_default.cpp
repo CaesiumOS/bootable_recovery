@@ -341,3 +341,12 @@ const char* BootControl_getSuffix(boot_control_module_t* module, unsigned int sl
   }
   return kSlotSuffixes[slot];
 }
+
+boot_control_module_t* BootControl_New() {
+  boot_control_private_t* const bootctrl_module = new boot_control_private_t();
+  return reinterpret_cast<boot_control_module_t*>(bootctrl_module);
+}
+void BootControl_Delete(struct boot_control_module* module) {
+  boot_control_private_t* const bootctrl_module = reinterpret_cast<boot_control_private_t*>(module);
+  delete bootctl_module;
+}

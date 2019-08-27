@@ -30,3 +30,6 @@ int BootControl_setSlotAsUnbootable(struct boot_control_module* module, unsigned
 int BootControl_isSlotBootable(struct boot_control_module* module, unsigned int slot);
 int BootControl_isSlotMarkedSuccessful(struct boot_control_module* module, unsigned int slot);
 const char* BootControl_getSuffix(boot_control_module_t* module, unsigned int slot);
+
+boot_control_module_t* BootControl_New();
+void BootControl_Delete(boot_control_module_t*);
