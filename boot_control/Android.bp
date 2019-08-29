@@ -16,6 +16,7 @@
 
 cc_defaults {
     name: "libboot_control_defaults",
+    vendor: true,
     recovery_available: true,
     relative_install_path: "hw",
 
@@ -28,9 +29,10 @@ cc_defaults {
 
     shared_libs: [
         "libbase",
-        "libbootloader_message",
-        "libfs_mgr",
         "liblog",
+    ],
+    static_libs: [
+        "libbootloader_message_vendor",
     ],
 }
 
@@ -48,12 +50,6 @@ cc_library_shared {
 
     srcs: ["legacy_boot_control.cpp"],
 
-    shared_libs: [
-        "libbase",
-        "libbootloader_message",
-        "libfs_mgr",
-        "liblog",
-    ],
     static_libs: [
         "libboot_control",
     ],
