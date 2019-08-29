@@ -22,6 +22,30 @@
       "revId": "59bd69d09269a772d9e06b41e3f3db1647f075bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b4883d_85f273de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-08-29T22:44:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure :) I\u0027m just trying to get it working in the HAL. If I make this vendor_available, do I need to make bootloader_message vendor_available too (instead of vendor-only)?",
+      "parentUuid": "b1d38b0a_51a253d6",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "59bd69d09269a772d9e06b41e3f3db1647f075bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
