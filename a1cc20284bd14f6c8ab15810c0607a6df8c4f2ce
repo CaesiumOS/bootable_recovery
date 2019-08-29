@@ -22,6 +22,30 @@
       "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c38e33_a8fc5a8e",
+        "filename": "boot_control/legacy_boot_control.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-08-29T22:42:39Z",
+      "side": 1,
+      "message": "Tao, what do you think? I was trying to keep the new library as unencumbered by the old code as possible, I don\u0027t mind either way.",
+      "parentUuid": "c3db9d84_c0e8741e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
