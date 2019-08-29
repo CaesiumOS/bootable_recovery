@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3db9d84_c0e8741e",
+        "filename": "boot_control/legacy_boot_control.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-08-29T22:40:22Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this class any more. You can have BootControl to extend from boot_control_module_t, then use static_cast\u003cBootControl*\u003e(module) below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
