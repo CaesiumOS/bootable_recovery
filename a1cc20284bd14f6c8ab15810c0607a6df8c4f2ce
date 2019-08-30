@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a978551_45a80426",
+        "filename": "boot_control/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-08-30T17:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9c0ba9_d429262e",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3db9d84_c0e8741e",
         "filename": "boot_control/legacy_boot_control.cpp",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Seems cleaner to move to BootControl",
       "parentUuid": "63c38e33_a8fc5a8e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d374951_221cb2ae",
+        "filename": "boot_control/legacy_boot_control.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-08-30T17:25:08Z",
+      "side": 1,
+      "message": "I gave this a try but I couldn\u0027t figure out how to get the initializer at the bottom of the file to work, it looks like it might require a new constructor. I think if we want to go this route, it might be cleaner to put everything in one .cpp file, then have BootControl\u0027s constructor initialize the legacy struct bits. Then it could serve as either a library or a legacy HAL. Let me know if that seems preferable.",
+      "parentUuid": "ebef94cd_9aa82667",
       "range": {
         "startLine": 26,
         "startChar": 0,
