@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8c9c0ba9_d429262e",
+        "filename": "boot_control/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-30T15:39:51Z",
+      "side": 1,
+      "message": "should already have these via libboot_control_defaults?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3db9d84_c0e8741e",
         "filename": "boot_control/legacy_boot_control.cpp",
         "patchSetId": 2
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Tao, what do you think? I was trying to keep the new library as unencumbered by the old code as possible, I don\u0027t mind either way.",
       "parentUuid": "c3db9d84_c0e8741e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "a1cc20284bd14f6c8ab15810c0607a6df8c4f2ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebef94cd_9aa82667",
+        "filename": "boot_control/legacy_boot_control.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-08-30T15:39:51Z",
+      "side": 1,
+      "message": "Seems cleaner to move to BootControl",
+      "parentUuid": "63c38e33_a8fc5a8e",
       "range": {
         "startLine": 26,
         "startChar": 0,
