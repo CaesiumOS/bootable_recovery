@@ -1,0 +1,8 @@
+Code-Review+2: Yifan Hong <elsk@google.com>
+Code-Review+1: Elliott Hughes <enh@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Steven Moreland <smoreland@google.com>
+Submitted-at: Fri, 06 Sep 2019 17:59:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1115571
+Project: platform/bootable/recovery
+Branch: refs/heads/master
