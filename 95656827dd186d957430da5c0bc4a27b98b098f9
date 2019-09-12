@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "555a515a_586438d5",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-09-12T20:16:43Z",
+      "side": 1,
+      "message": "since you can no longer build AOSP master for any Nexus device, should we remove this?\n\nare OEMs still allowed to _not_ use recovery-as-boot?",
+      "revId": "95656827dd186d957430da5c0bc4a27b98b098f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
