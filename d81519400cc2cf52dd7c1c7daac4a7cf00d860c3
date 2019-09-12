@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fcd330_4867274e",
+        "filename": "updater/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-12T17:51:02Z",
+      "side": 1,
+      "message": "Do we need\n\nLOCAL_INJECT_BSSL_HASH :\u003d true\n\nhere too? Or do we already have logic for host binaries to not get the FIPS version of libcrypto?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "d81519400cc2cf52dd7c1c7daac4a7cf00d860c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
