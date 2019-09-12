@@ -16,6 +16,24 @@
       "revId": "95656827dd186d957430da5c0bc4a27b98b098f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a72d878_e846710f",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-12T20:27:03Z",
+      "side": 1,
+      "message": "We do allow OEMs to keep building a separate recovery image, even for new devices. It should be still a common config for OEM devices using non-A/B OTA (technically they can even do so on A/B devices, just without clear benefits).",
+      "parentUuid": "555a515a_586438d5",
+      "revId": "95656827dd186d957430da5c0bc4a27b98b098f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
