@@ -4,10 +4,18 @@ The Recovery Image
 Quick turn-around testing
 -------------------------
 
+* Devices using recovery-as-boot (e.g. Pixels, which set BOARD\_USES\_RECOVERY\_AS\_BOOT)
+
+    m -j bootimage
+    # Pixel devices don't support booting into recovery mode with `fastboot boot`.
+    fastboot flash boot
+    # Manually choose `Recovery mode` from bootloader menu.
+
+* Devices with a separate recovery image (e.g. Nexus)
+
     mm -j && m ramdisk-nodeps && m recoveryimage-nodeps
 
-    # To boot into the new recovery image
-    # without flashing the recovery partition:
+    # To boot into the new recovery image without flashing the recovery partition:
     adb reboot bootloader
     fastboot boot $ANDROID_PRODUCT_OUT/recovery.img
 
