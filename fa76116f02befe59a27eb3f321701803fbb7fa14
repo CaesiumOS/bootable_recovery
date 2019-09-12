@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a2e78cd_53875472",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-12T20:12:33Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/bootable/recovery/+/1121023",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "fa76116f02befe59a27eb3f321701803fbb7fa14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
