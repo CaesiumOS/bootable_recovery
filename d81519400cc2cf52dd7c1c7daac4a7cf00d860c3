@@ -22,6 +22,30 @@
       "revId": "d81519400cc2cf52dd7c1c7daac4a7cf00d860c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8783a756_7aaa4c1b",
+        "filename": "updater/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-09-12T17:58:23Z",
+      "side": 1,
+      "message": "There is no FIPS in the host version of libcrypto.",
+      "parentUuid": "11fcd330_4867274e",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "d81519400cc2cf52dd7c1c7daac4a7cf00d860c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
