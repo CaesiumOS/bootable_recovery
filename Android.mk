@@ -72,6 +72,18 @@ ifeq ($(BOARD_CACHEIMAGE_PARTITION_SIZE),)
 LOCAL_REQUIRED_MODULES += recovery-refresh
 endif
 
+# When building for a non-A/B device that includes a recovery image, require
+# the applypatch module and the vendor_flash_recovery_rc module, which will
+# take care of checking and updating the recovery image upon boot. For an A/B
+# device or if we're not building the recovery image, skip these modules.
+ifneq ($(AB_OTA_UPDATER),true)
+ifneq ($(INSTALLED_RECOVERYIMAGE_TARGET),)
+LOCAL_REQUIRED_MODULES += \
+    applypatch \
+    vendor_flash_recovery
+endif
+endif
+
 include $(BUILD_PHONY_PACKAGE)
 
 include \
