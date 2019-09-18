@@ -1,0 +1,3 @@
+service vendor_flash_recovery /system/vendor/bin/install-recovery.sh
+    class main
+    oneshot
