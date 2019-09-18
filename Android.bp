@@ -189,3 +189,11 @@ filegroup {
         "res-*/images/*_text.png",
     ],
 }
+
+prebuilt_etc {
+    name: "vendor_flash_recovery_rc",
+    src: "vendor_flash_recovery.rc",
+    filename: "vendor_flash_recovery.rc",
+    sub_dir: "init",
+    vendor: true
+}
