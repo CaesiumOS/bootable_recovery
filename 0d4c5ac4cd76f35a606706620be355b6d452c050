@@ -22,6 +22,30 @@
       "revId": "0d4c5ac4cd76f35a606706620be355b6d452c050",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdaadd7_a319ca4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-09-19T21:54:51Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem particularly related, if that bug gets done then it will remove this line, but whether or not it is libcrypto or libcrypto_static doesn\u0027t matter.",
+      "parentUuid": "27a678ff_4aeca545",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "0d4c5ac4cd76f35a606706620be355b6d452c050",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
