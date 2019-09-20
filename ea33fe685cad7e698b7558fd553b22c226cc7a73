@@ -22,6 +22,30 @@
       "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a01d6b_a0536a20",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1395887
+      },
+      "writtenOn": "2019-09-20T17:20:51Z",
+      "side": 1,
+      "message": "Reducing the dependencies to only those needed would certainly simplify this whole topic. So many of the changes in the topic are simply adding:\n\n vendor_available: true,\n\nBut if those aren\u0027t needed, I think it would be simplified quite a bit. I\u0027ll investigate this...",
+      "parentUuid": "617785d1_af331527",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
