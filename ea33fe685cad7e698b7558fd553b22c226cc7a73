@@ -46,6 +46,30 @@
       "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59303268_b057d0c9",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1395887
+      },
+      "writtenOn": "2019-09-20T22:37:21Z",
+      "side": 1,
+      "message": "I tested this on the device at my desk, and it works fine. This also allows abandoning four changes from the topic, making the change much less risky.",
+      "parentUuid": "40a01d6b_a0536a20",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
