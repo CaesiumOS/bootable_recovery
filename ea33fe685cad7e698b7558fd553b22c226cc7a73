@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "617785d1_af331527",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-20T06:46:29Z",
+      "side": 1,
+      "message": "I found a number of dependencies were introduced by this section. When checking the code in applypatch, seems it doesn\u0027t really need anything from libfs_mgr/libext4_utils/libfstab. We should try to drop the dependency on these libs when building for applypatch.\n\nI did some quick test locally, and found one way to express that is to add the following \"exclude rules\":\n\ntarget: {\n    android: {\n        ...\n    },\n\n    vendor: {\n        exclude_srcs: [...],\n        exclude_static_libs: [...],\n        exclude_shared_libs: [...],\n    },\n},",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
