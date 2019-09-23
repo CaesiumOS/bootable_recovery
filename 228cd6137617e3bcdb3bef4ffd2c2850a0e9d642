@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0b42404_dbbfa3cb",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-23T20:02:43Z",
+      "side": 1,
+      "message": "maybe move into bootable/recovery/etc/ (since we already have it)",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 12
+      },
+      "revId": "228cd6137617e3bcdb3bef4ffd2c2850a0e9d642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a97996_70180b9d",
+        "filename": "Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-23T20:02:43Z",
+      "side": 1,
+      "message": "We can possibly add something here, to include `vendor_flash_recovery_rc` automatically (based on the existence of recovery image (INSTALLED_RECOVERYIMAGE_TARGET?), and AB_OTA_UPDATER \u003d\u003d true).\n\nif \u003cshould-install-vendor_flash_recovery\u003e\nLOCAL_REQUIRED_MODULES +\u003d \\\n    applypatch \\\n    vendor_flash_recovery\nendif",
+      "revId": "228cd6137617e3bcdb3bef4ffd2c2850a0e9d642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
