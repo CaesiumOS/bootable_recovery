@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82360b21_d0bf6c97",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-23T23:38:01Z",
+      "side": 1,
+      "message": "On a second thought, moving this into the rules for `applypatch` (i.e. via `init_rc`) might be cleaner. Android.mk declares the dependency on `applypatch`, then applypatch install this rc file.",
+      "parentUuid": "c0b42404_dbbfa3cb",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 12
+      },
+      "revId": "228cd6137617e3bcdb3bef4ffd2c2850a0e9d642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5a97996_70180b9d",
         "filename": "Android.mk",
         "patchSetId": 4
