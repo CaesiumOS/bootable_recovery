@@ -70,6 +70,30 @@
       "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2370a1a_4913a77f",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1395887
+      },
+      "writtenOn": "2019-09-24T22:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59303268_b057d0c9",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "ea33fe685cad7e698b7558fd553b22c226cc7a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
