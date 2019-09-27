@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f03b1cfd_39f17d21",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-09-27T15:50:38Z",
+      "side": 1,
+      "message": "add it to L126\n\ninit_rc: [\n    \"vendor_flash_recovery.rc\",\n],",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "87eab431fbbaf31e2781ad37b3cd64c2f54b1836",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
