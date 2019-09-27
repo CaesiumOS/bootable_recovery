@@ -1,0 +1,7 @@
+Code-Review+2: Elliott Hughes <enh@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Tao Bao <tbao@google.com>
+Submitted-at: Fri, 27 Sep 2019 23:47:04 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1130332
+Project: platform/bootable/recovery
+Branch: refs/heads/master
