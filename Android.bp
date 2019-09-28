@@ -58,7 +58,6 @@ cc_defaults {
     ],
 
     shared_libs: [
-        "android.hardware.health@2.0",
         "libbase",
         "libbootloader_message",
         "libcrypto",
@@ -73,9 +72,6 @@ cc_defaults {
         "librecovery_fastboot",
         "libminui",
         "libotautil",
-
-        // external dependencies
-        "libhealthhalutils",
     ],
 }
 

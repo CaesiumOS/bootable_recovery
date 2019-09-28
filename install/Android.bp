@@ -20,6 +20,7 @@ cc_defaults {
     ],
 
     shared_libs: [
+        "android.hardware.health@2.0",
         "libbase",
         "libbootloader_message",
         "libcrypto",
@@ -41,6 +42,7 @@ cc_defaults {
         "libotautil",
 
         // external dependencies
+        "libhealthhalutils",
         "libvintf_recovery",
         "libvintf",
     ],
@@ -57,6 +59,7 @@ cc_library_static {
     srcs: [
         "adb_install.cpp",
         "asn1_decoder.cpp",
+        "battery_info.cpp",
         "fuse_install.cpp",
         "install.cpp",
         "package.cpp",
