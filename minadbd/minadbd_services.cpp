@@ -44,6 +44,7 @@
 #include "fuse_adb_provider.h"
 #include "fuse_sideload.h"
 #include "minadbd/types.h"
+#include "recovery_utils/battery_utils.h"
 #include "services.h"
 #include "sysdeps.h"
 
@@ -157,8 +158,9 @@ static void RescueInstallHostService(unique_fd sfd, const std::string& args) {
 
 // Answers the query on a given property |prop|, by writing the result to the given |sfd|. The
 // result will be newline-terminated, so nonexistent or nonallowed query will be answered with "\n".
-// If given an empty string, dumps all the supported properties (analogous to `adb shell getprop`)
-// in lines, e.g. "[prop]: [value]".
+// If given an empty string, dumps all the supported system properties (analogous to `adb shell
+// getprop`) in lines, e.g. "[prop]: [value]". Rescue mode specific properties (e.g.
+// rescue.battery_level) will not be included when dumping all.
 static void RescueGetpropHostService(unique_fd sfd, const std::string& prop) {
   static const std::set<std::string> kGetpropAllowedProps = {
     "ro.build.date.utc",
@@ -171,6 +173,7 @@ static void RescueGetpropHostService(unique_fd sfd, const std::string& prop) {
     "ro.product.device",
     "ro.product.vendor.device",
   };
+  constexpr const char* kRescueBatteryLevelProp = "rescue.battery_level";
   std::string result;
   if (prop.empty()) {
     for (const auto& key : kGetpropAllowedProps) {
@@ -180,6 +183,9 @@ static void RescueGetpropHostService(unique_fd sfd, const std::string& prop) {
       }
       result += "[" + key + "]: [" + value + "]\n";
     }
+  } else if (prop == kRescueBatteryLevelProp) {
+    auto battery_info = GetBatteryInfo();
+    result = std::to_string(battery_info.capacity);
   } else if (kGetpropAllowedProps.find(prop) != kGetpropAllowedProps.end()) {
     result = android::base::GetProperty(prop, "") + "\n";
   }
