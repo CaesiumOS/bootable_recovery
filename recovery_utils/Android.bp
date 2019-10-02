@@ -30,6 +30,10 @@ cc_library_static {
         "thermalutil.cpp",
     ],
 
+    header_libs: [
+        "libvold_headers",
+    ],
+
     shared_libs: [
         "libbase",
         "libext4_utils",
@@ -37,22 +41,19 @@ cc_library_static {
         "libselinux",
     ],
 
+    static_libs: [
+        "libotautil",
+
+        // External dependencies.
+        "libfstab",
+    ],
+
     export_include_dirs: [
         "include",
     ],
 
-    include_dirs: [
-        "system/vold",
-    ],
-
-    static_libs: [
-        "libotautil",
-
-        // external dependency
-        "libfstab",
-    ],
-
     export_static_lib_headers: [
+        // roots.h includes <fstab/fstab.h>.
         "libfstab",
     ],
 
