@@ -28,7 +28,8 @@
 // |status_fd| is the file descriptor the child process should use to report back the progress of
 // the update.
 bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, int retry_count,
-                              int status_fd, std::vector<std::string>* cmd);
+                              int status_fd, std::vector<std::string>* cmd,
+                              std::vector<std::string>* env);
 
 // Sets up the commands for an A/B update. Extracts the needed entries from the open zip archive
 // |zip| located at |package|. Stores the command line that should be called into |cmd|. The
