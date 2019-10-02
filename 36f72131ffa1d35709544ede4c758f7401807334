@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e64aef13_4265e2ad",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-10-02T20:40:18Z",
+      "side": 0,
+      "message": "heh. that\u0027s a good sign that this is a sensible meaningful split :-)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "36f72131ffa1d35709544ede4c758f7401807334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
