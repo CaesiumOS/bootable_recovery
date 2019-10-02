@@ -267,9 +267,73 @@ bool SetUpAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, int
   return true;
 }
 
+static bool ExtractZipEntryToPath(ZipArchiveHandle zip, ZipEntry* entry,
+                                  std::string_view entry_name, std::string_view dest, mode_t mode) {
+  unlink(std::string(dest).c_str());
+  android::base::unique_fd fd(
+      open(std::string(dest).c_str(), O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC, mode));
+  if (fd == -1) {
+    PLOG(ERROR) << "Failed to create " << dest;
+    return false;
+  }
+
+  if (auto error = ExtractEntryToFile(zip, entry, fd); error != 0) {
+    LOG(ERROR) << "Failed to extract " << entry_name << ": " << ErrorCodeString(error);
+    return false;
+  }
+
+  return true;
+}
+
+// Extracts all the dynamic libraries carried by |zip| into |library_directory|.
+static bool ExtractDynamicLibrariesToPath(ZipArchiveHandle zip,
+                                          std::string_view library_directory) {
+  static constexpr const char* DYNAMIC_LIBRARIES_PATH = "META-INF/com/google/android/libs/";
+
+  if (access(std::string(library_directory).c_str(), W_OK) != 0) {
+    LOG(ERROR) << "Failed to access " << library_directory;
+    return false;
+  }
+
+  void* cookie;
+  auto ret = StartIteration(zip, &cookie, DYNAMIC_LIBRARIES_PATH, ".so");
+  if (ret != 0) {
+    LOG(ERROR) << "Failed to start iterating zip entries: " << ErrorCodeString(ret);
+    return false;
+  }
+  std::unique_ptr<void, decltype(&EndIteration)> guard(cookie, EndIteration);
+
+  ZipEntry library_entry;
+  std::string_view name;
+  auto iteration_status = Next(cookie, &library_entry, &name);
+  if (iteration_status == -1) {
+    LOG(WARNING) << "Failed to find a matching entry under " << DYNAMIC_LIBRARIES_PATH
+                 << ", skipping extracting dynamic libraries";
+    return true;
+  }
+  while (iteration_status == 0) {
+    std::string_view base_name = name;
+    if (!android::base::ConsumePrefix(&base_name, DYNAMIC_LIBRARIES_PATH)) {
+      LOG(ERROR) << "Failed to get the base name of " << name;
+      return false;
+    }
+
+    std::string library_path = std::string(library_directory) + '/' + std::string(base_name);
+    if (!ExtractZipEntryToPath(zip, &library_entry, name, library_path, 0755)) {
+      return false;
+    }
+    LOG(DEBUG) << "Extracted " << name << " to " << library_directory;
+    iteration_status = Next(cookie, &library_entry, &name);
+  }
+
+  return true;
+}
+
 bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, int retry_count,
-                              int status_fd, std::vector<std::string>* cmd) {
+                              int status_fd, std::vector<std::string>* cmd,
+                              std::vector<std::string>* env) {
   CHECK(cmd != nullptr);
+  CHECK(env != nullptr);
 
   // In non-A/B updates we extract the update binary from the package.
   static constexpr const char* UPDATE_BINARY_NAME = "META-INF/com/google/android/update-binary";
@@ -280,16 +344,13 @@ bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, 
   }
 
   const std::string binary_path = Paths::Get().temporary_update_binary();
-  unlink(binary_path.c_str());
-  android::base::unique_fd fd(
-      open(binary_path.c_str(), O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC, 0755));
-  if (fd == -1) {
-    PLOG(ERROR) << "Failed to create " << binary_path;
+  if (!ExtractZipEntryToPath(zip, &binary_entry, UPDATE_BINARY_NAME, binary_path, 0755)) {
     return false;
   }
 
-  if (auto error = ExtractEntryToFile(zip, &binary_entry, fd); error != 0) {
-    LOG(ERROR) << "Failed to extract " << UPDATE_BINARY_NAME << ": " << ErrorCodeString(error);
+  std::string library_directory = Paths::Get().temporary_library_dir();
+  if (!ExtractDynamicLibrariesToPath(zip, library_directory)) {
+    LOG(ERROR) << "Failed to extract the dynamic libraries.";
     return false;
   }
 
@@ -307,6 +368,10 @@ bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, 
   if (retry_count > 0) {
     cmd->push_back("retry");
   }
+
+  *env = {
+    "LD_LIBRARY_PATH=" + library_directory,
+  };
   return true;
 }
 
@@ -387,10 +452,15 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
 
   std::string package_path = package->GetPath();
 
+  setenv("TMPDIR", "/tmp", 0);
+  TemporaryDir temp_library_directory;
+  Paths::Get().set_temporary_library_dir(temp_library_directory.path);
+
   std::vector<std::string> args;
-  if (auto setup_result =
-          is_ab ? SetUpAbUpdateCommands(package_path, zip, pipe_write.get(), &args)
-                : SetUpNonAbUpdateCommands(package_path, zip, retry_count, pipe_write.get(), &args);
+  std::vector<std::string> env;
+  if (auto setup_result = is_ab ? SetUpAbUpdateCommands(package_path, zip, pipe_write.get(), &args)
+                                : SetUpNonAbUpdateCommands(package_path, zip, retry_count,
+                                                           pipe_write.get(), &args, &env);
       !setup_result) {
     log_buffer->push_back(android::base::StringPrintf("error: %d", kUpdateBinaryCommandFailure));
     return INSTALL_CORRUPT;
@@ -409,7 +479,8 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
 
     // Convert the std::string vector to a NULL-terminated char* vector suitable for execv.
     auto chr_args = StringVectorToNullTerminatedArray(args);
-    execv(chr_args[0], chr_args.data());
+    auto env_args = StringVectorToNullTerminatedArray(env);
+    execve(chr_args[0], chr_args.data(), env_args.data());
     // We shouldn't use LOG/PLOG in the forked process, since they may cause the child process to
     // hang. This deadlock results from an improperly copied mutex in the ui functions.
     // (Bug: 34769056)

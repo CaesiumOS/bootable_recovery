@@ -195,17 +195,22 @@ TEST(InstallTest, verify_package_compatibility_with_libvintf_system_manifest_xml
 TEST(InstallTest, SetUpNonAbUpdateCommands) {
   TemporaryFile temp_file;
   static constexpr const char* UPDATE_BINARY_NAME = "META-INF/com/google/android/update-binary";
-  BuildZipArchive({ { UPDATE_BINARY_NAME, "" } }, temp_file.release(), kCompressStored);
+  static constexpr const char* LIBCRYPTO_NAME = "META-INF/com/google/android/libs/libcrypto.so";
+  BuildZipArchive({ { UPDATE_BINARY_NAME, "" }, { LIBCRYPTO_NAME, "" } }, temp_file.release(),
+                  kCompressStored);
 
   ZipArchiveHandle zip;
   ASSERT_EQ(0, OpenArchive(temp_file.path, &zip));
   int status_fd = 10;
   std::string package = "/path/to/update.zip";
-  TemporaryDir td;
-  std::string binary_path = std::string(td.path) + "/update_binary";
+  TemporaryDir temp_binary_dir, temp_library_dir;
+  std::string binary_path = std::string(temp_binary_dir.path) + "/update_binary";
   Paths::Get().set_temporary_update_binary(binary_path);
+  Paths::Get().set_temporary_library_dir(temp_library_dir.path);
+
   std::vector<std::string> cmd;
-  ASSERT_TRUE(SetUpNonAbUpdateCommands(package, zip, 0, status_fd, &cmd));
+  std::vector<std::string> env;
+  ASSERT_TRUE(SetUpNonAbUpdateCommands(package, zip, 0, status_fd, &cmd, &env));
   ASSERT_EQ(4U, cmd.size());
   ASSERT_EQ(binary_path, cmd[0]);
   ASSERT_EQ("3", cmd[1]);  // RECOVERY_API_VERSION
@@ -214,10 +219,14 @@ TEST(InstallTest, SetUpNonAbUpdateCommands) {
   struct stat sb;
   ASSERT_EQ(0, stat(binary_path.c_str(), &sb));
   ASSERT_EQ(static_cast<mode_t>(0755), sb.st_mode & (S_IRWXU | S_IRWXG | S_IRWXO));
+  ASSERT_EQ(1u, env.size());
+  ASSERT_EQ("LD_LIBRARY_PATH=" + std::string(temp_library_dir.path), env[0]);
+  std::string libcrypto_path = std::string(temp_library_dir.path) + "/libcrypto.so";
+  ASSERT_EQ(0, access(libcrypto_path.c_str(), X_OK));
 
   // With non-zero retry count. update_binary will be removed automatically.
   cmd.clear();
-  ASSERT_TRUE(SetUpNonAbUpdateCommands(package, zip, 2, status_fd, &cmd));
+  ASSERT_TRUE(SetUpNonAbUpdateCommands(package, zip, 2, status_fd, &cmd, &env));
   ASSERT_EQ(5U, cmd.size());
   ASSERT_EQ(binary_path, cmd[0]);
   ASSERT_EQ("3", cmd[1]);  // RECOVERY_API_VERSION
@@ -244,7 +253,8 @@ TEST(InstallTest, SetUpNonAbUpdateCommands_MissingUpdateBinary) {
   TemporaryDir td;
   Paths::Get().set_temporary_update_binary(std::string(td.path) + "/update_binary");
   std::vector<std::string> cmd;
-  ASSERT_FALSE(SetUpNonAbUpdateCommands(package, zip, 0, status_fd, &cmd));
+  std::vector<std::string> env;
+  ASSERT_FALSE(SetUpNonAbUpdateCommands(package, zip, 0, status_fd, &cmd, &env));
   CloseArchive(zip);
 }
 
