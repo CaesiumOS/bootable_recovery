@@ -49,8 +49,8 @@ cc_library_static {
                 "thermalutil.cpp",
             ],
 
-            include_dirs: [
-                "system/vold",
+            header_libs: [
+                "libvold_headers",
             ],
 
             static_libs: [
@@ -63,6 +63,7 @@ cc_library_static {
             ],
 
             export_static_lib_headers: [
+                // roots.h includes <fstab/fstab.h>.
                 "libfstab",
             ],
         },
