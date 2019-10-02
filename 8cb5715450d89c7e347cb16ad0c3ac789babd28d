@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd0b6a92_8f0d447a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-10-02T23:51:19Z",
+      "side": 1,
+      "message": "readelf -d shows\n 0x00000001 (NEEDED)                Shared library: [libcrypto.so]\n 0x00000001 (NEEDED)                Shared library: [libc++.so]\n 0x00000001 (NEEDED)                Shared library: [libc.so]\n 0x00000001 (NEEDED)                Shared library: [libm.so]\n 0x00000001 (NEEDED)                Shared library: [libdl.so]\n\nThe plan is to add them to META-INF/com/google/android/libs/ during the ota generation.",
+      "range": {
+        "startLine": 15,
+        "startChar": 31,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "8cb5715450d89c7e347cb16ad0c3ac789babd28d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
