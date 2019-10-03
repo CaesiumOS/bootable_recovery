@@ -44,7 +44,6 @@ updater_common_static_libraries := \
     libziparchive \
     libz \
     libbase \
-    libcrypto_static \
     libcrypto_utils \
     libcutils \
     libutils
@@ -92,6 +91,8 @@ LOCAL_STATIC_LIBRARIES := \
     libtune2fs \
     $(tune2fs_static_libraries)
 
+LOCAL_SHARED_LIBRARIES := libcrypto
+
 LOCAL_MODULE_CLASS := EXECUTABLES
 inc := $(call local-generated-sources-dir)/register.inc
 
@@ -107,8 +108,6 @@ $(inc) :
 LOCAL_GENERATED_SOURCES := $(inc)
 
 inc :=
-
-LOCAL_FORCE_STATIC_EXECUTABLE := true
 
 include $(BUILD_EXECUTABLE)
 
@@ -136,6 +135,8 @@ LOCAL_STATIC_LIBRARIES := \
     $(updater_common_static_libraries) \
     libfstab \
     libc++fs
+
+LOCAL_SHARED_LIBRARIES := libcrypto
 
 LOCAL_MODULE_CLASS := EXECUTABLES
 
