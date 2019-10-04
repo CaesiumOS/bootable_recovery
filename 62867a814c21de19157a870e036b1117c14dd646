@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c56626e3_c19bf13f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-10-04T18:28:50Z",
+      "side": 1,
+      "message": "According to b/141003171, it would be best if we can continue using the static libcrypto and call BORINGSSL_self_test(). Otherwise we need a update wrapper to extract the libs and set the envs.",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "62867a814c21de19157a870e036b1117c14dd646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
