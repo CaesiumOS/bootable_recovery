@@ -94,6 +94,30 @@
       "revId": "ae8e743c7fa8162605c8e12f123edf20cda207f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3c3bdcc_af6932aa",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-10-04T22:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ffc5efb_8c874c5f",
+      "range": {
+        "startLine": 162,
+        "startChar": 57,
+        "endLine": 163,
+        "endChar": 76
+      },
+      "revId": "ae8e743c7fa8162605c8e12f123edf20cda207f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
