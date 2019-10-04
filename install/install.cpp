@@ -279,7 +279,7 @@ bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, 
     return false;
   }
 
-  const std::string binary_path = Paths::Get().temporary_update_binary();
+  const std::string binary_path = Paths::Get().temporary_update_core();
   unlink(binary_path.c_str());
   android::base::unique_fd fd(
       open(binary_path.c_str(), O_CREAT | O_WRONLY | O_TRUNC | O_CLOEXEC, 0755));

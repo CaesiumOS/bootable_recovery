@@ -155,3 +155,17 @@ cc_library_host_static {
         "include",
     ],
 }
+
+cc_binary {
+    name: "update_wrapper",
+
+    defaults: [
+        "recovery_defaults",
+        "libupdater_defaults",
+        "libupdater_device_defaults",
+    ],
+
+    srcs: [
+        "update_wrapper_main.cpp",
+    ],
+}
