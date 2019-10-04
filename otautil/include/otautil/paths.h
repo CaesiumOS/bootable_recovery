@@ -83,6 +83,20 @@ class Paths {
     temporary_update_binary_ = update_binary;
   }
 
+  std::string temporary_update_core() const {
+    return temporary_update_core_;
+  }
+  void set_temporary_update_core(const std::string& update_core) {
+    temporary_update_core_ = update_core;
+  }
+
+  std::string temporary_library_dir() const {
+    return temporary_library_dir_;
+  }
+  void set_temporary_library_dir(const std::string& library_path) {
+    temporary_library_dir_ = library_path;
+  }
+
  private:
   Paths();
   DISALLOW_COPY_AND_ASSIGN(Paths);
@@ -113,6 +127,11 @@ class Paths {
 
   // Path to the temporary update binary while installing a non-A/B package.
   std::string temporary_update_binary_;
+
+  std::string temporary_update_core_;
+
+  // Path to the temporary dynamic libraries directory while installing a non-A/B package.
+  std::string temporary_library_dir_;
 };
 
 #endif  // _OTAUTIL_PATHS_H_
