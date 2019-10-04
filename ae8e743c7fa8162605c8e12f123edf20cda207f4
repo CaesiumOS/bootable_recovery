@@ -70,6 +70,30 @@
       "revId": "ae8e743c7fa8162605c8e12f123edf20cda207f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ffc5efb_8c874c5f",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-10-04T21:48:23Z",
+      "side": 1,
+      "message": "(and a more concrete reason: several scripts currently use `getprop` and parse out all of the properties instead of `getprop foo; getprop bar; getprop baz`, since most of the cost is in the roundtrip/startup costs of getprop. Not listing this in `adb rescue getprop` will prevent this optimization in any scripts that use rescue.)",
+      "parentUuid": "ebe5ce2e_faeef73e",
+      "range": {
+        "startLine": 162,
+        "startChar": 57,
+        "endLine": 163,
+        "endChar": 76
+      },
+      "revId": "ae8e743c7fa8162605c8e12f123edf20cda207f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
