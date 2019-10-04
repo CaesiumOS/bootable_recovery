@@ -46,6 +46,30 @@
       "revId": "ae8e743c7fa8162605c8e12f123edf20cda207f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe5ce2e_faeef73e",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2019-10-04T21:45:19Z",
+      "side": 1,
+      "message": "I think we should, if only to remain consistent with regular system properties. I\u0027m pretty sure we don\u0027t have any properties that exist for `getprop foo` but don\u0027t show up in `getprop`.",
+      "parentUuid": "69e5177c_1600a3a7",
+      "range": {
+        "startLine": 162,
+        "startChar": 57,
+        "endLine": 163,
+        "endChar": 76
+      },
+      "revId": "ae8e743c7fa8162605c8e12f123edf20cda207f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
