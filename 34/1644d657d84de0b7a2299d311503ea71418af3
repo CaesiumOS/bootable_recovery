@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Tao Bao <tbao@google.com>
+Submitted-by: Bill Peckham <bpeckham@google.com>
+Submitted-at: Sat, 05 Oct 2019 03:14:08 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1123073
+Project: platform/bootable/recovery
+Branch: refs/heads/master
