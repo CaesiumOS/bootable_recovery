@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7d10dd6_01d32776",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-10-10T01:39:55Z",
+      "side": 1,
+      "message": "Add a static_assert on the offset of slot_info to make sure you are not changing it",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "46f38e461042d5f84baee32250fd15e56301a134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
