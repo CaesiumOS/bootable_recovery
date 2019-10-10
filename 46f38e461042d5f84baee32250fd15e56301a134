@@ -22,6 +22,30 @@
       "revId": "46f38e461042d5f84baee32250fd15e56301a134",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be5a2979_b1526d6e",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-10-10T01:55:10Z",
+      "side": 1,
+      "message": "The static_assert below assures this, since if we changed the offset of slot_info, we\u0027d have bumped the size of the BCB which is not allowed.",
+      "parentUuid": "c7d10dd6_01d32776",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "46f38e461042d5f84baee32250fd15e56301a134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
