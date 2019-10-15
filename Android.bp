@@ -63,6 +63,7 @@ cc_defaults {
         "libcrypto",
         "libcutils",
         "libfs_mgr",
+        "liblp",
         "liblog",
         "libziparchive",
     ],
@@ -73,6 +74,7 @@ cc_defaults {
         "libminui",
         "librecovery_utils",
         "libotautil",
+        "libsnapshot_nobinder",
     ],
 }
 
