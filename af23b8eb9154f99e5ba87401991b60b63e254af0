@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565f93da_648b001f",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-10-22T17:58:57Z",
+      "side": 1,
+      "message": "(unrelated) I would rather call this \"libsnapshot_recovery\" or even \"libsnapshot\" directly (and customize the recovery variant of it)",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "af23b8eb9154f99e5ba87401991b60b63e254af0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09edcff3_89710ba0",
+        "filename": "install/snapshot_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-10-22T17:58:57Z",
+      "side": 1,
+      "message": "I am trying to do aosp/1146179. In that CL I have /metadata mounted / unmounted in libsnapshot instead (because I think using /metadata is a implementation detail of libsnapshot). Maybe this should live in libsnapshot too?",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "af23b8eb9154f99e5ba87401991b60b63e254af0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
