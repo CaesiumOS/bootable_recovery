@@ -91,6 +91,10 @@ cc_binary {
         "libcrypto",
         "libminadbd_services",
     ],
+
+    required: [
+        "reboot.recovery",
+    ]
 }
 
 cc_test {
