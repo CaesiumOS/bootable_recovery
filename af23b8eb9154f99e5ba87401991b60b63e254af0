@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c93d2dec_b929147c",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-10-22T22:50:37Z",
+      "side": 1,
+      "message": "Now that we have libsnapshot_init, libsnapshot_recovery seems reasonable.",
+      "parentUuid": "565f93da_648b001f",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "af23b8eb9154f99e5ba87401991b60b63e254af0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09edcff3_89710ba0",
         "filename": "install/snapshot_utils.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-22T17:58:57Z",
       "side": 1,
       "message": "I am trying to do aosp/1146179. In that CL I have /metadata mounted / unmounted in libsnapshot instead (because I think using /metadata is a implementation detail of libsnapshot). Maybe this should live in libsnapshot too?",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "af23b8eb9154f99e5ba87401991b60b63e254af0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2849a46_e68b86d7",
+        "filename": "install/snapshot_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-10-22T22:50:37Z",
+      "side": 1,
+      "message": "I\u0027m on the fence because it\u0027s kind of situational, and there\u0027s not many places that need this. fastbootd already has a temporary mount of /metadata to implement gsi commands:\n\nhttps://cs.corp.google.com/android/system/core/fastboot/device/commands.cpp?q\u003dAutoMount+package:%5Eandroid$\u0026g\u003d0\u0026l\u003d489\n\nMaybe that RAII mount helper could go into fs_mgr somewhere.",
+      "parentUuid": "09edcff3_89710ba0",
       "range": {
         "startLine": 50,
         "startChar": 7,
