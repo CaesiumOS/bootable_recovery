@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Verified+1: George Burgess IV <gbiv@google.com>
+Autosubmit+1: George Burgess IV <gbiv@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 24 Oct 2019 00:03:36 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1149676
+Project: platform/bootable/recovery
+Branch: refs/heads/master
