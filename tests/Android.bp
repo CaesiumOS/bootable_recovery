@@ -88,6 +88,7 @@ librecovery_static_libs = [
     "android.hardware.health@1.0",
     "libext4_utils",
     "libfs_mgr",
+    "libfscrypt",
     "libhidl-gen-utils",
     "libhidlbase",
     "libbinderthreadstate",
