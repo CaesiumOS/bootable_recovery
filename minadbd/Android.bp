@@ -87,6 +87,7 @@ cc_binary {
 
     shared_libs: [
         "libadbd",
+        "libadbd_wifi_tls",
         "libbase",
         "libcrypto",
         "libminadbd_services",
