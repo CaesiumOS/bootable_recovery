@@ -1,0 +1,9 @@
+Code-Review+1: Tom Cherry <tomcherry@google.com>
+Code-Review+1: Paul Crowley <paulcrowley@google.com>
+Code-Review+2: Josh Gao <jmgao@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Tianjie Xu <xunchang@google.com>
+Submitted-at: Tue, 05 Nov 2019 21:37:04 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1155045
+Project: platform/bootable/recovery
+Branch: refs/heads/master
