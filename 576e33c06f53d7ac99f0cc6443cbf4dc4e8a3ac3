@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f12e2f86_0f923b53",
+        "filename": "boot_control/libboot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-11-05T01:25:41Z",
+      "side": 1,
+      "message": "No, (1) we\u0027re assuming that initializing the struct resolves any version issues, and (2) there\u0027s only one version to contend with right now. If misc becomes corrupted in between initialization and reading, then pretty much all bets are off anyway.",
+      "parentUuid": "61882148_f009a62d",
+      "revId": "576e33c06f53d7ac99f0cc6443cbf4dc4e8a3ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e14e4019_e47ca85b",
         "filename": "boot_control/libboot_control.cpp",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-05T00:29:45Z",
       "side": 1,
       "message": "Do you need to check version here?",
+      "revId": "576e33c06f53d7ac99f0cc6443cbf4dc4e8a3ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04ee62d5_629fae0f",
+        "filename": "boot_control/libboot_control.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-11-05T01:25:41Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "e14e4019_e47ca85b",
       "revId": "576e33c06f53d7ac99f0cc6443cbf4dc4e8a3ac3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
