@@ -100,7 +100,7 @@ on fs && property:ro.debuggable=1
     setprop sys.usb.config adb
 
 # Also start adbd on user build with an unlocked bootloader
-on fs && property:ro.debuggable=0 && androidboot.verifiedbootstate=orange
+on fs && property:ro.debuggable=0 && property:ro.boot.verifiedbootstate=orange
     setprop sys.usb.config adb
 
 on fs && property:sys.usb.configfs=1
