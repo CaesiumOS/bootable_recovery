@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26b6fbfe_3c0857d6",
+        "filename": "boot_control/include/libboot_control/libboot_control.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-11-08T21:50:36Z",
+      "side": 1,
+      "message": "It\u0027s a bit easier than verifying and re-initializing the data each time. And in theory we shouldn\u0027t have to do that, since it\u0027d imply the data is getting corrupted.",
+      "parentUuid": "bd066335_0f68b21a",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "f58d2d1e3b827789167c4e0457b4acb8d29e6819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97a73a81_fa7364e8",
         "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-08T21:29:37Z",
       "side": 1,
       "message": "I remembered @smoreland has some better idea than packed.\n\nAlso, if we design like this, the struct in the system space won\u0027t be aligned. And people always need to add struct into the misc_system_space_layout, is it what you want?",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 26
+      },
+      "revId": "f58d2d1e3b827789167c4e0457b4acb8d29e6819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7940492c_3d80c897",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-11-08T21:50:36Z",
+      "side": 1,
+      "message": "Yes, it\u0027s not really necessary to have this struct, but it helps compute offsets.",
+      "parentUuid": "97a73a81_fa7364e8",
       "range": {
         "startLine": 208,
         "startChar": 2,
