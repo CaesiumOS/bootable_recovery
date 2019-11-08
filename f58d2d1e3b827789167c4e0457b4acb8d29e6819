@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4f9adf81_6690e8e3",
+        "filename": "boot_control/include/libboot_control/libboot_control.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-11-08T23:22:43Z",
+      "side": 1,
+      "message": "I\u0027ve clarified this in the new patch.",
+      "parentUuid": "9ea9f5f0_109867c1",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "f58d2d1e3b827789167c4e0457b4acb8d29e6819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97a73a81_fa7364e8",
         "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
         "patchSetId": 2
