@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9ea9f5f0_109867c1",
+        "filename": "boot_control/include/libboot_control/libboot_control.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-11-08T21:56:46Z",
+      "side": 1,
+      "message": "yeah, the doc comment doesn\u0027t really explain this function --- it explains the next two. expand on when this should be called? (and what you do with the result?)",
+      "parentUuid": "26b6fbfe_3c0857d6",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "f58d2d1e3b827789167c4e0457b4acb8d29e6819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97a73a81_fa7364e8",
         "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
         "patchSetId": 2
