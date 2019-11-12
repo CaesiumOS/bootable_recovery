@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5825d68_633ed89a",
+        "filename": "misc_writer/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-11-12T01:32:25Z",
+      "side": 1,
+      "message": "Will do that after merging https://android-review.googlesource.com/c/platform/hardware/google/pixel/+/1162758. There is one device in git master require cleaning up first.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "bad948cdc188c61363328760300c0df31e4715a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
