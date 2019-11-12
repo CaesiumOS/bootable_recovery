@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73df5712_86ce52d2",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2019-11-12T17:25:45Z",
+      "side": 1,
+      "message": "This comment seems backwards.  Isn\u0027t this function writing to misc_blk_device ?",
+      "revId": "278af74313f4fe7c1e415290a728f1b8d31df16e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "704d2bdc_109c313c",
+        "filename": "misc_writer/misc_writer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2019-11-12T17:25:45Z",
+      "side": 1,
+      "message": "Are the darkmode and other settings in the vendor portion of the misc partition?  Are we expecting all vendors to use those bits identically?  If not, maybe this should be in a pixel specific project?",
+      "revId": "278af74313f4fe7c1e415290a728f1b8d31df16e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
