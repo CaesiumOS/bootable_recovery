@@ -33,6 +33,24 @@
       "revId": "278af74313f4fe7c1e415290a728f1b8d31df16e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26571352_f07cba81",
+        "filename": "misc_writer/misc_writer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-11-12T17:58:04Z",
+      "side": 1,
+      "message": "Yes, plan to move the library to hardware/google/pixel after this change.",
+      "parentUuid": "704d2bdc_109c313c",
+      "revId": "278af74313f4fe7c1e415290a728f1b8d31df16e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
