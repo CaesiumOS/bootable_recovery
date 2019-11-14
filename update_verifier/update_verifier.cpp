@@ -317,7 +317,6 @@ int update_verifier(int argc, char** argv) {
   BoolResult is_successful = module->isSlotMarkedSuccessful(current_slot);
   LOG(INFO) << "Booting slot " << current_slot << ": isSlotMarkedSuccessful="
             << static_cast<int32_t>(is_successful);
-
   if (is_successful == BoolResult::FALSE) {
     // The current slot has not booted successfully.
 
@@ -371,6 +370,10 @@ int update_verifier(int argc, char** argv) {
         return reboot_device();
       }
       LOG(INFO) << "Marked slot " << current_slot << " as booted successfully.";
+      // Clears the warm reset flag for next reboot.
+      if (!android::base::SetProperty("ota.warm_reset", "0")) {
+        LOG(WARNING) << "Failed to reset the warm reset flag";
+      }
     } else {
       LOG(INFO) << "Deferred marking slot " << current_slot << " as booted successfully.";
     }
