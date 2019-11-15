@@ -1,0 +1,8 @@
+Code-Review+2: Tianjie Xu <xunchang@google.com>
+Code-Review+1: Yifan Hong <elsk@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: David Anderson <dvander@google.com>
+Submitted-at: Fri, 15 Nov 2019 04:27:56 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1143077
+Project: platform/bootable/recovery
+Branch: refs/heads/master
