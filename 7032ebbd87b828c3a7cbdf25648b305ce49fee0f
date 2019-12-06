@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "909e25a3_fc472a47",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-12-06T17:24:41Z",
+      "side": 1,
+      "message": "would it make more sense to instead say `if (frame_x \u003e 0 \u0026\u0026 frame_y \u003e 0) DrawSurface(...)`, and just not draw the image at all if it\u0027s too big to fit on the screen?",
+      "revId": "7032ebbd87b828c3a7cbdf25648b305ce49fee0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
