@@ -47,3 +47,19 @@ bool FinishPendingSnapshotMerges(Device* device) {
   }
   return true;
 }
+
+int CreateSnapshotPartitions(Device* device) {
+  RecoveryUI* ui = device->GetUI();
+
+  if (!android::base::GetBoolProperty("ro.virtual_ab.enabled", false)) {
+    return 0;
+  }
+
+  auto sm = SnapshotManager::NewForFirstStageMount();
+  if (!sm) {
+    ui->Print("Could not create SnapshotManager.\n");
+    return 0;
+  }
+
+  return sm->CreateFirstStageSnapshotDevices();
+}

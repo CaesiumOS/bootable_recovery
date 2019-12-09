@@ -19,3 +19,10 @@
 #include "recovery_ui/device.h"
 
 bool FinishPendingSnapshotMerges(Device* device);
+
+/*
+ * This function tries to create the snapshotted devices in the case a Virtual A/B device is
+ * updating. The function returns: -1: in the case of a critical failure; 0: if there was no need to
+ * create any snapshot devices; 1: snapshot devices were successfully created.
+ */
+int CreateSnapshotPartitions(Device* device);
