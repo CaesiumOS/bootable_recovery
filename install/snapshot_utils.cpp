@@ -22,6 +22,7 @@
 #include "recovery_ui/ui.h"
 #include "recovery_utils/roots.h"
 
+using android::snapshot::RetCode;
 using android::snapshot::SnapshotManager;
 
 bool FinishPendingSnapshotMerges(Device* device) {
@@ -43,6 +44,26 @@ bool FinishPendingSnapshotMerges(Device* device) {
   };
   if (!sm->HandleImminentDataWipe(callback)) {
     ui->Print("Unable to check merge status and/or complete update merge.\n");
+    return false;
+  }
+  return true;
+}
+
+bool CreateSnapshotPartitions(Device* device) {
+  RecoveryUI* ui = device->GetUI();
+
+  if (!android::base::GetBoolProperty("ro.virtual_ab.enabled", false)) {
+    return true;
+  }
+
+  auto sm = SnapshotManager::NewForFirstStageMount();
+  if (!sm) {
+    ui->Print("Could not create SnapshotManager.\n");
+    return true;
+  }
+
+  auto ret = sm->FirstStageCreateSnapshotDevices();
+  if (ret == RetCode::ERROR) {
     return false;
   }
   return true;
