@@ -4,6 +4,9 @@ on early-init
     # Set the security context of /postinstall if present.
     restorecon /postinstall
 
+    # Generate ld.config.txt for early executed processes
+    exec -- /system/bin/linkerconfig --target /linkerconfig/ld.config.txt
+
     start ueventd
 
     setprop sys.usb.configfs 0
