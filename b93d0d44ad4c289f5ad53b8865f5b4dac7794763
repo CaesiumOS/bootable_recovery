@@ -22,6 +22,30 @@
       "revId": "b93d0d44ad4c289f5ad53b8865f5b4dac7794763",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17285572_c734face",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2019-12-12T05:41:46Z",
+      "side": 1,
+      "message": "Thanks for the catch up. I updated bug number :$",
+      "parentUuid": "d43e9392_ecf3c010",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "b93d0d44ad4c289f5ad53b8865f5b4dac7794763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
