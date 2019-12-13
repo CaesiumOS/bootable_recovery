@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd01934_dd26e08b",
+        "filename": "install/snapshot_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2019-12-13T19:12:06Z",
+      "side": 1,
+      "message": "is it an erroneous case?",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "c7810661044c49ade0aa92a4b375bb7dfebf8705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
