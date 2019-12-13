@@ -70,6 +70,24 @@
       "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1201f493_acd75b5b",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2019-12-13T23:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc70ef78_d2b0864f",
+      "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
