@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41922cca_b61f5ce9",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-12-13T16:30:59Z",
+      "side": 1,
+      "message": "are these ones right?\n\nwhy wouldn\u0027t you call png_set_bgr() for BGRA but not ABGR? (or alternatively, which is it correct to call png_set_bgr() for both ARGB *and* BGRA?)",
+      "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
