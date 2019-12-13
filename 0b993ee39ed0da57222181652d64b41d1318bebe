@@ -52,6 +52,24 @@
       "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc70ef78_d2b0864f",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1112163
+      },
+      "writtenOn": "2019-12-13T18:26:10Z",
+      "side": 1,
+      "message": "Thanks, I was certainly considering the same, there\u0027s always some confusion surrounding these 😊",
+      "parentUuid": "8b86fa7d_db2c6613",
+      "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
