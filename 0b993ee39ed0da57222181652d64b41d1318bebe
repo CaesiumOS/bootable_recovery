@@ -34,6 +34,24 @@
       "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b86fa7d_db2c6613",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2019-12-13T18:21:47Z",
+      "side": 1,
+      "message": "thanks. (might be worth pasting some of that into the commit message for future archaeologists :-) )",
+      "parentUuid": "862fc298_cd3c8678",
+      "revId": "0b993ee39ed0da57222181652d64b41d1318bebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
