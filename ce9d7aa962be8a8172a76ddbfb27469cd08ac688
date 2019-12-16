@@ -22,6 +22,30 @@
       "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677815bb_9e42df2c",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2019-12-16T22:02:12Z",
+      "side": 1,
+      "message": "I have no objection with that.\nThe two solutions look very similar, but maybe putting everything in EnsurePathMounted() would involve less changes.\nI\u0027ll prepare a patch for that and we can decide how to proceed.",
+      "parentUuid": "aac625c8_406e8e5e",
+      "range": {
+        "startLine": 444,
+        "startChar": 13,
+        "endLine": 444,
+        "endChar": 37
+      },
+      "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
