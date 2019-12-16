@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac625c8_406e8e5e",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-12-16T20:15:17Z",
+      "side": 1,
+      "message": "I suggest to move this logic to android::fs_mgr::EnsurePathMounted() (where dynamic partitions are mapped when they do not exist). I think this makes EnsurePathMounted more self-contained.\n\nAlessio / David / Tom, what do you think?",
+      "range": {
+        "startLine": 444,
+        "startChar": 13,
+        "endLine": 444,
+        "endChar": 37
+      },
+      "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
