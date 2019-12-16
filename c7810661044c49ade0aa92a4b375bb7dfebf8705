@@ -22,6 +22,30 @@
       "revId": "c7810661044c49ade0aa92a4b375bb7dfebf8705",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be9f141_f8ce9f45",
+        "filename": "install/snapshot_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2019-12-16T10:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd01934_dd26e08b",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "c7810661044c49ade0aa92a4b375bb7dfebf8705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
