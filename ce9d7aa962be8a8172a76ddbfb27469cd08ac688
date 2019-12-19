@@ -70,6 +70,30 @@
       "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec99602d_4d0a2cef",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2019-12-19T11:29:10Z",
+      "side": 1,
+      "message": "Moving everything to EnsurePathMounted() involves some extra effort in the refactoring libfs_mgr and libsnapshot.\nThese changes are WIP, maybe we can first implement this feature and later do the refactoring.",
+      "parentUuid": "254c4bb9_2144a783",
+      "range": {
+        "startLine": 444,
+        "startChar": 13,
+        "endLine": 444,
+        "endChar": 37
+      },
+      "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
