@@ -46,6 +46,30 @@
       "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254c4bb9_2144a783",
+        "filename": "recovery.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2019-12-19T11:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677815bb_9e42df2c",
+      "range": {
+        "startLine": 444,
+        "startChar": 13,
+        "endLine": 444,
+        "endChar": 37
+      },
+      "revId": "ce9d7aa962be8a8172a76ddbfb27469cd08ac688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
