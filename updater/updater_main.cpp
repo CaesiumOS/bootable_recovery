@@ -40,8 +40,7 @@
 #include "register.inc"
 
 static void UpdaterLogger(android::base::LogId /* id */, android::base::LogSeverity /* severity */,
-                          const char* /* tag */, const char* /* file */, unsigned int /* line */,
-                          const char* message) {
+                          const char* /* tag */, const char* message) {
   fprintf(stdout, "%s\n", message);
 }
 

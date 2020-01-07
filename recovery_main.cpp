@@ -74,8 +74,7 @@ static bool IsDeviceUnlocked() {
 }
 
 static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity severity,
-                     const char* /* tag */, const char* /* file */, unsigned int /* line */,
-                     const char* message) {
+                     const char* /* tag */, const char* message) {
   static constexpr char log_characters[] = "VDIWEF";
   if (severity >= android::base::ERROR && ui != nullptr) {
     ui->Print("E:%s\n", message);
