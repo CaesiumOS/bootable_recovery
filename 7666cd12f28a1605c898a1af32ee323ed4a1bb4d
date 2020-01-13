@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3cae029_5889c60a",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-13T23:57:46Z",
+      "side": 1,
+      "message": "nit: You don\u0027t really need to define a separate variable for this...\n\nAlso, prefer C++ style static_cast instead of C style (...) cast\n\nOr you can do the following for less changes:\n\nint event_len_int;\n// ...\nsize_t event_len \u003d event_len_int;",
+      "revId": "7666cd12f28a1605c898a1af32ee323ed4a1bb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d9c7dbb_04634db0",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-13T23:57:46Z",
+      "side": 1,
+      "message": "nit: just use implicit cast to size_t?",
+      "revId": "7666cd12f28a1605c898a1af32ee323ed4a1bb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b002cfa1_e7d88ce6",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-13T23:57:46Z",
+      "side": 1,
+      "message": "nit: just use implicit cast to size_t?",
+      "revId": "7666cd12f28a1605c898a1af32ee323ed4a1bb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b278ee_4f1112e6",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-13T23:57:46Z",
+      "side": 1,
+      "message": "nit: just use implicit cast to ssize_t?",
+      "revId": "7666cd12f28a1605c898a1af32ee323ed4a1bb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df735657_09315ab8",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-13T23:57:46Z",
+      "side": 1,
+      "message": "You do need explicit cast to size_t here.",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 29
+      },
+      "revId": "7666cd12f28a1605c898a1af32ee323ed4a1bb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d66db292_a7ccfcd1",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-13T23:57:46Z",
+      "side": 1,
+      "message": "You do need explicit cast to size_t here too",
+      "range": {
+        "startLine": 114,
+        "startChar": 55,
+        "endLine": 114,
+        "endChar": 66
+      },
+      "revId": "7666cd12f28a1605c898a1af32ee323ed4a1bb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
