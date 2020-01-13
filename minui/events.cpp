@@ -90,26 +90,28 @@ static int inotify_cb(int fd, __unused uint32_t epevents) {
 
   // The inotify will put one or several complete events.
   // Should not read part of one event.
-  size_t event_len;
+  int event_len;
   int ret = ioctl(fd, FIONREAD, &event_len);
   if (ret != 0) return -1;
+  if (event_len < 0) return -1;
+  size_t event_len_u = (size_t)event_len;
 
   std::unique_ptr<DIR, decltype(&closedir)> dir(opendir(INPUT_DEV_DIR), closedir);
   if (!dir) {
     return -1;
   }
 
-  std::vector<int8_t> buf(event_len);
+  std::vector<int8_t> buf(event_len_u);
 
-  ssize_t r = TEMP_FAILURE_RETRY(read(fd, buf.data(), event_len));
-  if (r != event_len) {
+  ssize_t r = TEMP_FAILURE_RETRY(read(fd, buf.data(), event_len_u));
+  if (r != event_len_u) {
     return -1;
   }
 
   size_t offset = 0;
-  while (offset < event_len) {
+  while (offset < event_len_u) {
     struct inotify_event* pevent = reinterpret_cast<struct inotify_event*>(buf.data() + offset);
-    if (offset + sizeof(inotify_event) + pevent->len > event_len) {
+    if (offset + sizeof(inotify_event) + pevent->len > event_len_u) {
       // The pevent->len is too large and buffer will over flow.
       // In general, should not happen, just make more stable.
       return -1;
