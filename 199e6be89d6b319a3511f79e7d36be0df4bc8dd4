@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d3c4348_b944510b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-01-22T23:05:18Z",
+      "side": 1,
+      "message": "maybe make this a code comment? (i thought the -I 512 was a copy \u0026 paste mistake until i looked at the mke2fs man page and realized. [i rarely read the commit message first, because 99% of future readers will see the code without the commit message :-) ])",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "199e6be89d6b319a3511f79e7d36be0df4bc8dd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
