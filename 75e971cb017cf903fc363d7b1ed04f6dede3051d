@@ -22,6 +22,30 @@
       "revId": "75e971cb017cf903fc363d7b1ed04f6dede3051d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d02320_7621ee1e",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-28T20:24:05Z",
+      "side": 1,
+      "message": "I might want to handle the shutdown case as well.\n\nFor interrupted update, I don\u0027t think we can do anything, right? The flag is in memory. I can check whether after the interrupt update it still boots into recovery though.",
+      "parentUuid": "69a0de88_1fa5cda3",
+      "range": {
+        "startLine": 409,
+        "startChar": 19,
+        "endLine": 409,
+        "endChar": 27
+      },
+      "revId": "75e971cb017cf903fc363d7b1ed04f6dede3051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
