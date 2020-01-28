@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a0de88_1fa5cda3",
+        "filename": "recovery.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-01-28T07:24:50Z",
+      "side": 1,
+      "message": "do you what to handle the shutdown case? as well as the interrupted update.",
+      "range": {
+        "startLine": 409,
+        "startChar": 19,
+        "endLine": 409,
+        "endChar": 27
+      },
+      "revId": "75e971cb017cf903fc363d7b1ed04f6dede3051d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
