@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0993081_6681f60f",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-01-29T23:06:37Z",
+      "side": 1,
+      "message": "I can put it here too to avoid being zeroed out by clear_bootloader_message.",
+      "revId": "50bfab47d8276eb434211831bd08e70d9d040970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
