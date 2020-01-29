@@ -172,8 +172,11 @@ bool write_bootloader_message(const bootloader_message& boot, std::string* err) 
   return write_bootloader_message_to(boot, misc_blk_device, err);
 }
 
-bool clear_bootloader_message(std::string* err) {
+bool clear_bootloader_message(std::string* err, bool keep_update_in_progress) {
   bootloader_message boot = {};
+  if (keep_update_in_progress) {
+    boot.update_in_progress = IsUpdateInProgress();
+  }
   return write_bootloader_message(boot, err);
 }
 
@@ -302,6 +305,15 @@ bool ReadMiscVirtualAbMessage(misc_virtual_ab_message* message, std::string* err
 bool WriteMiscVirtualAbMessage(const misc_virtual_ab_message& message, std::string* err) {
   return WriteMiscPartitionSystemSpace(&message, sizeof(message),
                                        offsetof(misc_system_space_layout, virtual_ab_message), err);
+}
+
+bool IsUpdateInProgress() {
+  bootloader_message boot = {};
+  std::string err;
+  if (!read_bootloader_message(&boot, &err)) {
+    return false;
+  }
+  return boot.update_in_progress;
 }
 
 extern "C" bool write_reboot_bootloader(void) {

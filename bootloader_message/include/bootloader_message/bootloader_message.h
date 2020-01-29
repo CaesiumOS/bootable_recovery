@@ -76,11 +76,14 @@ struct bootloader_message {
     // expansion.
     char stage[32];
 
+    // An sideload is in progress, indicating it may be unsafe to boot normally.
+    bool update_in_progress : 1;
+
     // The 'reserved' field used to be 224 bytes when it was initially
     // carved off from the 1024-byte recovery field. Bump it up to
     // 1184-byte so that the entire bootloader_message struct rounds up
     // to 2048-byte.
-    char reserved[1184];
+    char reserved[1183];
 };
 
 /**
@@ -259,7 +262,8 @@ bool update_bootloader_message_in_struct(bootloader_message* boot,
                                          const std::vector<std::string>& options);
 
 // Clear BCB.
-bool clear_bootloader_message(std::string* err);
+// If |keep_update_in_progress| is true, keep the value of update_in_progress untouched.
+bool clear_bootloader_message(std::string* err, bool keep_update_in_progress = false);
 
 // Writes the reboot-bootloader reboot reason to the bootloader_message.
 bool write_reboot_bootloader(std::string* err);
@@ -274,6 +278,8 @@ bool write_wipe_package(const std::string& package_data, std::string* err);
 bool ReadMiscVirtualAbMessage(misc_virtual_ab_message* message, std::string* err);
 bool WriteMiscVirtualAbMessage(const misc_virtual_ab_message& message, std::string* err);
 
+// Read the |update_in_progress| flag from bootloader_message.
+bool IsUpdateInProgress();
 #else
 
 #include <stdbool.h>

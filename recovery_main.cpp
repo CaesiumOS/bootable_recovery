@@ -118,6 +118,8 @@ static std::vector<std::string> get_args(const int argc, char** const argv, std:
     LOG(INFO) << "Boot status: " << boot_status;
   }
 
+  LOG(INFO) << "Previous update in progress? " << boot.update_in_progress;
+
   std::vector<std::string> args(argv, argv + argc);
 
   // --- if arguments weren't supplied, look in the bootloader control block

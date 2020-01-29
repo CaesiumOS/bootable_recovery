@@ -123,6 +123,45 @@ static bool IsRoDebuggable() {
   return android::base::GetBoolProperty("ro.debuggable", false);
 }
 
+// Failed updates are guaranteed to be recoverable on A/B devices (without Virtual A/B).
+static bool IsFailedUpdateRecoverable() {
+  bool is_non_ab = android::base::GetProperty("ro.boot.slot_suffix", "").empty();
+  bool is_virtual_ab = android::base::GetBoolProperty("ro.virtual_ab.enabled", false);
+  return !is_non_ab && !is_virtual_ab;
+}
+
+// If |update_in_progress| is true, save "boot-recovery" and boot.update_in_progress to BCB.
+// If the following action is interrupted before FinishRecovery
+// is called (e.g. force power off during sideload), reboot back into recovery.
+// Note that it has no effect on A/B devices (without Virtual A/B).
+// If |update_in_progress| is false, clear the flag. Does not alter boot.command; boot.command
+// must be cleared later using FinishRecovery() to prevent cycles.
+static void SetUpdateInProgress(bool update_in_progress) {
+  if (update_in_progress && IsFailedUpdateRecoverable()) {
+    return;
+  }
+  bootloader_message boot = {};
+  std::string err;
+  if (!read_bootloader_message(&boot, &err)) {
+    LOG(ERROR) << err;
+    // Use a zeroed BCB.
+    boot = {};
+  }
+  boot.update_in_progress = update_in_progress;
+
+  // Write boot-recovery to command if setting update_in_progress to true, otherwise
+  // keep command.
+  if (update_in_progress && !update_bootloader_message_in_struct(&boot, {})) {
+    LOG(ERROR) << "Cannot update command to boot-recovery";
+    return;
+  }
+  if (!write_bootloader_message(boot, &err)) {
+    LOG(ERROR) << "Cannot write update_in_progress = " << update_in_progress << " to BCB:" << err;
+    return;
+  }
+  LOG(INFO) << "Wrote update_in_progress = " << update_in_progress << " to BCB.";
+}
+
 // Clear the recovery command and prepare to boot a (hopefully working) system,
 // copy our log file to cache as well (for the system to read). This function is
 // idempotent: call it as many times as you like.
@@ -141,9 +180,10 @@ static void FinishRecovery(RecoveryUI* ui) {
 
   copy_logs(save_current_log);
 
-  // Reset to normal system boot so recovery won't cycle indefinitely.
+  // Reset to normal system boot so recovery won't cycle indefinitely
+  // (except when IsUpdateInProgress, in which case we do want to cycle.)
   std::string err;
-  if (!clear_bootloader_message(&err)) {
+  if (clear_bootloader_message(&err, true /* keep_update_in_progress */)) {
     LOG(ERROR) << "Failed to clear BCB message: " << err;
   }
 
@@ -310,30 +350,17 @@ static void run_graphics_test(RecoveryUI* ui) {
   ui->ShowText(true);
 }
 
-static bool AskToReboot(Device* device, Device::BuiltinAction chosen_action, InstallResult status) {
-  switch (status) {
-    case INSTALL_SUCCESS:
-    case INSTALL_NONE:
-    case INSTALL_SKIPPED:
-    case INSTALL_RETRY:
-    case INSTALL_KEY_INTERRUPTED:
-      // okay to reboot; no need to ask.
-      return true;
-    case INSTALL_ERROR:
-    case INSTALL_CORRUPT:
-      // need to ask
-      break;
-    case INSTALL_REBOOT:
-      // All the reboots should have been handled prior to entering AskToReboot() or immediately
-      // after installing a package.
-      LOG(FATAL) << "Invalid status code of INSTALL_REBOOT";
-      break;
+// On non-A/B or Virtual A/B devices (where failed sideloads aren't recoverable), if user
+// requests to reboot the device after a failed or interrupted sideload, ask for confirmation
+// whether the user really wants to reboot.
+static bool AskToReboot(Device* device, Device::BuiltinAction chosen_action) {
+  if (IsFailedUpdateRecoverable()) {
+    // Only prompt for non-A/B or Virtual A/B devices.
+    return true;
   }
 
-  bool is_non_ab = android::base::GetProperty("ro.boot.slot_suffix", "").empty();
-  bool is_virtual_ab = android::base::GetBoolProperty("ro.virtual_ab.enabled", false);
-  if (!is_non_ab && !is_virtual_ab) {
-    // Only prompt for non-A/B or Virtual A/B devices.
+  if (!IsUpdateInProgress()) {
+    // okay to reboot; no need to ask.
     return true;
   }
 
@@ -425,7 +452,10 @@ static Device::BuiltinAction PromptAndWait(Device* device, InstallResult status)
 
       case Device::REBOOT:
       case Device::SHUTDOWN:
-        if (!ui->IsTextVisible() || AskToReboot(device, chosen_action, status)) {
+        if (!ui->IsTextVisible() || AskToReboot(device, chosen_action)) {
+          // User wants to reboot despite potential failed sideloads. Clear update_in_progress
+          // flag and proceed.
+          SetUpdateInProgress(false);
           return Device::REBOOT;
         }
         break;
@@ -457,6 +487,13 @@ static Device::BuiltinAction PromptAndWait(Device* device, InstallResult status)
       case Device::ENTER_RESCUE: {
         save_current_log = true;
 
+        // If interrupted (e.g. power cut), continue in recovery again.
+        // If sideload finishes successfully, SetUpdateInProgress(false) clears the flag so that it
+        // reboots normally.
+        // If sideload finishes with error, and user requests to reboot, AskToReboot shows a
+        // dialog to ask for confirmation.
+        SetUpdateInProgress(true);
+
         bool adb = true;
         Device::BuiltinAction reboot_action;
         if (chosen_action == Device::ENTER_RESCUE) {
@@ -472,15 +509,19 @@ static Device::BuiltinAction PromptAndWait(Device* device, InstallResult status)
 
         ui->Print("\nInstall from %s completed with status %d.\n", adb ? "ADB" : "SD card", status);
         if (status == INSTALL_REBOOT) {
+          SetUpdateInProgress(false);
           return reboot_action;
         }
 
-        if (status != INSTALL_SUCCESS) {
+        if (status == INSTALL_SUCCESS) {
+          SetUpdateInProgress(false);
+          if (!ui->IsTextVisible()) {
+            return Device::NO_ACTION;  // reboot if logs aren't visible
+          }
+        } else {
           ui->SetBackground(RecoveryUI::ERROR);
           ui->Print("Installation aborted.\n");
           copy_logs(save_current_log);
-        } else if (!ui->IsTextVisible()) {
-          return Device::NO_ACTION;  // reboot if logs aren't visible
         }
         break;
       }
