@@ -53,12 +53,13 @@ Device::BuiltinAction StartFastboot(Device* device, const std::vector<std::strin
   ui->SetTitle(title_lines);
   ui->ShowText(true);
 
-  // Reset to normal system boot so recovery won't cycle indefinitely.
+  // Reset to normal system boot so recovery won't cycle indefinitely
+  // (except when IsUpdateInProgress, in which case we do want to cycle.)
   // TODO(b/112277594) Clear only if 'recovery' field of BCB is empty. If not,
   // set the 'command' field of BCB to 'boot-recovery' so the next boot is into recovery
   // to finish any interrupted tasks.
   std::string err;
-  if (!clear_bootloader_message(&err)) {
+  if (!clear_bootloader_message(&err, true /* keep_update_in_progress */)) {
     LOG(ERROR) << "Failed to clear BCB message: " << err;
   }
 
