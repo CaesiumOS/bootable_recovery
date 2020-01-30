@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37dd408c_c227f4be",
+        "filename": "recovery.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-01-30T05:30:12Z",
+      "side": 1,
+      "message": "nit: actually you can move it closer to usage, as it won\u0027t get cleared by finishRecovery. Maybe name it sideload_in_progress?",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 362,
+        "endChar": 25
+      },
+      "revId": "13b099696f01aa5a2b80c3208d040dcbd176279d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
