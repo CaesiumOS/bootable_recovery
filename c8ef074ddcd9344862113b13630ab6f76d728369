@@ -16,6 +16,24 @@
       "revId": "c8ef074ddcd9344862113b13630ab6f76d728369",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f6816d_3fb8d8c7",
+        "filename": "recovery.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-01-30T05:34:15Z",
+      "side": 1,
+      "message": "I believe INSTALL_SKIPPED, INSTALL_CORRUPT, INSTALL_KEY_INTERRUPTED won\u0027t actually break the package. INSTALL_REBOOT won\u0027t happen here. But it doesn\u0027t hurt to show the msg.",
+      "parentUuid": "fb45841e_abec98a5",
+      "revId": "c8ef074ddcd9344862113b13630ab6f76d728369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
