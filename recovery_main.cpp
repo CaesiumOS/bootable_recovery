@@ -73,14 +73,12 @@ static bool IsDeviceUnlocked() {
   return "orange" == android::base::GetProperty("ro.boot.verifiedbootstate", "");
 }
 
-static void UiLogger(android::base::LogId /* id */, android::base::LogSeverity severity,
-                     const char* /* tag */, const char* /* file */, unsigned int /* line */,
-                     const char* message) {
-  static constexpr char log_characters[] = "VDIWEF";
-  if (severity >= android::base::ERROR && ui != nullptr) {
+static void UiLogger(const android::base::LoggerData& logger_data, const char* message) {
+  static constexpr char log_characters[] = "XXVDIWEF";
+  if (logger_data.priority >= ANDROID_LOG_ERROR && ui != nullptr) {
     ui->Print("E:%s\n", message);
   } else {
-    fprintf(stdout, "%c:%s\n", log_characters[severity], message);
+    fprintf(stdout, "%c:%s\n", log_characters[logger_data.priority], message);
   }
 }
 
