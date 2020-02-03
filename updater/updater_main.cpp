@@ -39,9 +39,7 @@
 // registration functions for device-specific extensions.
 #include "register.inc"
 
-static void UpdaterLogger(android::base::LogId /* id */, android::base::LogSeverity /* severity */,
-                          const char* /* tag */, const char* /* file */, unsigned int /* line */,
-                          const char* message) {
+static void UpdaterLogger(const android::base::LoggerData&, const char* message) {
   fprintf(stdout, "%s\n", message);
 }
 
