@@ -193,7 +193,7 @@ int format_volume(const std::string& volume, const std::string& directory) {
   if (v->fs_type == "ext4") {
     static constexpr int kBlockSize = 4096;
     std::vector<std::string> mke2fs_args = {
-      "/system/bin/mke2fs", "-F", "-t", "ext4", "-b", std::to_string(kBlockSize),
+      "/system/bin/mke2fs", "-F", "-t", "ext4", "-b", "-O", "metadata_csum", "-O", "64bit", "-O", "extents", std::to_string(kBlockSize),
     };
 
     // Project ID's require wider inodes. The Quotas themselves are enabled by tune2fs on boot.
