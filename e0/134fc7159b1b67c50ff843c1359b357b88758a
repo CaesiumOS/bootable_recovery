@@ -1,0 +1,11 @@
+Code-Review+2: Zhomart Mukhamejanov <zhomart@google.com>
+Code-Review+1: Tianjie Xu <xunchang@google.com>
+Open-Source-Licensing+2: Jiachen Zhao <zhaojiac@google.com>
+Autosubmit+1: Elliott Hughes <enh@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 20 Feb 2020 22:58:30 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1185119
+Project: platform/bootable/recovery
+Branch: refs/heads/master
