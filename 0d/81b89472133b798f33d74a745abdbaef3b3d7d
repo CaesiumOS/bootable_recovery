@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+1: Elliott Hughes <enh@google.com>
+Code-Review+2: Tianjie Xu <xunchang@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Elliott Hughes <enh@google.com>
+Submitted-at: Sat, 22 Feb 2020 17:39:17 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1183415
+Project: platform/bootable/recovery
+Branch: refs/heads/master
