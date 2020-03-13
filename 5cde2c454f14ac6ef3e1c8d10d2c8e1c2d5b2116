@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08e46d3_b2729d26",
+        "filename": "otautil/sysutil.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-03-13T22:51:55Z",
+      "side": 1,
+      "message": "it might be the else that\u0027s confusing it. is it happy if you drop the else and just have the while (true)?\n\n(if not, you can always add a `__builtin_unreachable();` at the end, but i\u0027d expect the while (true) would be sufficient.)",
+      "revId": "5cde2c454f14ac6ef3e1c8d10d2c8e1c2d5b2116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
