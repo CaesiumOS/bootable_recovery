@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6dbbc81_b64ff79d",
+        "filename": "otautil/sysutil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-03-13T21:56:30Z",
+      "side": 1,
+      "message": "do you actually want to return? should you FATAL instead? (or just enter the infinite loop anyway?)\n\ncontinuing on seems like the worst option?\n\n(you could also make Reboot [[noreturn]].)",
+      "revId": "5ef73502b83780e0175af7b9e22ad582aa3fd66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
