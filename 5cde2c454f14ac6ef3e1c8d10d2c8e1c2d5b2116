@@ -16,6 +16,24 @@
       "revId": "5cde2c454f14ac6ef3e1c8d10d2c8e1c2d5b2116",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d6e3b9_dca13498",
+        "filename": "otautil/sysutil.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-03-13T23:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08e46d3_b2729d26",
+      "revId": "5cde2c454f14ac6ef3e1c8d10d2c8e1c2d5b2116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
