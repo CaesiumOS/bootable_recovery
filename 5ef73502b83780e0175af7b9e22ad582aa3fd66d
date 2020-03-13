@@ -16,6 +16,24 @@
       "revId": "5ef73502b83780e0175af7b9e22ad582aa3fd66d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c1fe4d_7c6b23a1",
+        "filename": "otautil/sysutil.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-03-13T22:32:10Z",
+      "side": 1,
+      "message": "switch to FATAL instead. Though compiler doesn\u0027t seem to recognize the while (true) loop as [[noreturn]] ...",
+      "parentUuid": "c6dbbc81_b64ff79d",
+      "revId": "5ef73502b83780e0175af7b9e22ad582aa3fd66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
