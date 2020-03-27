@@ -199,9 +199,11 @@ bool TargetFile::GetBuildProps(std::map<std::string, std::string, std::less<>>* 
     "VENDOR/build.prop",
     "PRODUCT/build.prop",
     "SYSTEM_EXT/build.prop",
+    "GMS/build.prop",
     "SYSTEM/vendor/build.prop",
     "SYSTEM/product/build.prop",
     "SYSTEM/system_ext/build.prop",
+    "SYSTEM/gms/build.prop",
     "ODM/build.prop",  // legacy
     "ODM/etc/build.prop",
     "VENDOR/odm/build.prop",  // legacy
