@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b051ac89_5e9849d9",
+        "filename": "minadbd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-03-30T23:33:05Z",
+      "side": 1,
+      "message": "I wonder if we can do librecovery_utils_defaults here",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "dc50785f68c4b1dc2eb579a03c2f67846a672b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
