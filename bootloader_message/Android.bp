@@ -27,3 +27,23 @@ cc_library_static {
     ],
     export_include_dirs: ["include"],
 }
+<<<<<<< HEAD   (5237b8 Merge "Snap for 5450365 from bd8ed91d04de07e5e1d8ec391e27279)
+=======
+
+cc_library {
+    name: "libbootloader_message",
+    defaults: [
+        "libbootloader_message_defaults",
+    ],
+    recovery_available: true,
+}
+
+cc_library_static {
+    name: "libbootloader_message_vendor",
+    defaults: [
+        "libbootloader_message_defaults",
+    ],
+    vendor: true,
+    recovery_available: true,
+}
+>>>>>>> CHANGE (708f31 Move bootctrl.default to /vendor)
