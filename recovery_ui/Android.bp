@@ -24,6 +24,7 @@ cc_library {
         "device.cpp",
         "screen_ui.cpp",
         "stub_ui.cpp",
+        "tv_ui.cpp",
         "ui.cpp",
         "vr_ui.cpp",
         "wear_ui.cpp",
@@ -38,6 +39,7 @@ cc_library {
 
     shared_libs: [
         "libbase",
+        "libnetutils",
         "libpng",
         "libz",
     ],
@@ -86,6 +88,27 @@ cc_library_static {
 
     srcs: [
         "vr_device.cpp",
+    ],
+
+    export_include_dirs: ["include"],
+}
+
+// The default TV device that uses TVRecoveryUI.
+cc_library_static {
+    name: "librecovery_ui_tv",
+    recovery_available: true,
+
+    defaults: [
+        "recovery_defaults",
+    ],
+
+    srcs: [
+        "tv_device.cpp",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "libnetutils",
     ],
 
     export_include_dirs: ["include"],
