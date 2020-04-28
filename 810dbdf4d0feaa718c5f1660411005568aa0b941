@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d2272c_b7e88b2d",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-04-28T23:31:59Z",
+      "side": 1,
+      "message": "In general, we want the dependency to include in TARGET_RECOVERY_UI_LIB as a whole static library. Because there isn\u0027t much space saving for shared library in recovery\u0027s use case. Is it possible to do so for libnetutils? Otherwise it\u0027s installed on all pixel devices. (And you\u0027ll get a bug from Pixel2 saying boot image exceeds the size limit.)",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "810dbdf4d0feaa718c5f1660411005568aa0b941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
