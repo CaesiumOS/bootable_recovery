@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff80eea_5ee43b60",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-07T11:05:40Z",
+      "side": 1,
+      "message": "Why do you need to use IPv4 here? Why can\u0027t you use IPv6 link-local which requires no permissions and no configuration?",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "291e45350a09d159b54db33bd8f91a63a79142f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
