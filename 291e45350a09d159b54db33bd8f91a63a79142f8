@@ -46,6 +46,30 @@
       "revId": "291e45350a09d159b54db33bd8f91a63a79142f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e9ae86_f560dfd4",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-13T01:15:51Z",
+      "side": 1,
+      "message": "Hi Lorenzo, Thank you for you suggestion. It works. But I\u0027m still using udp socket to bring up interface. Is there any way I can bring up interface without UDP socket?",
+      "parentUuid": "70d805e7_59312169",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "291e45350a09d159b54db33bd8f91a63a79142f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
