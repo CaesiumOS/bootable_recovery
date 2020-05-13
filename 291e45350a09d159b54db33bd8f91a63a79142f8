@@ -70,6 +70,30 @@
       "revId": "291e45350a09d159b54db33bd8f91a63a79142f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a41962_d1776906",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-13T16:39:01Z",
+      "side": 1,
+      "message": "Move to TCP as your suggestion in the sepolicy change. Thank you!",
+      "parentUuid": "49e9ae86_f560dfd4",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "291e45350a09d159b54db33bd8f91a63a79142f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
