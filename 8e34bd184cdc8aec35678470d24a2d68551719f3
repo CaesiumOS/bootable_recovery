@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5a65162_19bbd377",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2020-05-14T15:09:52Z",
+      "side": 1,
+      "message": "NB: I made this look similar to the output from wait_for_file in init to make discovery of wait delays such as these more discoverable.",
+      "range": {
+        "startLine": 889,
+        "startChar": 25,
+        "endLine": 889,
+        "endChar": 50
+      },
+      "revId": "8e34bd184cdc8aec35678470d24a2d68551719f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
