@@ -114,6 +114,53 @@
       "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d3e4ae_f2e819fc",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-05-14T16:46:19Z",
+      "side": 1,
+      "message": "(+1 to what lorenzo said about not parsing strings. but even if you were limited to parsing strings, +1 to what xunchang said about ReadFileToString. but even if you were limited to parsing strings with C for some reason, you should prefer getline(3) over fgets(3) :-) )",
+      "parentUuid": "17265430_1cbadebb",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6127e8a8_5577b3fa",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-05-14T16:46:19Z",
+      "side": 1,
+      "message": "(as lorenzo already said implicitly above: INET6_ADDRSTRLEN is the name for this.)",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
