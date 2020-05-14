@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b31275c0_af3a2020",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-14T03:55:01Z",
+      "side": 1,
+      "message": "nit, android::base::unique_fd?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97adadfd_79a84c51",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-14T03:55:01Z",
+      "side": 1,
+      "message": "The constructor won\u0027t fail in general. If you want, you can create a factory function and return nullptr in make_device.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7d8928_c9af575b",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-14T03:55:01Z",
+      "side": 1,
+      "message": "put a plog?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17265430_1cbadebb",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-14T03:55:01Z",
+      "side": 1,
+      "message": "I guess each line isn\u0027t strictly aligned with 4096, so the loop fails if you don\u0027t get the address on the 1st run? (As you break immediately after the sscanf failure)\n\nOr you can use android::base::ReadFileToString to handle all these concerns.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
