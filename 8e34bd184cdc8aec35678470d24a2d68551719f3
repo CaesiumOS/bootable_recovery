@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "671b208f_a2237db2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-05-14T22:49:05Z",
+      "side": 1,
+      "message": "excellent comment...",
+      "revId": "8e34bd184cdc8aec35678470d24a2d68551719f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe473c8_2265339d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-05-14T22:49:05Z",
+      "side": 1,
+      "message": "that sounds like a feature to me :-)",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "8e34bd184cdc8aec35678470d24a2d68551719f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6999fd_c7668e09",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-05-14T22:49:05Z",
+      "side": 1,
+      "message": "...but feels like it should be here, motivating this code?\n\nsomething like InitGraphics() would probably be more in keeping with the file.",
+      "revId": "8e34bd184cdc8aec35678470d24a2d68551719f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5a65162_19bbd377",
         "filename": "recovery_ui/screen_ui.cpp",
         "patchSetId": 1
@@ -22,6 +79,23 @@
       "revId": "8e34bd184cdc8aec35678470d24a2d68551719f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7299e0cb_330d6199",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-05-14T22:49:05Z",
+      "side": 1,
+      "message": "use the chrono stuff so you can just write `10ms`?\n\n```\n#include \u003candroid-base/chrono-utils.h\u003e\n\nstd::this_thread::sleep_for(10ms);\n```",
+      "revId": "8e34bd184cdc8aec35678470d24a2d68551719f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
