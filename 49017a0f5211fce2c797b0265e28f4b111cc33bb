@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "b92b0d61_34160d47",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-14T10:51:45Z",
+      "side": 1,
+      "message": "Also consider doing the following to avoid brittle string parsing:\n\n    // Connect a UDP socket to a link-local address on a given interface to determine the\n    // link-local address of the interface.\n    sockaddr_in6 empty_linklocal \u003d {\n        .sin6_family \u003d AF_INET6,\n        .sin6_addr \u003d {0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n        .sin6_scope_id \u003d if_nametoindex(iface_name),\n    };\n\n    int sock \u003d socket(AF_INET6, SOCK_DGRAM, 0);\n    if (sock \u003d\u003d -1 || connect(sock, \u0026empty_linklocal, sizeof(empty_linklocal)) \u003d\u003d -1) {\n        // Log failure...\n        close(fd);\n        return;\n    }\n\n    sockaddr_in6 my_linklocal;\n    socklen_t len \u003d sizeof(my_linklocal);\n    getsockname(sock, \u0026my_linklocal, \u0026len);\n    close(fd);\n\n    char addrstr[INET6_ADDRSTRLEN];\n    inet_pton(AF_INET6, \u0026my_linklocal, addrstr);\n\n     (reinterpret_cast\u003cTvRecoveryUI*\u003e(GetUI()))-\u003eSetIPv6LinkLocalAddress(addrstr);",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17265430_1cbadebb",
         "filename": "recovery_ui/tv_device.cpp",
         "patchSetId": 5
