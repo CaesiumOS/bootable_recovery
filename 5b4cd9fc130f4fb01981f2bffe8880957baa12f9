@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35dffdbd_9aca79a7",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T22:12:17Z",
+      "side": 1,
+      "message": "What I actually mean is, do you need to call the set here. Because address_ in the UI class is empty by default. (Otherwise, you need to call the set at L131 for consistency.)",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "5b4cd9fc130f4fb01981f2bffe8880957baa12f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80585a97_e61f81fe",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T22:12:17Z",
+      "side": 1,
+      "message": "nit auto. Otherwise use \u0027struct sockaddr_in6*\u0027. git clang-format --style\u003dfile HEAD~1 would automatically format the file.",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "5b4cd9fc130f4fb01981f2bffe8880957baa12f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
