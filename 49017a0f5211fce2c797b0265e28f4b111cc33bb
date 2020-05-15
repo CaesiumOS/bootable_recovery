@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "229f222c_b2297ff5",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T00:17:45Z",
+      "side": 1,
+      "message": "Thank you. I tried this code, but the connect() here failed with \"Cannot assign requested address\" error. I\u0027m still debugging it. Do you have any idea?\n\nBy the way, I tried \"getifaddrs()\", it works well. I plan to move to it in case connect() cannot work here.",
+      "parentUuid": "b92b0d61_34160d47",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17265430_1cbadebb",
         "filename": "recovery_ui/tv_device.cpp",
         "patchSetId": 5
