@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "27825532_a6b81ec0",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-15T00:24:02Z",
+      "side": 1,
+      "message": "If you wait 1-2 seconds after bringing the interface up, does it work? It might be that the IP address is undergoing duplicate address detection. getifaddrs seems like a better choice. Just make sure that if there is more than one IP address, you pick the link-local address (i.e., the one that starts with fe80).",
+      "parentUuid": "229f222c_b2297ff5",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17265430_1cbadebb",
         "filename": "recovery_ui/tv_device.cpp",
         "patchSetId": 5
