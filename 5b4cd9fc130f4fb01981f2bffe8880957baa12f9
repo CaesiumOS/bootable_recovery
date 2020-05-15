@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8d5df93_c1e3a01e",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:19:52Z",
+      "side": 1,
+      "message": "When the device reenter back to recovery mode from fastbootd mode, I will call this function to clean up the IP address. This is used by that case. For the call in L131, that\u0027s my mistake. I have fixed it in next patch.",
+      "parentUuid": "35dffdbd_9aca79a7",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "5b4cd9fc130f4fb01981f2bffe8880957baa12f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80585a97_e61f81fe",
         "filename": "recovery_ui/ethernet_device.cpp",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "5b4cd9fc130f4fb01981f2bffe8880957baa12f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0161d387_83f53f77",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:19:52Z",
+      "side": 1,
+      "message": "glad to know. Fixed.",
+      "parentUuid": "80585a97_e61f81fe",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "5b4cd9fc130f4fb01981f2bffe8880957baa12f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
