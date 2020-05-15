@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c125645d_7dd5cfbc",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T01:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31275c0_af3a2020",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97adadfd_79a84c51",
         "filename": "recovery_ui/tv_device.cpp",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "40974cd1_3278eb19",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T01:02:51Z",
+      "side": 1,
+      "message": "It shouldn\u0027t fail. We still need it to show UI even eth0 cannot work. I refined the code to check whether it\u0027s -1 while using it. It will help us show UI anyway.",
+      "parentUuid": "97adadfd_79a84c51",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be7d8928_c9af575b",
         "filename": "recovery_ui/tv_device.cpp",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae13c6e_03c27f1f",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T01:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be7d8928_c9af575b",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +211,30 @@
       "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb936420_dd680638",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T01:02:51Z",
+      "side": 1,
+      "message": "I moved to getifaddrs. https://android-review.googlesource.com/c/platform/system/sepolicy/+/1295567/ was updated to reflect the sepolicy change, please review it too. Thank you!",
+      "parentUuid": "27825532_a6b81ec0",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
