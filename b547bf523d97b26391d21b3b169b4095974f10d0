@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35cc13c8_34e6e264",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T18:11:15Z",
+      "side": 1,
+      "message": "nit: not needed for derived class?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b198a4_674e5f56",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T18:11:15Z",
+      "side": 1,
+      "message": "nit, also plog?",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40578dc7_e134f083",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T18:11:15Z",
+      "side": 1,
+      "message": "nit, move closer to the usage. \nI guess you can use a unique_ptr guard after getifaddrs to skip the frees. Something like\nstd::unique_ptr\u003cip_addr*, decltype(\u0026freeifaddrs)\u003e guard. Up to you",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc98d31c_1af3571f",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T18:11:15Z",
+      "side": 1,
+      "message": "don\u0027t use goto.... return will be sufficient here. You can make the logic more explicit by doing:\nauto recovery_ui \u003d reinterpret_cast\u003cEthernetRecoveryUI*\u003e(*)\nSetIPv6LinkLocalAddress(\"\");   (is it needed as empty string is the default value?)\nreturn;\n\nAnd you can free \u0026 return immdeiately in L126 and don\u0027t need ip_addr",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75f4954_2668d4a6",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-05-15T18:11:15Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s necessary, but free(null) seems a valid operation.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
