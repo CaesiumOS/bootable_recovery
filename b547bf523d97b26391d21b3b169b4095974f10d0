@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c04d807_6707601b",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:05:33Z",
+      "side": 1,
+      "message": "yes, I removed it",
+      "parentUuid": "35cc13c8_34e6e264",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26b198a4_674e5f56",
         "filename": "recovery_ui/ethernet_device.cpp",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93d0fcd_cd269d83",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b198a4_674e5f56",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f49ddf6d_c9390d8f",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40578dc7_e134f083",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc98d31c_1af3571f",
         "filename": "recovery_ui/ethernet_device.cpp",
         "patchSetId": 9
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c4e92f9d_dd4a749a",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc98d31c_1af3571f",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b75f4954_2668d4a6",
         "filename": "recovery_ui/ethernet_device.cpp",
         "patchSetId": 9
@@ -114,6 +210,30 @@
       "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c572462d_1f692a49",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-15T22:05:33Z",
+      "side": 1,
+      "message": "You are right. Checked getifaddrs() code, it ifaddr will nullptr when -1 is returned. I have removed this.",
+      "parentUuid": "b75f4954_2668d4a6",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "b547bf523d97b26391d21b3b169b4095974f10d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
