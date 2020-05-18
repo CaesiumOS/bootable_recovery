@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "3deea789_33777197",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-18T17:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d3e4ae_f2e819fc",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6127e8a8_5577b3fa",
         "filename": "recovery_ui/tv_device.cpp",
         "patchSetId": 5
@@ -305,6 +329,30 @@
       "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6df6708_b86cb009",
+        "filename": "recovery_ui/tv_device.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-18T17:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6127e8a8_5577b3fa",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "49017a0f5211fce2c797b0265e28f4b111cc33bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
