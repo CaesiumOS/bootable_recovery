@@ -22,6 +22,30 @@
       "revId": "042672729c7460db36e2ec224661246570406d5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa6c55c_ad616946",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2020-05-18T17:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68933816_3b26bb0e",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "042672729c7460db36e2ec224661246570406d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
