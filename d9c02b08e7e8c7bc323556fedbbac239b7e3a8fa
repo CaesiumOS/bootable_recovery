@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f11b01_edf9b4fc",
+        "filename": "install/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-06-29T19:01:55Z",
+      "side": 1,
+      "message": "nit, device name",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "d9c02b08e7e8c7bc323556fedbbac239b7e3a8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026d4c33_411de7bc",
+        "filename": "install/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-06-29T19:01:55Z",
+      "side": 1,
+      "message": "use Split and Trim? So we have more readable code and less logic to maintain.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 27
+      },
+      "revId": "d9c02b08e7e8c7bc323556fedbbac239b7e3a8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582ca928_58302c0f",
+        "filename": "install/install.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-06-29T19:01:55Z",
+      "side": 1,
+      "message": "nit: add a new line",
+      "revId": "d9c02b08e7e8c7bc323556fedbbac239b7e3a8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478f3110_93039e4b",
+        "filename": "tests/unit/install_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-06-29T19:01:55Z",
+      "side": 1,
+      "message": "nit assert_false(device.empty())",
+      "range": {
+        "startLine": 471,
+        "startChar": 16,
+        "endLine": 471,
+        "endChar": 22
+      },
+      "revId": "d9c02b08e7e8c7bc323556fedbbac239b7e3a8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
