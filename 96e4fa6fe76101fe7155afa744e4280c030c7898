@@ -46,6 +46,30 @@
       "revId": "96e4fa6fe76101fe7155afa744e4280c030c7898",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d3889df_fd33344a",
+        "filename": "install/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-06-29T17:48:06Z",
+      "side": 1,
+      "message": "Not about memory. But if you want to change the splitter later, you just need to change the constant definition instead of the codes inline. It\u0027s the same as how the google3 code works.",
+      "parentUuid": "a809b021_3c3cbf98",
+      "range": {
+        "startLine": 157,
+        "startChar": 69,
+        "endLine": 157,
+        "endChar": 72
+      },
+      "revId": "96e4fa6fe76101fe7155afa744e4280c030c7898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
