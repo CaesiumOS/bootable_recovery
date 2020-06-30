@@ -1,0 +1,9 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Tianjie Xu <xunchang@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Kelvin Zhang <zhangkelvin@google.com>
+Submitted-at: Tue, 30 Jun 2020 00:43:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1351602
+Project: platform/bootable/recovery
+Branch: refs/heads/master
