@@ -22,6 +22,30 @@
       "revId": "e1ae78cd547d68192df7803a86bbffee6ed52703",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd047da_8ce7966f",
+        "filename": "install/install.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-06-30T00:03:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19e84996_87ffdd71",
+      "range": {
+        "startLine": 714,
+        "startChar": 1,
+        "endLine": 718,
+        "endChar": 3
+      },
+      "revId": "e1ae78cd547d68192df7803a86bbffee6ed52703",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
