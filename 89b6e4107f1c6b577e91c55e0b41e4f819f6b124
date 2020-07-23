@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "05f210b9_4ef1f3f0",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-07-23T18:21:45Z",
+      "side": 1,
+      "message": "Actually, it\u0027s not a test... Basically it tries to split a large chrome.apk, and split it into\nchrome.apk-1,chrome.apk-2, etc. Looks like the fake files is an accurate description here?",
+      "parentUuid": "665834a3_ee4a4fd5",
+      "range": {
+        "startLine": 1041,
+        "startChar": 19,
+        "endLine": 1041,
+        "endChar": 23
+      },
+      "revId": "89b6e4107f1c6b577e91c55e0b41e4f819f6b124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a0b8df7_e5b7323d",
         "filename": "tests/unit/install_test.cpp",
         "patchSetId": 3
