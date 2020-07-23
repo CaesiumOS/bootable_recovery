@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "49a55b41_373f87a7",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-07-23T21:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bc5115_3cb463b2",
+      "range": {
+        "startLine": 1041,
+        "startChar": 19,
+        "endLine": 1041,
+        "endChar": 23
+      },
+      "revId": "89b6e4107f1c6b577e91c55e0b41e4f819f6b124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a0b8df7_e5b7323d",
         "filename": "tests/unit/install_test.cpp",
         "patchSetId": 3
