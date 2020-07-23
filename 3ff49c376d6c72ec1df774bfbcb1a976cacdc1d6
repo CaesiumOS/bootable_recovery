@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8751006_7ddff07e",
+        "filename": "tests/unit/host/imgdiff_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-07-23T17:53:14Z",
+      "side": 1,
+      "message": "given that the function is called \"verify_patch_header\", is this comment adding any value? i\u0027d be tempted to just delete it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "3ff49c376d6c72ec1df774bfbcb1a976cacdc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740f195f_9f13a58f",
+        "filename": "updater/commands.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-07-23T17:53:14Z",
+      "side": 1,
+      "message": "same here?",
+      "revId": "3ff49c376d6c72ec1df774bfbcb1a976cacdc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4383edb0_0191db3b",
+        "filename": "updater/commands.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-07-23T17:53:14Z",
+      "side": 1,
+      "message": "same?\n\nalternatively, \"Abort takes no arguments, so there\u0027s nothing else to check\"?",
+      "range": {
+        "startLine": 265,
+        "startChar": 14,
+        "endLine": 265,
+        "endChar": 57
+      },
+      "revId": "3ff49c376d6c72ec1df774bfbcb1a976cacdc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
