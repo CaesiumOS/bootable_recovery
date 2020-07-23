@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e97a69f_5cc5533d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-07-23T17:55:47Z",
+      "side": 1,
+      "message": "i\u0027m trying to get the docs improved too: https://critique-ng.corp.google.com/cl/322812734",
+      "revId": "89b6e4107f1c6b577e91c55e0b41e4f819f6b124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "665834a3_ee4a4fd5",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-07-23T17:55:47Z",
+      "side": 1,
+      "message": "is it really a \"fake\"? https://blog.pragmatists.com/test-doubles-fakes-mocks-and-stubs-1a7491dfa3da\n\n\"test\"?\n\n(note that i don\u0027t actually understand this test, so these are genuine questions, not rhetorical ones!)",
+      "range": {
+        "startLine": 1041,
+        "startChar": 19,
+        "endLine": 1041,
+        "endChar": 23
+      },
+      "revId": "89b6e4107f1c6b577e91c55e0b41e4f819f6b124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0b8df7_e5b7323d",
+        "filename": "tests/unit/install_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-07-23T17:55:47Z",
+      "side": 1,
+      "message": "(fwiw, i think all the uses of \"fake\" from here on are fine.)",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "89b6e4107f1c6b577e91c55e0b41e4f819f6b124",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
