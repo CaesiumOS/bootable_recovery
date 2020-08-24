@@ -28,6 +28,7 @@
 #include <vector>
 
 #include <android-base/file.h>
+#include <android-base/logging.h>
 #include <android-base/unique_fd.h>
 #include <gtest/gtest.h>
 
@@ -112,6 +113,15 @@ class MinadbdServicesTest : public ::testing::Test {
     sleep(EXIT_TIME_OUT);
   }
 
+  [[nodiscard]] bool CanAccessFuse() const {
+    int ret = access("/dev/fuse", F_OK | R_OK | W_OK);
+    if (ret != 0) {
+      PLOG(ERROR) << "Failed to access /dev/fuse:";
+      return false;
+    }
+    return true;
+  }
+
   android::base::unique_fd minadbd_socket_;
   android::base::unique_fd recovery_socket_;
 
@@ -143,6 +153,9 @@ TEST_F(MinadbdServicesTest, SideloadHostService_broken_recovery_socket) {
 }
 
 TEST_F(MinadbdServicesTest, SideloadHostService_wrong_command_format) {
+  if (!CanAccessFuse()) {
+    return;
+  }
   auto test_body = [&](const std::string& command) {
     unique_fd fd = daemon_service_to_fd(command, nullptr);
     ASSERT_NE(-1, fd);
@@ -160,6 +173,9 @@ TEST_F(MinadbdServicesTest, SideloadHostService_wrong_command_format) {
 }
 
 TEST_F(MinadbdServicesTest, SideloadHostService_read_data_from_fuse) {
+  if (!CanAccessFuse()) {
+    return;
+  }
   auto test_body = [&]() {
     std::vector<uint8_t> content(4096, 'a');
     // Start a new process instead of a thread to read from the package mounted by FUSE. Because
