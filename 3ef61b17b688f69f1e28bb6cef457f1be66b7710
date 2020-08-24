@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ad913b_39bed2e5",
+        "filename": "minadbd/minadbd_services_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-08-24T18:09:02Z",
+      "side": 1,
+      "message": "nit move up to l31",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "3ef61b17b688f69f1e28bb6cef457f1be66b7710",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
