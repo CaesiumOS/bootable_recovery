@@ -16,6 +16,24 @@
       "revId": "3ed817e2a5f380464374958e329f21962fb6e6f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fb61696_4e383ded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-08-24T18:33:14Z",
+      "side": 1,
+      "message": "in your cc_test:\n```\n    require_root: true,\n```\n(see https://source.corp.google.com/android/system/core/liblog/tests/Android.bp;l\u003d75?q\u003dfile:system%2Fcore%20require_root\u0026sq\u003dpackage:%5Eandroid$ for an example)",
+      "parentUuid": "0269e0b8_2b433618",
+      "revId": "3ed817e2a5f380464374958e329f21962fb6e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
