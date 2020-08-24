@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0269e0b8_2b433618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-08-24T18:23:07Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e Do you need to declare in Android test.xml that you need root?\n\nWe do need root... Where can we declare that?",
+      "revId": "3ed817e2a5f380464374958e329f21962fb6e6f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
