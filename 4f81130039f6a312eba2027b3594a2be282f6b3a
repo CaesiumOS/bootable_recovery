@@ -34,6 +34,24 @@
       "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70fd0663_22540580",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-09-16T20:05:58Z",
+      "side": 1,
+      "message": "yeah, and at least one of them (imgdiff.cpp:715) has an addition that isn\u0027t checked for overflow :-)",
+      "parentUuid": "a9c06d78_d2db6cb0",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
