@@ -16,6 +16,24 @@
       "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c06d78_d2db6cb0",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-16T19:59:18Z",
+      "side": 1,
+      "message": "That\u0027s unfortunate. I guess we might still want to support zip64 on LP32, as long as individual entry is less than 4GiB. \n\nMaybe we should add an assertion for all places using the entry size, the # of occurrences seems manageable https://source.corp.google.com/search?q\u003dcompressed.*length%20f:recovery\u0026sq\u003dp:aosp-master",
+      "parentUuid": "2e521512_2a83627e",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
