@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e521512_2a83627e",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-09-16T19:27:33Z",
+      "side": 1,
+      "message": "note that one of the things to watch for (and the reason why we didn\u0027t flip the switch for everyone by making ZipEntry be ZipEntry64) is that code like this is now subtly broken on LP32. your size_t there is too small to represent all valid 64-bit uncompressed_lengths. yes, you\u0027ll only hit this if you have an individual entry that\u0027s \u003e 4GiB, but you should definitely think about everywhere that does this, and whether you want to add in an explicit check against `std::numeric_limits\u003csize_t\u003e`.\n\non the bright side, thanks to operator\u003c\u003c you didn\u0027t have to rewrite any printf format strings like i did :-)",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
