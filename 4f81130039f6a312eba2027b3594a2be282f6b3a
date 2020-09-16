@@ -70,6 +70,24 @@
       "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12f5181_f7ccda0d",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-09-16T23:57:15Z",
+      "side": 1,
+      "message": "i thought we had `-Werror\u003dshorten-64-to-32` [https://developer.android.com/distribute/best-practices/develop/64-bit#port-32-to-64] in the default set of warnings, but it seems not?\n\nideally we\u0027d be able to apply that to this particularly error-prone field, but i don\u0027t think that even exists!\n\n+srhines,gbiv",
+      "parentUuid": "c0f7c382_8f4df3e2",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
