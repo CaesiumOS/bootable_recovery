@@ -52,6 +52,24 @@
       "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f7c382_8f4df3e2",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-16T20:54:41Z",
+      "side": 1,
+      "message": "Surprised that this didn\u0027t give a warning...? resize takes size_t, should be a compiler warning on lossy conversion",
+      "parentUuid": "70fd0663_22540580",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
