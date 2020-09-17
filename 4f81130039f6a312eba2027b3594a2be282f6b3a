@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9ec2b7af_eea4c77f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-17T00:53:34Z",
+      "side": 1,
+      "message": "@zhangkelvin remember to prepare the cl to check the size \u0026 overflow",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e521512_2a83627e",
         "filename": "updater/install.cpp",
         "patchSetId": 2
