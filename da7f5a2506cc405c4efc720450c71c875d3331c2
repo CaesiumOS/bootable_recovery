@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c28dca5_49f92586",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-18T21:32:51Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 751,
+        "endChar": 62
+      },
+      "revId": "da7f5a2506cc405c4efc720450c71c875d3331c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
