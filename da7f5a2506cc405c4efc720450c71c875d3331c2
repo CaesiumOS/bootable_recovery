@@ -22,6 +22,30 @@
       "revId": "da7f5a2506cc405c4efc720450c71c875d3331c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02283df6_2ac9b041",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-18T21:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c28dca5_49f92586",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 751,
+        "endChar": 62
+      },
+      "revId": "da7f5a2506cc405c4efc720450c71c875d3331c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
