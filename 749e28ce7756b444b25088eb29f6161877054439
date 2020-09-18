@@ -63,6 +63,30 @@
       "revId": "749e28ce7756b444b25088eb29f6161877054439",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e36d981_baa32f5d",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-18T18:23:09Z",
+      "side": 1,
+      "message": "quite unnecessary since the comparison below isn\u0027t very expensive (compared to this one)...",
+      "parentUuid": "6f446d4d_f9251166",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 68
+      },
+      "revId": "749e28ce7756b444b25088eb29f6161877054439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
