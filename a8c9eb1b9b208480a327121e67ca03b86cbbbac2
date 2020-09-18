@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005037509",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1430148?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "a844a2cd_648134c6",
+          "description": "Change to \"applypatch/imgdiff.cpp\"",
+          "replacements": [
+            {
+              "path": "applypatch/imgdiff.cpp",
+              "range": {
+                "startLine": 718,
+                "startChar": 24,
+                "endLine": 718,
+                "endChar": 31
+              },
+              "replacement": "occurred"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "beea1669_feb3bc0b",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-18T20:35:28Z",
+      "side": 1,
+      "message": "Common typo found: \"occured\" -- should it be \"occurred\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 718,
+        "startChar": 24,
+        "endLine": 718,
+        "endChar": 31
+      },
+      "revId": "a8c9eb1b9b208480a327121e67ca03b86cbbbac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
