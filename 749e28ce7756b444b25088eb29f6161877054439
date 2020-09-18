@@ -135,6 +135,30 @@
       "revId": "749e28ce7756b444b25088eb29f6161877054439",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b30cf6_1c1f9cbd",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-18T19:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a082517a_e6a70e77",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 68
+      },
+      "revId": "749e28ce7756b444b25088eb29f6161877054439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
