@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d11e730b_c0f6833a",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-09-18T21:02:21Z",
+      "side": 1,
+      "message": "i don\u0027t know if you\u0027ve seen it before, but `__builtin_add_overflow` might be more convenient for this kind of change? https://clang.llvm.org/docs/LanguageExtensions.html#checked-arithmetic-builtins for docs. (or cs/ for existing examples of its use.)",
+      "revId": "a8c9eb1b9b208480a327121e67ca03b86cbbbac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
