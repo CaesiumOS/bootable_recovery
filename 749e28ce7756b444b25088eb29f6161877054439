@@ -111,6 +111,30 @@
       "revId": "749e28ce7756b444b25088eb29f6161877054439",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a082517a_e6a70e77",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-09-18T18:43:02Z",
+      "side": 1,
+      "message": "is this actually a hotspot though? how many times does this get called? just a handful, isn\u0027t it?",
+      "parentUuid": "73662ab4_79a09683",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 68
+      },
+      "revId": "749e28ce7756b444b25088eb29f6161877054439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
