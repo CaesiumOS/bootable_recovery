@@ -20,6 +20,7 @@ cc_defaults {
         "-DZLIB_CONST",
         "-Wall",
         "-Werror",
+        "-Werror=shorten-64-to-32",
     ],
 
     local_include_dirs: [

@@ -23,6 +23,7 @@ cc_defaults {
 
         "-Wall",
         "-Werror",
+        "-Werror=shorten-64-to-32",
     ],
 }
 
