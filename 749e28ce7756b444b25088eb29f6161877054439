@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b1fb1a2_8a2ea159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-18T18:11:57Z",
+      "side": 1,
+      "message": "There are a few other place that need fix as well:\nhttps://source.corp.google.com/search?q\u003d%22compressed_length%22%20f:recovery\u0026sq\u003dp:aosp-master",
+      "revId": "749e28ce7756b444b25088eb29f6161877054439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d2c1074_b2e324be",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-18T18:11:57Z",
+      "side": 1,
+      "message": "I guess you won\u0027t need this?",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 68
+      },
+      "revId": "749e28ce7756b444b25088eb29f6161877054439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
