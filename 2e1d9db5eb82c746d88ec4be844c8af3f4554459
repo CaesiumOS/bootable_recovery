@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c6874cee_2b9dd8e2",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-09-18T20:23:55Z",
+      "side": 1,
+      "message": "Those are external assumptions that might change later, (e.g. we may change the open method to handle large files). Let\u0027s make best efforts to ensure the code is robust on our end.",
+      "parentUuid": "b87b5a60_7b03fc1d",
+      "range": {
+        "startLine": 716,
+        "startChar": 67,
+        "endLine": 716,
+        "endChar": 84
+      },
+      "revId": "2e1d9db5eb82c746d88ec4be844c8af3f4554459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76ff340e_667f2990",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
