@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b87b5a60_7b03fc1d",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-18T20:11:34Z",
+      "side": 1,
+      "message": "We are already loading the entire zip contents into memory... If we get to this that means entire archive is \u003c 4GB. Should be fine?",
+      "parentUuid": "b12aab9d_624688f1",
+      "range": {
+        "startLine": 716,
+        "startChar": 67,
+        "endLine": 716,
+        "endChar": 84
+      },
+      "revId": "2e1d9db5eb82c746d88ec4be844c8af3f4554459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76ff340e_667f2990",
         "filename": "applypatch/imgdiff.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-18T20:08:24Z",
       "side": 1,
       "message": "seems we need to additionally check the overflow of size_t here.",
+      "range": {
+        "startLine": 743,
+        "startChar": 44,
+        "endLine": 743,
+        "endChar": 61
+      },
+      "revId": "2e1d9db5eb82c746d88ec4be844c8af3f4554459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6e3038_d0cd8f5f",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-18T20:11:34Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "76ff340e_667f2990",
       "range": {
         "startLine": 743,
         "startChar": 44,
