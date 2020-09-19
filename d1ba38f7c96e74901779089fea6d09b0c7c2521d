@@ -22,6 +22,30 @@
       "revId": "d1ba38f7c96e74901779089fea6d09b0c7c2521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8aa9d89_249bcccb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-19T00:51:14Z",
+      "side": 1,
+      "message": "I suppose presubmit does that : ) because I don\u0027t know how to run all affected unittest in the command line... Did run recovery tests though.",
+      "parentUuid": "414d6a23_03d07466",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "d1ba38f7c96e74901779089fea6d09b0c7c2521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
