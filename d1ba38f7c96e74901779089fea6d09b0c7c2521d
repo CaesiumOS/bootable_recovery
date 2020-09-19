@@ -70,6 +70,30 @@
       "revId": "d1ba38f7c96e74901779089fea6d09b0c7c2521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f1d624_f9df6a0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-19T01:28:41Z",
+      "side": 1,
+      "message": "That\u0027s what I did, `atest recovery_unit_test` and `atest minadbd_test` . But i\u0027m not sure if there are other code dependent on this.",
+      "parentUuid": "983e29f1_6c48931a",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "d1ba38f7c96e74901779089fea6d09b0c7c2521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
