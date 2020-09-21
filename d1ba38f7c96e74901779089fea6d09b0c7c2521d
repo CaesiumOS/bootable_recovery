@@ -142,6 +142,30 @@
       "revId": "d1ba38f7c96e74901779089fea6d09b0c7c2521d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73caa889_b83d38b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-09-21T17:04:23Z",
+      "side": 1,
+      "message": "Sounds better",
+      "parentUuid": "bc61279d_8448d416",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "d1ba38f7c96e74901779089fea6d09b0c7c2521d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
