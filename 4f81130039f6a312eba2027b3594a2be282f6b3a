@@ -105,6 +105,24 @@
       "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79366fdc_fe118901",
+        "filename": "updater/install.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-09-22T18:13:56Z",
+      "side": 1,
+      "message": "yeah... the \u0027big\u0027 hammer here is overload trickery to warn users who pass an int64_t or uint64_t on 32-bit machines, but adding to the API of c++ stdlib types always makes me wonder what\u0027s going to break next ;)\n\nas for applying a particular warning to a specific thing, clang-tidy seems like a potentially good place. we have https://clang.llvm.org/extra/clang-tidy/checks/bugprone-too-small-loop-variable.html which is sorta similar in spirit. i\u0027d be unsurprised if there\u0027s already a check for this, but idk what it is off of the top of my head.",
+      "parentUuid": "e12f5181_f7ccda0d",
+      "revId": "4f81130039f6a312eba2027b3594a2be282f6b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
