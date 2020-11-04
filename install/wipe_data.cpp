@@ -26,6 +26,7 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
+#include <gki/restore.h>
 
 #include "install/snapshot_utils.h"
 #include "otautil/dirutil.h"
@@ -109,6 +110,10 @@ bool WipeData(Device* device, bool convert_fbe) {
   if (!FinishPendingSnapshotMerges(device)) {
     ui->Print("Unable to check update status or complete merge, cannot wipe partitions.\n");
     return false;
+  }
+
+  if (auto res = android::gki::RestoreFactoryGki(); !res.ok()) {
+    ui->Print("Unable to restore factory GKI, cannot wipe partitions: %s\n", res.error());
   }
 
   bool success = device->PreWipeData();
