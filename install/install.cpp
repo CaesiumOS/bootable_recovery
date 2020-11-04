@@ -268,14 +268,22 @@ bool SetUpAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, int
     return false;
   }
   long payload_offset = payload_entry.offset;
-  *cmd = {
+  *cmd = SetUpAbUpdateCommands(package, payload_offset,
+                               std::string(payload_properties.begin(), payload_properties.end()),
+                               status_fd);
+  return true;
+}
+
+std::vector<std::string> SetUpAbUpdateCommands(const std::string& payload, long payload_offset,
+                                               const std::string& payload_properties,
+                                               int status_fd) {
+  return {
     "/system/bin/update_engine_sideload",
-    "--payload=file://" + package,
+    "--payload=file://" + payload,
     android::base::StringPrintf("--offset=%ld", payload_offset),
-    "--headers=" + std::string(payload_properties.begin(), payload_properties.end()),
+    "--headers=" + payload_properties,
     android::base::StringPrintf("--status_fd=%d", status_fd),
   };
-  return true;
 }
 
 bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, int retry_count,

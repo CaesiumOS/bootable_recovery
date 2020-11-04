@@ -26,9 +26,13 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
+#include <android-base/strings.h>
+#include <gki/restore.h>
 
+#include "install/install.h"
 #include "install/snapshot_utils.h"
 #include "otautil/dirutil.h"
+#include "private/setup_commands.h"
 #include "recovery_ui/ui.h"
 #include "recovery_utils/logging.h"
 #include "recovery_utils/roots.h"
@@ -36,6 +40,71 @@
 constexpr const char* CACHE_ROOT = "/cache";
 constexpr const char* DATA_ROOT = "/data";
 constexpr const char* METADATA_ROOT = "/metadata";
+
+namespace {
+
+class FactoryGkiInstallablePackage : public InstallablePackageInterface {
+ public:
+  FactoryGkiInstallablePackage(const std::string& payload_bin_path,
+                               const std::string& payload_properties_path)
+      : payload_bin_path_(payload_bin_path), payload_properties_path_(payload_properties_path) {}
+  InstallResult SetUpCommands(int /*retry_count*/, std::vector<std::string>* log_buffer,
+                              android::base::unique_fd* pipe_read,
+                              android::base::unique_fd* pipe_write,
+                              std::vector<std::string>* args) {
+    if (!android::base::Pipe(pipe_read, pipe_write, 0)) {
+      PLOG(ERROR) << "Failed to create pipe for updater-recovery communication";
+      log_buffer->push_back("Failed to create pipe for updater-recovery communication");
+      return INSTALL_CORRUPT;
+    }
+    std::string payload_properties;
+    if (!android::base::ReadFileToString(payload_properties_path_, &payload_properties)) {
+      PLOG(ERROR) << "Unable to read payload properties from " << payload_properties_path_;
+      log_buffer->push_back("Unable to read payload properties from " + payload_properties_path_);
+      return INSTALL_CORRUPT;
+    }
+    *args = SetUpAbUpdateCommands(payload_bin_path_, 0, payload_properties, pipe_write->get());
+    return INSTALL_SUCCESS;
+  }
+  std::string GetPathForLogging() const {
+    return payload_bin_path_;
+  }
+
+ private:
+  std::string payload_bin_path_;
+  std::string payload_properties_path_;
+};
+
+class FactoryGkiRestorer : public android::gki::FactoryGkiRestorerInterface {
+ public:
+  FactoryGkiRestorer(RecoveryUI* ui) : ui_(ui) {}
+  bool EnsurePathMounted(const std::string& path) override {
+    return ensure_path_mounted(path) == 0;
+  }
+  bool EnsurePathUnmounted(const std::string& path) override {
+    return ensure_path_unmounted(path) == 0;
+  }
+  android::base::Result<void> InstallPayload(const std::string& payload_bin_path,
+                                             const std::string& payload_properties_path) override {
+    bool wipe_cache = false;
+    std::vector<std::string> log_buffer;
+    const int retry_count = 1;
+    int max_temprature = 0;
+    InstallResult res =
+        FactoryGkiInstallablePackage(payload_bin_path, payload_properties_path)
+            .TryUpdateBinary(&wipe_cache, &log_buffer, retry_count, &max_temprature, ui_);
+    if (res != InstallResult::INSTALL_SUCCESS) {
+      return android::base::Error() << "Unable to install GKI APEX: " << res;
+    }
+    LOG(INFO) << android::base::Join(log_buffer, "\n");
+    return {};
+  }
+
+ private:
+  RecoveryUI* ui_;
+};
+
+}  // namespace
 
 static bool EraseVolume(const char* volume, RecoveryUI* ui, bool convert_fbe) {
   bool is_cache = (strcmp(volume, CACHE_ROOT) == 0);
@@ -108,6 +177,12 @@ bool WipeData(Device* device, bool convert_fbe) {
 
   if (!FinishPendingSnapshotMerges(device)) {
     ui->Print("Unable to check update status or complete merge, cannot wipe partitions.\n");
+    return false;
+  }
+
+  if (auto res = FactoryGkiRestorer(ui).Restore(); !res.ok()) {
+    ui->Print("Unable to restore factory GKI, cannot wipe partitions: %s\n",
+              res.error().message().c_str());
     return false;
   }
 

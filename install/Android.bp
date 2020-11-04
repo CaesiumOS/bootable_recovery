@@ -37,6 +37,8 @@ cc_defaults {
     ],
 
     static_libs: [
+        "gkiprops",
+        "libgkirestore",
         "librecovery_utils",
         "libotautil",
         "libsnapshot_nobinder",

@@ -37,3 +37,11 @@ bool SetUpNonAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, 
 // parameter |retry_count| than the non-A/B version.
 bool SetUpAbUpdateCommands(const std::string& package, ZipArchiveHandle zip, int status_fd,
                            std::vector<std::string>* cmd);
+
+// Sets up the commands for an A/B update, with the given |payload|,
+// |payload_offset| and |payload_properties| string.
+// See the other variant for description of |status_fd|. Return the command
+// line that should be called into.
+std::vector<std::string> SetUpAbUpdateCommands(const std::string& payload, long payload_offset,
+                                               const std::string& payload_properties,
+                                               int status_fd);
