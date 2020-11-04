@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include <android-base/unique_fd.h>
 #include <ziparchive/zip_archive.h>
 
 #include "package.h"
@@ -67,3 +68,20 @@ bool CheckPackageMetadata(const std::map<std::string, std::string>& metadata, Ot
 // Ensures the path to the update package is mounted. Also set the |should_use_fuse| to true if the
 // package stays on a removable media.
 bool SetupPackageMount(const std::string& package_path, bool* should_use_fuse);
+
+// Interface for installing packages.
+class InstallablePackageInterface {
+ public:
+  virtual ~InstallablePackageInterface() {}
+  // Set up commands to execute this package, and write command arguments to |args|.
+  virtual InstallResult SetUpCommands(int retry_count, std::vector<std::string>* log_buffer,
+                                      android::base::unique_fd* pipe_read,
+                                      android::base::unique_fd* pipe_write,
+                                      std::vector<std::string>* args) = 0;
+  // Get a description of the package suitable for logging.
+  virtual std::string GetPathForLogging() const = 0;
+
+  // If the package contains an update binary, extract it and run it.
+  InstallResult TryUpdateBinary(bool* wipe_cache, std::vector<std::string>* log_buffer,
+                                int retry_count, int* max_temperature, RecoveryUI* ui);
+};

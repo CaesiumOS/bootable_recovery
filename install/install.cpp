@@ -331,32 +331,50 @@ static void log_max_temperature(int* max_temperature, const std::atomic<bool>& l
   }
 }
 
-// If the package contains an update binary, extract it and run it.
-static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
-                                     std::vector<std::string>* log_buffer, int retry_count,
-                                     int* max_temperature, RecoveryUI* ui) {
+// Implement InstallablePackageInterface by wrapping over Package.
+class InstallablePackage : public InstallablePackageInterface {
+ public:
+  InstallablePackage(Package* package) : package_(package) {}
+  InstallResult SetUpCommands(int retry_count, std::vector<std::string>* log_buffer,
+                              android::base::unique_fd* pipe_read,
+                              android::base::unique_fd* pipe_write,
+                              std::vector<std::string>* args) override;
+  std::string GetPathForLogging() const override {
+    return package_->GetPath();
+  }
+
+ private:
+  Package* package_;
+  bool package_is_ab_;
+};
+
+InstallResult InstallablePackage::SetUpCommands(int retry_count,
+                                                std::vector<std::string>* log_buffer,
+                                                android::base::unique_fd* pipe_read,
+                                                android::base::unique_fd* pipe_write,
+                                                std::vector<std::string>* args) {
   std::map<std::string, std::string> metadata;
-  auto zip = package->GetZipArchiveHandle();
+  auto zip = package_->GetZipArchiveHandle();
   if (!ReadMetadataFromPackage(zip, &metadata)) {
     LOG(ERROR) << "Failed to parse metadata in the zip file";
     return INSTALL_CORRUPT;
   }
 
-  bool package_is_ab = get_value(metadata, "ota-type") == OtaTypeToString(OtaType::AB);
+  package_is_ab_ = get_value(metadata, "ota-type") == OtaTypeToString(OtaType::AB);
   bool device_supports_ab = android::base::GetBoolProperty("ro.build.ab_update", false);
   bool ab_device_supports_nonab =
       android::base::GetBoolProperty("ro.virtual_ab.allow_non_ab", false);
   bool device_only_supports_ab = device_supports_ab && !ab_device_supports_nonab;
 
-  if (package_is_ab) {
-    CHECK(package->GetType() == PackageType::kFile);
+  if (package_is_ab_) {
+    CHECK(package_->GetType() == PackageType::kFile);
   }
 
   // Verify against the metadata in the package first. Expects A/B metadata if:
   // Package declares itself as an A/B package
   // Package does not declare itself as an A/B package, but device only supports A/B;
   //   still calls CheckPackageMetadata to get a meaningful error message.
-  if (package_is_ab || device_only_supports_ab) {
+  if (package_is_ab_ || device_only_supports_ab) {
     if (!CheckPackageMetadata(metadata, OtaType::AB)) {
       log_buffer->push_back(android::base::StringPrintf("error: %d", kUpdateBinaryCommandFailure));
       return INSTALL_ERROR;
@@ -366,10 +384,9 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
   ReadSourceTargetBuild(metadata, log_buffer);
 
   // The updater in child process writes to the pipe to communicate with recovery.
-  android::base::unique_fd pipe_read, pipe_write;
   // Explicitly disable O_CLOEXEC using 0 as the flags (last) parameter to Pipe
   // so that the child updater process will recieve a non-closed fd.
-  if (!android::base::Pipe(&pipe_read, &pipe_write, 0)) {
+  if (!android::base::Pipe(pipe_read, pipe_write, 0)) {
     PLOG(ERROR) << "Failed to create pipe for updater-recovery communication";
     return INSTALL_CORRUPT;
   }
@@ -406,16 +423,28 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
   //       updater requests logging the string (e.g. cause of the failure).
   //
 
-  std::string package_path = package->GetPath();
+  std::string package_path = package_->GetPath();
 
-  std::vector<std::string> args;
   if (auto setup_result =
-          package_is_ab
-              ? SetUpAbUpdateCommands(package_path, zip, pipe_write.get(), &args)
-              : SetUpNonAbUpdateCommands(package_path, zip, retry_count, pipe_write.get(), &args);
+          package_is_ab_
+              ? SetUpAbUpdateCommands(package_path, zip, pipe_write->get(), args)
+              : SetUpNonAbUpdateCommands(package_path, zip, retry_count, pipe_write->get(), args);
       !setup_result) {
     log_buffer->push_back(android::base::StringPrintf("error: %d", kUpdateBinaryCommandFailure));
     return INSTALL_CORRUPT;
+  }
+
+  return INSTALL_SUCCESS;
+}
+
+InstallResult InstallablePackageInterface::TryUpdateBinary(bool* wipe_cache,
+                                                           std::vector<std::string>* log_buffer,
+                                                           int retry_count, int* max_temperature,
+                                                           RecoveryUI* ui) {
+  std::vector<std::string> args;
+  android::base::unique_fd pipe_read, pipe_write;
+  if (auto res = SetUpCommands(retry_count, log_buffer, &pipe_read, &pipe_write, &args)) {
+    return res;
   }
 
   pid_t pid = fork();
@@ -514,11 +543,12 @@ static InstallResult TryUpdateBinary(Package* package, bool* wipe_cache,
   }
   if (WIFEXITED(status)) {
     if (WEXITSTATUS(status) != EXIT_SUCCESS) {
-      LOG(ERROR) << "Error in " << package_path << " (status " << WEXITSTATUS(status) << ")";
+      LOG(ERROR) << "Error in " << GetPathForLogging() << " (status " << WEXITSTATUS(status) << ")";
       return INSTALL_ERROR;
     }
   } else if (WIFSIGNALED(status)) {
-    LOG(ERROR) << "Error in " << package_path << " (killed by signal " << WTERMSIG(status) << ")";
+    LOG(ERROR) << "Error in " << GetPathForLogging() << " (killed by signal " << WTERMSIG(status)
+               << ")";
     return INSTALL_ERROR;
   } else {
     LOG(FATAL) << "Invalid status code " << status;
@@ -547,7 +577,8 @@ static InstallResult VerifyAndInstallPackage(Package* package, bool* wipe_cache,
     ui->Print("Retry attempt: %d\n", retry_count);
   }
   ui->SetEnableReboot(false);
-  auto result = TryUpdateBinary(package, wipe_cache, log_buffer, retry_count, max_temperature, ui);
+  auto result = InstallablePackage(package).TryUpdateBinary(wipe_cache, log_buffer, retry_count,
+                                                            max_temperature, ui);
   ui->SetEnableReboot(true);
   ui->Print("\n");
 
