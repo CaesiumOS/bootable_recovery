@@ -183,3 +183,39 @@ cc_binary_host {
         "libz",
     ],
 }
+
+cc_binary_host {
+    name: "imgpatch",
+
+    // The host module is for recovery_host_test (Linux only).
+    defaults: [
+        "applypatch_defaults",
+    ],
+
+    srcs: [
+        "bspatch.cpp",
+        "imgpatch.cpp",
+        "imgpatch_main.cpp",
+    ],
+
+    static_libs: [
+        "libotautil",
+        "libziparchive",
+        "libutils",
+        "liblog",
+        "libbrotli",
+        "libbz",
+        "libz",
+        "libbase",
+        "libbspatch",
+        "libcrypto",
+        "libedify",
+        "libz",
+    ],
+
+    target: {
+        darwin: {
+            enabled: false,
+        },
+    },
+}
