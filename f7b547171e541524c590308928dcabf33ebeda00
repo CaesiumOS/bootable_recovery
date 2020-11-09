@@ -16,6 +16,24 @@
       "message": "treehugger reports conflicts with internal master",
       "revId": "f7b547171e541524c590308928dcabf33ebeda00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997bc123_da9b98ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-11-09T19:17:36Z",
+      "side": 1,
+      "message": "This change is okay, it\u0027s my CF change. I removed the CF change from the topic. Should go in now.",
+      "parentUuid": "5bddaf6b_7d367771",
+      "revId": "f7b547171e541524c590308928dcabf33ebeda00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
