@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a21b4e0_80bf6324",
+        "filename": "applypatch/imgpatch_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798056
+      },
+      "writtenOn": "2020-11-10T11:42:32Z",
+      "side": 1,
+      "message": "100644",
+      "revId": "81760f0003371ab05f476cb3cd8c66e8778fa733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
