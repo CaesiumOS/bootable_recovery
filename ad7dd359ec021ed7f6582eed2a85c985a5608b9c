@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d55cfb_8f468236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-10T17:43:09Z",
+      "side": 1,
+      "message": "+jmgao because i feel like we had similar shutdown/restart issues with \"regular\" adbd, and i don\u0027t remember whether what jmgao did there would apply here...",
+      "revId": "ad7dd359ec021ed7f6582eed2a85c985a5608b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
