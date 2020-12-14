@@ -16,6 +16,24 @@
       "message": "+jmgao because i feel like we had similar shutdown/restart issues with \"regular\" adbd, and i don\u0027t remember whether what jmgao did there would apply here...",
       "revId": "ad7dd359ec021ed7f6582eed2a85c985a5608b9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6e65c7_ddca6cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-12-14T19:14:05Z",
+      "side": 1,
+      "message": "AFAICT, we just race? I\u0027m somewhat confused why we appear to never lose the race...\n\n(There was an unrelated issue with TCP socket teardown, where if we have outbound data written to the socket, closing it resulted in the bytes potentially being lost.)",
+      "parentUuid": "03d55cfb_8f468236",
+      "revId": "ad7dd359ec021ed7f6582eed2a85c985a5608b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
