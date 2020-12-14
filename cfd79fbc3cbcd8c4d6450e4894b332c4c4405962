@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ee63b9_f2b6cd7d",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-12-14T21:34:36Z",
+      "side": 1,
+      "message": "system_clock can jump arbitrarily (including going backwards): you should always use steady_clock whenever you\u0027re comparing or doing math on timepoints like this, or else you might end up waiting forever, or aborting.",
+      "range": {
+        "startLine": 148,
+        "startChar": 34,
+        "endLine": 148,
+        "endChar": 46
+      },
+      "revId": "cfd79fbc3cbcd8c4d6450e4894b332c4c4405962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb69bd17_789b3b13",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-12-14T21:34:36Z",
+      "side": 1,
+      "message": "socket closes",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "cfd79fbc3cbcd8c4d6450e4894b332c4c4405962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b49a673_a4719875",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1079148
+      },
+      "writtenOn": "2020-12-14T21:34:36Z",
+      "side": 1,
+      "message": "nit: this will potentially wait for 2 * timeout in total (but I don\u0027t think this really matters)",
+      "range": {
+        "startLine": 154,
+        "startChar": 50,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "cfd79fbc3cbcd8c4d6450e4894b332c4c4405962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
