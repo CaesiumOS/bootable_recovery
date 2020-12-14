@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1229de9f_fe81b233",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-12-14T22:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ee63b9_f2b6cd7d",
+      "range": {
+        "startLine": 148,
+        "startChar": 34,
+        "endLine": 148,
+        "endChar": 46
+      },
+      "revId": "cfd79fbc3cbcd8c4d6450e4894b332c4c4405962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb69bd17_789b3b13",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb7da8d_f3259ac6",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-12-14T22:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb69bd17_789b3b13",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "cfd79fbc3cbcd8c4d6450e4894b332c4c4405962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b49a673_a4719875",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-14T21:34:36Z",
       "side": 1,
       "message": "nit: this will potentially wait for 2 * timeout in total (but I don\u0027t think this really matters)",
+      "range": {
+        "startLine": 154,
+        "startChar": 50,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "cfd79fbc3cbcd8c4d6450e4894b332c4c4405962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5703fb79_08c4ec57",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-12-14T22:22:43Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "2b49a673_a4719875",
       "range": {
         "startLine": 154,
         "startChar": 50,
