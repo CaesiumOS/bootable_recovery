@@ -22,6 +22,30 @@
       },
       "revId": "e32c9f728e2af88e73804fa3004adcfa625c2846",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5802b30_1b9567d0",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2020-12-15T13:36:29Z",
+      "side": 1,
+      "message": "Whether the socket was closed. But it\u0027s unused... So I guess doesn\u0027t matter.",
+      "parentUuid": "56545dbb_f120f8e5",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "e32c9f728e2af88e73804fa3004adcfa625c2846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
