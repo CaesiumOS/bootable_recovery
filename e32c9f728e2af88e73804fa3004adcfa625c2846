@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56545dbb_f120f8e5",
+        "filename": "minadbd/minadbd_services.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-12-15T03:11:23Z",
+      "side": 1,
+      "message": "what does the return value stand for",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "e32c9f728e2af88e73804fa3004adcfa625c2846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
