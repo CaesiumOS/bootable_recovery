@@ -16,6 +16,29 @@
       "message": "seems reasonable, I hope we have a better memory management.... The only use case in aosp is system/extras/slideshow/slideshow.cpp, where surface is allocated within res_create_display_surface. And internally the ownership of GRSurface* transfers from the release of a unique pointer.",
       "revId": "7d306fbf4eb5d0346b29ac38ea2767965068f06f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a41537_ab481704",
+        "filename": "minui/resources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-12-28T18:53:52Z",
+      "side": 1,
+      "message": "I think the convention is\n\n  delete surface;",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 18
+      },
+      "revId": "7d306fbf4eb5d0346b29ac38ea2767965068f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
