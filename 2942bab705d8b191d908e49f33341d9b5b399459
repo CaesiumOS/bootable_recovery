@@ -65,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38c3ca1_e45203ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-13T16:11:12Z",
+      "side": 1,
+      "message": "the optimizations are all for _speed_, not quality of output. the reason we see slight differences in the output is because (for example) the optimized code uses a slightly different polynomial for a checksum or whatever; something that\u0027s still in spec and decodes the same, but where the *compressed* bits are different.",
+      "parentUuid": "046eb203_519a5960",
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f0f74c4_56bec7ba",
