@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5fa3d8_12ec24de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-13T06:54:08Z",
+      "side": 1,
+      "message": "treehugger cannot test the libz consistency in our case?",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046eb203_519a5960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-13T06:54:08Z",
+      "side": 1,
+      "message": "Do you notice an increase in compressed size after switching to libz_stable?",
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0f74c4_56bec7ba",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-13T06:54:08Z",
+      "side": 1,
+      "message": "not useful? you can build an imgpatch as host binary if you want.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318b3914_2dcee77f",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-13T06:54:08Z",
+      "side": 1,
+      "message": "we don\u0027t really need imgdiff on device now",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 18
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1910c59_6aa36832",
+        "filename": "tests/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-13T06:54:08Z",
+      "side": 1,
+      "message": "hmm, this is a double definition. does android link the static libraries first?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
