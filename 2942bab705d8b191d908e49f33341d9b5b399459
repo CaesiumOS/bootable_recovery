@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0240e4_a474c1bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-01-13T15:11:18Z",
+      "side": 1,
+      "message": "Right... the next CL re-enables broken tests, treehugger will be able to test it there.",
+      "parentUuid": "4a5fa3d8_12ec24de",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "046eb203_519a5960",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b186469_a1c053fa",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-01-13T15:11:18Z",
+      "side": 1,
+      "message": "This helps debugging",
+      "parentUuid": "0f0f74c4_56bec7ba",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318b3914_2dcee77f",
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed116f66_22e4979c",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-01-13T15:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318b3914_2dcee77f",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 18
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1910c59_6aa36832",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-01-13T06:54:08Z",
       "side": 1,
       "message": "hmm, this is a double definition. does android link the static libraries first?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "2942bab705d8b191d908e49f33341d9b5b399459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55571cd9_451f58fd",
+        "filename": "tests/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-01-13T15:11:18Z",
+      "side": 1,
+      "message": "Removed this",
+      "parentUuid": "e1910c59_6aa36832",
       "range": {
         "startLine": 34,
         "startChar": 9,
