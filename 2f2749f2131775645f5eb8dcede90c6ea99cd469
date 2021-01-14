@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d67c939_4ef2b41a",
+        "filename": "applypatch/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-14T05:30:15Z",
+      "side": 1,
+      "message": "just build the host library?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "2f2749f2131775645f5eb8dcede90c6ea99cd469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
