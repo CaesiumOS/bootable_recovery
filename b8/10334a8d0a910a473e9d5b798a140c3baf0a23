@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Ready+1: Tianjie Xu <xunchang@google.com>
+Code-Review+2: Kelvin Zhang <zhangkelvin@google.com>
+Build-Cop-Override+1: Bowgo Tsai <bowgotsai@google.com>
+Bypass-Presubmit+1: Tianjie Xu <xunchang@google.com>
+Submitted-by: Tianjie Xu <xunchang@google.com>
+Submitted-at: Fri, 15 Jan 2021 03:07:51 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1551265
+Project: platform/bootable/recovery
+Branch: refs/heads/master
