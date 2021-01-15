@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9e1915_5030bdef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-15T02:19:31Z",
+      "side": 1,
+      "message": "The other option is setting the config on all targets.\n   target: {\n        darwin: {\n            enabled: false,\n        },\n    },\n\nBut we don\u0027t really need the host binary",
+      "revId": "b810334a8d0a910a473e9d5b798a140c3baf0a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
