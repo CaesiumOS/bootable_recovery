@@ -54,7 +54,7 @@ cc_library_static {
         "libbz",
         "libedify",
         "libotautil",
-        "libz_stable",
+        "libz",
     ],
 
     shared_libs: [
@@ -71,7 +71,6 @@ cc_library_static {
 cc_library_static {
     name: "libapplypatch_modes",
     vendor_available: true,
-    host_supported: true,
 
     defaults: [
         "applypatch_defaults",
@@ -96,7 +95,6 @@ cc_library_static {
 cc_binary {
     name: "applypatch",
     vendor: true,
-    host_supported: true,
 
     defaults: [
         "applypatch_defaults",
@@ -122,7 +120,7 @@ cc_binary {
         "libbase",
         "libcrypto",
         "liblog",
-        "libz_stable",
+        "libz",
         "libziparchive",
     ],
 
@@ -131,9 +129,9 @@ cc_binary {
     ],
 }
 
-cc_library_static {
+cc_library_host_static {
     name: "libimgdiff",
-    host_supported: true,
+
     defaults: [
         "applypatch_defaults",
     ],
@@ -154,13 +152,14 @@ cc_library_static {
         "liblog",
         "libotautil",
         "libutils",
-        "libz_stable",
+        "libz",
         "libziparchive",
     ],
 }
 
 cc_binary_host {
     name: "imgdiff",
+
     srcs: [
         "imgdiff_main.cpp",
     ],
@@ -181,6 +180,6 @@ cc_binary_host {
         "liblog",
         "libbrotli",
         "libbz",
-        "libz_stable",
+        "libz",
     ],
 }
