@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ad9b361_30f1881e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-01-15T02:08:37Z",
+      "side": 1,
+      "message": "crap...forget about that. We don\u0027t need libapplypatch on host. Let me submit a quick fix",
+      "parentUuid": "d9312fac_81c684fa",
+      "revId": "2f2749f2131775645f5eb8dcede90c6ea99cd469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d67c939_4ef2b41a",
         "filename": "applypatch/Android.bp",
         "patchSetId": 3
