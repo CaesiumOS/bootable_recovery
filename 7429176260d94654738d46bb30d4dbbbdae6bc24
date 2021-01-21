@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cf1c5d_8cbc94f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-01-21T23:57:17Z",
+      "side": 1,
+      "message": "(a cherrypick from internal so we can remove an unused GPL header without waiting for S to go to AOSP...)",
+      "revId": "7429176260d94654738d46bb30d4dbbbdae6bc24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
