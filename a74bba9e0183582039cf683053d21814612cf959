@@ -16,6 +16,23 @@
       "message": "Dash blanket approved all OFL -\u003e BY_EXCEPTION_ONLY",
       "revId": "a74bba9e0183582039cf683053d21814612cf959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba02f45f_408d5551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-02-04T18:51:53Z",
+      "side": 1,
+      "message": "Is the word `LICENSING` not in the linter\u0027s directory? ",
+      "revId": "a74bba9e0183582039cf683053d21814612cf959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
