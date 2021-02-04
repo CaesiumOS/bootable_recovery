@@ -25,6 +25,32 @@
       },
       "revId": "a74bba9e0183582039cf683053d21814612cf959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007873453",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1573923?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4606393f_d577e9ce",
+        "filename": "METADATA",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-04T01:22:06Z",
+      "side": 1,
+      "message": "Unrecognized finding :\nLICENSING\n",
+      "range": {
+        "startLine": 1,
+        "startChar": 32,
+        "endLine": 1,
+        "endChar": 41
+      },
+      "revId": "a74bba9e0183582039cf683053d21814612cf959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
