@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e45b6aa_ce29d55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-12T01:25:50Z",
+      "side": 1,
+      "message": "don\u0027t forget to do this in system/core/rootdir/init.rc too :-)",
+      "revId": "65851cad82a6fb409cf573a97f47aa3020ec87f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
