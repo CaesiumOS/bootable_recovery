@@ -142,6 +142,30 @@
       },
       "revId": "1f64391f99df0707278709d253562bcd565d04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360b1134_05937f27",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-02-16T23:13:18Z",
+      "side": 1,
+      "message": "\u003e does constexpr work with std::pair? I am not exactly sure if it\u0027s a literal type. (maybe we need the struct style)\n\nYes.\n\nhttps://en.cppreference.com/w/cpp/utility/pair/pair",
+      "parentUuid": "97c52611_6c17f681",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "1f64391f99df0707278709d253562bcd565d04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
