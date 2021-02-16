@@ -63,7 +63,6 @@ static struct {
   { "slave", MS_SLAVE },
   { "shared", MS_SHARED },
   { "defaults", 0 },
-  { 0, 0 },
 };
 
 static bool setMountFlag(const std::string& flag, unsigned* mount_flags) {
