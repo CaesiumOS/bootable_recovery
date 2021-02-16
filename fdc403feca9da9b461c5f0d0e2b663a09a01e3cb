@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "571c9c8c_ef794a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365444
+      },
+      "writtenOn": "2021-02-16T21:12:41Z",
+      "side": 1,
+      "message": "How does this look?\nI think i prefer it to the if-cascade, except for having to make a named type to feed to the template.\nLet me know if you still have other preferences.\n",
+      "revId": "fdc403feca9da9b461c5f0d0e2b663a09a01e3cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
