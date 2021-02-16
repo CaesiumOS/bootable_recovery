@@ -214,6 +214,30 @@
       },
       "revId": "1f64391f99df0707278709d253562bcd565d04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2ebbe3_9c702a34",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-02-16T23:19:44Z",
+      "side": 1,
+      "message": "scratch that, I didn\u0027t notice you switched back to C-style array",
+      "parentUuid": "97dfb86e_6ade7c5b",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "1f64391f99df0707278709d253562bcd565d04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
