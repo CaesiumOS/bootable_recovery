@@ -56,6 +56,30 @@
       },
       "revId": "6fda04efc77b3efe9bd8d6048a5890db3e81b5d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222b7cf9_5682f0d3",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-16T19:51:16Z",
+      "side": 1,
+      "message": "yeah, +xunchang as the real owner, but both of those make sense to me. as does actually just making this one long if:\n```\nif (flag \u003d\u003d \"noatime\") *mount_flags |\u003d MS_NOATIME;\nelse if (flag \u003d\u003d \"noexec\") *mount_flags |\u003d MS_NOEXEC;\nelse return false;\nreturn true;\n```\nsince there\u0027s no other use of this array.",
+      "parentUuid": "6b4ddf4a_5d8babe1",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "6fda04efc77b3efe9bd8d6048a5890db3e81b5d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
