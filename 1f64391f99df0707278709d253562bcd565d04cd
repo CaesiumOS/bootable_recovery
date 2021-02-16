@@ -238,6 +238,30 @@
       },
       "revId": "1f64391f99df0707278709d253562bcd565d04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66868d2_a900b4b0",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-02-16T23:28:43Z",
+      "side": 1,
+      "message": "Some search results I found with the error message that Alessandro points out:\n\nhttps://stackoverflow.com/questions/27496004/why-isnt-stdinitializer-list-defined-as-a-literal-type",
+      "parentUuid": "ab2ebbe3_9c702a34",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "1f64391f99df0707278709d253562bcd565d04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
