@@ -118,6 +118,30 @@
       },
       "revId": "1f64391f99df0707278709d253562bcd565d04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c52611_6c17f681",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1365444
+      },
+      "writtenOn": "2021-02-16T22:21:02Z",
+      "side": 1,
+      "message": "with const char*:\npointer to subobject of temporary is not a constant expression\n\nI\u0027m also not sure about the lifespan of an std::initializer_list now.",
+      "parentUuid": "888c1192_42272ff0",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "1f64391f99df0707278709d253562bcd565d04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
