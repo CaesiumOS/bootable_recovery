@@ -22,6 +22,30 @@
       },
       "revId": "1f64391f99df0707278709d253562bcd565d04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e0d4fbb_02e42188",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1365444
+      },
+      "writtenOn": "2021-02-16T22:01:23Z",
+      "side": 1,
+      "message": "non-literal type \u0027const std::__1::pair\u003cstd::__1::basic_string\u003cchar\u003e, unsigned int\u003e [15]\u0027 cannot be used in a constant expression",
+      "parentUuid": "31aae573_fb08a513",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "1f64391f99df0707278709d253562bcd565d04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
