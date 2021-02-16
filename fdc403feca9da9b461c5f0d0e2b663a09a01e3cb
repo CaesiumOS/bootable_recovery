@@ -39,6 +39,30 @@
       },
       "revId": "fdc403feca9da9b461c5f0d0e2b663a09a01e3cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f72936a_6da22de6",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-02-16T22:04:45Z",
+      "side": 1,
+      "message": "Why not static? Is it because using constexpr good enough to avoid the stack allocation?",
+      "parentUuid": "7e411024_0d64d942",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "fdc403feca9da9b461c5f0d0e2b663a09a01e3cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
