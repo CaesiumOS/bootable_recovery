@@ -286,6 +286,30 @@
       },
       "revId": "1f64391f99df0707278709d253562bcd565d04cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835ce9da_60428e6b",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-02-17T00:16:16Z",
+      "side": 1,
+      "message": "interesting, I think the problem is with clang version",
+      "parentUuid": "623d02b2_95e17d8b",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "1f64391f99df0707278709d253562bcd565d04cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
