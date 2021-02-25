@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f6cf07_63465b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1062848
+      },
+      "writtenOn": "2021-02-25T01:41:46Z",
+      "side": 1,
+      "message": "This is cherry pick from internal master.\n\nPTAL",
+      "revId": "6b34a98b278e3534d817c83ad9ee5c507ab68972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
