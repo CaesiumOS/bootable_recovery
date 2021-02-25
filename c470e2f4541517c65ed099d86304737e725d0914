@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f556a7e_f17e442a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-02-25T00:50:52Z",
+      "side": 1,
+      "message": "+xunchang as FYI (since i don\u0027t know whether there\u0027s any presubmit testing of this script)",
+      "revId": "c470e2f4541517c65ed099d86304737e725d0914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
