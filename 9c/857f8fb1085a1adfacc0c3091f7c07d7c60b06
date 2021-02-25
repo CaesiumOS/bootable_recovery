@@ -1,0 +1,9 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Autosubmit+1: Krzysztof Kosiński <krzysio@google.com>
+Code-Review+2: Tianjie Xu <xunchang@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 25 Feb 2021 23:07:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/bootable/recovery/+/1606758
+Project: platform/bootable/recovery
+Branch: refs/heads/master
