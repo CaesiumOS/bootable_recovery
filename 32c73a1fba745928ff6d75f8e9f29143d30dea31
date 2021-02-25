@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8971aa4d_0798c555",
+        "filename": "update_verifier/care_map_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-02-25T06:33:35Z",
+      "side": 1,
+      "message": "maybe just encode it for consistency",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "32c73a1fba745928ff6d75f8e9f29143d30dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
