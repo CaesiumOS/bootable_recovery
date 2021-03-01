@@ -67,9 +67,9 @@
 #include "care_map.pb.h"
 
 using android::sp;
-using android::hardware::boot::V1_0::IBootControl;
 using android::hardware::boot::V1_0::BoolResult;
 using android::hardware::boot::V1_0::CommandResult;
+using android::hardware::boot::V1_0::IBootControl;
 
 // TODO(xunchang) remove the prefix and use a default path instead.
 constexpr const char* kDefaultCareMapPrefix = "/data/ota_package/care_map";
@@ -194,18 +194,23 @@ bool UpdateVerifier::VerifyPartitions() {
     LOG(ERROR) << "No dm-enabled block device is found.";
     return false;
   }
+  std::vector<std::future<bool>> threads;
 
   for (const auto& [partition_name, ranges] : partition_map_) {
     if (dm_block_devices.find(partition_name) == dm_block_devices.end()) {
       LOG(ERROR) << "Failed to find dm block device for " << partition_name;
       return false;
     }
-
-    if (!ReadBlocks(partition_name, dm_block_devices.at(partition_name), ranges)) {
+    auto&& thread_func = [& partition_name = partition_name,
+                          &dm_block_device = dm_block_devices.at(partition_name), &ranges = ranges,
+                          this]() { return ReadBlocks(partition_name, dm_block_device, ranges); };
+    threads.emplace_back(std::async(std::launch::async, thread_func));
+  }
+  for (auto& future : threads) {
+    if (!future.get()) {
       return false;
     }
   }
-
   return true;
 }
 
@@ -315,8 +320,8 @@ int update_verifier(int argc, char** argv) {
 
   uint32_t current_slot = module->getCurrentSlot();
   BoolResult is_successful = module->isSlotMarkedSuccessful(current_slot);
-  LOG(INFO) << "Booting slot " << current_slot << ": isSlotMarkedSuccessful="
-            << static_cast<int32_t>(is_successful);
+  LOG(INFO) << "Booting slot " << current_slot
+            << ": isSlotMarkedSuccessful=" << static_cast<int32_t>(is_successful);
 
   if (is_successful == BoolResult::FALSE) {
     // The current slot has not booted successfully.
