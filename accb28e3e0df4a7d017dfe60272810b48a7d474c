@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96545634_08fc43a7",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-03-01T23:19:31Z",
+      "side": 1,
+      "message": "is it a bug... what if you add a line break [\n      \u0026partition_name \u003d partition_name,\n      \u0026dm_block_device,\n      ...]",
+      "parentUuid": "ae1ad8a1_9fc0f418",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0cc3eab_fcc03eb9",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "future.get() does a join",
       "parentUuid": "e0cc3eab_fcc03eb9",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 19
+      },
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9a66f4_66811dfd",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-03-01T23:19:31Z",
+      "side": 1,
+      "message": "but if you return early, future.get() isn\u0027t called on all of them",
+      "parentUuid": "6d7fe288_c149bfe9",
       "range": {
         "startLine": 211,
         "startChar": 0,
