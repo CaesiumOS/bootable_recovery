@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1ad8a1_9fc0f418",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-03-01T22:54:36Z",
+      "side": 1,
+      "message": "Preupload hook added this space... Not sure why",
+      "parentUuid": "1ef7f61c_e90e32a8",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0cc3eab_fcc03eb9",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-03-01T21:55:09Z",
       "side": 1,
       "message": "should we wait for all of our threads to finish...",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 19
+      },
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7fe288_c149bfe9",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-03-01T22:54:36Z",
+      "side": 1,
+      "message": "future.get() does a join",
+      "parentUuid": "e0cc3eab_fcc03eb9",
       "range": {
         "startLine": 211,
         "startChar": 0,
