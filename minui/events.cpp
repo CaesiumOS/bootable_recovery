@@ -103,8 +103,7 @@ static int inotify_cb(int fd, __unused uint32_t epevents) {
 
   std::vector<int8_t> buf(event_len);
 
-  ssize_t r = TEMP_FAILURE_RETRY(read(fd, buf.data(), event_len));
-  if (r != event_len) {
+  if (static_cast<int64_t>(event_len) != TEMP_FAILURE_RETRY(read(fd, buf.data(), event_len))) {
     return -1;
   }
 

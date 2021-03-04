@@ -143,7 +143,7 @@ static int64_t FreeSpaceForFile(const std::string& filename) {
 
   auto f_bsize = static_cast<int64_t>(sf.f_bsize);
   auto free_space = sf.f_bsize * sf.f_bavail;
-  if (f_bsize == 0 || free_space / f_bsize != static_cast<int64_t>(sf.f_bavail)) {
+  if (f_bsize == 0 || free_space / f_bsize != static_cast<uint64_t>(sf.f_bavail)) {
     LOG(ERROR) << "Invalid block size or overflow (sf.f_bsize " << sf.f_bsize << ", sf.f_bavail "
                << sf.f_bavail << ")";
     return -1;

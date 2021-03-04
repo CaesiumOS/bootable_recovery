@@ -87,7 +87,7 @@ FuseBlockDataProvider::FuseBlockDataProvider(uint64_t file_size, uint32_t fuse_b
       ranges_(std::move(ranges)) {
   // Make sure the offset is also aligned with the blocks on the block device when we call
   // ReadBlockAlignedData().
-  CHECK_EQ(0, fuse_block_size_ % source_block_size_);
+  CHECK_EQ(0U, fuse_block_size_ % source_block_size_);
 }
 
 bool FuseBlockDataProvider::ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch_size,
