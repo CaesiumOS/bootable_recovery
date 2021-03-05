@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41972c79_3a800a93",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T00:15:49Z",
+      "side": 1,
+      "message": "ssize_t\n\nalso put the comparison back the right way round.",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b88c31b_d25957c0",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T00:15:49Z",
+      "side": 1,
+      "message": "i don\u0027t like this ...",
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97eaf578_b0d3fc04",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T00:15:49Z",
+      "side": 1,
+      "message": "...or this, but despite my general skepticism about this endeavor, the changes in the other files all seem reasonable anyway.\n\n(that is: i\u0027d +2 without these two, and with the comment in events.cpp addressed.)",
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
