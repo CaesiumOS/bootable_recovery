@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "526724c3_283b0b36",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1783795
+      },
+      "writtenOn": "2021-03-05T18:17:12Z",
+      "side": 1,
+      "message": "Do you have a more descriptive name for `r`? If you\u0027d prefer the super long name to be on the lhs, I\u0027d prefer to bring the variable back.",
+      "parentUuid": "41972c79_3a800a93",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b88c31b_d25957c0",
         "filename": "minui/graphics.cpp",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2021-03-05T00:15:49Z",
       "side": 1,
       "message": "...or this, but despite my general skepticism about this endeavor, the changes in the other files all seem reasonable anyway.\n\n(that is: i\u0027d +2 without these two, and with the comment in events.cpp addressed.)",
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc969efa_c5484d96",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1783795
+      },
+      "writtenOn": "2021-03-05T18:17:12Z",
+      "side": 1,
+      "message": "I\u0027m going to need to convert these in some fashion to enable `-Wsign-compare`. Could you please suggest an alternative that you\u0027d prefer?",
+      "parentUuid": "97eaf578_b0d3fc04",
       "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
