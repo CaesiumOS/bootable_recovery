@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "797932e8_fc7e6538",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2021-03-05T22:56:59Z",
+      "side": 1,
+      "message": "What about just declaring `event_len` as `ssize_t` above? It\u0027s coming from an `int` to start with, so there\u0027s no overflow/wrapping concern.",
+      "parentUuid": "4d0b1ecb_a83ea6d4",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b88c31b_d25957c0",
         "filename": "minui/graphics.cpp",
         "patchSetId": 1
