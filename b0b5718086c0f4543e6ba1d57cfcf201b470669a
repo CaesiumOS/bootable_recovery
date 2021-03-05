@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d0b1ecb_a83ea6d4",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T18:29:21Z",
+      "side": 1,
+      "message": "no, the variable isn\u0027t used past this point so it\u0027s adding no value.",
+      "parentUuid": "526724c3_283b0b36",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b88c31b_d25957c0",
         "filename": "minui/graphics.cpp",
         "patchSetId": 1
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "I\u0027m going to need to convert these in some fashion to enable `-Wsign-compare`. Could you please suggest an alternative that you\u0027d prefer?",
       "parentUuid": "97eaf578_b0d3fc04",
+      "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6c461d_775bf320",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-03-05T18:29:21Z",
+      "side": 1,
+      "message": "well, i don\u0027t support adding -Wsign-compare until/unless we\u0027ve had the discussions that srhines talked about on the libziparchive change. the other changes in this CL are more readable and thus +2-worthy from that perspective alone. but this kind of thing is just noise that makes the code less readable for no real benefit.\n\n(if anyone really cared enough to do the work [which i don\u0027t think is justified, but since you ask...] i think it would make sense to change the underlying types so that \"char_height\" and \"height\" have the same type; seems like bad design that they don\u0027t. that way the callers are all clean and clear, and the design more regular.)",
+      "parentUuid": "fc969efa_c5484d96",
       "revId": "b0b5718086c0f4543e6ba1d57cfcf201b470669a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
