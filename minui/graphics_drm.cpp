@@ -76,7 +76,7 @@ static int drm_format_to_bpp(uint32_t format) {
   }
 }
 
-std::unique_ptr<GRSurfaceDrm> GRSurfaceDrm::Create(int drm_fd, int width, int height) {
+std::unique_ptr<GRSurfaceDrm> GRSurfaceDrm::Create(int drm_fd, const int width, const int height) {
   uint32_t format;
   PixelFormat pixel_format = gr_pixel_format();
   // PixelFormat comes in byte order, whereas DRM_FORMAT_* uses little-endian
@@ -105,6 +105,8 @@ std::unique_ptr<GRSurfaceDrm> GRSurfaceDrm::Create(int drm_fd, int width, int he
     perror("Failed to DRM_IOCTL_MODE_CREATE_DUMB");
     return nullptr;
   }
+  printf("Allocating buffer with resolution %d x %d pitch: %d bpp: %d, size: %llu\n", width, height,
+         create_dumb.pitch, create_dumb.bpp, create_dumb.size);
 
   // Cannot use std::make_unique to access non-public ctor.
   auto surface = std::unique_ptr<GRSurfaceDrm>(new GRSurfaceDrm(
@@ -128,13 +130,14 @@ std::unique_ptr<GRSurfaceDrm> GRSurfaceDrm::Create(int drm_fd, int width, int he
     return nullptr;
   }
 
-  auto mmapped = mmap(nullptr, surface->height * surface->row_bytes, PROT_READ | PROT_WRITE,
-                      MAP_SHARED, drm_fd, map_dumb.offset);
+  auto mmapped =
+      mmap(nullptr, create_dumb.size, PROT_READ | PROT_WRITE, MAP_SHARED, drm_fd, map_dumb.offset);
   if (mmapped == MAP_FAILED) {
     perror("Failed to mmap()");
     return nullptr;
   }
   surface->mmapped_buffer_ = static_cast<uint8_t*>(mmapped);
+  printf("Framebuffer of size %llu allocated @ %p\n", create_dumb.size, surface->mmapped_buffer_);
   return surface;
 }
 
@@ -262,6 +265,10 @@ drmModeConnector* MinuiBackendDrm::FindMainMonitor(int fd, drmModeRes* resources
 
   *mode_index = 0;
   for (int modes = 0; modes < main_monitor_connector->count_modes; modes++) {
+    printf("Display Mode %d resolution: %d x %d @ %d FPS\n", modes,
+           main_monitor_connector->modes[modes].hdisplay,
+           main_monitor_connector->modes[modes].vdisplay,
+           main_monitor_connector->modes[modes].vrefresh);
     if (main_monitor_connector->modes[modes].type & DRM_MODE_TYPE_PREFERRED) {
       *mode_index = modes;
       break;
@@ -340,8 +347,10 @@ GRSurface* MinuiBackendDrm::Init() {
 
   main_monitor_crtc->mode = main_monitor_connector->modes[selected_mode];
 
-  int width = main_monitor_crtc->mode.hdisplay;
-  int height = main_monitor_crtc->mode.vdisplay;
+  constexpr float RATIO = 4.0f / 5.0f;
+
+  const int width = main_monitor_crtc->mode.hdisplay * RATIO;
+  const int height = main_monitor_crtc->mode.vdisplay * RATIO;
 
   drmModeFreeResources(res);
 
@@ -355,17 +364,16 @@ GRSurface* MinuiBackendDrm::Init() {
 
   // We will likely encounter errors in the backend functions (i.e. Flip) if EnableCrtc fails.
   if (!DrmEnableCrtc(drm_fd, main_monitor_crtc, GRSurfaceDrms[1])) {
+    printf("Failed to enabled CRTC\n");
     return nullptr;
   }
 
   return GRSurfaceDrms[0].get();
 }
 
-static void page_flip_complete(__unused int fd,
-                               __unused unsigned int sequence,
-                               __unused unsigned int tv_sec,
-                               __unused unsigned int tv_usec,
-                               void *user_data) {
+static void page_flip_complete(__unused int fd, __unused unsigned int sequence,
+                               __unused unsigned int tv_sec, __unused unsigned int tv_usec,
+                               void* user_data) {
   *static_cast<bool*>(user_data) = false;
 }
 
@@ -378,20 +386,15 @@ GRSurface* MinuiBackendDrm::Flip() {
   }
 
   while (ongoing_flip) {
-    struct pollfd fds = {
-      .fd = drm_fd,
-      .events = POLLIN
-    };
+    struct pollfd fds = { .fd = drm_fd, .events = POLLIN };
 
     if (poll(&fds, 1, -1) == -1 || !(fds.revents & POLLIN)) {
       perror("Failed to poll() on drm fd");
       break;
     }
 
-    drmEventContext evctx = {
-      .version = DRM_EVENT_CONTEXT_VERSION,
-      .page_flip_handler = page_flip_complete
-    };
+    drmEventContext evctx = { .version = DRM_EVENT_CONTEXT_VERSION,
+                              .page_flip_handler = page_flip_complete };
 
     if (drmHandleEvent(drm_fd, &evctx) != 0) {
       perror("Failed to drmHandleEvent");
