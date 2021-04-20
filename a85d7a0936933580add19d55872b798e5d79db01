@@ -16,6 +16,24 @@
       "message": "error: bootable/recovery/updater/Android.bp:87:1: \"libupdater_core\" depends on undefined module \"libgtest_prod_headers\"\n\nMaybe the automerger hash\u0027t picked up the change in internal branches?",
       "revId": "a85d7a0936933580add19d55872b798e5d79db01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536e85fe_82d7f3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-04-20T19:28:01Z",
+      "side": 1,
+      "message": "yeah just wait a bit, the change is merged ~2h ago",
+      "parentUuid": "abad4c75_3001368e",
+      "revId": "a85d7a0936933580add19d55872b798e5d79db01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
