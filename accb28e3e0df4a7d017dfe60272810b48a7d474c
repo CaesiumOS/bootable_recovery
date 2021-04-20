@@ -24,6 +24,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12475397_76c04f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-04-20T04:55:23Z",
+      "side": 1,
+      "message": "Great change! Speeding up stuff is always good 😄",
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ef7f61c_e90e32a8",
@@ -95,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe6aa05_8867974b",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-04-20T04:55:23Z",
+      "side": 1,
+      "message": "or just add // NOLINT if clang-format keeps behaving in a weird way\n\nYou could also just create a new function instead of using a lambda. std::async allows you to provide arguments when invoked.",
+      "parentUuid": "96545634_08fc43a7",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0cc3eab_fcc03eb9",
@@ -156,6 +197,30 @@
       "side": 1,
       "message": "but if you return early, future.get() isn\u0027t called on all of them",
       "parentUuid": "6d7fe288_c149bfe9",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 19
+      },
+      "revId": "accb28e3e0df4a7d017dfe60272810b48a7d474c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfa662f_76434a70",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-04-20T04:55:23Z",
+      "side": 1,
+      "message": "maybe:\n\n```\n  for (auto\u0026 future : threads) future.wait();\n  return std::all_of(...)\n```",
+      "parentUuid": "ac9a66f4_66811dfd",
       "range": {
         "startLine": 211,
         "startChar": 0,
