@@ -44,6 +44,8 @@ class WearRecoveryUI : public ScreenRecoveryUI {
 
   void update_progress_locked() override;
 
+  bool IsWearable() override;
+
  private:
   void draw_background_locked() override;
   void draw_screen_locked() override;

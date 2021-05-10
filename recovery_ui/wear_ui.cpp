@@ -79,8 +79,7 @@ void WearRecoveryUI::draw_screen_locked() {
     // clang-format off
     static std::vector<std::string> SWIPE_HELP = {
       "Swipe up/down to move.",
-      "Swipe left/right to select.",
-      "",
+      "Left/right to select.",
     };
     // clang-format on
     draw_menu_and_text_buffer_locked(SWIPE_HELP);
@@ -91,6 +90,10 @@ void WearRecoveryUI::draw_screen_locked() {
 void WearRecoveryUI::update_progress_locked() {
   draw_screen_locked();
   gr_flip();
+}
+
+bool WearRecoveryUI::IsWearable() {
+  return true;
 }
 
 void WearRecoveryUI::SetStage(int /* current */, int /* max */) {}
