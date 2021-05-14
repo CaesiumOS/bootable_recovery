@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994c2988_a460fc5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-14T22:34:54Z",
+      "side": 1,
+      "message": "bug# and intention",
+      "revId": "f10ba347baa7ab7b21ef52e60103e6711246e1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57b51fd_d236f2d5",
+        "filename": "install/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-14T22:34:54Z",
+      "side": 1,
+      "message": "add unit tests, since it\u0027s a string comparison?",
+      "range": {
+        "startLine": 273,
+        "startChar": 6,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "f10ba347baa7ab7b21ef52e60103e6711246e1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88958fd8_8406aa1f",
+        "filename": "install/install.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-14T22:34:54Z",
+      "side": 1,
+      "message": "this seems to against the function signature. Either move it to caller, or change the function name to something like violateSplDowngrade",
+      "range": {
+        "startLine": 276,
+        "startChar": 8,
+        "endLine": 276,
+        "endChar": 32
+      },
+      "revId": "f10ba347baa7ab7b21ef52e60103e6711246e1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
