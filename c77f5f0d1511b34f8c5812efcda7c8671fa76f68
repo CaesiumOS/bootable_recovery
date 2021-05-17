@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010859287",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1708986?revision\u003d7",
+      "fixSuggestions": [
+        {
+          "fixId": "8e0723eb_1f4a0ba7",
+          "description": "Change to \"install/spl_check.cpp\"",
+          "replacements": [
+            {
+              "path": "install/spl_check.cpp",
+              "range": {
+                "startLine": 27,
+                "startChar": 70,
+                "endLine": 27,
+                "endChar": 75
+              },
+              "replacement": " e.g. "
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "52748169_c01b2054",
+        "filename": "install/spl_check.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-05-17T19:20:03Z",
+      "side": 1,
+      "message": "Common typo found: \" e.g \" -- should it be \" e.g. \"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 27,
+        "startChar": 70,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "c77f5f0d1511b34f8c5812efcda7c8671fa76f68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
