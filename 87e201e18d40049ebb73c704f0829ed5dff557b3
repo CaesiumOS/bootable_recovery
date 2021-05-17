@@ -22,6 +22,30 @@
       },
       "revId": "87e201e18d40049ebb73c704f0829ed5dff557b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a58c3a1_2ac1f68a",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-05-17T20:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9323f046_e2b9092c",
+      "range": {
+        "startLine": 275,
+        "startChar": 31,
+        "endLine": 275,
+        "endChar": 34
+      },
+      "revId": "87e201e18d40049ebb73c704f0829ed5dff557b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
