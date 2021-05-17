@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6aa6eb0_48a21643",
+        "filename": "install/include/install/spl_check.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-17T18:49:38Z",
+      "side": 1,
+      "message": "new line",
+      "revId": "4e9d253c351333e8ba4399f0f6af5b20f53943d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a2f53a_b9093cd7",
+        "filename": "install/include/install/spl_check.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-17T18:49:38Z",
+      "side": 1,
+      "message": "include header",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 64
+      },
+      "revId": "4e9d253c351333e8ba4399f0f6af5b20f53943d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9542e58_936048ee",
+        "filename": "install/spl_check.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-17T18:49:38Z",
+      "side": 1,
+      "message": "add a comment with spl examples",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "4e9d253c351333e8ba4399f0f6af5b20f53943d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397f62d5_d34cb56d",
+        "filename": "install/spl_check.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-17T18:49:38Z",
+      "side": 1,
+      "message": "nit: add a new line",
+      "revId": "4e9d253c351333e8ba4399f0f6af5b20f53943d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc38d30_7b9173f9",
+        "filename": "install/spl_check.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-17T18:49:38Z",
+      "side": 1,
+      "message": "do we automatically define spl_downgrade in ota metadata if `downgrade` is present? Or should we check for downgrade as well.",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "4e9d253c351333e8ba4399f0f6af5b20f53943d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f93ab5b_3fc4e8a2",
+        "filename": "install/spl_check_unittests.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-05-17T18:49:38Z",
+      "side": 1,
+      "message": "same",
+      "revId": "4e9d253c351333e8ba4399f0f6af5b20f53943d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
