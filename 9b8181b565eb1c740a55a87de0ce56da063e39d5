@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0951a5_08f2ae06",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-05-17T20:15:42Z",
+      "side": 1,
+      "message": "Yes, it will will help when working on issues like b/183474591",
+      "parentUuid": "ca2fdf83_9112d7b6",
+      "revId": "9b8181b565eb1c740a55a87de0ce56da063e39d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4159fb6_63de2fce",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-17T19:57:12Z",
       "side": 1,
       "message": "did you mean to leave this in?",
+      "revId": "9b8181b565eb1c740a55a87de0ce56da063e39d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c21bfa_6cc68aa5",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-05-17T20:15:42Z",
+      "side": 1,
+      "message": "Yes, it will will help when working on issues like b/183474591",
+      "parentUuid": "a4159fb6_63de2fce",
       "revId": "9b8181b565eb1c740a55a87de0ce56da063e39d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffeca80_47142f7a",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-05-17T20:15:42Z",
+      "side": 1,
+      "message": "Yes, it will will help when working on issues like b/183474591\n\nChanged to dump all modes upfront.",
+      "parentUuid": "e9a36d54_a1c08c29",
+      "revId": "9b8181b565eb1c740a55a87de0ce56da063e39d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdcebdaa_fc7ecba6",
@@ -82,6 +136,30 @@
       "writtenOn": "2021-05-17T19:57:12Z",
       "side": 1,
       "message": "stderr instead? (since that\u0027s where the perror() failures are going.)\n\n\nactually, it looks like DrmEnableCrtc() always logs on failure anyway, so there\u0027s _slightly less_ information here than was already output --- i think you can just remove this :-)",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 10
+      },
+      "revId": "9b8181b565eb1c740a55a87de0ce56da063e39d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076a47ec_db60e420",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-05-17T20:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdcebdaa_fc7ecba6",
       "range": {
         "startLine": 365,
         "startChar": 4,
