@@ -349,35 +349,6 @@ int update_verifier(int argc, char** argv) {
         return reboot_device();
       }
     }
-
-    bool supports_checkpoint = false;
-    auto sm = android::defaultServiceManager();
-    android::sp<android::IBinder> binder = sm->getService(android::String16("vold"));
-    if (binder) {
-      auto vold = android::interface_cast<android::os::IVold>(binder);
-      android::binder::Status status = vold->supportsCheckpoint(&supports_checkpoint);
-      if (!status.isOk()) {
-        LOG(ERROR) << "Failed to check if checkpoints supported. Continuing";
-      }
-    } else {
-      LOG(ERROR) << "Failed to obtain vold Binder. Continuing";
-    }
-
-    if (!supports_checkpoint) {
-      CommandResult cr;
-      module->markBootSuccessful([&cr](CommandResult result) { cr = result; });
-      if (!cr.success) {
-        LOG(ERROR) << "Error marking booted successfully: " << cr.errMsg;
-        return reboot_device();
-      }
-      LOG(INFO) << "Marked slot " << current_slot << " as booted successfully.";
-      // Clears the warm reset flag for next reboot.
-      if (!android::base::SetProperty("ota.warm_reset", "0")) {
-        LOG(WARNING) << "Failed to reset the warm reset flag";
-      }
-    } else {
-      LOG(INFO) << "Deferred marking slot " << current_slot << " as booted successfully.";
-    }
   }
 
   LOG(INFO) << "Leaving update_verifier.";
