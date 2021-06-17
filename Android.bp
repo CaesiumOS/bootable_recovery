@@ -236,3 +236,52 @@ filegroup {
         "res-*/images/*_text.png",
     ],
 }
+
+soong_config_module_type {
+    name: "recovery_ui_ext_cc_defaults",
+
+    module_type: "cc_defaults",
+
+    config_namespace: "ANDROID",
+
+    value_variables: [
+        "TARGET_RECOVERY_UI_LIB"
+    ],
+
+    properties: [
+        "whole_static_libs"
+    ],
+}
+
+recovery_ui_ext_cc_defaults {
+    name: "librecovery_ui_ext_defaults",
+
+    soong_config_variables: {
+        TARGET_RECOVERY_UI_LIB: {
+            whole_static_libs: ["%s"],
+            conditions_default: {
+                whole_static_libs: [
+                    "librecovery_ui_default"
+                ],
+            },
+        },
+    },
+}
+
+cc_library_shared {
+    name: "librecovery_ui_ext",
+
+    defaults: [
+        "librecovery_ui_ext_defaults"
+    ],
+
+    recovery: true,
+
+    compile_multilib: "first",
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "librecovery_ui",
+    ],
+}
