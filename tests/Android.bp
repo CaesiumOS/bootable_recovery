@@ -177,7 +177,7 @@ cc_test {
 }
 
 cc_test_host {
-    name: "recovery_host_test",
+    name: "recovery_simulator_test",
     isolated: true,
 
     defaults: [
@@ -186,7 +186,7 @@ cc_test_host {
     ],
 
     srcs: [
-        "unit/host/*",
+        "manual/host/*",
     ],
 
     static_libs: [
@@ -207,6 +207,43 @@ cc_test_host {
     target: {
         darwin: {
             // libapplypatch in "libupdater_defaults" is not available on the Mac.
+            enabled: false,
+        },
+    },
+}
+
+cc_test_host {
+    name: "recovery_host_test",
+    isolated: true,
+
+    defaults: [
+        "recovery_test_defaults",
+    ],
+
+    srcs: [
+        "unit/host/*",
+    ],
+
+    static_libs: [
+        "libapplypatch",
+        "libimgdiff",
+        "libbsdiff",
+        "libbspatch",
+        "libdivsufsort64",
+        "libdivsufsort",
+        "libotautil",
+        "libbrotli",
+        "libbz",
+        "libz",
+    ],
+
+    test_suites: ["general-tests"],
+
+    data: ["testdata/*"],
+
+    target: {
+        darwin: {
+            // libapplypatch is not available on the Mac.
             enabled: false,
         },
     },
