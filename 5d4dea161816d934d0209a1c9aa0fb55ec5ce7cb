@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4700defb_f210ee74",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-07-01T07:27:54Z",
+      "side": 1,
+      "message": "I was wondering why this isn\u0027t caught by the link_type check, and I saw this:\n\nIt is currently explicitly allowed for recovery to \"link\" against platform variant.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/core/binary.mk;l\u003d1257;drc\u003dd49aa55cf1b0acec040ad7fdf27fd75085ea7123\n\nPerhaps we can tighten that line now, according to the blocking bug the blocker of tightening the rule is \"librecovery_ui_ext\"..?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "5d4dea161816d934d0209a1c9aa0fb55ec5ce7cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
