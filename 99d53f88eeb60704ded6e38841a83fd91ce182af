@@ -34,6 +34,23 @@
       "parentUuid": "244bf70b_c550a5fa",
       "revId": "99d53f88eeb60704ded6e38841a83fd91ce182af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ab7154_d1d2cbfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-07-27T17:45:30Z",
+      "side": 1,
+      "message": "thanks! sgtm then as long as charger mode still works too...",
+      "revId": "99d53f88eeb60704ded6e38841a83fd91ce182af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
