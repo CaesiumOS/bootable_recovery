@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "244bf70b_c550a5fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-07-27T16:57:05Z",
+      "side": 1,
+      "message": "+adelva as someone from the kernel side who might know something we don\u0027t here...\n\ni\u0027m assuming we can\u0027t just assume that the display always starts un-blanked? (especially if we\u0027ve rebooted from charger [which manually blanked it] to recovery, say, without a power cycle?)",
+      "revId": "99d53f88eeb60704ded6e38841a83fd91ce182af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
