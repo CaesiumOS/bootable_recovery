@@ -16,6 +16,24 @@
       "message": "+adelva as someone from the kernel side who might know something we don\u0027t here...\n\ni\u0027m assuming we can\u0027t just assume that the display always starts un-blanked? (especially if we\u0027ve rebooted from charger [which manually blanked it] to recovery, say, without a power cycle?)",
       "revId": "99d53f88eeb60704ded6e38841a83fd91ce182af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99857dde_a8455e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-27T17:35:50Z",
+      "side": 1,
+      "message": "Hard to say what the original justification was.\n\nNow we just support fbdev and drm, looking at fbdev first I can find https://elixir.bootlin.com/linux/latest/source/include/uapi/linux/fb.h#L308 which allows the blank state to be checked or set with ioctl(fd, FBIOBLANK, ...) and DRM relies on modesetting to unblank the display. For DRM, there are still sometimes bugs in this area (like https://lists.linuxfoundation.org/pipermail/virtualization/2020-August/049406.html) but from my PoV I can only see this code being a bug workaround, and Blank(false) should be sufficient to be sure we are not blanked for fbdev after recovery starts.\n\nIOW: LGTM, and we\u0027ll see who it breaks?",
+      "parentUuid": "244bf70b_c550a5fa",
+      "revId": "99d53f88eeb60704ded6e38841a83fd91ce182af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
