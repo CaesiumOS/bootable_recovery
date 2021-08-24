@@ -38,7 +38,6 @@ updater_common_static_libraries := \
     liblp \
     libselinux \
     libsparse \
-    libsquashfs_utils \
     libbrotli \
     libbz \
     libziparchive \
