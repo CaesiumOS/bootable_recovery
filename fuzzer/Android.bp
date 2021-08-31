@@ -1,0 +1,68 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at:
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+cc_fuzz {
+    name: "recovery_fuzzer",
+    host_supported: false,
+    device_supported: true,
+    srcs: [
+        "recovery_fuzzer.cpp",
+    ],
+    shared_libs: [
+        "libbinder",
+        "libcrypto",
+        "libprocessgroup",
+    ],
+    static_libs: [
+        "liblp",
+        "libpng",
+        "liblog",
+        "libbase",
+        "libminui",
+        "libc++fs",
+        "libutils",
+        "libotautil",
+        "libinstall",
+        "libselinux",
+        "libsnapshot",
+        "libhidlbase",
+        "librecovery",
+        "libziparchive",
+        "librecovery_ui",
+        "libvndksupport",
+        "libfusesideload",
+        "libfs_mgr_binder",
+        "libhealthhalutils",
+        "librecovery_utils",
+        "libprotobuf-cpp-lite",
+        "libbootloader_message",
+        "ota_metadata_proto_cc",
+        "update_metadata-protos",
+        "android.hardware.boot@1.0",
+        "android.hardware.boot@1.1",
+        "android.hardware.health@1.0",
+        "android.hardware.health@2.0",
+    ],
+    include_dirs: [
+        "bootable/recovery",
+    ],
+    fuzz_config: {
+        cc: [
+            "android-media-fuzzing-reports@google.com",
+        ],
+        componentid: 155276,
+    },
+}
