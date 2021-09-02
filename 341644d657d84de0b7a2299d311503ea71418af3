@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b64b3ff_ad1a5e03",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1404098
+      },
+      "writtenOn": "2021-09-02T15:08:29Z",
+      "side": 1,
+      "message": "Bill, Tao Bao\n\nIs there a gerrit set with same topic to support changes on Android 10 ?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "341644d657d84de0b7a2299d311503ea71418af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
