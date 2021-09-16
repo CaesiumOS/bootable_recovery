@@ -237,10 +237,10 @@ static int fetch_block(fuse_data* fd, uint32_t block) {
   }
 
   uint32_t fetch_size = fd->block_size;
-  if (block * fd->block_size + fetch_size > fd->file_size) {
+  if ((uint64_t)block * fd->block_size + fetch_size > fd->file_size) {
     // If we're reading the last (partial) block of the file, expect a shorter response from the
     // host, and pad the rest of the block with zeroes.
-    fetch_size = fd->file_size - (block * fd->block_size);
+    fetch_size = fd->file_size - ((uint64_t)block * fd->block_size);
     memset(fd->block_data + fetch_size, 0, fd->block_size - fetch_size);
   }
 
