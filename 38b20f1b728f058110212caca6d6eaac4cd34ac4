@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0aad7a_27829b4d",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-09-23T16:57:08Z",
+      "side": 1,
+      "message": "`constexpr auto default_backends \u003d {GraphicsBackend::DRM, GraphicsBackend::FBDEV }`",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 92
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f45749_589cf2f5",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-09-23T16:57:08Z",
+      "side": 1,
+      "message": "`return nullptr;` should suffice",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 52
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8484c4_27c929b5",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-09-23T16:57:08Z",
+      "side": 1,
+      "message": "Replace this with std::initializer_list\u003cGraphicsBackend\u003e backends , initializer list themselves will record a size field, no need to pass a separate size parameter. (or use std::vector if you want your parameter to be dynamically constructed. Passing raw arrays + size is somewhat dangerous in C++)",
+      "range": {
+        "startLine": 361,
+        "startChar": 12,
+        "endLine": 361,
+        "endChar": 54
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16903ce2_f99e3b6d",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-09-23T16:57:08Z",
+      "side": 1,
+      "message": "Use for each loops to iterate over initializer lists",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 31
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
