@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba222c1f_9bef450d",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1310614
+      },
+      "writtenOn": "2021-09-23T19:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0aad7a_27829b4d",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 92
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85f45749_589cf2f5",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-23T16:57:08Z",
       "side": 1,
       "message": "`return nullptr;` should suffice",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 52
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c5cd44_f80b5423",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1310614
+      },
+      "writtenOn": "2021-09-23T19:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85f45749_589cf2f5",
       "range": {
         "startLine": 353,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e002cc70_a1a79896",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1310614
+      },
+      "writtenOn": "2021-09-23T19:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8484c4_27c929b5",
+      "range": {
+        "startLine": 361,
+        "startChar": 12,
+        "endLine": 361,
+        "endChar": 54
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16903ce2_f99e3b6d",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-23T16:57:08Z",
       "side": 1,
       "message": "Use for each loops to iterate over initializer lists",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 31
+      },
+      "revId": "38b20f1b728f058110212caca6d6eaac4cd34ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272383e7_df571169",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1310614
+      },
+      "writtenOn": "2021-09-23T19:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16903ce2_f99e3b6d",
       "range": {
         "startLine": 383,
         "startChar": 7,
