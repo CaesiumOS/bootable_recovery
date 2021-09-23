@@ -42,6 +42,9 @@ static constexpr uint32_t alpha_mask = 0xff000000;
 static GRSurface* gr_draw = nullptr;
 static GRRotation rotation = GRRotation::NONE;
 static PixelFormat pixel_format = PixelFormat::UNKNOWN;
+// The graphics backend list that provides fallback options for the default backend selection.
+// For example, it will fist try DRM, then try FBDEV if DRM is unavailable.
+const GraphicsBackend default_backends[] = { GraphicsBackend::DRM, GraphicsBackend::FBDEV };
 
 static bool outside(int x, int y) {
   auto swapped = (rotation == GRRotation::LEFT || rotation == GRRotation::RIGHT);
@@ -340,7 +343,22 @@ void gr_flip() {
   gr_draw = gr_backend->Flip();
 }
 
+std::unique_ptr<MinuiBackend> create_backend(GraphicsBackend backend) {
+  switch (backend) {
+    case GraphicsBackend::DRM:
+      return std::make_unique<MinuiBackendDrm>();
+    case GraphicsBackend::FBDEV:
+      return std::make_unique<MinuiBackendFbdev>();
+    default:
+      return std::unique_ptr<MinuiBackend>(nullptr);
+  }
+}
+
 int gr_init() {
+  return gr_init(default_backends, sizeof(default_backends) / sizeof(default_backends[0]));
+}
+
+int gr_init(const GraphicsBackend backends[], int size) {
   // pixel_format needs to be set before loading any resources or initializing backends.
   std::string format = android::base::GetProperty("ro.minui.pixel_format", "");
   if (format == "ABGR_8888") {
@@ -361,12 +379,15 @@ int gr_init() {
            ret);
   }
 
-  auto backend = std::unique_ptr<MinuiBackend>{ std::make_unique<MinuiBackendDrm>() };
-  gr_draw = backend->Init();
-
-  if (!gr_draw) {
-    backend = std::make_unique<MinuiBackendFbdev>();
+  std::unique_ptr<MinuiBackend> backend;
+  for (int i = 0; i < size; i++) {
+    backend = create_backend(backends[i]);
+    if (!backend) {
+      printf("gr_init: backend %d is a nullptr\n", backends[i]);
+      continue;
+    }
     gr_draw = backend->Init();
+    if (gr_draw) break;
   }
 
   if (!gr_draw) {
