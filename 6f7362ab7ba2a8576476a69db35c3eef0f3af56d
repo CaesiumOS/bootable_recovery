@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "6f7362ab7ba2a8576476a69db35c3eef0f3af56d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a33e6a5_268096ce",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-09-23T19:48:38Z",
+      "side": 1,
+      "message": "nit: `case UNKNOWN` , then rely on linter to yell at you for not listing all possible options. Should we add a new backend in the future, this will make our life easier.",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 11
+      },
+      "revId": "6f7362ab7ba2a8576476a69db35c3eef0f3af56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
