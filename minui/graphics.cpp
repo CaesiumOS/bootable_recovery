@@ -450,6 +450,10 @@ void gr_fb_blank(bool blank) {
   gr_backend->Blank(blank);
 }
 
+void gr_fb_blank(bool blank, int index) {
+  gr_backend->Blank(blank, index);
+}
+
 void gr_rotate(GRRotation rot) {
   rotation = rot;
 }
