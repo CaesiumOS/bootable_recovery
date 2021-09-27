@@ -56,6 +56,9 @@ class MinuiBackendFbdev : public MinuiBackend {
   GRSurface* Init() override;
   GRSurface* Flip() override;
   void Blank(bool) override;
+  void Blank(bool, int) override {
+    printf("unsupported\n");
+  };
 
  private:
   void SetDisplayedFramebuffer(size_t n);

@@ -31,6 +31,9 @@ class MinuiBackend {
   // Blank (or unblank) the screen.
   virtual void Blank(bool) = 0;
 
+  // Blank (or unblank) the specific screen.
+  virtual void Blank(bool, int) = 0;
+
   // Device cleanup when drawing is done.
   virtual ~MinuiBackend() {};
 };
