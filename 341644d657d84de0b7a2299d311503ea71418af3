@@ -22,6 +22,30 @@
       },
       "revId": "341644d657d84de0b7a2299d311503ea71418af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bebfc1_4313652c",
+        "filename": "otautil/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395887
+      },
+      "writtenOn": "2021-10-01T16:37:00Z",
+      "side": 1,
+      "message": "Hi Adhiti, this was an Android 11 feature. I don\u0027t think anyone back ported it to Android 11.",
+      "parentUuid": "7b64b3ff_ad1a5e03",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "341644d657d84de0b7a2299d311503ea71418af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
