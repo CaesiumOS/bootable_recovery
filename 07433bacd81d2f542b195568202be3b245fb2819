@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad81b8da_80558a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893376
+      },
+      "writtenOn": "2021-10-12T04:41:55Z",
+      "side": 1,
+      "message": "I have change fd-\u003eblock_size to uint64_t, and build recovery success.\nI verified patchset 2 on Mi 11.",
+      "revId": "07433bacd81d2f542b195568202be3b245fb2819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
