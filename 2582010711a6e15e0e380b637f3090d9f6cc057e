@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739ea931_a85c737f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2021-10-12T03:40:34Z",
+      "side": 1,
+      "message": "Qiangwei, please use the \"Suggest owners\" button to find the current owner/reviewer (I\u0027m no longer on the team).",
+      "revId": "2582010711a6e15e0e380b637f3090d9f6cc057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
