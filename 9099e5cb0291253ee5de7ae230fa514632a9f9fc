@@ -46,6 +46,30 @@
       },
       "revId": "9099e5cb0291253ee5de7ae230fa514632a9f9fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bff0347_2571a15a",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1893376
+      },
+      "writtenOn": "2021-10-12T10:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67c7330d_5f2a8274",
+      "range": {
+        "startLine": 228,
+        "startChar": 38,
+        "endLine": 228,
+        "endChar": 46
+      },
+      "revId": "9099e5cb0291253ee5de7ae230fa514632a9f9fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

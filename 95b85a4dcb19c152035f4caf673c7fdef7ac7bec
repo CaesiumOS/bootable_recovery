@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714d26e3_a5404a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893376
+      },
+      "writtenOn": "2021-10-12T10:28:04Z",
+      "side": 1,
+      "message": "Test adb sideload OTA package success (4.35 GiB)\n\nBut install OTA package by install_with_fuse parameter needs to continue the test.",
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
