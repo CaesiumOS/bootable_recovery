@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26dc2c45_e9500877",
+        "filename": "minui/events.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1653796
+      },
+      "writtenOn": "2021-11-07T15:55:44Z",
+      "side": 1,
+      "message": "this function is used to scan SW event.\nsuggest to separate it from the Key event to improve readability.",
+      "parentUuid": "9c8e8318_b72103fd",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "dd42601bc225af1c1e82e8f58a945d8d31d2ae4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8405ce0_2ac7f583",
         "filename": "minui/events.cpp",
         "patchSetId": 1
