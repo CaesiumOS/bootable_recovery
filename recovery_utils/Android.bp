@@ -31,7 +31,6 @@ cc_defaults {
     shared_libs: [
         "android.hardware.health@2.0",
         "libbase",
-        "libext4_utils",
         "libfs_mgr",
         "libhidlbase",
         "libselinux",
