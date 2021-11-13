@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t actually start",
       "revId": "f8bc287692b0d8ede5dd0c28bb3ff080fc3fe4a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936f6fd1_9878552b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-13T04:23:30Z",
+      "side": 1,
+      "message": "unresolving",
+      "parentUuid": "eb45445d_00f4cb2a",
+      "revId": "f8bc287692b0d8ede5dd0c28bb3ff080fc3fe4a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
