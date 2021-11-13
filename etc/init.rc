@@ -41,10 +41,14 @@ on init
     # Mount binderfs
     mkdir /dev/binderfs
     mount binder binder /dev/binderfs stats=global
+
     chmod 0755 /dev/binderfs
 
     symlink /dev/binderfs/binder /dev/binder
     chmod 0666 /dev/binderfs/binder
+    
+    # Start essential services
+    start servicemanager_recovery
 
 on boot
     ifup lo
@@ -90,6 +94,12 @@ service fastbootd /system/bin/fastbootd
     disabled
     group system
     seclabel u:r:fastbootd:s0
+
+service servicemanager_recovery /system/bin/servicemanager
+    disabled
+    user system
+    group system readproc
+    seclabel u:r:servicemanager:s0
 
 # Restart adbd so it can run as root
 on property:service.adb.root=1
