@@ -22,6 +22,30 @@
       },
       "revId": "a0bba82b6df0861e1acf1989fc1a5ae02689f4f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ae71f3_a8b51e2a",
+        "filename": "etc/init.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-17T01:05:02Z",
+      "side": 1,
+      "message": "note: this doesn\u0027t do vndbinder etc., so it is a bit different from the regular boot init.rc",
+      "parentUuid": "d3a2b0f4_078010c1",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "a0bba82b6df0861e1acf1989fc1a5ae02689f4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
