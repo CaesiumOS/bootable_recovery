@@ -87,6 +87,30 @@
       },
       "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3090b32f_82f556c3",
+        "filename": "etc/init.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-17T01:25:52Z",
+      "side": 1,
+      "message": "recovery adbd is different than adbd as well, but it uses the same name",
+      "parentUuid": "ebbb702b_994e13a3",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
