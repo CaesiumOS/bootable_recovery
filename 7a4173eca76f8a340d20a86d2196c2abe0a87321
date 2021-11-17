@@ -135,6 +135,30 @@
       },
       "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4258d09_8ae2f24c",
+        "filename": "etc/init.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-17T05:47:00Z",
+      "side": 1,
+      "message": "Basically, we just need to find a way to install different rc files for servicemanager\u0027s platform and recovery variant, then we can use the same name.",
+      "parentUuid": "15eb8fc1_21a0f2df",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
