@@ -16,6 +16,24 @@
       "message": "This needs to be updated now that we have this, right?\n\nhttps://android-review.googlesource.com/c/platform/frameworks/native/+/1891077/7/cmds/servicemanager/servicemanager.recovery.rc",
       "revId": "16b8be063c5ee847f329b60ba31ab70f3373f10b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebc8a88_b8818436",
+        "filename": "etc/init.rc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-17T18:15:29Z",
+      "side": 1,
+      "message": "Yeah -- I forgot to amend the patch into this CL",
+      "parentUuid": "14a81d21_cfdd67b8",
+      "revId": "16b8be063c5ee847f329b60ba31ab70f3373f10b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
