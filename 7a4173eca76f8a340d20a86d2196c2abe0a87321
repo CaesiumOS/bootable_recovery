@@ -39,6 +39,30 @@
       },
       "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df33e366_0a230da1",
+        "filename": "etc/init.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-17T01:21:05Z",
+      "side": 1,
+      "message": "Yes! The reason is that servicemanager.rc is installed along with servicemanager, into the recovery partition.\n\nActually, over the weekend, I think of a better way to fix this, like CL:1893226:\n\nhttps://android-review.googlesource.com/c/platform/hardware/interfaces/+/1893226/3/health/aidl/default/Android.bp#143\n\n... where I specify different RC files for recovery and platform.\n\nThat way I can keep this as `start servicemanager`, and drop L98~102.\n\nWDYT?",
+      "parentUuid": "947e2aad_160ef3bd",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
