@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14c1cbe_16b5126d",
+        "filename": "etc/init.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-17T01:04:08Z",
+      "side": 1,
+      "message": "nit: unrelated newline",
+      "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947e2aad_160ef3bd",
+        "filename": "etc/init.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-17T01:04:08Z",
+      "side": 1,
+      "message": "is there any reason why this has a different service name? Do we ever use the services together?",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "7a4173eca76f8a340d20a86d2196c2abe0a87321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
