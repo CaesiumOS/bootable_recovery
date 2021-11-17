@@ -46,6 +46,30 @@
       },
       "revId": "a0bba82b6df0861e1acf1989fc1a5ae02689f4f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa769a17_bc1cb170",
+        "filename": "etc/init.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-17T01:06:06Z",
+      "side": 1,
+      "message": "no vndbinder and hwbinder in recovery",
+      "parentUuid": "80ae71f3_a8b51e2a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "a0bba82b6df0861e1acf1989fc1a5ae02689f4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
