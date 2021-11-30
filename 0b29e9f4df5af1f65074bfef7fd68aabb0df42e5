@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb37ac08_629b4b56",
+        "filename": "minui/graphics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "Specify what screen would be blanked / unblanked? e.g. \"the default screen\", \"the first screen with index \u003d 0\", etc.",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cfc596_19dfceae",
+        "filename": "minui/graphics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "nit: name the arguments",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1a10a4_b0564c7d",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "nit: this could be just\n\n```\nstd::vector\u003cdrmModeConnector*\u003e find(int fd, drmModeRes*, unsigned type)\n```\n\nIMO this is easier to read",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 57
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6feea9_5933fe0d",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "nit: maybe comment that this sets |drm| to the \"found\" monitor? Previously, FindMainMonitor returns the \"found\" monitor and relies on the caller to set this-\u003emain_monitor_connector, but now the function signature doesn\u0027t explicitly tells us what\u0027s the \"found\" monitor.\n\nOr change the name of the function to e.g. FindAndSetMonitor, etc.\n\nOr don\u0027t touch this-\u003edrm, and return the drm array, and let caller sets this-\u003edrm",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91969c3b_db22ef4a",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "nit: does arraysize() not work?",
+      "range": {
+        "startLine": 287,
+        "startChar": 32,
+        "endLine": 287,
+        "endChar": 78
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320cbaa5_db6a1d8d",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "drm_index !\u003d DRM_MAIN",
+      "range": {
+        "startLine": 299,
+        "startChar": 13,
+        "endLine": 299,
+        "endChar": 52
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd1fe6d_cd35790c",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "nit: name the arguments",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8df020_9f57346a",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "nitty nit: maybe put this type in MinuiBackend and make public, and change\n\n```\nvoid Blank(bool, int)\n```\n\nto \n\n```\nvoid Blank(bool, DrmConnector)\n```\n\n? Is there a specific reason to allow other indices?",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0309b36_61f086b3",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-30T23:06:46Z",
+      "side": 1,
+      "message": "print to stderr, like perror does in L43?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
