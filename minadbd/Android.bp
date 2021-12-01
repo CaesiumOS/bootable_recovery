@@ -128,8 +128,11 @@ cc_test {
     ],
 
     static_libs: [
+        "android.hardware.health-translate-ndk",
+        "android.hardware.health-V1-ndk",
         "libminadbd_services",
         "libfusesideload",
+        "libhealthshim",
         "librecovery_utils",
         "libotautil",
     ],
