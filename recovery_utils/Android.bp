@@ -29,8 +29,10 @@ cc_defaults {
     ],
 
     shared_libs: [
+        "android.hardware.health-V1-ndk",
         "android.hardware.health@2.0",
         "libbase",
+        "libbinder_ndk",
         "libext4_utils",
         "libfs_mgr",
         "libhidlbase",
@@ -42,8 +44,10 @@ cc_defaults {
         "libotautil",
 
         // External dependencies.
+        "android.hardware.health-translate-ndk",
         "libfstab",
         "libhealthhalutils",
+        "libhealthshim",
     ],
 }
 
