@@ -268,6 +268,10 @@ static void choose_recovery_file(Device* device) {
 }
 
 static void run_graphics_test(RecoveryUI* ui) {
+  auto battery_info = GetBatteryInfo();
+  ui->Print("battery: charging=%d, capacity=%d\n", (int)battery_info.charging, battery_info.capacity);
+  return;
+
   // Switch to graphics screen.
   ui->ShowText(false);
 
