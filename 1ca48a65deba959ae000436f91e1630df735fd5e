@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80fcfaa_ab1909ff",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2021-12-02T18:39:47Z",
+      "side": 1,
+      "message": "SO.. instead of \"formatting\" the device, we just wipe the entire device? Is the volume going to be properly formatted/encrypted on next boot?",
+      "range": {
+        "startLine": 187,
+        "startChar": 28,
+        "endLine": 187,
+        "endChar": 45
+      },
+      "revId": "1ca48a65deba959ae000436f91e1630df735fd5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
