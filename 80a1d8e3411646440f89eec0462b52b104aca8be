@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a07a50c2_8b6ee254",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-12-02T20:45:15Z",
+      "side": 1,
+      "message": "This needs to be metadata_key_dir, not metadata_encryption.  metadata_key_dir is what specifies that metadata encryption is enabled, whereas metadata_encryption is the metadata encryption options, which don\u0027t have to be specified if the default options are sufficient.",
+      "range": {
+        "startLine": 185,
+        "startChar": 10,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "80a1d8e3411646440f89eec0462b52b104aca8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e11e28eb_fb5f1173",
         "filename": "recovery_utils/roots.cpp",
         "patchSetId": 2
