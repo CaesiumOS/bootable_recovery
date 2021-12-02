@@ -39,6 +39,30 @@
       },
       "revId": "80a1d8e3411646440f89eec0462b52b104aca8be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfec4ab4_628203f8",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2021-12-02T19:10:32Z",
+      "side": 1,
+      "message": "Either is fine tho, I thought giving another chance to go through the existing flow which formats and encrypt_in_place.",
+      "parentUuid": "e11e28eb_fb5f1173",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "80a1d8e3411646440f89eec0462b52b104aca8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
