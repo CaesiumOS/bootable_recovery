@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508abc6a_304c4966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-12-03T17:28:21Z",
+      "side": 1,
+      "message": "Test failure:\nminadbd_test did not report any run:\nCANNOT LINK EXECUTABLE \"/data/local/tmp/minadbd_test/x86_64/minadbd_test\": library \"android.hardware.health-V1-ndk.so\" not found: needed by main executable",
+      "revId": "eb460a55a7b1fea69eec8e037fff2422d468055a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
