@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88c4a58_61ee35cd",
+        "filename": "minui/graphics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb37ac08_629b4b56",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5cfc596_19dfceae",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-30T23:06:46Z",
       "side": 1,
       "message": "nit: name the arguments",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9dc0b8_3b49d1cb",
+        "filename": "minui/graphics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cfc596_19dfceae",
       "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef74422_b57d355f",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1a10a4_b0564c7d",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 57
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb6feea9_5933fe0d",
@@ -75,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3009c0_5bbd50fb",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6feea9_5933fe0d",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91969c3b_db22ef4a",
@@ -88,6 +166,30 @@
       "writtenOn": "2021-11-30T23:06:46Z",
       "side": 1,
       "message": "nit: does arraysize() not work?",
+      "range": {
+        "startLine": 287,
+        "startChar": 32,
+        "endLine": 287,
+        "endChar": 78
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be88b00_6a6044e6",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91969c3b_db22ef4a",
       "range": {
         "startLine": 287,
         "startChar": 32,
@@ -121,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd1ca20_3de003f3",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320cbaa5_db6a1d8d",
+      "range": {
+        "startLine": 299,
+        "startChar": 13,
+        "endLine": 299,
+        "endChar": 52
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd1fe6d_cd35790c",
@@ -134,6 +260,24 @@
       "writtenOn": "2021-11-30T23:06:46Z",
       "side": 1,
       "message": "nit: name the arguments",
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278eecfa_b06375a2",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd1fe6d_cd35790c",
       "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -161,6 +305,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89dde30_8455404e",
+        "filename": "minui/graphics_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a8df020_9f57346a",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0309b36_61f086b3",
@@ -174,6 +342,30 @@
       "writtenOn": "2021-11-30T23:06:46Z",
       "side": 1,
       "message": "print to stderr, like perror does in L43?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "0b29e9f4df5af1f65074bfef7fd68aabb0df42e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fab0dc_43fa5206",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2021-12-08T10:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0309b36_61f086b3",
       "range": {
         "startLine": 47,
         "startChar": 2,
