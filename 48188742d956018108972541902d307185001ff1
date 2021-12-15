@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b20a3d3_203a62da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2021-12-15T05:33:01Z",
+      "side": 1,
+      "message": "mbouyack@, why the logo centering needs to be disabled on wear os?",
+      "revId": "48188742d956018108972541902d307185001ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28b586b5_bce261e5",
