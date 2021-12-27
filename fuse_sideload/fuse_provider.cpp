@@ -119,10 +119,19 @@ bool FuseBlockDataProvider::ReadBlockAlignedData(uint8_t* buffer, uint32_t fetch
 
   if (uint64_t tailing_bytes = fetch_size % source_block_size_; tailing_bytes != 0) {
     // Calculate the offset to last partial block.
-    uint64_t tailing_offset =
-        read_ranges.value()
-            ? static_cast<uint64_t>((read_ranges->cend() - 1)->second) * source_block_size_
-            : static_cast<uint64_t>(start_block) * source_block_size_;
+    uint64_t tailing_offset = 0;
+    if (read_ranges.value()) {
+      tailing_offset =
+          static_cast<uint64_t>((read_ranges->cend() - 1)->second) * source_block_size_;
+    } else {
+      uint64_t tailing_block = ranges_.GetSpecialBlock(offset / source_block_size_);
+      if (tailing_block == 0) {
+        PLOG(ERROR) << "Fuse Debug: FuseBlockDataProvider::ReadBlockAlignedData GetSpecialBlock "
+                       "return invalid zero.";
+        return false;
+      }
+      tailing_offset = static_cast<uint64_t>(tailing_block) * source_block_size_;
+    }
     if (!android::base::ReadFullyAtOffset(fd_, next_out, tailing_bytes, tailing_offset)) {
       PLOG(ERROR) << "Failed to read tailing " << tailing_bytes << " bytes at offset "
                   << tailing_offset;

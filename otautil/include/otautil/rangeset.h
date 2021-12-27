@@ -50,6 +50,10 @@ class RangeSet {
   // bounds. For example, "3,5" contains blocks 3 and 4. So "3,5" and "5,7" are not overlapped.
   bool Overlaps(const RangeSet& other) const;
 
+  // Returns the block address of the special last block which GetSubRanges will return a blank
+  // RangeSet when the block's fileoffset % fuse_block_size_ < source_block_size_.
+  uint64_t GetSpecialBlock(size_t start_index) const;
+
   // Returns a subset of ranges starting from |start_index| with respect to the original range. The
   // output range will have |num_of_blocks| blocks in size. Returns std::nullopt if the input is
   // invalid. e.g. RangeSet({{0, 5}, {10, 15}}).GetSubRanges(1, 5) returns

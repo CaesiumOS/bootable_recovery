@@ -184,6 +184,29 @@ bool RangeSet::Overlaps(const RangeSet& other) const {
   return false;
 }
 
+uint64_t RangeSet::GetSpecialBlock(size_t start_index) const {
+  size_t current_index = 0;
+  for (const auto& [range_start, range_end] : ranges_) {
+    CHECK_LT(range_start, range_end);
+    size_t blocks_in_range = range_end - range_start;
+    // Linear search to skip the ranges until we reach start_block.
+    if (current_index + blocks_in_range <= start_index) {
+      current_index += blocks_in_range;
+      continue;
+    }
+
+    size_t trimmed_range_start = range_start;
+    // We have found the first block range to read, trim the heading blocks.
+    if (current_index <= start_index) {
+      trimmed_range_start += start_index - current_index;
+    }
+    return trimmed_range_start;
+  }
+
+  LOG(ERROR) << "Fuse Debug: RangeSet::GetSpecialBlock can not find the special block.";
+  return 0;
+}
+
 std::optional<RangeSet> RangeSet::GetSubRanges(size_t start_index, size_t num_of_blocks) const {
   size_t end_index = start_index + num_of_blocks;  // The index of final block to read plus one
   if (start_index > end_index || end_index > blocks_) {
