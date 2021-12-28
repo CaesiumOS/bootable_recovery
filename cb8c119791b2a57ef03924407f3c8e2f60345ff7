@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580c0a13_ad268a72",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-28T20:49:45Z",
+      "side": 1,
+      "message": "nit: print index",
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231cfc4f_ebd57cb0",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-28T20:49:45Z",
+      "side": 1,
+      "message": "nit: This is just a regular for loop, right? So the whole thing is just a double for loop? e.g.\n\n```\nfor (int i \u003d 0; i \u003c arraysize(kConnectorPriority); i++) {\n  auto connectors \u003d find_used_connector_by_type(fd, resources, kConnectorPriority[i]);\n  for (auto connector : connectors) {\n    if (count \u003e\u003d DRM_MAX) break;\n    drmConnector[count++] \u003d connector;\n  }\n  if (count \u003e\u003d DRM_MAX) break;\n} \n```\n\nor if you don\u0027t like the two breaks, you can put it in a separate function and use one return:\n\n```\nstd::vector\u003cdrmConnector*\u003e FindConnector(...) {\n  std::vector\u003cdrmConnector*\u003e ret;\n  for (int i \u003d 0; i \u003c arraysize(kConnectorPriority); i++) {\n    auto connectors \u003d find_used_connector_by_type(fd, resources, kConnectorPriority[i]);\n    for (auto connector : connectors) {\n      ret.push_back(connector);\n      if (ret.size() \u003e\u003d DRM_MAX) break;\n    }\n  } \n  return ret;\n}\n```",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 65
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ead869_93a593c3",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-28T20:49:45Z",
+      "side": 1,
+      "message": "You don\u0027t need a ternary operator.",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 52
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aecf991_c45ea332",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-28T20:49:45Z",
+      "side": 1,
+      "message": "Specify what is unsupported",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbbfef6_84742732",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-28T20:49:45Z",
+      "side": 1,
+      "message": "missed \\n at the end",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
