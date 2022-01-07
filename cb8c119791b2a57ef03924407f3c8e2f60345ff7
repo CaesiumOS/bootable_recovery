@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad799901_4e74c156",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-07T05:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580c0a13_ad268a72",
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231cfc4f_ebd57cb0",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d7c706_b11477e1",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-07T05:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "231cfc4f_ebd57cb0",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 65
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ead869_93a593c3",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-12-28T20:49:45Z",
       "side": 1,
       "message": "You don\u0027t need a ternary operator.",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 52
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a387716a_797ac9c3",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-07T05:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ead869_93a593c3",
       "range": {
         "startLine": 303,
         "startChar": 6,
@@ -105,6 +171,54 @@
         "startChar": 54,
         "endLine": 47,
         "endChar": 55
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078c0de6_6183f00b",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-07T05:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbbfef6_84742732",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85df09d3_f97be2bf",
+        "filename": "minui/graphics_fbdev.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-07T05:10:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1aecf991_c45ea332",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 30
       },
       "revId": "cb8c119791b2a57ef03924407f3c8e2f60345ff7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
