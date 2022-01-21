@@ -198,3 +198,85 @@ cc_binary_host {
         },
     },
 }
+
+genrule {
+    name: "register.inc.incomplete",
+    out: ["register.inc.incomplete"],
+    cmd: "touch $(out)",
+    product_variables: {
+        target_recovery_updater_libs: {
+            cmd: "for lib in %s; do " +
+                "echo \"extern void Register_$${lib}(void);\" >> $(out); " +
+                "done && ",
+        }
+    }
+}
+
+genrule {
+    name: "register.inc",
+    srcs: [
+        ":register.inc.incomplete",
+    ],
+    out: ["register.inc"],
+    cmd: "cp $(in) $(out)",
+    product_variables: {
+        target_recovery_updater_libs: {
+            cmd: "echo \"void RegisterDeviceExtensions() {\" >> $(out) && " +
+                "for lib in %s; do " +
+                "echo \"  Register_$${lib}();\" >> $(out); " +
+                "done && " +
+                "echo \"}\" >> $(out) ",
+        }
+    }
+}
+
+cc_binary {
+    name: "updater",
+    srcs: ["updater_main.cpp"],
+    local_include_dirs: ["include"],
+    product_variables: {
+        target_recovery_updater_and_extra_libs: {
+            static_libs: [
+                "libupdater_device",
+                "libupdater_core",
+                "libapplypatch",
+                "libbootloader_message",
+                "libbspatch",
+                "libedify",
+                "libotautil",
+                "libext4_utils",
+                "libdm",
+                "libfec",
+                "libfec_rs",
+                "libavb",
+                "libverity_tree",
+                "liblog",
+                "liblp",
+                "libselinux",
+                "libsparse",
+                "libsquashfs_utils",
+                "libbrotli",
+                "libbz",
+                "libziparchive",
+                "libz",
+                "libbase",
+                "libcrypto_static",
+                "libcrypto_utils",
+                "libcutils",
+                "libutils",
+                "libext2_com_err",
+                "libext2_blkid",
+                "libext2_quota",
+                "libext2_uuid",
+                "libext2_e2p",
+                "libext2fs",
+                "%s",
+            ],
+        },
+    },
+    header_libs: ["libgtest_prod_headers"],
+    generated_headers: [
+       "register.inc",
+    ],
+    static_executable: true,
+}
