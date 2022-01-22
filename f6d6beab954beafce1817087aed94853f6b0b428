@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "718c149d_455396f2",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1423402
+      },
+      "writtenOn": "2022-01-22T04:37:47Z",
+      "side": 1,
+      "message": "nit: static_cast here is meaningless.",
+      "range": {
+        "startLine": 199,
+        "startChar": 21,
+        "endLine": 199,
+        "endChar": 47
+      },
+      "revId": "f6d6beab954beafce1817087aed94853f6b0b428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0b44f7_3075ec3d",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1423402
+      },
+      "writtenOn": "2022-01-22T04:37:47Z",
+      "side": 1,
+      "message": "drmConnectors",
+      "range": {
+        "startLine": 243,
+        "startChar": 33,
+        "endLine": 243,
+        "endChar": 45
+      },
+      "revId": "f6d6beab954beafce1817087aed94853f6b0b428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be2260c9_d33ca165",
         "filename": "minui/graphics_drm.cpp",
         "patchSetId": 5
@@ -55,6 +101,53 @@
       "side": 1,
       "message": "Yes, the high priority connector will be stored in 0.",
       "parentUuid": "be2260c9_d33ca165",
+      "range": {
+        "startLine": 299,
+        "startChar": 27,
+        "endLine": 299,
+        "endChar": 35
+      },
+      "revId": "f6d6beab954beafce1817087aed94853f6b0b428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc7c006_5e7077fd",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1423402
+      },
+      "writtenOn": "2022-01-22T04:37:47Z",
+      "side": 1,
+      "message": "I would simply the logic here to iterate drm_index from 0 to count since we already know the length of drmConnector.\n\nThen, I would return the length of drmConnector or check whether length \u003e 0 at the end of this function (line #318).\n\nBy the way, why don\u0027t we use vector on drmConnector?",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 37
+      },
+      "revId": "f6d6beab954beafce1817087aed94853f6b0b428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd5f9bb_11d90ddd",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1423402
+      },
+      "writtenOn": "2022-01-22T04:37:47Z",
+      "side": 1,
+      "message": "Should we use \u0027drm_index \u003e 0\u0027 here regardless the meaning of DRM_MAIN?",
+      "parentUuid": "6e92c3c8_d159c142",
       "range": {
         "startLine": 299,
         "startChar": 27,
