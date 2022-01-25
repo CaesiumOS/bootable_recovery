@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf65028_389154de",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-25T08:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e0b66d_1ac1a739",
+      "range": {
+        "startLine": 297,
+        "startChar": 6,
+        "endLine": 297,
+        "endChar": 16
+      },
+      "revId": "0162467f5bb5bc84df3ff6bffb4980dcff336dd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a4d6b9_ecd8aaef",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-25T07:34:31Z",
       "side": 1,
       "message": "you can just simply use \"const auto\u0026 drmConnector : drmConnectors\"",
+      "range": {
+        "startLine": 301,
+        "startChar": 7,
+        "endLine": 301,
+        "endChar": 56
+      },
+      "revId": "0162467f5bb5bc84df3ff6bffb4980dcff336dd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afeb3682_ea3e0026",
+        "filename": "minui/graphics_drm.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1359179
+      },
+      "writtenOn": "2022-01-25T08:58:19Z",
+      "side": 1,
+      "message": "We need keep index for drm struct.",
+      "parentUuid": "44a4d6b9_ecd8aaef",
       "range": {
         "startLine": 301,
         "startChar": 7,
