@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7153b76_a3678c1e",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2022-01-27T22:53:11Z",
+      "side": 1,
+      "message": "Is the logic similar to RangeSet::GetBlockNumber(size_t idx) above. Also, can you please add a unittest to rangeset_test.cpp with use case that fails the old logic. Because now the logic is quite complex to follow",
+      "range": {
+        "startLine": 187,
+        "startChar": 19,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
