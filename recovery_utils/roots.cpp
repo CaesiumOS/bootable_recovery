@@ -158,7 +158,8 @@ int format_volume(const std::string& volume, const std::string& directory) {
 
   if (volume == "/data") {
     needs_casefold = android::base::GetBoolProperty("external_storage.casefold.enabled", false);
-    needs_projid = android::base::GetBoolProperty("external_storage.projid.enabled", false);
+    needs_projid =
+        true;  // android::base::GetBoolProperty("external_storage.projid.enabled", false);
   }
 
   int64_t length = 0;
