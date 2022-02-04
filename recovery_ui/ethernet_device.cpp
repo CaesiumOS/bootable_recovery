@@ -30,7 +30,7 @@
 #include "recovery_ui/ethernet_device.h"
 #include "recovery_ui/ethernet_ui.h"
 
-const std::string EthernetDevice::interface = "eth0";
+const std::string EthernetDevice::interface = "eth1";
 
 EthernetDevice::EthernetDevice(EthernetRecoveryUI* ui)
     : Device(ui), ctl_sock_(socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC, 0)) {
