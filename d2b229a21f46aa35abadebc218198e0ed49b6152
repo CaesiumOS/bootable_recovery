@@ -22,6 +22,30 @@
       },
       "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3762035_a87eaa1f",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-02-07T17:56:53Z",
+      "side": 1,
+      "message": "1. The word `GetSpecialBlock` doesn\u0027t convey much information. How is this block special? Why not just call this function \u0027GetNthBlock` ?\n2. If there\u0027s a bug in GetSubranges, it should be fixed in GetSubranges itself, rather than inventing a patching function call.",
+      "parentUuid": "b7153b76_a3678c1e",
+      "range": {
+        "startLine": 187,
+        "startChar": 19,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
