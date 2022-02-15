@@ -22,6 +22,30 @@
       },
       "revId": "a4208b5f90baf1326d372fd97ca39f06911d7165",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73aba16a_2300df78",
+        "filename": "install/include/install/install.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-02-15T16:19:36Z",
+      "side": 1,
+      "message": "The caller doesn\u0027t really have a choice on \"whether to wipe data\", as that is decided by a flag inside the package. So I don\u0027t think it make much sense to let caller pass in a bool flag `should_wipe_data`.",
+      "parentUuid": "26db952d_d16c43f7",
+      "range": {
+        "startLine": 53,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "a4208b5f90baf1326d372fd97ca39f06911d7165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
