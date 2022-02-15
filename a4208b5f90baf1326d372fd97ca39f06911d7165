@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26db952d_d16c43f7",
+        "filename": "install/include/install/install.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2022-02-15T05:40:17Z",
+      "side": 1,
+      "message": "I would recommend propagate the information similar to should_wipe_cache, to make the wipe code consistent Though I don\u0027t have a strong opinion as you are the owner now :)",
+      "range": {
+        "startLine": 53,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "a4208b5f90baf1326d372fd97ca39f06911d7165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
