@@ -22,6 +22,30 @@
       },
       "revId": "8e8e5b4abd661a335b421af6e4735828e135001d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee1d739_f4da9b14",
+        "filename": "recovery_ui/ethernet_device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-02-15T01:18:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdd5a39a_4ed1affa",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "8e8e5b4abd661a335b421af6e4735828e135001d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
