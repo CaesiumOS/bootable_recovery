@@ -46,6 +46,30 @@
       },
       "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e989011_6717e089",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1931622
+      },
+      "writtenOn": "2022-02-25T06:24:34Z",
+      "side": 1,
+      "message": "To T.Xu:\nThanks for your suggestion, the GetBlockNumber function can do the same work. I have updated the patch that removes the new function.\nThe use case is easy as blow:\ngenerate a file whose size % fuse_block_size_(65536) \u003c source_block_size_(4096) ,for example 1571489947,and compare the origin file\u0027s md5 and the md5 of the file reading from fuse directory.\n\nTo K.Zhang:\n1.Thanks for your suggestion, I use a origin function instead of inventing a new function now.\n2.I think I make a unclear description in last commit message. There is no bug in GetSubranges, this function doos a well job. The bug is in fuse provider. As the origin code shows, provider read most blocks by the range set from GetSubranges and the last partial block is not the same flow. When the var fetch_size / source_block_size_ is zero, fuse provider assign 0 to num_of_blocks var of GetSubRanges which will return a blank range set.\nAs a result, fuse provider will use start_block * source_block_size_ as the last block\u0027s address which is serious wrong.\nI think there is two way to fix the bug:\n1 When fetch_size / source_block_size_ is zero, assign 1 instead of 0 to num_of_blocks var of GetSubRanges.\n2 Fix the mapping logic of the block address of last partial block when get a blank range set. The origin \u0027start_block * source_block_size_\u0027 make no sense, start_block is the offset in fuse_block_size_ unit, should never calculate with source_block_size_.\nIn my own view, the second way is more clear, the origin start_block_*source_block_size makes people confusing.",
+      "parentUuid": "d3762035_a87eaa1f",
+      "range": {
+        "startLine": 187,
+        "startChar": 19,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
