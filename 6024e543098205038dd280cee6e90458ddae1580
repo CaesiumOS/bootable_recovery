@@ -33,6 +33,29 @@
       "message": "I have update patch 2 resolve the problem, please review.\nThanks.",
       "revId": "6024e543098205038dd280cee6e90458ddae1580",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57ab495_d5a8d6d1",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-02-25T16:59:20Z",
+      "side": 1,
+      "message": "nit: Add some comment about why going through `GetBlockNumber` . I know you already explained in the commit message but it\u0027s better to leave comment in code.",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "6024e543098205038dd280cee6e90458ddae1580",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
