@@ -16,6 +16,23 @@
       "message": "I modify the patch after your suggestion. Please review again. Thanks",
       "revId": "6024e543098205038dd280cee6e90458ddae1580",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1969ee57_19ce1a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1931622
+      },
+      "writtenOn": "2022-02-25T06:29:26Z",
+      "side": 1,
+      "message": "I have update patch 2 resolve the problem, please review.\nThanks.",
+      "revId": "6024e543098205038dd280cee6e90458ddae1580",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

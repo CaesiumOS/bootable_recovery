@@ -70,6 +70,30 @@
       },
       "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1c3c67_7ffed7e6",
+        "filename": "otautil/rangeset.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1931622
+      },
+      "writtenOn": "2022-02-25T06:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e989011_6717e089",
+      "range": {
+        "startLine": 187,
+        "startChar": 19,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "d2b229a21f46aa35abadebc218198e0ed49b6152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
