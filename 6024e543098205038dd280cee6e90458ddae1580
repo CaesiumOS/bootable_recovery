@@ -56,6 +56,30 @@
       },
       "revId": "6024e543098205038dd280cee6e90458ddae1580",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c005792_c4f9afbd",
+        "filename": "fuse_sideload/fuse_provider.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1931622
+      },
+      "writtenOn": "2022-03-01T09:03:54Z",
+      "side": 1,
+      "message": "Add comment about how to get the last block num.",
+      "parentUuid": "a57ab495_d5a8d6d1",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "6024e543098205038dd280cee6e90458ddae1580",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
