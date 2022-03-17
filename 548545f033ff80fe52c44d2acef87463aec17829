@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a18d09_7f03955b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889245
+      },
+      "writtenOn": "2022-03-17T11:27:24Z",
+      "side": 1,
+      "message": "Abandoning this change in favour of a new upload: https://android-review.googlesource.com/c/platform/bootable/recovery/+/2030163\n\nPlease review that one. ",
+      "revId": "548545f033ff80fe52c44d2acef87463aec17829",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
