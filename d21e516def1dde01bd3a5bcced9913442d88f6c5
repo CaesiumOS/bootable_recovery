@@ -33,6 +33,24 @@
       "message": "address the presubmit failures?",
       "revId": "d21e516def1dde01bd3a5bcced9913442d88f6c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4992e7d3_e9b19c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889245
+      },
+      "writtenOn": "2022-03-22T16:29:39Z",
+      "side": 1,
+      "message": "The failures are now addressed. They were majorly due to tm-dev conflicts with the changes, After cherrypicking in tm-dev, the failures are resolved. Could you please approve the change, so that I can merge it before more merge conflicts :-)",
+      "parentUuid": "f976eae7_e4a6dcce",
+      "revId": "d21e516def1dde01bd3a5bcced9913442d88f6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
