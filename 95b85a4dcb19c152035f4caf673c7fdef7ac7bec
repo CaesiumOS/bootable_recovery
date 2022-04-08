@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "568e66d6_87173d12",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1365444
+      },
+      "writtenOn": "2022-04-08T16:27:42Z",
+      "side": 1,
+      "message": "I can see that, but it\u0027s not relevant to my point. If anything it shows that the reason for this commit is weird: this code always handled files (much) bigger than 4GB. Or perhaps in some cases the block_size can end up being just 1 byte?\n\nI\u0027m saying that changing line 228 without everything else is in the best case a no-op, and in the worst case generates wrong behaviour. See my other comments.",
+      "parentUuid": "64d4e09c_e581b074",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e173a2a_d41ad723",
         "filename": "fuse_sideload/fuse_sideload.cpp",
         "patchSetId": 5
@@ -149,6 +173,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "414e0fc6_50152618",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1365444
+      },
+      "writtenOn": "2022-04-08T16:27:42Z",
+      "side": 1,
+      "message": "If `block` were actually bigger than UINT32_MAX this code block would always be executed, zeroing out the data.\nSimilarly other comparisons in this function are wrong. This is the most evident one.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da8cf23d_f1780ccd",
         "filename": "fuse_sideload/fuse_sideload.cpp",
         "patchSetId": 5
@@ -184,6 +231,30 @@
       "side": 1,
       "message": "Same as above.",
       "parentUuid": "da8cf23d_f1780ccd",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22537a6f_9b0c8b0e",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1365444
+      },
+      "writtenOn": "2022-04-08T16:27:42Z",
+      "side": 1,
+      "message": "This is the only place fetch_block is called, and it\u0027s being called with a uint32_t argument. Which should make this change effectively a no-op.",
+      "parentUuid": "575da126_bb00c6ef",
       "range": {
         "startLine": 303,
         "startChar": 2,
