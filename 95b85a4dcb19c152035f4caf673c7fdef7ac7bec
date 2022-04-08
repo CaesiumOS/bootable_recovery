@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d4e09c_e581b074",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-08T16:06:25Z",
+      "side": 1,
+      "message": "This is measured in blocks. Each block is 4096 in size, which means we can support 4096 * 4GB \u003d ~16TB file size.",
+      "parentUuid": "3b6d1549_a02de842",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e173a2a_d41ad723",
@@ -99,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc161e2_4200cc11",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-08T16:06:25Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "0e173a2a_d41ad723",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da8cf23d_f1780ccd",
@@ -112,6 +160,30 @@
       "writtenOn": "2022-04-08T09:11:59Z",
       "side": 1,
       "message": "uint64_t",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575da126_bb00c6ef",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-08T16:06:25Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "da8cf23d_f1780ccd",
       "range": {
         "startLine": 303,
         "startChar": 2,
