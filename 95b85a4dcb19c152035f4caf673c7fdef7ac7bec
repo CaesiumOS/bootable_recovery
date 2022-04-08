@@ -124,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa475e79_d1eee632",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-08T23:34:19Z",
+      "side": 1,
+      "message": "Block size is assumed to be at least 4096.",
+      "parentUuid": "568e66d6_87173d12",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e173a2a_d41ad723",
@@ -184,6 +208,30 @@
       "writtenOn": "2022-04-08T16:27:42Z",
       "side": 1,
       "message": "If `block` were actually bigger than UINT32_MAX this code block would always be executed, zeroing out the data.\nSimilarly other comparisons in this function are wrong. This is the most evident one.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48641f4_cb54f208",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-08T23:34:19Z",
+      "side": 1,
+      "message": "For files \u003c16TB we won\u0027t have this issue. There\u0027s a limit on file size we support.",
+      "parentUuid": "414e0fc6_50152618",
       "range": {
         "startLine": 233,
         "startChar": 0,
@@ -255,6 +303,30 @@
       "side": 1,
       "message": "This is the only place fetch_block is called, and it\u0027s being called with a uint32_t argument. Which should make this change effectively a no-op.",
       "parentUuid": "575da126_bb00c6ef",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 10
+      },
+      "revId": "95b85a4dcb19c152035f4caf673c7fdef7ac7bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7f589d_63681409",
+        "filename": "fuse_sideload/fuse_sideload.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-08T23:34:19Z",
+      "side": 1,
+      "message": "Again, assuming blocks are at least 4K, we support upto 16TB of file size.",
+      "parentUuid": "22537a6f_9b0c8b0e",
       "range": {
         "startLine": 303,
         "startChar": 2,
