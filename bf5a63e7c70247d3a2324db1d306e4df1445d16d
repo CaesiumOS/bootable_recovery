@@ -50,6 +50,23 @@
       "message": "This incremental OTA upgrade fails on Redmi 10X/Redmi Note 9 that use the Android S version of recovery.\n\nRecovery Error log:\n+ Failed to fully write target blocks (range sink underrun): Missing 3 bytes    tgt size: 7072\n\nFor example:\nhttps://drive.google.com/file/d/1H04HIDBO5LbuDqMis58UWd60K4OP5su2/view?usp\u003dsharing\n\nWhen the patch chunk 1 is compressed in imgdiff, a chunk of 16990 bytes is generated. However, when recovery uses libz to compress the same content, a chunk of 16987 bytes is generated, resulting in the failure of OTA upgrade.\n\nFinally, we found that a platform related optimization in libz caused this problem.\n\nTherefore, we want to disable libz platform related optimizations in both applypatch and updater modules to solve the problem of different compression results of the same file on different platforms, resulting in the failure of incremental OTA.",
       "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68935539_70a80158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-12T16:40:35Z",
+      "side": 1,
+      "message": "You need to change libz_stable\u0027s visibility as well.",
+      "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
