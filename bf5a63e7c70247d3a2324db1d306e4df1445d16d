@@ -16,6 +16,23 @@
       "message": "depend change 2062047",
       "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b762d37_a797500e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1880274
+      },
+      "writtenOn": "2022-04-12T04:18:29Z",
+      "side": 1,
+      "message": "depend 2062047",
+      "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
