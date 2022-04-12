@@ -67,6 +67,23 @@
       "message": "You need to change libz_stable\u0027s visibility as well.",
       "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f355fc_6741fde2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-04-12T16:41:16Z",
+      "side": 1,
+      "message": "Add updater to the visibility list here https://cs.android.com/android/platform/superproject/+/master:external/zlib/Android.bp;l\u003d219?q\u003dlibz_stable",
+      "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
