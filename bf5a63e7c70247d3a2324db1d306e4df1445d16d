@@ -84,6 +84,24 @@
       "message": "Add updater to the visibility list here https://cs.android.com/android/platform/superproject/+/master:external/zlib/Android.bp;l\u003d219?q\u003dlibz_stable",
       "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fed079_c46a56f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1880274
+      },
+      "writtenOn": "2022-04-14T06:04:14Z",
+      "side": 1,
+      "message": "Now there is this change on another change 2062047\n\nIt will take some time to review",
+      "parentUuid": "68935539_70a80158",
+      "revId": "bf5a63e7c70247d3a2324db1d306e4df1445d16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
