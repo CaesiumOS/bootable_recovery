@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f4d22c_b3e250a1",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-05-02T23:25:54Z",
+      "side": 1,
+      "message": "MAX_BUF",
+      "range": {
+        "startLine": 212,
+        "startChar": 12,
+        "endLine": 212,
+        "endChar": 19
+      },
+      "revId": "f585c1ba4d5c4375480c2f5a187c2ecd7152e9d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ba4e6c_249c9fe8",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-05-02T23:25:54Z",
+      "side": 1,
+      "message": "static constexpr",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "f585c1ba4d5c4375480c2f5a187c2ecd7152e9d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d569a69_01cf5ae8",
+        "filename": "updater/updater_runtime.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-05-02T23:25:54Z",
+      "side": 1,
+      "message": "append(buf, count), then you don\u0027t need the artificial \\0 ,as it could write out of bound.",
+      "range": {
+        "startLine": 220,
+        "startChar": 12,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "f585c1ba4d5c4375480c2f5a187c2ecd7152e9d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
