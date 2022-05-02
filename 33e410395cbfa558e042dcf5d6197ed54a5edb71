@@ -22,6 +22,30 @@
       },
       "revId": "33e410395cbfa558e042dcf5d6197ed54a5edb71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7cc36d_0d055ebe",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1901791
+      },
+      "writtenOn": "2022-05-02T23:55:18Z",
+      "side": 1,
+      "message": "In case `should_wipe_data \u003d true`, the function `wipe_data(device)` will wipe both cache and data.",
+      "parentUuid": "40e9c0f6_9b9ffd87",
+      "range": {
+        "startLine": 1595,
+        "startChar": 10,
+        "endLine": 1595,
+        "endChar": 17
+      },
+      "revId": "33e410395cbfa558e042dcf5d6197ed54a5edb71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
