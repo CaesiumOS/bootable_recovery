@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75eff87d_2478cd0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-05-09T16:24:58Z",
+      "side": 1,
+      "message": "rubber-stamp of zhangkelvin\u0027s +2...",
+      "revId": "e373882a3b6c57af605c35ef9607d1a995dfb8d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
