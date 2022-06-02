@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe19949_14f78566",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-06-02T17:29:00Z",
+      "side": 1,
+      "message": "const bool",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 6
+      },
+      "revId": "597bdfc44844a0b4d0f2d2740b95eefb1a8b9ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1faaf1da_4b40fa93",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-06-02T17:29:00Z",
+      "side": 1,
+      "message": "remove the eles block? you already returned in the if branch.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 10
+      },
+      "revId": "597bdfc44844a0b4d0f2d2740b95eefb1a8b9ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
