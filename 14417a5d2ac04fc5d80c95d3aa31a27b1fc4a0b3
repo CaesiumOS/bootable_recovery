@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b76d97_f4cab88d",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1597650
+      },
+      "writtenOn": "2022-06-07T21:50:33Z",
+      "side": 1,
+      "message": "I think there\u0027s a bug here (and on line 185, and possibly in the rest of the file like line 173). return values of access() and how ints are evaled as booleans make it hard to spot.\n\nThis should either be\n`if (!access() \u0026\u0026 unlink() \u003d\u003d -1)`\nor\n`if (access() \u003d\u003d 0 \u0026\u0026 unlink() \u003d\u003d -1)`\n\n\n\nAccording to docs of access():\n```\nIf the specified access is permitted, access() returns 0.\n\nIf the given file cannot be accessed in the specified way, access() returns -1\n```\n\nNow I\u0027ve simulated what the if conditional does:\n\n```\n    int accessRetCode \u003d 0;\n    if (accessRetCode \u0026\u0026 true) {\n        cout\u003c\u003c\"File exists\";\n    }\n    accessRetCode \u003d -1;\n    if (accessRetCode \u0026\u0026 true) {\n        cout\u003c\u003c\"File does not exist\";\n    }\n```\nWhat gets printed is \"File does not exist\".\n\nAs you can see, when file does not exist, access() will return -1, the conditional chain continues, trying to unlink and then the error message prints out that file does not exist.\n\nWe found this bug by the fact that our android source contains this commit and we still see messages like: `E recovery-persist: Failed to unlink /data/misc/recovery/last_install: No such file or directory`",
+      "range": {
+        "startLine": 161,
+        "startChar": 10,
+        "endLine": 161,
+        "endChar": 50
+      },
+      "revId": "14417a5d2ac04fc5d80c95d3aa31a27b1fc4a0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
