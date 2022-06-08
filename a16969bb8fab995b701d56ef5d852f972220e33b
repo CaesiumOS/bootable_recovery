@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a357b7a_18e703cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-08T00:02:14Z",
+      "side": 1,
+      "message": "(i think rather than fiddle with access at all [the F_OK versus R_OK bothers me too], some kind of `bool FileExists(std::string_view\u0026 path)` helper is probably the way to make these less unclear.)",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1145c6be_2528016a",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-08T00:02:14Z",
+      "side": 1,
+      "message": "is there a reason this doesn\u0027t just unlink() and ignore ENOENT?",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d0f373_9be4b8a5",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-08T00:02:14Z",
+      "side": 1,
+      "message": "wasn\u0027t this one right as written? i think the _comment_ is misleading here --- it\u0027s really \"bail out if the pmsg file _doesn\u0027t_ exist, otherwise carry on and use that file\"... (so \"improve the comment and compare against -1\" sgtm.)",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea6411d_489d19c1",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-08T00:02:14Z",
+      "side": 1,
+      "message": "again, i think this was right as it was --- the arguments to copy_file() are source, destination. so this is saying \"copy LAST_CONSOLE_FILE if it exists\".",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
