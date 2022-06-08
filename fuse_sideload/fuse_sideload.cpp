@@ -473,7 +473,7 @@ int run_fuse_sideload(std::unique_ptr<FuseDataProvider>&& provider, const char* 
     }
 
     if (result != NO_STATUS) {
-      fuse_out_header outhdr;
+      fuse_out_header outhdr{};
       outhdr.len = sizeof(outhdr);
       outhdr.error = result;
       outhdr.unique = hdr->unique;

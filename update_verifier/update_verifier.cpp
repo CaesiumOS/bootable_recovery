@@ -52,13 +52,14 @@
 #include <future>
 #include <thread>
 
+#include <aidl/android/hardware/boot/IBootControl.h>
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android-base/unique_fd.h>
-#include <android/hardware/boot/1.0/IBootControl.h>
+#include <android/binder_manager.h>
 #include <android/os/IVold.h>
 #include <binder/BinderService.h>
 #include <binder/Status.h>
@@ -66,10 +67,8 @@
 
 #include "care_map.pb.h"
 
+using aidl::android::hardware::boot::IBootControl;
 using android::sp;
-using android::hardware::boot::V1_0::IBootControl;
-using android::hardware::boot::V1_0::BoolResult;
-using android::hardware::boot::V1_0::CommandResult;
 
 // TODO(xunchang) remove the prefix and use a default path instead.
 constexpr const char* kDefaultCareMapPrefix = "/data/ota_package/care_map";
@@ -91,7 +90,7 @@ UpdateVerifier::UpdateVerifier()
 // partition's integrity.
 std::map<std::string, std::string> UpdateVerifier::FindDmPartitions() {
   static constexpr auto DM_PATH_PREFIX = "/sys/block/";
-  dirent** namelist;
+  dirent** namelist{};
   int n = scandir(DM_PATH_PREFIX, &namelist, dm_name_filter, alphasort);
   if (n == -1) {
     PLOG(ERROR) << "Failed to scan dir " << DM_PATH_PREFIX;
@@ -307,18 +306,30 @@ int update_verifier(int argc, char** argv) {
     LOG(INFO) << "Started with arg " << i << ": " << argv[i];
   }
 
-  sp<IBootControl> module = IBootControl::getService();
+  const auto instance_name = std::string(IBootControl::descriptor) + "/default";
+  auto module = IBootControl::fromBinder(
+      ndk::SpAIBinder(AServiceManager_waitForService(instance_name.c_str())));
   if (module == nullptr) {
     LOG(ERROR) << "Error getting bootctrl module.";
     return reboot_device();
   }
 
-  uint32_t current_slot = module->getCurrentSlot();
-  BoolResult is_successful = module->isSlotMarkedSuccessful(current_slot);
-  LOG(INFO) << "Booting slot " << current_slot << ": isSlotMarkedSuccessful="
-            << static_cast<int32_t>(is_successful);
+  int32_t current_slot = 0;
+  auto status = module->getCurrentSlot(&current_slot);
+  if (!status.isOk()) {
+    LOG(ERROR) << "Failed to get current slot " << status.getMessage();
+    return reboot_device();
+  }
+  bool is_successful = false;
+  status = module->isSlotMarkedSuccessful(current_slot, &is_successful);
+  if (!status.isOk()) {
+    LOG(ERROR) << "Failed to isSlotMarkedSuccessful " << status.getMessage();
+    return reboot_device();
+  }
+  LOG(INFO) << "Booting slot " << current_slot
+            << ": isSlotMarkedSuccessful=" << static_cast<int32_t>(is_successful);
 
-  if (is_successful == BoolResult::FALSE) {
+  if (!is_successful) {
     // The current slot has not booted successfully.
 
     bool skip_verification = false;
@@ -364,10 +375,9 @@ int update_verifier(int argc, char** argv) {
     }
 
     if (!supports_checkpoint) {
-      CommandResult cr;
-      module->markBootSuccessful([&cr](CommandResult result) { cr = result; });
-      if (!cr.success) {
-        LOG(ERROR) << "Error marking booted successfully: " << cr.errMsg;
+      const auto status = module->markBootSuccessful();
+      if (!status.isOk()) {
+        LOG(ERROR) << "Error marking booted successfully: " << status.getMessage();
         return reboot_device();
       }
       LOG(INFO) << "Marked slot " << current_slot << " as booted successfully.";

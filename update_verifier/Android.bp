@@ -31,6 +31,16 @@ cc_defaults {
     local_include_dirs: [
         "include",
     ],
+    shared_libs: [
+        "android.hardware.boot-V1-ndk",
+        "libbinder",
+        "libbinder_ndk",
+        "libbase",
+        "libcutils",
+        "libprotobuf-cpp-lite",
+        "libutils",
+    ],
+
 }
 
 python_library_host {
@@ -73,14 +83,6 @@ cc_library_static {
         "libvold_binder",
     ],
 
-    shared_libs: [
-        "android.hardware.boot@1.0",
-        "libbase",
-        "libcutils",
-        "libbinder",
-        "libutils",
-    ],
-
     proto: {
         type: "lite",
         export_proto_headers: true,
@@ -105,15 +107,8 @@ cc_binary {
     ],
 
     shared_libs: [
-        "android.hardware.boot@1.0",
-        "libbase",
-        "libcutils",
         "libhardware",
-        "libhidlbase",
         "liblog",
-        "libprotobuf-cpp-lite",
-        "libbinder",
-        "libutils",
     ],
 
     init_rc: [
@@ -149,3 +144,4 @@ python_binary_host {
         },
     },
 }
+
