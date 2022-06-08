@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472de9ed_a8e51fb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1597650
+      },
+      "writtenOn": "2022-06-08T00:20:07Z",
+      "side": 1,
+      "message": "great call, done.",
+      "parentUuid": "8a357b7a_18e703cc",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1145c6be_2528016a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-08T00:02:14Z",
       "side": 1,
       "message": "is there a reason this doesn\u0027t just unlink() and ignore ENOENT?",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709383fa_dc1495ca",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1597650
+      },
+      "writtenOn": "2022-06-08T00:20:07Z",
+      "side": 1,
+      "message": "Not sure what the reason was for logging failures when unlink fails as this repo is not something I\u0027m familiar with. My assumption is it was done for future debugging of potential issues. \n\nI\u0027m just trying to correct a bug introduced in https://r.android.com/883392 without increasing the scope too much.",
+      "parentUuid": "1145c6be_2528016a",
       "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "258d3c4a_197a263d",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1597650
+      },
+      "writtenOn": "2022-06-08T00:20:07Z",
+      "side": 1,
+      "message": "You\u0027re completely right and I already fixed that in patchset 3.",
+      "parentUuid": "11d0f373_9be4b8a5",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ea6411d_489d19c1",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-08T00:02:14Z",
       "side": 1,
       "message": "again, i think this was right as it was --- the arguments to copy_file() are source, destination. so this is saying \"copy LAST_CONSOLE_FILE if it exists\".",
+      "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16ccd51_91db1668",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1597650
+      },
+      "writtenOn": "2022-06-08T00:20:07Z",
+      "side": 1,
+      "message": "Yeap, also fixed in PS3.",
+      "parentUuid": "1ea6411d_489d19c1",
       "revId": "a16969bb8fab995b701d56ef5d852f972220e33b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
