@@ -46,6 +46,30 @@
       },
       "revId": "14417a5d2ac04fc5d80c95d3aa31a27b1fc4a0b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56011092_6b86277e",
+        "filename": "recovery-persist.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1597650
+      },
+      "writtenOn": "2022-06-08T00:00:25Z",
+      "side": 1,
+      "message": "Nice, I pushed https://r.android.com/2118747 to address that, which also explicitly checks the return value for extra clarity / readability.",
+      "parentUuid": "d818efb6_1d529c99",
+      "range": {
+        "startLine": 161,
+        "startChar": 10,
+        "endLine": 161,
+        "endChar": 50
+      },
+      "revId": "14417a5d2ac04fc5d80c95d3aa31a27b1fc4a0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
