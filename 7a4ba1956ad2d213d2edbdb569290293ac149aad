@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e3ad91_3517152e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1579231
+      },
+      "writtenOn": "2022-06-13T23:35:21Z",
+      "side": 1,
+      "message": "Adding the two of us (from adbd module owners) to the minadbd compilation unit \n directory ownership.",
+      "revId": "7a4ba1956ad2d213d2edbdb569290293ac149aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
