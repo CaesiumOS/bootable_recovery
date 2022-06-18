@@ -679,7 +679,7 @@ void ScreenRecoveryUI::SetTitle(const std::vector<std::string>& lines) {
 std::vector<std::string> ScreenRecoveryUI::GetMenuHelpMessage() const {
   // clang-format off
   static std::vector<std::string> REGULAR_HELP{
-    "Use volume up/down and power.",
+    "Use volume up/down and power to navigate the menu. If you came here by accident, don't panic! Select reboot system now to exit.",
   };
   static std::vector<std::string> LONG_PRESS_HELP{
     "Any button cycles highlight.",
