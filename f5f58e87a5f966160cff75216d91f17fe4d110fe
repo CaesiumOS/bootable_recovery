@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40cf110_9c44c8aa",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-21T20:17:57Z",
+      "side": 1,
+      "message": "not a bad idea, but these lines are all very short on purpose --- remeber this has to work on a watch screen too!",
+      "revId": "f5f58e87a5f966160cff75216d91f17fe4d110fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
