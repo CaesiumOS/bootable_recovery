@@ -16,6 +16,24 @@
       "message": "so what _does_ this fuzzer catch?\n\n(what\u0027s even the goal here, fuzzing a _java_ tool that\u0027s only used at _build_ time?)",
       "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77596c6f_2b0032e0",
+        "filename": "fuzzer/RecoveryImageGeneratorFuzzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1953187
+      },
+      "writtenOn": "2022-06-29T16:53:37Z",
+      "side": 1,
+      "message": "Hi Elliott! - thank you for your comment. I chose to exclude these exceptions because I saw that they were already caught by the target code. The fuzzer catches any other exception: For example, in my tests running the fuzzer locally it would often run into \"java.lang.OutOfMemoryError: Java heap space\". But even if the fuzzer was not catching any useful exceptions, new exceptions can sometimes emerge as the code changes over time.\n\nThe directory bootable/recovery was identified by our team internally as a \"critical component\", defined as an \"Android library that has either seen a large number of security bugs in the past, or an Android library that has low fuzzer coverage which makes them a good target for fuzzing\". Coverage is often used as a success metric for fuzzing, albeit a very imperfect one. I believe the latter reason of low fuzzer coverage is why your library was chosen as a target, as we currently identified bootable/recovery at 451/9954 line coverage (4.53%).",
+      "parentUuid": "d2d56277_6fb1bf21",
+      "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
