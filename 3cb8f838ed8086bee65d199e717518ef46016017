@@ -52,6 +52,24 @@
       "parentUuid": "77596c6f_2b0032e0",
       "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c98893_3fe0d417",
+        "filename": "fuzzer/RecoveryImageGeneratorFuzzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1953187
+      },
+      "writtenOn": "2022-06-29T21:38:13Z",
+      "side": 1,
+      "message": "If RecoveryImageGenerator is not shipped on device then I agree with you that we should not be fuzzing it and should abandon this CR. Unfortunately we don\u0027t know of a means to identify if a Java library is shipped on device or not, besides owner contact.\n\nThank you for your reply, I raised your comments with my team. We were wondering, does it make sense to fuzz any part of /bootable/recovery, ie. does the directory have good targets that you know of? For example, is the \u0027init\u0027 class you\u0027ve mentioned a part of the /bootable/recovery directory? If bootable/recovery is categorically unsuitable for fuzzing, our procedure identifying the library as a \u0027critical component\u0027 will need to be revised as you said.",
+      "parentUuid": "8392560f_c6396822",
+      "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
