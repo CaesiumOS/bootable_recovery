@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d56277_6fb1bf21",
+        "filename": "fuzzer/RecoveryImageGeneratorFuzzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-29T15:56:00Z",
+      "side": 1,
+      "message": "so what _does_ this fuzzer catch?\n\n(what\u0027s even the goal here, fuzzing a _java_ tool that\u0027s only used at _build_ time?)",
+      "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
