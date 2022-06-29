@@ -34,6 +34,24 @@
       "parentUuid": "d2d56277_6fb1bf21",
       "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8392560f_c6396822",
+        "filename": "fuzzer/RecoveryImageGeneratorFuzzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-29T16:56:26Z",
+      "side": 1,
+      "message": "\u003e The directory bootable/recovery was identified by our team internally as a \"critical component\", \n\nyeah, we _really_ need to work on that wording still. we saw this recently with init too, which is actually a decent target, but ended up with a bunch of fuzzers fuzzing the bits that don\u0027t matter (and none for the bits that do).\n\nin particular, it\u0027s probably worth just adding a blanket \"don\u0027t waste time on things that are only used during the _build_ and don\u0027t ship on device\" statement to that?",
+      "parentUuid": "77596c6f_2b0032e0",
+      "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
