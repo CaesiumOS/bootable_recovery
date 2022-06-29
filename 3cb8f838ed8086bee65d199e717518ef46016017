@@ -70,6 +70,24 @@
       "parentUuid": "8392560f_c6396822",
       "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6041fa38_9f71988a",
+        "filename": "fuzzer/RecoveryImageGeneratorFuzzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-06-29T22:02:48Z",
+      "side": 1,
+      "message": "\u003e Unfortunately we don\u0027t know of a means to identify if a Java library is shipped on device or not, besides owner contact.\n\nwell, it\u0027s actually quite easy in cases like this:\n\nhttps://source.corp.google.com/android/bootable/recovery/tools/image_generator/Android.bp;l\u003d24\n\n:-)\n\nbut i think my bigger point (obviously not well made!) when i tried to get this added to the checklist was: even if you _do_ need to ask an owner, ask them _before_ you do the work. (unless you genuinely think that it\u0027s going to take less time to write the fuzzer than ask the question, which seems unlikely :-) )\n\n\u003e We were wondering, does it make sense to fuzz any part of /bootable/recovery, ie. does the directory have good targets that you know of?\n\nyes, but that\u0027s an email thread to have with the owners. most of this stuff is legacy anyway at this point. (as is my knowledge! i can more easily identify the non-useful bits than the bits that still matter :-) )\n\n\u003e For example, is the \u0027init\u0027 class you\u0027ve mentioned a part of the /bootable/recovery directory?\n\n(no, i meant the init daemon in system/core/init/ there. it was just an example that\u0027s genuinely \"critical\" but has attracted fuzzers that fuzz the non-critical bits.)",
+      "parentUuid": "13c98893_3fe0d417",
+      "revId": "3cb8f838ed8086bee65d199e717518ef46016017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
