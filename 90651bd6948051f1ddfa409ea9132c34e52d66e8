@@ -16,6 +16,75 @@
       "message": "tbao",
       "revId": "90651bd6948051f1ddfa409ea9132c34e52d66e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de65586c_003a9d9c",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-12T17:28:55Z",
+      "side": 1,
+      "message": "prefer lambda over std::bind\n\n```\n[this](auto\u0026\u0026 a, auto\u0026\u0026 b) { return this-\u003eSetSwCallback(a, b);}\n```",
+      "range": {
+        "startLine": 961,
+        "startChar": 25,
+        "endLine": 962,
+        "endChar": 77
+      },
+      "revId": "90651bd6948051f1ddfa409ea9132c34e52d66e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255001a4_4b3f223f",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-12T17:28:55Z",
+      "side": 1,
+      "message": "!is_graphics_available",
+      "range": {
+        "startLine": 1385,
+        "startChar": 8,
+        "endLine": 1385,
+        "endChar": 38
+      },
+      "revId": "90651bd6948051f1ddfa409ea9132c34e52d66e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f2c898_03526bf0",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-12T17:28:55Z",
+      "side": 1,
+      "message": "don\u0027t omit {}",
+      "range": {
+        "startLine": 1386,
+        "startChar": 6,
+        "endLine": 1386,
+        "endChar": 16
+      },
+      "revId": "90651bd6948051f1ddfa409ea9132c34e52d66e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
