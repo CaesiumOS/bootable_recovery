@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3b9f94_d21e6fdb",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-13T16:34:39Z",
+      "side": 1,
+      "message": "`enum class` if possible",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8495a13a_0f84cf2e",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-13T16:34:39Z",
+      "side": 1,
+      "message": "don\u0027t omit {}",
+      "range": {
+        "startLine": 1383,
+        "startChar": 0,
+        "endLine": 1384,
+        "endChar": 42
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9021db38_d0cbdfdb",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-13T16:34:39Z",
+      "side": 1,
+      "message": "prefer constructs like `if (code !\u003d SW_LID) { return 0; }`",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 25
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245757d2_f39da08e",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-07-13T16:34:39Z",
+      "side": 1,
+      "message": "indentation seems off?",
+      "range": {
+        "startLine": 1418,
+        "startChar": 0,
+        "endLine": 1419,
+        "endChar": 11
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
