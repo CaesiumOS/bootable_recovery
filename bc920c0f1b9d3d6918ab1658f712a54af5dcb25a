@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a676d34_fbb82f87",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871383
+      },
+      "writtenOn": "2022-07-14T04:38:36Z",
+      "side": 1,
+      "message": "the hall sensor status and display on/off are int.\nenum will more easier to use.",
+      "parentUuid": "1c3b9f94_d21e6fdb",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8495a13a_0f84cf2e",
         "filename": "recovery_ui/screen_ui.cpp",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-13T16:34:39Z",
       "side": 1,
       "message": "don\u0027t omit {}",
+      "range": {
+        "startLine": 1383,
+        "startChar": 0,
+        "endLine": 1384,
+        "endChar": 42
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ab9d47_bc184cf0",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1871383
+      },
+      "writtenOn": "2022-07-14T04:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8495a13a_0f84cf2e",
       "range": {
         "startLine": 1383,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9135ef7c_8ce95a7c",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1871383
+      },
+      "writtenOn": "2022-07-14T04:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9021db38_d0cbdfdb",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 25
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "245757d2_f39da08e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-13T16:34:39Z",
       "side": 1,
       "message": "indentation seems off?",
+      "range": {
+        "startLine": 1418,
+        "startChar": 0,
+        "endLine": 1419,
+        "endChar": 11
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839e4d4d_3b004143",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1871383
+      },
+      "writtenOn": "2022-07-14T04:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "245757d2_f39da08e",
       "range": {
         "startLine": 1418,
         "startChar": 0,
