@@ -176,7 +176,7 @@ cc_binary {
         "init_recovery.rc",
         "librecovery_ui_ext",
         "minadbd",
-        "mke2fs.conf.recovery",
+        "mke2fs.conf_lib.recovery",
         "mke2fs.recovery",
         "recovery_deps",
         "ueventd.rc.recovery",
