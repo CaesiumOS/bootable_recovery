@@ -34,6 +34,24 @@
       "parentUuid": "82ff46b4_c0df994d",
       "revId": "18109975109cda7ca7573d83a2b4495b54d18425",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234953c2_bc4d5d4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2022-08-25T04:34:11Z",
+      "side": 1,
+      "message": "or maybe elaborate on how \"customizing the reocvery/fastbootd USB IDs\" are useful? It is unclear to me what you are trying to solve here...",
+      "parentUuid": "f3a20bba_8a6e3142",
+      "revId": "18109975109cda7ca7573d83a2b4495b54d18425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
