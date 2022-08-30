@@ -157,6 +157,30 @@
       },
       "revId": "90651bd6948051f1ddfa409ea9132c34e52d66e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04b1cd4_6592c253",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1871383
+      },
+      "writtenOn": "2022-08-30T08:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb9bc8f5_b040998d",
+      "range": {
+        "startLine": 1386,
+        "startChar": 6,
+        "endLine": 1386,
+        "endChar": 16
+      },
+      "revId": "90651bd6948051f1ddfa409ea9132c34e52d66e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

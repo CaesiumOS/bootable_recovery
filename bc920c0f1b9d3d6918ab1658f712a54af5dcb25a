@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bf5e3b_c155e094",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871383
+      },
+      "writtenOn": "2022-08-30T08:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a676d34_fbb82f87",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "bc920c0f1b9d3d6918ab1658f712a54af5dcb25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8495a13a_0f84cf2e",
