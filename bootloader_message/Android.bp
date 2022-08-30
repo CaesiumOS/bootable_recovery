@@ -64,6 +64,6 @@ cc_library_static {
     defaults: [
         "libbootloader_message_defaults",
     ],
-    vendor: true,
+    vendor_available: true,
     recovery_available: true,
 }
