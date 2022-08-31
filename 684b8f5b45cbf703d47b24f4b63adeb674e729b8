@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0416d0_7c41821a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-08-31T16:31:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2e43ca7_7a113c35",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "684b8f5b45cbf703d47b24f4b63adeb674e729b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72820a50_bb1db14f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-30T23:16:13Z",
       "side": 1,
       "message": "we should make this library \u0027vendor_available\u0027 and delete \u0027libbootloader_message_vendor\u0027 and move all things that depend on \u0027libbootloader_message_vendor\u0027 to depend on \u0027libbootloader_message\u0027",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "684b8f5b45cbf703d47b24f4b63adeb674e729b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d649217_be1f6201",
+        "filename": "bootloader_message/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-08-31T16:31:43Z",
+      "side": 1,
+      "message": "I will mark this as vendor_available in this CL, just to unblock bootcontrol HAL. In a follow up CL I will remove all usage of libbootloader_message_vendor and delete that target.",
+      "parentUuid": "72820a50_bb1db14f",
       "range": {
         "startLine": 43,
         "startChar": 11,
