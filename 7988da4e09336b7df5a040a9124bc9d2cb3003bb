@@ -70,6 +70,24 @@
       "parentUuid": "f96fc45f_0b56496e",
       "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007bb7a3_315a60bc",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-06T19:15:25Z",
+      "side": 1,
+      "message": "Traced it a bit:\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/core/Makefile;l\u003d2205?q\u003d%20%22noto-fonts%22%20font_dir is (I think) where the font_dir is set.\n\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/noto-fonts/Android.bp;l\u003d26?q\u003drecovery_noto-fonts_dep seems to be the likely source?",
+      "parentUuid": "52a4e5f7_d077a707",
+      "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
