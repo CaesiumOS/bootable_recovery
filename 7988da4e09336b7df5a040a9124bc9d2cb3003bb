@@ -34,6 +34,24 @@
       "parentUuid": "e8f5b30e_1b7bc432",
       "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96fc45f_0b56496e",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-06T19:04:38Z",
+      "side": 1,
+      "message": "Is it opening them from the source tree? Or is `prebuilt_font` different from other module types, and doesn\u0027t rename `NotoSerif-Regular_font.ttf` to `NotoSerif-Regular.ttf`? If the latter, maybe we should add a `filename` attribute so that it does.",
+      "parentUuid": "26ff31bc_6992dd18",
+      "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
