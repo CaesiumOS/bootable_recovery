@@ -52,6 +52,24 @@
       "parentUuid": "26ff31bc_6992dd18",
       "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a4e5f7_d077a707",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-06T19:07:48Z",
+      "side": 1,
+      "message": "Per the code following this, it looks like it\u0027s the source tree (see the java.io.File constructor invocation on line 391)",
+      "parentUuid": "f96fc45f_0b56496e",
+      "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
