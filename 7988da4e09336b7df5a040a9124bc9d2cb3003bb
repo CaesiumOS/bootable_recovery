@@ -16,6 +16,24 @@
       "message": "Why is this necessary? I thought the installed names of the fonts weren\u0027t going to change, since you didn\u0027t rename the module.",
       "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ff31bc_6992dd18",
+        "filename": "tools/image_generator/ImageGenerator.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-06T18:57:40Z",
+      "side": 1,
+      "message": "This class is literally opening files. It failed a previous presubmit",
+      "parentUuid": "e8f5b30e_1b7bc432",
+      "revId": "7988da4e09336b7df5a040a9124bc9d2cb3003bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
