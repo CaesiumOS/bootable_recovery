@@ -48,6 +48,8 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <linux/fs.h>
+
 #include <algorithm>
 #include <future>
 #include <thread>
@@ -131,6 +133,25 @@ std::map<std::string, std::string> UpdateVerifier::FindDmPartitions() {
   return dm_block_devices;
 }
 
+namespace {
+// Return size of a block device, in bytes
+size_t GetBlockDevSize(const char* path) {
+  auto fd = TEMP_FAILURE_RETRY(open(path, O_RDONLY));
+  if (fd < 0) {
+    PLOG(ERROR) << "Failed to open " << path;
+    return 0;
+  }
+  size_t size_in_bytes = 0;
+  const auto ret = ioctl(fd, BLKGETSIZE64, &size_in_bytes);
+  if (ret < 0) {
+    PLOG(ERROR) << "Failed to determine block device size " << path;
+    return 0;
+  }
+
+  return size_in_bytes;
+}
+}  // namespace
+
 bool UpdateVerifier::ReadBlocks(const std::string partition_name,
                                 const std::string& dm_block_device, const RangeSet& ranges) {
   // RangeSet::Split() splits the ranges into multiple groups with same number of blocks (except for
@@ -139,15 +160,16 @@ bool UpdateVerifier::ReadBlocks(const std::string partition_name,
   std::vector<RangeSet> groups = ranges.Split(thread_num);
 
   std::vector<std::future<bool>> threads;
+  static constexpr size_t kBlockSize = 4096;
+  const auto partition_size_blocks = GetBlockDevSize(dm_block_device.c_str()) / kBlockSize;
   for (const auto& group : groups) {
-    auto thread_func = [&group, &dm_block_device, &partition_name]() {
+    auto thread_func = [&group, &dm_block_device, &partition_name, partition_size_blocks]() {
       android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(dm_block_device.c_str(), O_RDONLY)));
       if (fd.get() == -1) {
         PLOG(ERROR) << "Error reading " << dm_block_device << " for partition " << partition_name;
         return false;
       }
 
-      static constexpr size_t kBlockSize = 4096;
       std::vector<uint8_t> buf(1024 * kBlockSize);
 
       size_t block_count = 0;
@@ -158,6 +180,12 @@ bool UpdateVerifier::ReadBlocks(const std::string partition_name,
         }
 
         size_t remain = (range_end - range_start) * kBlockSize;
+        if (range_end > partition_size_blocks) {
+          LOG(WARNING) << "Range [" << range_start << ", " << range_end
+                       << "] exceeded partition size. Number of blocks in partition "
+                       << partition_name << ": " << partition_size_blocks;
+          remain = (partition_size_blocks - range_start) * kBlockSize;
+        }
         while (remain > 0) {
           size_t to_read = std::min(remain, 1024 * kBlockSize);
           if (!android::base::ReadFully(fd.get(), buf.data(), to_read)) {
