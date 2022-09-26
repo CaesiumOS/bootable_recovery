@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4356e2f2_d6a47b44",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-09-26T16:56:38Z",
+      "side": 1,
+      "message": "indent, please",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "5646aad5a6c0b1865b9951b1bb25b126764aa1c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fad56e_901b1916",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-09-26T16:56:38Z",
+      "side": 1,
+      "message": "indent this line",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 9
+      },
+      "revId": "5646aad5a6c0b1865b9951b1bb25b126764aa1c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
