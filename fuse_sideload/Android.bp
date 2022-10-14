@@ -47,8 +47,7 @@ cc_library {
         "libotautil",
     ],
 
-    shared_libs: [
-        "libbase",
-        "libcrypto",
+       
     ],
 }
+Jt
