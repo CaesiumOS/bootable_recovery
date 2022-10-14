@@ -69,7 +69,7 @@ Device::BuiltinAction StartFastboot(Device* device, const std::vector<std::strin
                  [](const auto& entry) { return entry.first; });
 
   auto chosen_item = ui->ShowMenu(
-      {}, fastboot_menu_items, 0, false,
+      {}, fastboot_menu_items, 0, true,
       std::bind(&Device::HandleMenuKey, device, std::placeholders::_1, std::placeholders::_2));
 
   if (chosen_item == static_cast<size_t>(RecoveryUI::KeyError::INTERRUPTED)) {
@@ -79,4 +79,4 @@ Device::BuiltinAction StartFastboot(Device* device, const std::vector<std::strin
     return Device::BuiltinAction::NO_ACTION;
   }
   return kFastbootMenuActions[chosen_item].second;
-}
+}false
