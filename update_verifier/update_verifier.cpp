@@ -138,13 +138,13 @@ bool UpdateVerifier::ReadBlocks(const std::string partition_name,
   size_t thread_num = std::thread::hardware_concurrency() ?: 4;
   std::vector<RangeSet> groups = ranges.Split(thread_num);
 
-  std::vector<std::future<bool>> threads;
+  std::vector<std::future<ssize_t>> threads;
   for (const auto& group : groups) {
-    auto thread_func = [&group, &dm_block_device, &partition_name]() {
+    auto thread_func = [&group, &dm_block_device, &partition_name]() -> ssize_t {
       android::base::unique_fd fd(TEMP_FAILURE_RETRY(open(dm_block_device.c_str(), O_RDONLY)));
       if (fd.get() == -1) {
         PLOG(ERROR) << "Error reading " << dm_block_device << " for partition " << partition_name;
-        return false;
+        return -1;
       }
 
       static constexpr size_t kBlockSize = 4096;
@@ -153,34 +153,45 @@ bool UpdateVerifier::ReadBlocks(const std::string partition_name,
       size_t block_count = 0;
       for (const auto& [range_start, range_end] : group) {
         if (lseek64(fd.get(), static_cast<off64_t>(range_start) * kBlockSize, SEEK_SET) == -1) {
-          PLOG(ERROR) << "lseek to " << range_start << " failed";
-          return false;
+          PLOG(ERROR) << "lseek to " << range_start << " failed on " << dm_block_device;
+          return -1;
         }
 
         size_t remain = (range_end - range_start) * kBlockSize;
         while (remain > 0) {
           size_t to_read = std::min(remain, 1024 * kBlockSize);
           if (!android::base::ReadFully(fd.get(), buf.data(), to_read)) {
-            PLOG(ERROR) << "Failed to read blocks " << range_start << " to " << range_end;
-            return false;
+            PLOG(ERROR) << "Failed to read blocks " << range_start << " to " << range_end << " on "
+                        << dm_block_device;
+            return -1;
           }
           remain -= to_read;
         }
         block_count += (range_end - range_start);
       }
-      LOG(INFO) << "Finished reading " << block_count << " blocks on " << dm_block_device;
-      return true;
+      return block_count;
     };
 
     threads.emplace_back(std::async(std::launch::async, thread_func));
   }
 
   bool ret = true;
+  ssize_t read_blocks = 0;
   for (auto& t : threads) {
-    ret = t.get() && ret;
+    auto return_value = t.get();
+    if (return_value < 0) {
+      ret = false;
+    } else {
+      read_blocks += return_value;
+    }
   }
-  LOG(INFO) << "Finished reading blocks on " << dm_block_device << " with " << thread_num
-            << " threads.";
+  if (ret) {
+    LOG(INFO) << "Finished reading " << read_blocks << " blocks on " << dm_block_device << " with "
+              << thread_num << " threads.";
+  } else {
+    LOG(ERROR) << "Failed reading partition " << partition_name << " on " << dm_block_device
+               << " with " << thread_num << " threads.";
+  }
   return ret;
 }
 
