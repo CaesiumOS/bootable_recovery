@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a34966_807a874c",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-01-17T17:02:58Z",
+      "side": 1,
+      "message": "do not omit {}",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 18
+      },
+      "revId": "b2cc1516e9f201b50f57bdb2226aab0009ea7a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a45d97e_387dd79f",
+        "filename": "update_verifier/update_verifier.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-01-17T17:02:58Z",
+      "side": 1,
+      "message": "print error message if ret is false ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 10
+      },
+      "revId": "b2cc1516e9f201b50f57bdb2226aab0009ea7a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
