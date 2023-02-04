@@ -240,7 +240,12 @@ void copy_logs(bool save_current_log) {
 
 // Read from kernel log into buffer and write out to file.
 void save_kernel_log(const char* destination) {
-  int klog_buf_len = klogctl(KLOG_SIZE_BUFFER, 0, 0);
+  char tmp = 'a';
+  // Whether the bufp and len arguments are ignored in klogctl()
+  // depends on the first argument.
+  // See: https://elixir.bootlin.com/linux/latest/source/kernel/printk/printk.c#L1656
+  // The bufp arg is not allowed to be null.
+  int klog_buf_len = klogctl(KLOG_SIZE_BUFFER, &tmp, 0);
   if (klog_buf_len <= 0) {
     PLOG(ERROR) << "Error getting klog size";
     return;
