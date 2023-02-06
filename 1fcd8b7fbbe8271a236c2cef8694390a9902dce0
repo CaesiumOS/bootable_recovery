@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c907e6_77ce76da",
+        "filename": "recovery_utils/logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-02-06T17:13:11Z",
+      "side": 1,
+      "message": "well, at most one of these comments can be true :-)\n\nit was a PITA to find, but here\u0027s the source: https://elixir.bootlin.com/linux/latest/source/kernel/printk/printk.c#L1656\n\nlooks like it\u0027s another of these \"depends on the first argument\" calls, so we should leave this code alone and change the annotation.",
+      "revId": "1fcd8b7fbbe8271a236c2cef8694390a9902dce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
