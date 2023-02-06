@@ -16,6 +16,24 @@
       "message": "well, at most one of these comments can be true :-)\n\nit was a PITA to find, but here\u0027s the source: https://elixir.bootlin.com/linux/latest/source/kernel/printk/printk.c#L1656\n\nlooks like it\u0027s another of these \"depends on the first argument\" calls, so we should leave this code alone and change the annotation.",
       "revId": "1fcd8b7fbbe8271a236c2cef8694390a9902dce0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21f0738_eb187a11",
+        "filename": "recovery_utils/logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-02-06T20:06:47Z",
+      "side": 1,
+      "message": "no, my point was that this code is valid as-is, and we should leave this code alone and change the annotation in libc...\n\n(specifically, if you look at L1673 you can see that the pointer _is_ checked for OPEN/CLOSE/READ, but L1758 is the implementation of SIZE_BUFFER, and it doesn\u0027t check anything. CONSOLE_LEVEL on L1713 is even more interesting --- it checks the _length_ but not the pointer.)",
+      "parentUuid": "06c907e6_77ce76da",
+      "revId": "1fcd8b7fbbe8271a236c2cef8694390a9902dce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
