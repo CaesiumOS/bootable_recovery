@@ -22,6 +22,29 @@
       },
       "revId": "518db9ce688fb98d863237db395fe4561bb5f3c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1717e5e_a8c59eeb",
+        "filename": "etc/init.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-04-05T16:44:00Z",
+      "side": 1,
+      "message": "add a comment (900mA and also put a reference to b/277022505",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 58
+      },
+      "revId": "518db9ce688fb98d863237db395fe4561bb5f3c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
