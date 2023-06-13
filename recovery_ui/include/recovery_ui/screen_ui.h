@@ -359,6 +359,8 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
   std::unique_ptr<GRSurface> error_icon_;
   std::vector<std::unique_ptr<GRSurface>> intro_frames_;
   std::vector<std::unique_ptr<GRSurface>> loop_frames_;
+  std::vector<std::unique_ptr<GRSurface>> progress_frames_;
+  std::vector<std::unique_ptr<GRSurface>> rtl_progress_frames_;
   size_t current_frame_;
   bool intro_done_;
 
@@ -416,6 +418,7 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
   // Display the background texts for "erasing", "error", "no_command" and "installing" for the
   // selected locale.
   void SelectAndShowBackgroundText(const std::vector<std::string>& locales_entries, size_t sel);
+
 };
 
 #endif  // RECOVERY_UI_H

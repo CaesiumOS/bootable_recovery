@@ -449,6 +449,7 @@ void ScreenRecoveryUI::draw_background_locked() {
 // Draws the animation and progress bar (if any) on the screen. Does not flip pages. Should only be
 // called with updateMutex locked.
 void ScreenRecoveryUI::draw_foreground_locked() {
+
   if (current_icon_ != NONE) {
     const auto& frame = GetCurrentFrame();
     int frame_width = gr_get_width(frame);
@@ -463,18 +464,14 @@ void ScreenRecoveryUI::draw_foreground_locked() {
   if (progressBarType != EMPTY) {
     int width = gr_get_width(progress_bar_empty_.get());
     int height = gr_get_height(progress_bar_empty_.get());
-
     int progress_x = (ScreenWidth() - width) / 2;
     int progress_y = GetProgressBaseline();
-
     // Erase behind the progress bar (in case this was a progress-only update)
     gr_color(0, 0, 0, 255);
     DrawFill(progress_x, progress_y, width, height);
-
     if (progressBarType == DETERMINATE) {
       float p = progressScopeStart + progress * progressScopeSize;
       int pos = static_cast<int>(p * width);
-
       if (rtl_locale_) {
         // Fill the progress bar from right to left.
         if (pos > 0) {
@@ -715,7 +712,7 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
     const std::vector<std::string>& help_message) {
   int y = margin_height_;
 
-  if (fastbootd_logo_ && fastbootd_logo_enabled_) {
+  if (fastbootd_logo_ && fastbootd_logo_enabled_ && !IsWearable()) {
     // Try to get this centered on screen.
     auto width = gr_get_width(fastbootd_logo_.get());
     auto height = gr_get_height(fastbootd_logo_.get());
@@ -973,6 +970,8 @@ void ScreenRecoveryUI::LoadAnimation() {
   dirent* de;
   std::vector<std::string> intro_frame_names;
   std::vector<std::string> loop_frame_names;
+  std::vector<std::string> progress_frame_names;
+  std::vector<std::string> rtl_progress_frame_names;
 
   while ((de = readdir(dir.get())) != nullptr) {
     int value, num_chars;
@@ -980,19 +979,28 @@ void ScreenRecoveryUI::LoadAnimation() {
       intro_frame_names.emplace_back(de->d_name, num_chars);
     } else if (sscanf(de->d_name, "loop%d%n.png", &value, &num_chars) == 1) {
       loop_frame_names.emplace_back(de->d_name, num_chars);
+    } else if (sscanf(de->d_name, "progress%d%n.png", &value, &num_chars) == 1) {
+      progress_frame_names.emplace_back(de->d_name, num_chars);
+    } else if (sscanf(de->d_name, "rtl_progress%d%n.png", &value, &num_chars) == 1) {
+      rtl_progress_frame_names.emplace_back(de->d_name, num_chars);
     }
   }
 
   size_t intro_frames = intro_frame_names.size();
   size_t loop_frames = loop_frame_names.size();
+  size_t progress_frames = progress_frame_names.size();
+  size_t rtl_progress_frames = rtl_progress_frame_names.size();
 
   // It's okay to not have an intro.
   if (intro_frames == 0) intro_done_ = true;
   // But you must have an animation.
   if (loop_frames == 0) abort();
+  if (progress_frames == 0 || rtl_progress_frames == 0) abort();
 
   std::sort(intro_frame_names.begin(), intro_frame_names.end());
   std::sort(loop_frame_names.begin(), loop_frame_names.end());
+  std::sort(progress_frame_names.begin(), progress_frame_names.end());
+  std::sort(rtl_progress_frame_names.begin(), rtl_progress_frame_names.end());
 
   intro_frames_.clear();
   intro_frames_.reserve(intro_frames);
@@ -1005,7 +1013,20 @@ void ScreenRecoveryUI::LoadAnimation() {
   for (const auto& frame_name : loop_frame_names) {
     loop_frames_.emplace_back(LoadBitmap(frame_name));
   }
+
+  progress_frames_.clear();
+  progress_frames_.reserve(progress_frames);
+  for (const auto& frame_name : progress_frame_names) {
+    progress_frames_.emplace_back(LoadBitmap(frame_name));
+  }
+
+  rtl_progress_frames_.clear();
+    rtl_progress_frames_.reserve(rtl_progress_frames);
+    for (const auto& frame_name : rtl_progress_frame_names) {
+      rtl_progress_frames_.emplace_back(LoadBitmap(frame_name));
+  }
 }
+
 
 void ScreenRecoveryUI::SetBackground(Icon icon) {
   std::lock_guard<std::mutex> lg(updateMutex);
@@ -1045,8 +1066,8 @@ void ScreenRecoveryUI::SetProgress(float fraction) {
     int width = gr_get_width(progress_bar_empty_.get());
     float scale = width * progressScopeSize;
     if ((int)(progress * scale) != (int)(fraction * scale)) {
-      progress = fraction;
-      update_progress_locked();
+         progress = fraction;
+         update_progress_locked();
     }
   }
 }
