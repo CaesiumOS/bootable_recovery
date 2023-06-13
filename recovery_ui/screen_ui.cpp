@@ -474,7 +474,7 @@ void ScreenRecoveryUI::draw_foreground_locked() {
     if (progressBarType == DETERMINATE) {
       float p = progressScopeStart + progress * progressScopeSize;
       int pos = static_cast<int>(p * width);
-
+      
       if (rtl_locale_) {
         // Fill the progress bar from right to left.
         if (pos > 0) {
