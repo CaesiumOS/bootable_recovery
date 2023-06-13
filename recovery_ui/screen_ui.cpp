@@ -463,18 +463,14 @@ void ScreenRecoveryUI::draw_foreground_locked() {
   if (progressBarType != EMPTY) {
     int width = gr_get_width(progress_bar_empty_.get());
     int height = gr_get_height(progress_bar_empty_.get());
-
     int progress_x = (ScreenWidth() - width) / 2;
     int progress_y = GetProgressBaseline();
-
     // Erase behind the progress bar (in case this was a progress-only update)
     gr_color(0, 0, 0, 255);
     DrawFill(progress_x, progress_y, width, height);
-
     if (progressBarType == DETERMINATE) {
       float p = progressScopeStart + progress * progressScopeSize;
       int pos = static_cast<int>(p * width);
-
       if (rtl_locale_) {
         // Fill the progress bar from right to left.
         if (pos > 0) {
@@ -715,7 +711,7 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
     const std::vector<std::string>& help_message) {
   int y = margin_height_;
 
-  if (fastbootd_logo_ && fastbootd_logo_enabled_) {
+  if (fastbootd_logo_ && fastbootd_logo_enabled_ && !IsWearable()) {
     // Try to get this centered on screen.
     auto width = gr_get_width(fastbootd_logo_.get());
     auto height = gr_get_height(fastbootd_logo_.get());
