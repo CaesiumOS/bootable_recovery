@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0daeaaf0_ea7446d0",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-14T18:07:28Z",
+      "side": 1,
+      "message": "Let\u0027s add a `FillFastbootLines` virtual method to UI class, instead of hard coding a wear OS check in common code.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "d9a60063cd38959b5d00e6ad03f304af2b67263b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276c92df_d21ed5d5",
+        "filename": "recovery_ui/include/recovery_ui/screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-14T18:07:28Z",
+      "side": 1,
+      "message": "these fields are added in `ScreenRecoveryUI` , but it seems to be used only in `WearRecoveryUI` . Can we move these fields to `WearRecoveryUI` ?",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 63
+      },
+      "revId": "d9a60063cd38959b5d00e6ad03f304af2b67263b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
