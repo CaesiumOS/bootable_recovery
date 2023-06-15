@@ -93,6 +93,30 @@
       },
       "revId": "d9a60063cd38959b5d00e6ad03f304af2b67263b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6d3de1_1f93c1f5",
+        "filename": "recovery_ui/include/recovery_ui/screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634486a9_c6e26bc6",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 63
+      },
+      "revId": "d9a60063cd38959b5d00e6ad03f304af2b67263b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
