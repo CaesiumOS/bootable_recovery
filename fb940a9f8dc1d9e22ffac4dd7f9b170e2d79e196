@@ -87,6 +87,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f6b0ae_fb82f1c4",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc1dbfb_7e183a2d",
+      "range": {
+        "startLine": 980,
+        "startChar": 5,
+        "endLine": 980,
+        "endChar": 6
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35b86d5c_6ac54a0b",
