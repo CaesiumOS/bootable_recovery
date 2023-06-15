@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3b3ad2_386ba5ff",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:53:37Z",
+      "side": 0,
+      "message": "this file does not contain any functional changes. Remove all changes on this file from the CL",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 24
+      },
+      "revId": "1551e6a0a4f76c1b8a26349e97909b9de4173aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
