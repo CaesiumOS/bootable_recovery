@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39457381_1d660f68",
+        "filename": "recovery_ui/include/recovery_ui/ui.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:29:08Z",
+      "side": 1,
+      "message": "nit [[nodiscard]]",
+      "revId": "0c9098fcbfeaa8566c2189e5bd900ede92ec910b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
