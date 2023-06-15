@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb682e0_b770d926",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:16:57Z",
+      "side": 1,
+      "message": "Add a new `FillFastbootLines` virtual method to UI, and call that virtual method here. Avoid hard coding `IsWearable`",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaf8d24_1e364fb7",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:16:57Z",
+      "side": 1,
+      "message": "avoid unrelated formatting changes if possible",
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b6c6b3_2f3a76d4",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:16:57Z",
+      "side": 1,
+      "message": "`SetEnableFastbootdLogo` can be used to configure whether this block of code executes or not. No need to add an additional check.",
+      "range": {
+        "startLine": 715,
+        "startChar": 49,
+        "endLine": 715,
+        "endChar": 65
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc1dbfb_7e183a2d",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:16:57Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 980,
+        "startChar": 5,
+        "endLine": 980,
+        "endChar": 6
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b86d5c_6ac54a0b",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-15T23:16:57Z",
+      "side": 1,
+      "message": "avoid unrelated formatting changes",
+      "range": {
+        "startLine": 1047,
+        "startChar": 0,
+        "endLine": 1048,
+        "endChar": 34
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
