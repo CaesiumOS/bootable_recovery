@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab9db85_57fdbd89",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:09:57Z",
+      "side": 1,
+      "message": "looks like the code is separated into `fastboot.cpp` setting up the `title_lines` and then calling the `ui.setTitle` - so i dont think the `ui` should be updating the `title_lines` directly. planning to leave this as is",
+      "parentUuid": "0daeaaf0_ea7446d0",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "d9a60063cd38959b5d00e6ad03f304af2b67263b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "276c92df_d21ed5d5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-14T18:07:28Z",
       "side": 1,
       "message": "these fields are added in `ScreenRecoveryUI` , but it seems to be used only in `WearRecoveryUI` . Can we move these fields to `WearRecoveryUI` ?",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 63
+      },
+      "revId": "d9a60063cd38959b5d00e6ad03f304af2b67263b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634486a9_c6e26bc6",
+        "filename": "recovery_ui/include/recovery_ui/screen_ui.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:09:57Z",
+      "side": 1,
+      "message": "wasnt really a clean way i could think of doing it, so let me know if this works or you have a better approach",
+      "parentUuid": "276c92df_d21ed5d5",
       "range": {
         "startLine": 362,
         "startChar": 0,
