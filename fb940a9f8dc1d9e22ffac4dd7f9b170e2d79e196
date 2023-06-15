@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afe64bd0_330459cb",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:27:35Z",
+      "side": 1,
+      "message": "as i mentioned here https://android-review.git.corp.google.com/c/platform/bootable/recovery/+/2623222/comment/0daeaaf0_ea7446d0/\n\ni dont think the ui classes should be the ones changing the `title_lines` as that seems to be the role of the `fastboot.cpp`, further shown by the ui classes having the `setTitle` method.\n\ncan you confirm that you still think this is needed? thanks",
+      "parentUuid": "9fb682e0_b770d926",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddaf8d24_1e364fb7",
         "filename": "recovery_ui/screen_ui.cpp",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-15T23:16:57Z",
       "side": 1,
       "message": "avoid unrelated formatting changes if possible",
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d92ad3_74963783",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddaf8d24_1e364fb7",
       "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -124,6 +166,30 @@
       "writtenOn": "2023-06-15T23:16:57Z",
       "side": 1,
       "message": "avoid unrelated formatting changes",
+      "range": {
+        "startLine": 1047,
+        "startChar": 0,
+        "endLine": 1048,
+        "endChar": 34
+      },
+      "revId": "fb940a9f8dc1d9e22ffac4dd7f9b170e2d79e196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4554c3e0_04799611",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1946061
+      },
+      "writtenOn": "2023-06-15T23:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b86d5c_6ac54a0b",
       "range": {
         "startLine": 1047,
         "startChar": 0,
