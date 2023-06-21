@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941692f2_114b492e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-06-21T23:42:24Z",
+      "side": 1,
+      "message": "minigzip had the advantage of being built from the same tree as applypatch.  Toybox is a prebuilt, which means if we update zlib there will be skew between toybox and applypatch until the toybox prebuilts are updated.",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
