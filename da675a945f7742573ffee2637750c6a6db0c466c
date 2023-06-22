@@ -46,6 +46,29 @@
       },
       "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f581028c_7e3adab5",
+        "filename": "tests/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-22T19:09:44Z",
+      "side": 1,
+      "message": "do we need to list `gz` as a dependency of tests/Android.bp ?",
+      "range": {
+        "startLine": 110,
+        "startChar": 92,
+        "endLine": 110,
+        "endChar": 96
+      },
+      "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
