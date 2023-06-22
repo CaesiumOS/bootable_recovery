@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec2838f2_5b68126e",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-06-22T19:22:21Z",
+      "side": 1,
+      "message": "There\u0027s no existing tests for catching such mismatches. Since applypatch is only used by Non-AB, and Non-AB is no longer supported I\u0027m neutral on this change.",
+      "parentUuid": "d53ff665_03594c13",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f581028c_7e3adab5",
         "filename": "tests/Android.bp",
         "patchSetId": 2
