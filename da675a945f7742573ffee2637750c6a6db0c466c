@@ -22,6 +22,30 @@
       },
       "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53ff665_03594c13",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-22T18:38:02Z",
+      "side": 1,
+      "message": "yeah, this is the only somewhat-convincing use of minigzip...\n\nthis does mean we\u0027ll want to update the toybox prebuilt any time we update zlib, but that\u0027s a good idea anyway. i\u0027m not sure whether any existing tests would catch mismatches? +zhangkelvin.\n\n(the background is that minigzip _isn\u0027t_ in our upstream zlib, and we\u0027re trying to clean up some of the cases where \"what SBOM says isn\u0027t _exactly_ what we have\" _before_ anyone starts hassling us to do so...)",
+      "parentUuid": "941692f2_114b492e",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
