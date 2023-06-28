@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae61f960_70a5f6bc",
+        "filename": "applypatch/imgdiff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-28T15:44:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec2838f2_5b68126e",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f581028c_7e3adab5",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "the hermetic gzip is automatically on your path. (the question of whether all prebuilt changes -- unlike toolchain changes -- should trigger everything to rebuild came up on the build/ cl. i\u0027m in favor of doing that for _everything_ provided by toybox, not just gzip.)",
       "parentUuid": "f581028c_7e3adab5",
+      "range": {
+        "startLine": 110,
+        "startChar": 92,
+        "endLine": 110,
+        "endChar": 96
+      },
+      "revId": "da675a945f7742573ffee2637750c6a6db0c466c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffca151_7b3f1339",
+        "filename": "tests/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-06-28T15:44:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "274b9085_6951e0c6",
       "range": {
         "startLine": 110,
         "startChar": 92,
