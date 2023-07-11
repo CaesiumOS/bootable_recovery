@@ -16,6 +16,24 @@
       "message": "There are a lot of references to update_verifier_nonencrypted - are you going to get them all in this topic? \n\nhttps://cs.android.com/search?q\u003dupdate_verifier_nonencrypted",
       "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19f0735_96b8f0e9",
+        "filename": "update_verifier/update_verifier.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-11T00:32:49Z",
+      "side": 0,
+      "message": "There are only 4 matches, and this topic removes the matches in `update_verifier.rc` and `init.rc`.  That leaves just `external/cpuinfo/test/mock/pixel-2-xl.h` which is some sort of testing code specific to Pixel 2 which does not run the latest version of Android anyway, and `frameworks/base/core/proto/android/os/system_properties.proto` where \"update_verifier_nonencrypted\" is the name of a protobuf field, which is independent from the service name itself.  I\u0027ll consider renaming the protobuf field, but it\u0027s unclear what actually uses it.",
+      "parentUuid": "d3817441_d9a9af02",
+      "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
