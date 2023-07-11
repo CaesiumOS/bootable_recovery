@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3817441_d9a9af02",
+        "filename": "update_verifier/update_verifier.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-07-11T00:19:41Z",
+      "side": 0,
+      "message": "There are a lot of references to update_verifier_nonencrypted - are you going to get them all in this topic? \n\nhttps://cs.android.com/search?q\u003dupdate_verifier_nonencrypted",
+      "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
