@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3cb1f6_93a1105a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-07-11T00:37:35Z",
+      "side": 1,
+      "message": "Should update_verifier change to reject command-line arguments?",
+      "revId": "7aea580ccc41fdd7a22daefa9ad52360a9271c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
