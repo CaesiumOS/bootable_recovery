@@ -52,6 +52,24 @@
       "parentUuid": "a19f0735_96b8f0e9",
       "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f858414b_39896566",
+        "filename": "update_verifier/update_verifier.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-07-11T01:04:43Z",
+      "side": 0,
+      "message": "https://r.android.com/2650398 updates `system_properties.proto`.  It turns out the protobuf field name is connected to the service name itself in a way that doesn\u0027t show up in code search...",
+      "parentUuid": "0fb43993_7ff179d8",
+      "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
