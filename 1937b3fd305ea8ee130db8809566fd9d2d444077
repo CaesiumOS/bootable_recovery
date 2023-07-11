@@ -34,6 +34,24 @@
       "parentUuid": "d3817441_d9a9af02",
       "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb43993_7ff179d8",
+        "filename": "update_verifier/update_verifier.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-07-11T00:35:41Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a19f0735_96b8f0e9",
+      "revId": "1937b3fd305ea8ee130db8809566fd9d2d444077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
