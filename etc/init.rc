@@ -102,6 +102,7 @@ service fastbootd /system/bin/fastbootd
 
 # Restart adbd so it can run as root
 on property:service.adb.root=1
+    write /dev/kmsg "test567, bootable/recovery/etc/init.rc restart adbd"
     restart adbd
 
 on fs && property:sys.usb.configfs=1
@@ -134,6 +135,7 @@ on fs
     mount functionfs fastboot /dev/usb-ffs/fastboot rmode=0770,fmode=0660,uid=1000,gid=1000
 
 on property:sys.usb.config=adb
+    write /dev/kmsg "test567, bootable/recovery/etc/init.rc start adbd"
     start adbd
 
 on property:sys.usb.config=fastboot
