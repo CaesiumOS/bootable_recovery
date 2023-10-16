@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919d8834_20f189d9",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-10-16T17:13:16Z",
+      "side": 1,
+      "message": "Please DO NOT declare all variables on top of the function. AOSP uses a sufficiently new version of C++ compiler so this is no longer necessary. Declare variables as needed.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "197c762a6a9fc85f15249b958d4054045a61d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b2a73d_3ae3b20b",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-10-16T17:13:16Z",
+      "side": 1,
+      "message": "this is a magic value, what does the 4 mean here? Why is 4 picked? Please refactor to a constexpr constant with some comments on how this value is picked",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "197c762a6a9fc85f15249b958d4054045a61d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0e30f5_056b69df",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-10-16T17:13:16Z",
+      "side": 1,
+      "message": "space after + sign",
+      "range": {
+        "startLine": 189,
+        "startChar": 43,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "197c762a6a9fc85f15249b958d4054045a61d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
