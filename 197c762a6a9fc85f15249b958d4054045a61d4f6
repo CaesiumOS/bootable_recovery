@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b56e75e_ec3f8f60",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1837219
+      },
+      "writtenOn": "2023-10-24T02:59:47Z",
+      "side": 1,
+      "message": "Hi Kelvin,\n\nwe fix it with patchset 2",
+      "parentUuid": "919d8834_20f189d9",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "197c762a6a9fc85f15249b958d4054045a61d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5b2a73d_3ae3b20b",
@@ -60,6 +84,54 @@
       "writtenOn": "2023-10-16T17:13:16Z",
       "side": 1,
       "message": "space after + sign",
+      "range": {
+        "startLine": 189,
+        "startChar": 43,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "197c762a6a9fc85f15249b958d4054045a61d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2894e2a_6a783238",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1837219
+      },
+      "writtenOn": "2023-10-24T02:59:47Z",
+      "side": 1,
+      "message": "Hi Kelvin,\n\nThe 4 is refer the Original code in line 200 as below:\n66dbf6308 screen_ui.cpp             (Tianjie Xu                      2018-10-11 16:54:50 -0700  200)       int bar_height \u003d char_height_ + 4;\n\nActually there\u0027s no annotation about the 4 mean. but we test it work well .",
+      "parentUuid": "c5b2a73d_3ae3b20b",
+      "range": {
+        "startLine": 189,
+        "startChar": 26,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "197c762a6a9fc85f15249b958d4054045a61d4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6880e3ab_1be54961",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1837219
+      },
+      "writtenOn": "2023-10-24T02:59:47Z",
+      "side": 1,
+      "message": "Hi Kelvin,\n\nwe fix it with patchset 2",
+      "parentUuid": "ec0e30f5_056b69df",
       "range": {
         "startLine": 189,
         "startChar": 43,
