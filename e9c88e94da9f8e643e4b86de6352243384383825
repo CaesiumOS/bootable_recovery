@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d62715f_cc2136a3",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1837219
+      },
+      "writtenOn": "2023-10-25T01:50:46Z",
+      "side": 1,
+      "message": "Hi Kelvin,\n\nwe fix it with patchset 3",
+      "parentUuid": "facf135c_942d2be8",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 51
+      },
+      "revId": "e9c88e94da9f8e643e4b86de6352243384383825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2780855a_3987d047",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-24T17:02:11Z",
       "side": 1,
       "message": "what\u0027s the point? declare and initialize in 1 step please",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 49
+      },
+      "revId": "e9c88e94da9f8e643e4b86de6352243384383825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5152ef_0aaa0aa5",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1837219
+      },
+      "writtenOn": "2023-10-25T01:50:46Z",
+      "side": 1,
+      "message": "Hi Kelvin,\n\nwe fix it with patchset 3",
+      "parentUuid": "2780855a_3987d047",
       "range": {
         "startLine": 187,
         "startChar": 1,
