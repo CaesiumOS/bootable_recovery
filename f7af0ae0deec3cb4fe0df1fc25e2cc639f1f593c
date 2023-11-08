@@ -52,6 +52,24 @@
       "parentUuid": "e1d84064_10a7456c",
       "revId": "f7af0ae0deec3cb4fe0df1fc25e2cc639f1f593c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d47251_999cdfb7",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1124348
+      },
+      "writtenOn": "2023-11-08T22:21:46Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "8807357a_5fd569ca",
+      "revId": "f7af0ae0deec3cb4fe0df1fc25e2cc639f1f593c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
