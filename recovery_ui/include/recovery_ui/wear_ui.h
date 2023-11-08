@@ -58,6 +58,11 @@ class WearRecoveryUI : public ScreenRecoveryUI {
 
   void SetProgress(float fraction) override;
 
+  void SetEnableFastbootdLogo([[maybe_unused]] bool enable) override {
+    // logo not required on Wear
+    fastbootd_logo_enabled_ = false;
+  }
+
  private:
   void draw_background_locked() override;
   void draw_screen_locked() override;
