@@ -106,6 +106,24 @@
       "parentUuid": "e0c6891b_9f857494",
       "revId": "78fbaa2af00d948b854da7efe3705ef3ca5fda20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba79397_42fb7356",
+        "filename": "recovery_ui/include/recovery_ui/wear_ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1124348
+      },
+      "writtenOn": "2023-11-08T23:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b568c99e_43c13679",
+      "revId": "78fbaa2af00d948b854da7efe3705ef3ca5fda20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
