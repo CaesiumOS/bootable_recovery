@@ -181,9 +181,13 @@ class RecoveryUI {
     return false;
   }
 
-  // Set whether or not the fastbootd logo is displayed.
-  void SetEnableFastbootdLogo(bool enable) {
-    fastbootd_logo_enabled_ = enable;
+  // Set fastbootd logo to be displayed.
+  void SetFastbootdLogoEnabled() {
+    fastbootd_logo_enabled_ = true;
+  }
+
+  virtual bool IsFastbootdLogoEnabled() {
+    return fastbootd_logo_enabled_;
   }
 
   // Resets the key interrupt status.
@@ -211,8 +215,6 @@ class RecoveryUI {
 
   // Whether we should listen for touch inputs (default: false).
   bool touch_screen_allowed_;
-
-  bool fastbootd_logo_enabled_;
 
  private:
   enum class ScreensaverState {
@@ -242,6 +244,8 @@ class RecoveryUI {
   std::condition_variable key_queue_cond;
   bool key_interrupted_;
   int key_queue[256], key_queue_len;
+
+  bool fastbootd_logo_enabled_;
 
   // key press events
   std::mutex key_press_mutex;

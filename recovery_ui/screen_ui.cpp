@@ -723,7 +723,7 @@ void ScreenRecoveryUI::draw_menu_and_text_buffer_locked(
     const std::vector<std::string>& help_message) {
   int y = margin_height_;
 
-  if (fastbootd_logo_ && fastbootd_logo_enabled_) {
+  if (fastbootd_logo_ && IsFastbootdLogoEnabled()) {
     // Try to get this centered on screen.
     auto width = gr_get_width(fastbootd_logo_.get());
     auto height = gr_get_height(fastbootd_logo_.get());

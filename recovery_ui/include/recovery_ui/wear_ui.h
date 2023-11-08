@@ -58,6 +58,11 @@ class WearRecoveryUI : public ScreenRecoveryUI {
 
   void SetProgress(float fraction) override;
 
+  // logo is never enabled on Wear
+  bool IsFastbootdLogoEnabled() override {
+    return false;
+  }
+
  private:
   void draw_background_locked() override;
   void draw_screen_locked() override;

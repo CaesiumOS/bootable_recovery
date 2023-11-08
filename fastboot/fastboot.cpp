@@ -67,6 +67,8 @@ Device::BuiltinAction StartFastboot(Device* device, const std::vector<std::strin
   RecoveryUI* ui = device->GetUI();
   std::vector<std::string> title_lines;
 
+  ui->SetFastbootdLogoEnabled();
+
   if (ui->IsWearable()) {
     FillWearableFastbootLines(title_lines);
   } else {
