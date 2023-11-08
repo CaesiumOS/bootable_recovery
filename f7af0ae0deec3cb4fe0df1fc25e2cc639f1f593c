@@ -34,6 +34,24 @@
       "parentUuid": "09022ce7_ac068660",
       "revId": "f7af0ae0deec3cb4fe0df1fc25e2cc639f1f593c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8807357a_5fd569ca",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-11-08T22:08:59Z",
+      "side": 1,
+      "message": "In that case let\u0027s move `SetFastbootdLogoEnabled` into the ui-\u003eIsWearable() branch. Sorry for the back n forth.",
+      "parentUuid": "e1d84064_10a7456c",
+      "revId": "f7af0ae0deec3cb4fe0df1fc25e2cc639f1f593c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
