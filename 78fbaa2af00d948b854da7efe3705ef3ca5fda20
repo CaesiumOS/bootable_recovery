@@ -70,6 +70,24 @@
       "parentUuid": "9ad75820_e01f9206",
       "revId": "78fbaa2af00d948b854da7efe3705ef3ca5fda20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c6891b_9f857494",
+        "filename": "recovery_ui/include/recovery_ui/wear_ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-11-08T21:21:18Z",
+      "side": 1,
+      "message": "\u003e nvm, StartFastboot is already checking for IsWearble, so can just call SetEnableFastbootdLogo() only for !IsWearable().\n\n\nI\u0027m not in favor of IsSubclassX() checks, there\u0027s already plenty of virtual methods available for overrides, let\u0027s try not to hard code for a specific class if possible.",
+      "parentUuid": "de1045c0_f1ff30c4",
+      "revId": "78fbaa2af00d948b854da7efe3705ef3ca5fda20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
