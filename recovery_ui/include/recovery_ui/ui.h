@@ -182,7 +182,7 @@ class RecoveryUI {
   }
 
   // Set whether or not the fastbootd logo is displayed.
-  void SetEnableFastbootdLogo(bool enable) {
+  virtual void SetEnableFastbootdLogo(bool enable) {
     fastbootd_logo_enabled_ = enable;
   }
 
