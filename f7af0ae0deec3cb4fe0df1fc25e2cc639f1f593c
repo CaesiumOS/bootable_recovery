@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09022ce7_ac068660",
+        "filename": "fastboot/fastboot.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-11-08T21:52:40Z",
+      "side": 1,
+      "message": "Current code still overrides `IsFastbootdLogoEnabled` in a counter-intuitive way. Can we move necessary customizations into `device-\u003eStartFastboot();` ? That is a virtual method which can be overriden by different products. We can move callsites of `SetFastbootdLogoEnabled` into this method.",
+      "revId": "f7af0ae0deec3cb4fe0df1fc25e2cc639f1f593c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
