@@ -52,6 +52,24 @@
       "parentUuid": "9ad75820_e01f9206",
       "revId": "78fbaa2af00d948b854da7efe3705ef3ca5fda20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1045c0_f1ff30c4",
+        "filename": "recovery_ui/include/recovery_ui/wear_ui.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-11-08T21:19:06Z",
+      "side": 1,
+      "message": "We would then end up with a codebase where calling setter() did something but has no actual effect. I prefer to keep getter() and setter() simple, and ensure the caller does the right things.",
+      "parentUuid": "9ad75820_e01f9206",
+      "revId": "78fbaa2af00d948b854da7efe3705ef3ca5fda20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
