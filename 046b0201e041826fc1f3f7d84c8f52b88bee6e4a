@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56735051_f5eab1ab",
+        "filename": "recovery_ui/screen_ui.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2023-11-10T21:00:16Z",
+      "side": 1,
+      "message": "please move all wear specific logic to bootable/recovery/recovery_ui/wear_ui.cpp , or other wear source files.",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 1
+      },
+      "revId": "046b0201e041826fc1f3f7d84c8f52b88bee6e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
