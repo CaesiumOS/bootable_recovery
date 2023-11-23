@@ -16,6 +16,23 @@
       "message": "Hi Kelvin, Nhan, Yifan,\n\nThis is a trivial import fix. It would be appreciated if you could have look whenever you have some time.\n\nThank you!\nMattijs",
       "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f20c752_1bce6d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491413
+      },
+      "writtenOn": "2023-11-23T08:34:58Z",
+      "side": 1,
+      "message": "Hi David,\n\nI know this is not strictly yukawa (vim3) related, but could you help us review this (trivial) change?\nSince I\u0027m an external contributor I need 2 google reviewers for this to be accepted.\n\nThanks a lot!\nMattijs",
+      "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
