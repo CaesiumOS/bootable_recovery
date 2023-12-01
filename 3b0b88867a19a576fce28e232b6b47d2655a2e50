@@ -33,6 +33,29 @@
       "message": "Hi David,\n\nI know this is not strictly yukawa (vim3) related, but could you help us review this (trivial) change?\nSince I\u0027m an external contributor I need 2 google reviewers for this to be accepted.\n\nThanks a lot!\nMattijs",
       "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef3728f_5db51d51",
+        "filename": "updater_sample/tools/gen_update_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2023-12-01T00:11:22Z",
+      "side": 1,
+      "message": "why so many spaces?",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
