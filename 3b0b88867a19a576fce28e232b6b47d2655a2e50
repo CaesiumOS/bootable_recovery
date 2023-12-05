@@ -104,6 +104,30 @@
       },
       "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56fb9c5_31323da5",
+        "filename": "updater_sample/tools/gen_update_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1491413
+      },
+      "writtenOn": "2023-12-05T08:12:39Z",
+      "side": 1,
+      "message": "Hi Yifan,\nThank you for taking the time to review.\n\nI\u0027v uploaded an updated v2 with the whitespace changes.",
+      "parentUuid": "f223cdce_4c1c6eae",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
