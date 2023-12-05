@@ -80,6 +80,30 @@
       },
       "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f223cdce_4c1c6eae",
+        "filename": "updater_sample/tools/gen_update_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2023-12-05T01:10:35Z",
+      "side": 1,
+      "message": "please send another revision. We\u0027ll re +2 if you lose +2 because of this.",
+      "parentUuid": "497dbaf9_48d16303",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "3b0b88867a19a576fce28e232b6b47d2655a2e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
