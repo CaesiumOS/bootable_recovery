@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5359011_5d893720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491413
+      },
+      "writtenOn": "2023-12-12T10:05:58Z",
+      "side": 1,
+      "message": "Hi Yifan,\n\nI did the suggested change, can you please have another look?\n\nThanks!",
+      "revId": "446593482f15a2132d760f02c8fcc77734866404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
