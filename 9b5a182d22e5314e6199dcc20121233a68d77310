@@ -33,6 +33,24 @@
       "message": "remove libz if we are switching to libz_stable?",
       "revId": "9b5a182d22e5314e6199dcc20121233a68d77310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4232db3a_493a66bd",
+        "filename": "updater/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-01-08T20:19:25Z",
+      "side": 1,
+      "message": "confusingly, that\u0027s lib_b_z :-)",
+      "parentUuid": "70facf6c_826e3f04",
+      "revId": "9b5a182d22e5314e6199dcc20121233a68d77310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
