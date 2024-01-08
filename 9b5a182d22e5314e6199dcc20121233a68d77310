@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c83c818d_1e7cb47d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-01-08T19:17:45Z",
+      "side": 1,
+      "message": "remove this line if you don\u0027t have a bug #",
+      "revId": "9b5a182d22e5314e6199dcc20121233a68d77310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70facf6c_826e3f04",
         "filename": "updater/Android.bp",
         "patchSetId": 1
