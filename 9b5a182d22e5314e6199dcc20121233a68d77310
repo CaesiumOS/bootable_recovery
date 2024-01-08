@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70facf6c_826e3f04",
+        "filename": "updater/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-01-08T19:17:18Z",
+      "side": 1,
+      "message": "remove libz if we are switching to libz_stable?",
+      "revId": "9b5a182d22e5314e6199dcc20121233a68d77310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
