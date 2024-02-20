@@ -106,6 +106,24 @@
       "parentUuid": "a3a5809f_1f5fdd34",
       "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf34ca4c_d67fc52f",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T18:54:14Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/q/topic:%22teelogger%22\n\nLet me know if you want me to squash it. I wrote it as a separate topic because I wasn\u0027t sure Elliott would approve.\n\nAlso sad my original \u0027log\u0027 function here didn\u0027t work out. Tee-ing the va_args was fun :)",
+      "parentUuid": "635986cf_a4a9abde",
+      "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
