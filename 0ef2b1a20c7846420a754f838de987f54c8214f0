@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41680695_b5332c4d",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T22:37:10Z",
+      "side": 1,
+      "message": "(actually done now - changed other cases as well)",
+      "parentUuid": "1f0ae478_b8a07db5",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e25269_f73034b5",
@@ -83,6 +101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccec59e2_a1f4a8f8",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T22:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9e9ce9_fad1c0ef",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac697508_f1849a56",
@@ -118,6 +160,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a7a333_551b9160",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T22:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc6137c_e1c81eb8",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb47f94c_29c82c87",
@@ -131,6 +191,30 @@
       "writtenOn": "2024-02-20T16:30:26Z",
       "side": 1,
       "message": "should it be \"true\" and \"false\"? or do we have the intention to count how many times was boot with 16kb page sizes?",
+      "range": {
+        "startLine": 70,
+        "startChar": 79,
+        "endLine": 70,
+        "endChar": 80
+      },
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cf89ab_336741ba",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T22:37:10Z",
+      "side": 1,
+      "message": "Properties use 1/0 for boolean as well. If it\u0027s all the same, I mean, it can be anything, but libbase boolean getproperty function and others will handle all these common cases.",
+      "parentUuid": "bb47f94c_29c82c87",
       "range": {
         "startLine": 70,
         "startChar": 79,
