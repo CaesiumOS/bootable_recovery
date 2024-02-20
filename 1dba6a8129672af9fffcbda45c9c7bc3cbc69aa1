@@ -70,6 +70,24 @@
       "parentUuid": "e574b6e0_36a86bc6",
       "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a5809f_1f5fdd34",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T18:45:43Z",
+      "side": 1,
+      "message": "Yeah, I missed LogdLogger. Adding a TeeLogger in a separate topic :)",
+      "parentUuid": "5264b468_bc4642f5",
+      "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
