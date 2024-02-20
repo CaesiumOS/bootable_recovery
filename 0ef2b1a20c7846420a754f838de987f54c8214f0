@@ -150,6 +150,24 @@
       "parentUuid": "2243983f_2a0d1b5a",
       "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1121af9_86872adb",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T19:07:25Z",
+      "side": 1,
+      "message": "Well, it\u0027s oneshot, not a daemon. But yeah - misctrl right now runs everything at boot, and that\u0027s the only option. YAGNI/minimalist principle.\n\nAlso - there is only one caller (in the .rc file) and it\u0027s also on system, so we reserve the right to change the interface.",
+      "parentUuid": "ff77485f_e2e98363",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
