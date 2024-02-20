@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3e25269_f73034b5",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2024-02-20T16:30:26Z",
+      "side": 1,
+      "message": "should we call it `misc_pagesize_message` instead? The function check_misctrl_message() is storing messages related to 16kb page sizes, and in the future, we could store messages related to 64kb page sizes, so it makes sense that the struct has the pagesize name embedded in it.",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac697508_f1849a56",
         "filename": "bootloader_message/misctrl_main.cpp",
         "patchSetId": 1
@@ -31,6 +54,29 @@
       "writtenOn": "2024-02-20T14:34:54Z",
       "side": 1,
       "message": "Something happened with indentation here.",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb47f94c_29c82c87",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2024-02-20T16:30:26Z",
+      "side": 1,
+      "message": "should it be \"true\" and \"false\"? or do we have the intention to count how many times was boot with 16kb page sizes?",
+      "range": {
+        "startLine": 70,
+        "startChar": 79,
+        "endLine": 70,
+        "endChar": 80
+      },
       "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
