@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c8440c_2e25b662",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-02-20T14:34:54Z",
+      "side": 1,
+      "message": "I don\u0027t really like this name, baking the name of the binary into the structure feels wrong. Especially since we probably want misctrl to control things *other* than this one piece of misc. But I also can\u0027t think of a better one. \"ReadMiscControlMessage\"? \"ReadMiscFlagsMessage\"?",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac697508_f1849a56",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-02-20T14:34:54Z",
+      "side": 1,
+      "message": "Something happened with indentation here.",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2243983f_2a0d1b5a",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2024-02-20T14:34:54Z",
+      "side": 1,
+      "message": "Use argc/argv and make this a command (eg \"misctrl check_16k_mode\"). Otherwise, if this is the only command it\u0027ll have, the binary should be named something else (like set_16k_mode).",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
