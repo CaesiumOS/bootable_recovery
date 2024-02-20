@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b9e9ce9_fad1c0ef",
+        "filename": "bootloader_message/include/bootloader_message/bootloader_message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T22:33:14Z",
+      "side": 1,
+      "message": "The idea is that it\u0027s generic for Android. We want to avoid many different messages for different things. It\u0027s a generic place to store things for Android. page size is very generic, and unlike vab/memtag it doesn\u0027t require special permissions to operate. So, anything could go here.",
+      "parentUuid": "e3e25269_f73034b5",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac697508_f1849a56",
         "filename": "bootloader_message/misctrl_main.cpp",
         "patchSetId": 1
