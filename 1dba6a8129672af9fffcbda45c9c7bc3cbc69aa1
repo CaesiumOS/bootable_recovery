@@ -52,6 +52,24 @@
       "parentUuid": "6de2c2dd_244dd9b4",
       "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5264b468_bc4642f5",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-02-20T18:37:40Z",
+      "side": 1,
+      "message": "\u003e but there is no \"DefaultLogger\" function\n\nthere\u0027s a DefaultAborter(), but, yeah, the logging equivalent is a bit less obviously named (since the default differs depending on the caller, and we wanted to make both available):\n\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:system/libbase/include/android-base/logging.h;l\u003d151?q\u003dfile:libbase%20file:log%20Default\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main%20-file:prebuilts%2Fvndk%2F%20-file:prebuilts%2Fruntime%2F\n\n(i could have sworn someone had already written the \"logd _and_ stderr\" logger, but i can\u0027t find it.)",
+      "parentUuid": "e574b6e0_36a86bc6",
+      "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
