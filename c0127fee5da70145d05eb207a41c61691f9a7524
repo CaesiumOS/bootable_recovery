@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2277cba9_c43baa69",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T19:00:38Z",
+      "side": 1,
+      "message": "btw - this actually does cut off the full length of the data, doesn\u0027t split it line by line, so I would need to keep that manually if we wanted it as this will only show the prefix of the block device data",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "c0127fee5da70145d05eb207a41c61691f9a7524",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
