@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0ae478_b8a07db5",
+        "filename": "bootloader_message/bootloader_message.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T19:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c8440c_2e25b662",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e25269_f73034b5",
@@ -60,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bc6137c_e1c81eb8",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T19:06:15Z",
+      "side": 1,
+      "message": "It\u0027s an indented block, not messed up. I do this a lot to group vertical space without creating a function. :D",
+      "parentUuid": "ac697508_f1849a56",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb47f94c_29c82c87",
         "filename": "bootloader_message/misctrl_main.cpp",
         "patchSetId": 1
@@ -94,6 +130,24 @@
       "writtenOn": "2024-02-20T14:34:54Z",
       "side": 1,
       "message": "Use argc/argv and make this a command (eg \"misctrl check_16k_mode\"). Otherwise, if this is the only command it\u0027ll have, the binary should be named something else (like set_16k_mode).",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff77485f_e2e98363",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T19:06:15Z",
+      "side": 1,
+      "message": "I was thinking the binary should do everything when it\u0027s run, and we could add options if we needed them. We want check_16k_mode (and other things) to be done during boot when it\u0027s run. It\u0027s like the default argument is \"on boot\" - what it does as a daemon.",
+      "parentUuid": "2243983f_2a0d1b5a",
       "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
