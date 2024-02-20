@@ -16,6 +16,24 @@
       "message": "Does the C++ logger not work here? Eg, android::base::InitLogging() and\n\n    LOG(ERROR) \u003c\u003c err.substr(i, kPrintChunkSize);",
       "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de2c2dd_244dd9b4",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-20T18:18:32Z",
+      "side": 1,
+      "message": "I mean, it does, but there is no \"DefaultLogger\" function, so you can\u0027t compose the default logger with stderr logger as I did here. It would need a new liblog API in order to be able to do this, unfortunately. So, I used format strings, since they vaargs is easier to compose than unifying the ostream/C++ logger interfaces.",
+      "parentUuid": "afb5fb6f_84674483",
+      "revId": "1dba6a8129672af9fffcbda45c9c7bc3cbc69aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
