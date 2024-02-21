@@ -231,6 +231,24 @@
       "parentUuid": "29625c7f_3e3b139d",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ced16e_3439b2b2",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:18:24Z",
+      "side": 1,
+      "message": "I am sorry, I can\u0027t accept the idea that a separate block reduces readability and maintainability or a recommendation to remove the braces entirely. The idea is that other people adding unrelated things in this generic tool would also use blocks so it scales better.\n\nI get the comment before the brace thing, but removing the block entirely feels like too much.\n\nBut either way, I\u0027m shocked something I did intentionally with formatting and really is quite minor can be the reason to delay a CL. Why make this the issue? It\u0027s a bikeshed.",
+      "parentUuid": "92c48d1d_1b7e761d",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
