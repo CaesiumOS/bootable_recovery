@@ -141,6 +141,24 @@
       "parentUuid": "2f134148_d36a09d9",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aee6d21_323cfbfa",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-02-21T22:10:21Z",
+      "side": 1,
+      "message": "+1, I value maintenance and readability over \"few more hours of presubmit wait\" .",
+      "parentUuid": "2f134148_d36a09d9",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
