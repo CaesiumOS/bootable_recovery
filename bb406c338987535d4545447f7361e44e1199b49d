@@ -285,6 +285,24 @@
       "parentUuid": "767c716a_78be9c4c",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b582f6_2f461674",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-02-21T22:22:57Z",
+      "side": 1,
+      "message": "\u003e Why make this the issue? It\u0027s a bikeshed.\n\nthere\u0027s a reason google3 explicitly uses the word \"readability\" in code review. if none of your reviewers understood it today, it\u0027s a liability.\n\nthis is very much what code review is for.\n\n(and style guides are for avoiding common bikesheds by saying \"here\u0027s an arbitrary choice so we don\u0027t have to bikeshed this every time\". this one\u0027s weird enough it\u0027s not even in style guides, because not enough people have tried this!)",
+      "parentUuid": "767c716a_78be9c4c",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
