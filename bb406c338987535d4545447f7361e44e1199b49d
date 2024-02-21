@@ -159,6 +159,24 @@
       "parentUuid": "2f134148_d36a09d9",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c980295_a00d2e1f",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:11:03Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s a pretty bad sign, and I\u0027m shocked fwiw.\n\nAny block is indented by two spaces. Block following a function, following \u0027if\u0027, or just a raw block. You can have any block anywhere. And what it does is limit the scope of variables in it. So \u0027ps\u0027 can\u0027t be used better.\n\nI\u0027ll change it if presubmit fails? Do you insist? I\u0027d really like to submit this...",
+      "parentUuid": "2c610c7f_39794289",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
