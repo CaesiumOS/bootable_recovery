@@ -249,6 +249,24 @@
       "parentUuid": "92c48d1d_1b7e761d",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767c716a_78be9c4c",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-02-21T22:20:07Z",
+      "side": 1,
+      "message": "like i said, the brace on its own line would have been \"weird\" but at least \"readable\". the brace _on a comment line_ is demonstrably not readable[1]. i mean, i only looked at this change because i was curious what the confused back and forth was about, and even with that priming i still misunderstood it myself.\n\nand don\u0027t get me wrong --- \"weird\" is still bad in the \"don\u0027t make me think\" sense; i only have so much mental capacity, and making me spend it on stuff that doesn\u0027t matter means less is going towards the stuff that does matter[2].\n\nobviously politicians use that trick on purpose for nefarious purposes, but we usually do it by accident :-)\n\n____\n1. earlier today i had a tie between two people and brought others in to break the tie, because when two people disagree, \"who knows?\". but when _everyone_ is struggling...\n2. a lesson really drilled into me by my experience of my two main reviewers when i joined google --- one would always have 50 comments about punctuation in comments, but nothing meaningful, whereas the other literally only commented on the meaningful stuff (\"if i have to read the comments to understand what\u0027s going on, you\u0027ve already lost\"). that\u0027s an extreme position that i don\u0027t think even he really held, but i\u0027ve found it a useful place to start when thinking about my own changes!",
+      "parentUuid": "8c980295_a00d2e1f",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
