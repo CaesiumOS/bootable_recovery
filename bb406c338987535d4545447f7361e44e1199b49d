@@ -69,6 +69,24 @@
       "parentUuid": "a9890619_062cbc50",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dae039e_105c1e27",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:03:18Z",
+      "side": 1,
+      "message": "RAII isn\u0027t the only value of a scope. It\u0027s also to make sure the variables here aren\u0027t used afterwards. I can change it, but I do like this style, and I\u0027m more concerned with TH passing after it has been messing up for a few days than the style, so if it\u0027s just a style thing, I would appreciate +2 and move on, and if more functionality is added here, people can do as they want.",
+      "parentUuid": "166243d1_06db4fa1",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
