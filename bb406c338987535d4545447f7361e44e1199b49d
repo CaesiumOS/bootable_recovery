@@ -321,6 +321,24 @@
       "parentUuid": "35b582f6_2f461674",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000cb792_d20743d0",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:27:28Z",
+      "side": 1,
+      "message": "*not really a complexity from C++ or anything",
+      "parentUuid": "dfffc9ad_729b6f7e",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
