@@ -213,6 +213,24 @@
       "parentUuid": "29625c7f_3e3b139d",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c48d1d_1b7e761d",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:15:20Z",
+      "side": 1,
+      "message": "* So \u0027ps\u0027 can\u0027t be used later.",
+      "parentUuid": "29625c7f_3e3b139d",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
