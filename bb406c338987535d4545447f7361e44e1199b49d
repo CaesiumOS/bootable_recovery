@@ -51,6 +51,24 @@
       "parentUuid": "a1b9665d_38609fe2",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166243d1_06db4fa1",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-02-21T21:42:46Z",
+      "side": 1,
+      "message": "if you\u0027re going to do this, put the brace on a new line. everyone\u0027s misreading this. (i misread it too, and was half way through typing \"if so, gerrit is rendering this wrong\" before i noticed the stray brace on the previous line.)\n\ngiven that there\u0027s no RAII in scope here, i\u0027d remove the extra indentation. it\u0027s just making this harder to read. if you actually want a function for this, actually add the function for clarity.",
+      "parentUuid": "a9890619_062cbc50",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
