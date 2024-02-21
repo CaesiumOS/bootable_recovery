@@ -339,6 +339,24 @@
       "parentUuid": "dfffc9ad_729b6f7e",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e8bff2_28c9f1eb",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:42:00Z",
+      "side": 1,
+      "message": "agree to disagree, but I am really sad you don\u0027t like my style. Blocks are good.",
+      "parentUuid": "000cb792_d20743d0",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
