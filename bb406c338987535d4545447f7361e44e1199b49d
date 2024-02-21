@@ -303,6 +303,24 @@
       "parentUuid": "767c716a_78be9c4c",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfffc9ad_729b6f7e",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-02-21T22:25:12Z",
+      "side": 1,
+      "message": "I\u0027d be okay with removing the comment (and actually all comments). Though, I think leaving the brace is good. Kelvin - I use braces for vertical grouping, and they are part of C, not really a complexity. I would recommend them for explicitly grouping things.\n\nAnyway, this passed now, and given the number of other issues here and days of delay from the infra here, I\u0027d really like if we can move on. The next person (or me) can change this when we do something here. It\u0027s not a major readability issue worth the cost of another TH (or multiple runs). If TH fails or I touch this again, I can remove the comment.",
+      "parentUuid": "35b582f6_2f461674",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
