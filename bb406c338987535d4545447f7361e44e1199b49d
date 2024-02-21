@@ -123,6 +123,24 @@
       "parentUuid": "2c610c7f_39794289",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dbcc01_ba242045",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-02-21T22:10:08Z",
+      "side": 1,
+      "message": "(if you don\u0027t like a _named_ function as a non-confusing way to write this, auto + lambda is less unreadable. though i suspect anyone reading such code would wonder \"where\u0027s the _second_ call that made you use a lambda?\".)",
+      "parentUuid": "2f134148_d36a09d9",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
