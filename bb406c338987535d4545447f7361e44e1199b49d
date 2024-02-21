@@ -87,6 +87,24 @@
       "parentUuid": "166243d1_06db4fa1",
       "revId": "bb406c338987535d4545447f7361e44e1199b49d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c610c7f_39794289",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-02-21T22:04:31Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand why we are indenting a block of code by 2 extra spaces? What is the reasoning behind this style?",
+      "parentUuid": "9dae039e_105c1e27",
+      "revId": "bb406c338987535d4545447f7361e44e1199b49d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
