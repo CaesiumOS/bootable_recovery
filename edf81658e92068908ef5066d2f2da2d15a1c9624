@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed9fcf4_bdc04c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355907
+      },
+      "writtenOn": "2024-02-28T19:11:24Z",
+      "side": 1,
+      "message": "Lets discuss on internal bug.",
+      "revId": "edf81658e92068908ef5066d2f2da2d15a1c9624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
