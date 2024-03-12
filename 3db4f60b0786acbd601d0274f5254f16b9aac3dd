@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc3a1d2_a2d0f1bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1090594
+      },
+      "writtenOn": "2024-03-12T19:32:08Z",
+      "side": 1,
+      "message": "Do I have to do anything about this presubmit failure?",
+      "revId": "3db4f60b0786acbd601d0274f5254f16b9aac3dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
