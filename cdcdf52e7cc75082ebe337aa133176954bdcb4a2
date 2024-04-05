@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1266f94_d4571d8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-04-05T20:02:39Z",
+      "side": 1,
+      "message": "I don\u0027t have access to this bug. Could you help me understand what\u0027s the steps to reproduce this bug, and what\u0027s the expected behavior?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "cdcdf52e7cc75082ebe337aa133176954bdcb4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
