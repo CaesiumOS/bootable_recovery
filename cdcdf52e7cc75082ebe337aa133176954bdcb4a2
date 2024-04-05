@@ -46,6 +46,30 @@
       },
       "revId": "cdcdf52e7cc75082ebe337aa133176954bdcb4a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0866a88b_5fe789fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2001171
+      },
+      "writtenOn": "2024-04-05T21:32:46Z",
+      "side": 1,
+      "message": "The crash is what exposes this behavior and is probably caused by some low-level issues in the kernel which we\u0027re investigating. In the meantime, this CL is trying to handle this corner case properly in recovery daemon.",
+      "parentUuid": "0486596d_ef8c06ec",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "cdcdf52e7cc75082ebe337aa133176954bdcb4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
