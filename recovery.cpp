@@ -176,6 +176,7 @@ static bool ask_to_wipe_data(Device* device) {
 }
 
 static InstallResult prompt_and_wipe_data(Device* device) {
+  FinishRecovery(device->GetUI());
   // Use a single string and let ScreenRecoveryUI handles the wrapping.
   std::vector<std::string> wipe_data_menu_headers{
     "Can't load Android system. Your data may be corrupt. "
