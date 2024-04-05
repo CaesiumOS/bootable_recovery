@@ -22,6 +22,30 @@
       },
       "revId": "cdcdf52e7cc75082ebe337aa133176954bdcb4a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0486596d_ef8c06ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2001171
+      },
+      "writtenOn": "2024-04-05T21:27:40Z",
+      "side": 1,
+      "message": "The repo step is: reboot to fastbootd from bootloader -\u003e recovery daemon start -\u003e read BCB and get command boot-fastboot -\u003e update_bootloader_message overwrite the boot command in BCB to boot-recovery -\u003e daemon crash -\u003e daemons respawn -\u003e read BCB and get command boot-recovery -\u003e enter recovery mode with adb.  \nThe expected behavior is that the daemon stick to fastbootd.",
+      "parentUuid": "b1266f94_d4571d8d",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "cdcdf52e7cc75082ebe337aa133176954bdcb4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
