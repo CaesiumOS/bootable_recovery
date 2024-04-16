@@ -105,6 +105,24 @@
       "parentUuid": "fd14b256_e2bd3a04",
       "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7e90d9_6d9ef37b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-04-16T02:25:36Z",
+      "side": 1,
+      "message": "Make sense, let\u0027s revert with `bool needs_projid \u003d true;` . Please also update the commit message to say \"partial revert\"",
+      "parentUuid": "201ef8b2_61e90a59",
+      "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
