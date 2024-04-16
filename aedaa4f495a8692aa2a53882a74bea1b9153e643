@@ -51,6 +51,24 @@
       "message": "Please just revert aosp/2030163 instead",
       "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4317dac5_ce5761f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1794338
+      },
+      "writtenOn": "2024-04-16T02:09:18Z",
+      "side": 1,
+      "message": "do you mean https://android-review.googlesource.com/c/platform/bootable/recovery/+/3043495\nand `bool needs_projid \u003d true;` default to be true.",
+      "parentUuid": "56f1cee8_82366f79",
+      "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
