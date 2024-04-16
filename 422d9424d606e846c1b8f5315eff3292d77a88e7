@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0ea1a5_21046c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-04-16T03:18:17Z",
+      "side": 1,
+      "message": "We don\u0027t need to revert the entire topic set, reverting just this bootable/recovery CL should be enough",
+      "revId": "422d9424d606e846c1b8f5315eff3292d77a88e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
