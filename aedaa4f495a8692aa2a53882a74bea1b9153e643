@@ -87,6 +87,24 @@
       "parentUuid": "4317dac5_ce5761f5",
       "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201ef8b2_61e90a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1794338
+      },
+      "writtenOn": "2024-04-16T02:15:57Z",
+      "side": 1,
+      "message": "some devices removed prop `external_storage.projid.enabled`. According to Martijn\u0027s comment:\n\u003eI am a bit uncomfortable with this change, because this would change the behavior for devices that did not specify this property in their device build. Eg in theory, a device could exist that launched with Q, then updated to T and removed the property (because it was enabled by default since T), and now suddenly it will be disabled again.\n\u003e\n\u003e To make this safer, can we change the default of GetBoolProperty to true, and then have sabrina manually set it to false?",
+      "parentUuid": "fd14b256_e2bd3a04",
+      "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
