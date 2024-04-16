@@ -69,6 +69,24 @@
       "parentUuid": "56f1cee8_82366f79",
       "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd14b256_e2bd3a04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-04-16T02:11:01Z",
+      "side": 1,
+      "message": "we should be able to revert the CL w/o changing the default value of `needs_projid`",
+      "parentUuid": "4317dac5_ce5761f5",
+      "revId": "aedaa4f495a8692aa2a53882a74bea1b9153e643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
