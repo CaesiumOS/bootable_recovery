@@ -16,6 +16,23 @@
       "message": "We don\u0027t need to revert the entire topic set, reverting just this bootable/recovery CL should be enough",
       "revId": "422d9424d606e846c1b8f5315eff3292d77a88e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf95bc3_ac642b93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1917980
+      },
+      "writtenOn": "2024-04-19T07:49:27Z",
+      "side": 1,
+      "message": "Trigger Presubmit once again. Known issue: b/335546013#comment2",
+      "revId": "422d9424d606e846c1b8f5315eff3292d77a88e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
