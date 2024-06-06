@@ -101,7 +101,6 @@ librecovery_static_libs = [
     "libhidlbase",
     "liblp",
     "libtinyxml2",
-    "libc++fs",
 ]
 
 // recovery image for unittests.
@@ -210,7 +209,6 @@ cc_test_host {
         "libdivsufsort64",
         "libdivsufsort",
         "libfstab",
-        "libc++fs",
     ],
 
     test_suites: ["general-tests"],
