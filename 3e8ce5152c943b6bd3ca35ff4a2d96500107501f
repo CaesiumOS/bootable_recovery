@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bf3520_1955e9b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-06-07T11:58:54Z",
+      "side": 1,
+      "message": "i thought we were fixing clang instead? https://b.corp.google.com/issues/315250603#comment8",
+      "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
