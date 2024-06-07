@@ -428,7 +428,7 @@ int gr_init(std::initializer_list<GraphicsBackend> backends) {
   for (GraphicsBackend backend : backends) {
     minui_backend = create_backend(backend);
     if (!minui_backend) {
-      printf("gr_init: minui_backend %d is a nullptr\n", backend);
+      printf("gr_init: minui_backend %d is a nullptr\n", static_cast<int>(backend));
       continue;
     }
     gr_draw = minui_backend->Init();
