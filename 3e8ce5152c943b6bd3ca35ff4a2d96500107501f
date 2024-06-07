@@ -16,6 +16,47 @@
       "message": "i thought we were fixing clang instead? https://b.corp.google.com/issues/315250603#comment8",
       "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8f3e8e_820f1697",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-06-07T15:43:49Z",
+      "side": 1,
+      "message": "casting pointer to int is not a good idea. Please print as pointer instead.",
+      "range": {
+        "startLine": 431,
+        "startChar": 69,
+        "endLine": 431,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4efc402e_6fdd5f82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "minui/graphics.cpp",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "      printf(\"gr_init: minui_backend %d is a nullptr\\n\", static_cast\u003cint\u003e(static_cast\u003cGraphicsBackend\u003e(backend)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
