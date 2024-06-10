@@ -129,6 +129,30 @@
       },
       "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129ab06e_53e8f81e",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-06-10T17:25:22Z",
+      "side": 1,
+      "message": "i\u0027d still like to hear why the compiler isn\u0027t wrong here, because it sure _looks_ wrong :-)",
+      "parentUuid": "09cd8137_0eb421f3",
+      "range": {
+        "startLine": 431,
+        "startChar": 69,
+        "endLine": 431,
+        "endChar": 72
+      },
+      "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
