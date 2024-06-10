@@ -57,6 +57,30 @@
       ],
       "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2195be7_1f70c757",
+        "filename": "minui/graphics.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2024-06-10T06:51:00Z",
+      "side": 1,
+      "message": "`backend` is not a pointer.\n\nWe do not own the code in this project, if you think the compiler suggested fix is incorrect, please upload your own fix.",
+      "parentUuid": "6a8f3e8e_820f1697",
+      "range": {
+        "startLine": 431,
+        "startChar": 69,
+        "endLine": 431,
+        "endChar": 72
+      },
+      "revId": "3e8ce5152c943b6bd3ca35ff4a2d96500107501f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
