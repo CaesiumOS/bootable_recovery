@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27c79a6_5c1690e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-07-01T21:06:35Z",
+      "side": 1,
+      "message": "(elsk: turns out that because not all of the adb stuff is in the minadb directory, so i need your OWNERS too...)",
+      "revId": "6e19fb2649563ecfe0a89c6c3d4d1bf6070d13ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
