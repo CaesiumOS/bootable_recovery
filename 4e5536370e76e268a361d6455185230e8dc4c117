@@ -81,6 +81,30 @@
       },
       "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5999885_cb3c27a3",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-07-30T22:34:01Z",
+      "side": 1,
+      "message": "data/cache would remain whatever format they current are after switching page size(as we don\u0027t re-format them during the switch). If user performs another factory data reset after going back to 4K, we will default to fstab(or new_fstype specified by command), which is usually f2fs.\n\nI\u0027ve changed the code to re-use the logic on fs_mgr side. Now we will respect value of new_fstype regardless.",
+      "parentUuid": "be36b7a7_5a9562e1",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
