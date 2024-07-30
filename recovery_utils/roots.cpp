@@ -197,7 +197,11 @@ int format_volume(const std::string& volume, const std::string& directory,
     }
   }
 
-  if ((v->fs_type == "ext4" && new_fstype.empty()) || new_fstype == "ext4") {
+  // Skip F2FS for non-4K mode, as F2FS doesn't support
+  // page_size != block_size
+  if ((v->fs_type == "ext4" && new_fstype.empty()) ||
+		  new_fstype == "ext4" ||
+		  getpagesize() != 4096) {
     LOG(INFO) << "Formatting " << v->blk_device << " as ext4";
     static constexpr int kBlockSize = 4096;
     std::vector<std::string> mke2fs_args = {
@@ -273,6 +277,8 @@ int format_volume(const std::string& volume, const std::string& directory,
     make_f2fs_cmd.push_back("-O");
     make_f2fs_cmd.push_back("extra_attr");
   }
+  make_f2fs_cmd.push_back("-b");
+  make_f2fs_cmd.push_back(std::to_string(getpagesize()));
   make_f2fs_cmd.push_back(v->blk_device);
   if (length >= kSectorSize) {
     make_f2fs_cmd.push_back(std::to_string(length / kSectorSize));
