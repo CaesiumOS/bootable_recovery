@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ae0eec6_0daf110d",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-30T22:50:55Z",
+      "side": 1,
+      "message": "tabs -\u003e spaces",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "241498ad_62142256",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recovery_utils/roots.cpp",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "      new_fstype \u003d\u003d \"ext4\" ||\n      getpagesize() !\u003d 4096) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c48f12c_7945252a",
         "filename": "recovery_utils/roots.cpp",
         "patchSetId": 1
@@ -97,6 +138,30 @@
       "side": 1,
       "message": "data/cache would remain whatever format they current are after switching page size(as we don\u0027t re-format them during the switch). If user performs another factory data reset after going back to 4K, we will default to fstab(or new_fstype specified by command), which is usually f2fs.\n\nI\u0027ve changed the code to re-use the logic on fs_mgr side. Now we will respect value of new_fstype regardless.",
       "parentUuid": "be36b7a7_5a9562e1",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b462e60c_b5473595",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-30T22:50:55Z",
+      "side": 1,
+      "message": "Did you upload a new patchset? I don\u0027t see it.",
+      "parentUuid": "b5999885_cb3c27a3",
       "range": {
         "startLine": 204,
         "startChar": 4,
