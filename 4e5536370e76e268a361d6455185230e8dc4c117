@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbd5717_caa77019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-30T18:20:56Z",
+      "side": 1,
+      "message": "@dvander@google.com could you PTAL?",
+      "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c48f12c_7945252a",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-30T18:20:56Z",
+      "side": 1,
+      "message": "Should we emit a warning or even fail if `getpagesize() !\u003d 4096 \u0026\u0026 new_fstype !\u003d \"ext4\"`? Otherwise it silently fall backs to f2fs, which may cause confusion and make it hard to debug.\n\nIt appears that new_fstype comes from https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/recovery.cpp;l\u003d683;drc\u003defb735f4d5a2f04550e33e8aa9485f906018fe4e. I\u0027ll leave it to you to decide whether this should be a warning or failure. Since this is recovery, it is probably good to fall back and avoid bricking the device; but on the other hand, during the development stage, the device developer may not know that their cache/data is (silently) formatted as ext4.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46fe0889_188823d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recovery_utils/roots.cpp",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\t  (getpagesize() !\u003d 4096 \u0026\u0026 new_fstype.empty())) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
