@@ -132,9 +132,15 @@ static int64_t get_file_size(int fd, uint64_t reserve_len) {
 
 int format_volume(const std::string& volume, const std::string& directory,
                   std::string_view new_fstype) {
-  const FstabEntry* v = android::fs_mgr::GetEntryForPath(&fstab, volume);
-  if (v == nullptr) {
+  const auto entries = android::fs_mgr::GetEntriesForPath(&fstab, volume);
+  if (entries.empty()) {
     LOG(ERROR) << "unknown volume \"" << volume << "\"";
+    return -1;
+  }
+
+  const FstabEntry* v = LocateFormattableEntry(entries.front(), entries.back());
+  if (v == nullptr) {
+    LOG(ERROR) << "Unable to find formattable entry for \"" << volume << "\"";
     return -1;
   }
   if (v->fs_type == "ramdisk") {
@@ -273,6 +279,8 @@ int format_volume(const std::string& volume, const std::string& directory,
     make_f2fs_cmd.push_back("-O");
     make_f2fs_cmd.push_back("extra_attr");
   }
+  make_f2fs_cmd.push_back("-b");
+  make_f2fs_cmd.push_back(std::to_string(getpagesize()));
   make_f2fs_cmd.push_back(v->blk_device);
   if (length >= kSectorSize) {
     make_f2fs_cmd.push_back(std::to_string(length / kSectorSize));
