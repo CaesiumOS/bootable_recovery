@@ -57,6 +57,30 @@
       ],
       "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be36b7a7_5a9562e1",
+        "filename": "recovery_utils/roots.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-07-30T18:22:30Z",
+      "side": 1,
+      "message": "and because you respect the old value `v-\u003efs_type` if `new_fstype` is not provided, would the data/cache be ext4 even after it switches back to 4k?",
+      "parentUuid": "5c48f12c_7945252a",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "4e5536370e76e268a361d6455185230e8dc4c117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
