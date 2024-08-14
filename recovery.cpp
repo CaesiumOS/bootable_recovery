@@ -67,6 +67,32 @@ static constexpr const char* CACHE_ROOT = "/cache";
 
 static bool save_current_log = false;
 
+AutoMountMetadata::AutoMountMetadata() {
+  android::fs_mgr::Fstab proc_mounts;
+  if (!ReadFstabFromFile("/proc/mounts", &proc_mounts)) {
+    LOG(ERROR) << "Could not read /proc/mounts";
+    return;
+  }
+
+  if (GetEntryForMountPoint(&proc_mounts, "/metadata")) {
+    mounted_ = true;
+    return;
+  }
+
+  if (!ReadDefaultFstab(&fstab_)) {
+    LOG(ERROR) << "Could not read default fstab";
+    return;
+  }
+  mounted_ = EnsurePathMounted(&fstab_, "/metadata");
+  should_unmount_ = true;
+}
+
+AutoMountMetadata::~AutoMountMetadata() {
+  if (mounted_ && should_unmount_) {
+    EnsurePathUnmounted(&fstab_, "/metadata");
+  }
+}
+
 /*
  * The recovery tool communicates with the main system through /cache files.
  *   /cache/recovery/command - INPUT - command line for tool, one arg per line
@@ -798,6 +824,9 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
           ui->ShowText(true);
         }
       }
+
+      AutoMountMetadata mount_metadata;
+      android::fs_mgr::TeardownAllOverlayForMountPoint();
     }
   } else if (should_wipe_data) {
     save_current_log = true;

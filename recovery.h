@@ -19,6 +19,24 @@
 #include <string>
 #include <vector>
 
+#include <fs_mgr_overlayfs.h>
+
 #include "recovery_ui/device.h"
+
+/*
+ * Class AutoMountMetadata is ported from system/core/fastboot/device/utility.h.
+ * The possible improvement is to create a common code for this class in the future.
+ */
+class AutoMountMetadata {
+public:
+  AutoMountMetadata();
+  ~AutoMountMetadata();
+  explicit operator bool() const { return mounted_; }
+
+private:
+  android::fs_mgr::Fstab fstab_;
+  bool mounted_ = false;
+  bool should_unmount_ = false;
+};
 
 Device::BuiltinAction start_recovery(Device* device, const std::vector<std::string>& args);
