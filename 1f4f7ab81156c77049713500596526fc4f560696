@@ -16,6 +16,23 @@
       "message": "Please review this fix.",
       "revId": "1f4f7ab81156c77049713500596526fc4f560696",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20a4242_e063823c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-08-15T16:35:18Z",
+      "side": 1,
+      "message": "Thanks for contributing to AOSP! Looks like this is in the non-AB code path. non-AB is deprecated and scheduled for deletion now. We try to not make any changes in this code. If you need to use non-AB, please make necessary changes in your local repo.",
+      "revId": "1f4f7ab81156c77049713500596526fc4f560696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
