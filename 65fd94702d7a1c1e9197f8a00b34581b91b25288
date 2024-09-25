@@ -16,6 +16,24 @@
       "message": "Yifan, could you please owner + 1 so the cl can be submitted",
       "revId": "65fd94702d7a1c1e9197f8a00b34581b91b25288",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102786d9_bd3dcf9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315593
+      },
+      "writtenOn": "2024-09-25T02:50:18Z",
+      "side": 1,
+      "message": "Thanks Yifan / Kelvin",
+      "parentUuid": "99a2c565_571d5a5f",
+      "revId": "65fd94702d7a1c1e9197f8a00b34581b91b25288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
