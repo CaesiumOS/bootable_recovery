@@ -16,6 +16,23 @@
       "message": "testing performed [here](https://b.corp.google.com/issues/369382917)",
       "revId": "c74843c5a68774e90fc0ed8706271e89858cf03a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129ded9d_66753f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3679326
+      },
+      "writtenOn": "2024-10-21T12:32:36Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/bootable/recovery/+/2962986/comments/e5211603_dc18dbb8",
+      "revId": "c74843c5a68774e90fc0ed8706271e89858cf03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
