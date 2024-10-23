@@ -49,6 +49,10 @@ license {
     ],
 }
 
+RECOVERY_API_VERSION = select(soong_config_variable("recovery", "recovery_api_version"), {
+    any @ version: version,
+})
+
 cc_defaults {
     name: "recovery_defaults",
 
@@ -56,7 +60,7 @@ cc_defaults {
         "-D_FILE_OFFSET_BITS=64",
 
         // Must be the same as RECOVERY_API_VERSION.
-        "-DRECOVERY_API_VERSION=3",
+        "-DRECOVERY_API_VERSION=" + "RECOVERY_API_VERSION",
 
         "-Wall",
         "-Werror",
