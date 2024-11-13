@@ -157,7 +157,7 @@ static std::vector<std::string> get_args(const int argc, char** const argv, std:
   // finish the pending work, until FinishRecovery() is called.
   // This should only be done for boot-recovery command so that other commands
   // won't be overwritten.
-  if (boot_command == "boot-recovery") {
+  if (boot_command == "boot-recovery" || std::find(args.cbegin(), args.cend(), "--wipe_data") != args.cend()) {
     std::vector<std::string> options(args.cbegin() + 1, args.cend());
     if (!update_bootloader_message(options, &err)) {
       LOG(ERROR) << "Failed to set BCB message: " << err;
