@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfdc580_6daf351c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480345
+      },
+      "writtenOn": "2024-11-14T08:38:08Z",
+      "side": 1,
+      "message": "The issue this patch tries to slove is:\nwhen factory reset is triggerred in settings app, bootloader_message.command is written.\nuboot get the command, and clear it. boot into recovery.\nrecovery sees empty command. if a power down occurs during factory reset trying to format the userdata/metadata, the filesystem may be corrupted, then power on the device, the device boot to Android and boot up fails becuause of the filesystem corruption.",
+      "revId": "4dfbce58d5f4f76e9edc88c5ef15dba488f05d40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
