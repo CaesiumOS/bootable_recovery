@@ -16,6 +16,24 @@
       "message": "The current `presubmit error` related to `soong_conv_data` is caused by the absence of any `Android.mk` files when building `aosp_cf_x86_64_phone`.  \nAll necessary modules have been converted to use `Android.bp` files.\n\nThis lack of `Android.mk` files results in an empty `$(SOONG_CONV)` variable, which in turn prevents the generation of `$(SOONG_CONV_DATA)`.\n\nThis pre-submit error should be resolved once the fix for b/382385324 is implemented.",
       "revId": "08386b882542f37beacb44bcf1d56cb2ac9272c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2216b9f_315209b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2024-12-05T08:21:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5314982_1d4c505f",
+      "revId": "08386b882542f37beacb44bcf1d56cb2ac9272c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
