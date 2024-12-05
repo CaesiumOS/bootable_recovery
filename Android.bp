@@ -275,7 +275,7 @@ phony {
     ] + select(soong_config_variable("recovery", "target_userimages_use_f2fs"), {
         true: [
             "make_f2fs.recovery",
-            "fsck.f2fs.recovery",
+            "fsck.f2fs_recovery",
             "sload_f2fs.recovery",
         ],
         default: [],
