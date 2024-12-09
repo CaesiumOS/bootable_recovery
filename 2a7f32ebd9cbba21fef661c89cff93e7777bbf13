@@ -16,6 +16,24 @@
       "message": "add commit message to explain why this need to be removed?",
       "revId": "2a7f32ebd9cbba21fef661c89cff93e7777bbf13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262f6a99_b2bd4753",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2024-12-09T18:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233ffae1_d673a3fd",
+      "revId": "2a7f32ebd9cbba21fef661c89cff93e7777bbf13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
