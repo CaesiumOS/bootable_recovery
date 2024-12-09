@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233ffae1_d673a3fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-12-09T18:45:59Z",
+      "side": 1,
+      "message": "add commit message to explain why this need to be removed?",
+      "revId": "2a7f32ebd9cbba21fef661c89cff93e7777bbf13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
