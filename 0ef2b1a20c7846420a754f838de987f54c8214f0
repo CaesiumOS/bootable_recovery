@@ -294,6 +294,24 @@
       "parentUuid": "c1121af9_86872adb",
       "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4e3284_486ade62",
+        "filename": "bootloader_message/misctrl_main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3544521
+      },
+      "writtenOn": "2025-01-05T07:48:28Z",
+      "side": 1,
+      "message": "\u003e I\u0027m taking a strong stance here though - this is fine.",
+      "parentUuid": "ef10701f_e0d20a0d",
+      "revId": "0ef2b1a20c7846420a754f838de987f54c8214f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
