@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4836afba_3a5c03f0",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2025-01-07T21:39:25Z",
+      "side": 1,
+      "message": "Ahhh i see.. You have added a UI here.. I see.. So, if there is a pending merge, does this actually cancel and plough through the update ?\n\nThe last time i checked, we had to make some changes in update-engine to fallback to non-AB: https://r.android.com/3161477\n\nI might be missing something but wanted to double check..",
+      "fixSuggestions": [
+        {
+          "fixId": "ff5b657f_d6d28493",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recovery.cpp",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "static bool ask_to_cancel_ota(Device* device, InstallResult status) {\n"
+            },
+            {
+              "path": "recovery.cpp",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "  if (chosen_item \u003d\u003d 1) {\n    return true;\n  }\n  if (status \u003d\u003d INSTALL_REBOOT) {\n    return true;\n  }\n  return false;\n"
+            },
+            {
+              "path": "recovery.cpp",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "          if (!ask_to_cancel_ota(device, status)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d85b05eaf1719f37a758ab0e3686721d97b017a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
