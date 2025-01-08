@@ -54,6 +54,24 @@
       ],
       "revId": "0d85b05eaf1719f37a758ab0e3686721d97b017a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4cae32_fd52b968",
+        "filename": "recovery.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2025-01-08T19:14:52Z",
+      "side": 1,
+      "message": "This is specifically to cancel an in-progress update. It makes CancelUpdate always succeed in recovery, and if that might be destructive, warns the user.\n\nIf there are problems creating snapshots outside of CancelUpdate, this won\u0027t address it. I do think we need to look at that as well.\n\nI did test this with a full OTA during a merge, and didn\u0027t encounter any problems. Maybe a bigger OTA would fail due to other problems.",
+      "parentUuid": "4836afba_3a5c03f0",
+      "revId": "0d85b05eaf1719f37a758ab0e3686721d97b017a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
