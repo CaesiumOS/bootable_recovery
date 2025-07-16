@@ -187,6 +187,8 @@ int ev_get_input(int fd, uint32_t epevents, input_event* ev);
 void ev_dispatch();
 int ev_get_epollfd();
 
+void ev_rescan_input_devices();
+
 //
 // Resources
 //
