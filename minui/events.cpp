@@ -26,6 +26,7 @@
 #include <sys/ioctl.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <sys/stat.h>
 
 #include <functional>
 #include <memory>
@@ -376,4 +377,45 @@ void ev_iterate_touch_inputs(const std::function<void(int)>& action) {
       }
     }
   }
+}
+
+void ev_rescan_input_devices() {
+    DIR* dir = opendir(INPUT_DEV_DIR);
+    if (!dir) {
+        return;
+    }
+
+    struct dirent* de;
+    int added_devices = 0;
+
+    while ((de = readdir(dir)) != nullptr) {
+        if (strncmp(de->d_name, "event", 5) != 0) continue;
+
+        char path[256];
+        snprintf(path, sizeof(path), "%s/%s", INPUT_DEV_DIR, de->d_name);
+
+        // Check if device is already registered
+        bool already_registered = false;
+        for (size_t i = 0; i < g_ev_dev_count; ++i) {
+            struct stat st_old, st_new;
+            if (fstat(ev_fdinfo[i].fd.get(), &st_old) == 0 &&
+                stat(path, &st_new) == 0 && st_old.st_rdev == st_new.st_rdev) {
+                already_registered = true;
+                break;
+            }
+        }
+        if (already_registered) continue;
+
+        // Try to add the new device
+        int fd = open(path, O_RDONLY | O_CLOEXEC);
+        if (fd != -1) {
+            android::base::unique_fd ufd(fd);
+            if (should_add_input_device(ufd, g_allow_touch_inputs)) {
+                if (ev_add_fd(std::move(ufd), g_saved_input_cb) == 0) {
+                    added_devices++;
+                }
+            }
+        }
+    }
+    closedir(dir);
 }
