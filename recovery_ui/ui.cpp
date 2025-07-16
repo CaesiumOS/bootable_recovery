@@ -187,6 +187,16 @@ bool RecoveryUI::Init(const std::string& /* locale */) {
 
   // Create a separate thread that handles input events.
   input_thread_ = std::thread([this]() {
+    // Wait for ueventd to finish coldboot and create input devices, but timeout after 10 seconds
+    int wait_ms = 0;
+    const int max_wait_ms = 10000;
+    while (!android::base::GetBoolProperty("ro.cold_boot_done", false) && wait_ms < max_wait_ms) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(100));
+      wait_ms += 100;
+    }
+    // rescan: just check if new input devices
+    ev_rescan_input_devices();
+
     while (!this->input_thread_stopped_) {
       if (!ev_wait(500)) {
         ev_dispatch();
