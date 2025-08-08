@@ -113,6 +113,7 @@ cc_binary {
         "liblog",
         "libprotobuf-cpp-lite",
         "libbinder",
+        "libbinder_ndk",
         "libutils",
         "libboot_control_client",
     ],

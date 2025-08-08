@@ -53,6 +53,7 @@
 #include <thread>
 
 #include <BootControlClient.h>
+#include <android/binder_process.h>
 #include <android-base/chrono_utils.h>
 #include <android-base/file.h>
 #include <android-base/logging.h>
@@ -317,6 +318,9 @@ static int reboot_device() {
 }
 
 int update_verifier(int argc, char** argv) {
+  ABinderProcess_setThreadPoolMaxThreadCount(1);
+  ABinderProcess_startThreadPool();
+
   for (int i = 1; i < argc; i++) {
     LOG(INFO) << "Started with arg " << i << ": " << argv[i];
   }
