@@ -33,6 +33,24 @@
       "message": "marked previous comment as resolved by mistake:\n\nit makes no sense to check this path is canonical. this path would for example show: \"/dev/block/bootdevice/by-name/userdata\" - depending on uncrypt zip location.\ncanonical will than always return the real block file, for example: /dev/block/sda31\nthey will always be different, which will always make CheckPathCanonical return false.\n\nchecking for the real uncrypt file\u0027s location also doesn\u0027t make any sense.\nbecause it \"doesn\u0027t exist\". it\u0027s being accessed directly (block access) when flashed. the partition is never mounted. (userdata is encrypted)",
       "revId": "8e34d47e6e1ceb337ea695cbdba3623114952c09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488c1c90_ff88e20d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729499
+      },
+      "writtenOn": "2025-08-16T12:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d337ad_617c5989",
+      "revId": "8e34d47e6e1ceb337ea695cbdba3623114952c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
