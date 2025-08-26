@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b018f568_200f7438",
+        "filename": "minui/events.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-08-26T16:36:21Z",
+      "side": 1,
+      "message": "abstract this into a `is_dev_registered` function",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aee6e167_d156e191",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "minui/events.cpp",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 381,
+                "endChar": 0
+              },
+              "replacement": "\nstatic bool is_dev_registered(const char* path) {\n  for (size_t i \u003d 0; i \u003c g_ev_dev_count; ++i) {\n    struct stat st_old, st_new;\n    if (fstat(ev_fdinfo[i].fd.get(), \u0026st_old) \u003d\u003d 0 \u0026\u0026 stat(path, \u0026st_new) \u003d\u003d 0 \u0026\u0026\n        st_old.st_rdev \u003d\u003d st_new.st_rdev) {\n      return true;\n    }\n  }\n  return false;\n}\n"
+            },
+            {
+              "path": "minui/events.cpp",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 408,
+                "endChar": 0
+              },
+              "replacement": "        if (is_dev_registered(path)) continue;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f16d3ebca067285c84364d35900ad0dedeeaf93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
