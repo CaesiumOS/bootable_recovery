@@ -50,6 +50,30 @@
       ],
       "revId": "9f16d3ebca067285c84364d35900ad0dedeeaf93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9d4a75_422b4b86",
+        "filename": "minui/events.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1997570
+      },
+      "writtenOn": "2025-08-26T16:44:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b018f568_200f7438",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 0
+      },
+      "revId": "9f16d3ebca067285c84364d35900ad0dedeeaf93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
